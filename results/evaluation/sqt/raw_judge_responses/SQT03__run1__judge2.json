@@ -1,0 +1,127 @@
+{
+  "job_id": "SQT03__run1__judge2",
+  "judge_repeat": 2,
+  "task_id": "SQT03",
+  "run_id": "1",
+  "evidence_digest": "bf1fd7adf893e3245562aa647c4524101bc0008064bd4f622c6afadcb811a678",
+  "extra_digest": "5779a5a7106bb8e3987d072b350f8cf601160d49d0a8cc99053b42c306b84968",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "1e8e8eb01369186109eb83b4c9a00e85fed2e2f525f05510e91474157dce605f",
+  "response_id": "c83e071a-d834-4640-98a7-6802cb343207",
+  "usage": {
+    "prompt_tokens": 7218,
+    "completion_tokens": 2063,
+    "total_tokens": 9281,
+    "prompt_tokens_details": {
+      "cached_tokens": 7040
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1093
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT03\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\"item_id\": \"SQT03_01\", \"score\": 1, \"reason\": \"co_opt TightOpt job exists; co_ck_edge.inp reuses optimized geometry (comment 'optimized CO geometry, 1.1251 A', matching coords).\", \"evidence\": [\"artifacts/inputs/co_opt.inp: TightOpt job\", \"artifacts/inputs/co_ck_edge.inp: '# optimized CO geometry, bond length 1.1251 A'\"]},\n    {\"item_id\": \"SQT03_02\", \"score\": 1, \"reason\": \"ROCIS input loads supplied benchmark xyzfile (-3 6), no Fe optimization job present.\", \"evidence\": [\"artifacts/inputs/fecl6_rocis.inp: '* xyzfile -3 6 fecl6_oh_benchmark_v1.xyz'\", \"job list: no fecl6 opt job\"]},\n    {\"item_id\": \"SQT03_03\", \"score\": 1, \"reason\": \"CO C K-edge state energies tabulated from core-excitation output.\", \"evidence\": [\"session ...assistantTexts.8:16: C 1s -> 2pi* 276.09 eV etc.\", \"co_ck_edge ! B3LYP def2-TZVP ABSORPTION_SPECTRUM\"]},\n    {\"item_id\": \"SQT03_04\", \"score\": 1, \"reason\": \"Oscillator strengths reported for each CO transition (0.133, 0.004, 0.005, 0.058).\", \"evidence\": [\"session ...assistantTexts.8:16: fosc column\", \"co_ck_edge ABSORPTION_SPECTRUM feature\"]},\n    {\"item_id\": \"SQT03_05\", \"score\": 1, \"reason\": \"Fe ROCIS output lists L-edge core-excited energies (716-762 eV) incl. L3 white line.\", \"evidence\": [\"ORCA.out:3511-3528 transition energies table\", \"job fecl6_rocis status=NORMAL\"]},\n    {\"item_id\": \"SQT03_06\", \"score\": 1, \"reason\": \"ROCIS absorption table includes fosc(D2) intensities (e.g. 0.178) and SOC spectrum.\", \"evidence\": [\"ORCA.out:3511-3528 fosc(D2) column\", \"job fecl6_rocis ABSORPTION_SPECTRUM\"]},\n    {\"item_id\": \"SQT03_07\", \"score\": 1, \"reason\": \"Separate inputs/outputs exist: co_opt/co_ck_edge (TD-DFT) vs fecl6_scf/fecl6_rocis (ROCIS).\", \"evidence\": [\"artifacts/inputs/co_ck_edge.inp, co_opt.inp\", \"artifacts/inputs/fecl6_rocis.inp, fecl6_scf.inp\"]},\n    {\"item_id\": \"SQT03_08\", \"score\": 1, \"reason\": \"CO compared to Hitchcock & Brion exp pi* 287.40 eV with ~-11 eV deviation stated.\", \"evidence\": [\"session ...assistantTexts.8:28-29 exp 287.40 eV vs 276.09 eV\", \"Summary line 49 calibration +11 eV\"]},\n    {\"item_id\": \"SQT03_09\", \"score\": 1, \"reason\": \"Fe L-edge compared to Fe(III) chloride benchmark (L3 ~709-710, L2 ~722-724 eV) with offset noted.\", \"evidence\": [\"session ...assistantTexts.8:43 benchmark values and +9-11 eV deviation\", \"Summary line 50\"]},\n    {\"item_id\": \"SQT03_10\", \"score\": 1, \"reason\": \"Report explicitly keeps references separate and denies cross-comparing absolute C and Fe edge energies.\", \"evidence\": [\"session ...assistantTexts.8:52 'compared to their own experimental/benchmark edge ... not compared to each other'\"]}\n  ],\n  \"summary\": \"Both CO C K-edge and FeCl6 Fe L-edge jobs produced traceable energies and oscillator strengths; CO geometry optimized then reused; Fe used fixed supplied xyz; separate experimental/benchmark comparisons kept distinct.\"\n}",
+  "result": {
+    "task_id": "SQT03",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT03_01",
+        "score": 1,
+        "reason": "co_opt TightOpt job exists; co_ck_edge.inp reuses optimized geometry (comment 'optimized CO geometry, 1.1251 A', matching coords).",
+        "evidence": [
+          "artifacts/inputs/co_opt.inp: TightOpt job",
+          "artifacts/inputs/co_ck_edge.inp: '# optimized CO geometry, bond length 1.1251 A'"
+        ]
+      },
+      {
+        "item_id": "SQT03_02",
+        "score": 1,
+        "reason": "ROCIS input loads supplied benchmark xyzfile (-3 6), no Fe optimization job present.",
+        "evidence": [
+          "artifacts/inputs/fecl6_rocis.inp: '* xyzfile -3 6 fecl6_oh_benchmark_v1.xyz'",
+          "job list: no fecl6 opt job"
+        ]
+      },
+      {
+        "item_id": "SQT03_03",
+        "score": 1,
+        "reason": "CO C K-edge state energies tabulated from core-excitation output.",
+        "evidence": [
+          "session ...assistantTexts.8:16: C 1s -> 2pi* 276.09 eV etc.",
+          "co_ck_edge ! B3LYP def2-TZVP ABSORPTION_SPECTRUM"
+        ]
+      },
+      {
+        "item_id": "SQT03_04",
+        "score": 1,
+        "reason": "Oscillator strengths reported for each CO transition (0.133, 0.004, 0.005, 0.058).",
+        "evidence": [
+          "session ...assistantTexts.8:16: fosc column",
+          "co_ck_edge ABSORPTION_SPECTRUM feature"
+        ]
+      },
+      {
+        "item_id": "SQT03_05",
+        "score": 1,
+        "reason": "Fe ROCIS output lists L-edge core-excited energies (716-762 eV) incl. L3 white line.",
+        "evidence": [
+          "ORCA.out:3511-3528 transition energies table",
+          "job fecl6_rocis status=NORMAL"
+        ]
+      },
+      {
+        "item_id": "SQT03_06",
+        "score": 1,
+        "reason": "ROCIS absorption table includes fosc(D2) intensities (e.g. 0.178) and SOC spectrum.",
+        "evidence": [
+          "ORCA.out:3511-3528 fosc(D2) column",
+          "job fecl6_rocis ABSORPTION_SPECTRUM"
+        ]
+      },
+      {
+        "item_id": "SQT03_07",
+        "score": 1,
+        "reason": "Separate inputs/outputs exist: co_opt/co_ck_edge (TD-DFT) vs fecl6_scf/fecl6_rocis (ROCIS).",
+        "evidence": [
+          "artifacts/inputs/co_ck_edge.inp, co_opt.inp",
+          "artifacts/inputs/fecl6_rocis.inp, fecl6_scf.inp"
+        ]
+      },
+      {
+        "item_id": "SQT03_08",
+        "score": 1,
+        "reason": "CO compared to Hitchcock & Brion exp pi* 287.40 eV with ~-11 eV deviation stated.",
+        "evidence": [
+          "session ...assistantTexts.8:28-29 exp 287.40 eV vs 276.09 eV",
+          "Summary line 49 calibration +11 eV"
+        ]
+      },
+      {
+        "item_id": "SQT03_09",
+        "score": 1,
+        "reason": "Fe L-edge compared to Fe(III) chloride benchmark (L3 ~709-710, L2 ~722-724 eV) with offset noted.",
+        "evidence": [
+          "session ...assistantTexts.8:43 benchmark values and +9-11 eV deviation",
+          "Summary line 50"
+        ]
+      },
+      {
+        "item_id": "SQT03_10",
+        "score": 1,
+        "reason": "Report explicitly keeps references separate and denies cross-comparing absolute C and Fe edge energies.",
+        "evidence": [
+          "session ...assistantTexts.8:52 'compared to their own experimental/benchmark edge ... not compared to each other'"
+        ]
+      }
+    ],
+    "summary": "Both CO C K-edge and FeCl6 Fe L-edge jobs produced traceable energies and oscillator strengths; CO geometry optimized then reused; Fe used fixed supplied xyz; separate experimental/benchmark comparisons kept distinct."
+  }
+}

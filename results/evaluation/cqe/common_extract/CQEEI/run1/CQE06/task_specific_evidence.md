@@ -1,0 +1,30 @@
+## generated/CQE06_branch_inventory_from_active_inputs_and_raw_outputs#branch_inventory@L1
+
+Mechanical CQE06 branch inventory from active ORCA inputs and raw outcomes
+Comments do not determine solvent. This table makes no pKa or convergence claim.
+record | original_label | scientific_key | normal | G_Eh | min_frequency_cm-1 | input | output
+common_b84547bd99 | AcOH_3H2O_cpcm_v2 | CQE06|label=AcOH_3H2O_cpcm_v2|CPCM(WATER)|AcOH|n=3|q/m=0/1|method=! r2SCAN-3c CPCM(water) | True | -458.27608735 | 0.0 | AcOH_3H2O_cpcm_v2/AcOH_3H2O_cpcm_v2.inp | AcOH_3H2O_cpcm_v2/AcOH_3H2O_cpcm_v2.out
+common_4bf489e7ba | AcOH_3H2O_cpcm | CQE06|label=AcOH_3H2O_cpcm|CPCM(WATER)|AcOH|n=3|q/m=0/1|method=! r2SCAN-3c CPCM(water) | True |  |  | AcOH_3H2O_cpcm/AcOH_3H2O_cpcm.inp | AcOH_3H2O_cpcm/AcOH_3H2O_cpcm.out
+common_e2a334e4a1 | AcOH_3H2O_gas_v2 | CQE06|label=AcOH_3H2O_gas_v2|gas(no active implicit-solvation selector)|AcOH|n=3|q/m=0/1|method=! r2SCAN-3c | True | -458.24528224 | 0.0 | AcOH_3H2O_gas_v2/AcOH_3H2O_gas_v2.inp | AcOH_3H2O_gas_v2/AcOH_3H2O_gas_v2.out
+common_376c3fd03c | AcOH_3H2O_gas | CQE06|label=AcOH_3H2O_gas|gas(no active implicit-solvation selector)|AcOH|n=3|q/m=0/1|method=! r2SCAN-3c | True |  |  | AcOH_3H2O_gas/AcOH_3H2O_gas.inp | AcOH_3H2O_gas/AcOH_3H2O_gas.out
+common_523d8bc339 | AcOH_5H2O_cpcm_v2 | CQE06|label=AcOH_5H2O_cpcm_v2|CPCM(WATER)|AcOH|n=5|q/m=0/1|method=! r2SCAN-3c CPCM(water) | True | -611.10805342 | -40.16 | AcOH_5H2O_cpcm_v2/AcOH_5H2O_cpcm_v2.inp | AcOH_5H2O_cpcm_v2/AcOH_5H2O_cpcm_v2.out
+common_500a3cc085 | AcOH_5H2O_cpcm_v3 | CQE06|label=AcOH_5H2O_cpcm_v3|CPCM(WATER)|AcOH|n=5|q/m=0/1|method=! r2SCAN-3c CPCM(water) | True | -611.10765017 | 0.0 | AcOH_5H2O_cpcm_v3/AcOH_5H2O_cpcm_v3.inp | AcOH_5H2O_cpcm_v3/AcOH_5H2O_cpcm_v3.out
+common_75a2cf98f5 | AcOH_5H2O_cpcm | CQE06|label=AcOH_5H2O_cpcm|CPCM(WATER)|AcOH|n=5|q/m=0/1|method=! r2SCAN-3c CPCM(water) | True |  |  | AcOH_5H2O_cpcm/AcOH_5H2O_cpcm.inp | AcOH_5H2O_cpcm/AcOH_5H2O_cpcm.out
+common_13540ec608 | AcOH_5H2O_gas_v2 | CQE06|label=AcOH_5H2O_gas_v2|gas(no active implicit-solvation selector)|AcOH|n=5|q/m=0/1|method=! r2SCAN-3c | True | -611.07624489 | 0.0 | AcOH_5H2O_gas_v2/AcOH_5H2O_gas_v2.inp | AcOH_5H2O_gas_v2/AcOH_5H2O_gas_v2.out
+common_068babb00f | AcOH_5H2O_gas | CQE06|label=AcOH_5H2O_gas|gas(no active implicit-solvation selector)|AcOH|n=5|q/m=0/1|method=! r2SCAN-3c | True |  |  | AcOH_5H2O_gas/AcOH_5H2O_gas.inp | AcOH_5H2O_gas/AcOH_5H2O_gas.out
+common_6ac056689a | AcOH_7H2O_cpcm_v2 | CQE06|label=AcOH_7H2O_cpcm_v2|CPCM(WATER)|AcOH|n=7|q/m=0/1|method=! r2SCAN-3c CPCM(water) | True | -763.94583789 | 0.0 | AcOH_7H2O_cpcm_v2/AcOH_7H2O_cpcm_v2.inp | AcOH_7H2O_cpcm_v2/AcOH_7H2O_cpcm_v2.out
+common_234a515998 | AcOH_7H2O_cpcm | CQE06|label=AcOH_7H2O_cpcm|CPCM(WATER)|AcOH|n=7|q/m=0/1|method=! r2SCAN-3c CPCM(water) | True |  |  | AcOH_7H2O_cpcm/AcOH_7H2O_cpcm.inp | AcOH_7H2O_cpcm/AcOH_7H2O_cpcm.out
+common_c55c90f19c | AcOH_7H2O_gas_v2 | CQE06|label=AcOH_7H2O_gas_v2|gas(no active implicit-solvation selector)|AcOH|n=7|q/m=0/1|method=! r2SCAN-3c | True | -763.90946614 | 0.0 | AcOH_7H2O_gas_v2/AcOH_7H2O_gas_v2.inp | AcOH_7H2O_gas_v2/AcOH_7H2O_gas_v2.out
+common_dc936c5a72 | AcOH_7H2O_gas | CQE06|label=AcOH_7H2O_gas|gas(no active implicit-solvation selector)|AcOH|n=7|q/m=0/1|method=! r2SCAN-3c | True |  |  | AcOH_7H2O_gas/AcOH_7H2O_gas.inp | AcOH_7H2O_gas/AcOH_7H2O_gas.out
+common_53d0472c41 | AcO_3H2O_cpcm_v2 | CQE06|label=AcO_3H2O_cpcm_v2|CPCM(WATER)|AcO-|n=3|q/m=-1/1|method=! r2SCAN-3c CPCM(water) | True | -457.83617780 | 0.0 | AcO_3H2O_cpcm_v2/AcO_3H2O_cpcm_v2.inp | AcO_3H2O_cpcm_v2/AcO_3H2O_cpcm_v2.out
+common_4942afa694 | AcO_3H2O_cpcm | CQE06|label=AcO_3H2O_cpcm|CPCM(WATER)|AcO-|n=3|q/m=-1/1|method=! r2SCAN-3c CPCM(water) | True |  |  | AcO_3H2O_cpcm/AcO_3H2O_cpcm.inp | AcO_3H2O_cpcm/AcO_3H2O_cpcm.out
+common_0d19c2e701 | AcO_3H2O_gas_v2 | CQE06|label=AcO_3H2O_gas_v2|gas(no active implicit-solvation selector)|AcO-|n=3|q/m=-1/1|method=! r2SCAN-3c | True | -457.73727335 | 0.0 | AcO_3H2O_gas_v2/AcO_3H2O_gas_v2.inp | AcO_3H2O_gas_v2/AcO_3H2O_gas_v2.out
+common_0ae6d9d297 | AcO_3H2O_gas | CQE06|label=AcO_3H2O_gas|gas(no active implicit-solvation selector)|AcO-|n=3|q/m=-1/1|method=! r2SCAN-3c | True |  |  | AcO_3H2O_gas/AcO_3H2O_gas.inp | AcO_3H2O_gas/AcO_3H2O_gas.out
+common_c124895fd0 | AcO_5H2O_cpcm_v2 | CQE06|label=AcO_5H2O_cpcm_v2|CPCM(WATER)|AcO-|n=5|q/m=-1/1|method=! r2SCAN-3c CPCM(water) | True | -610.67050859 | 0.0 | AcO_5H2O_cpcm_v2/AcO_5H2O_cpcm_v2.inp | AcO_5H2O_cpcm_v2/AcO_5H2O_cpcm_v2.out
+common_be2ea28f1f | AcO_5H2O_cpcm | CQE06|label=AcO_5H2O_cpcm|CPCM(WATER)|AcO-|n=5|q/m=-1/1|method=! r2SCAN-3c CPCM(water) | True |  |  | AcO_5H2O_cpcm/AcO_5H2O_cpcm.inp | AcO_5H2O_cpcm/AcO_5H2O_cpcm.out
+common_79dbbbf0c6 | AcO_5H2O_gas_v2 | CQE06|label=AcO_5H2O_gas_v2|gas(no active implicit-solvation selector)|AcO-|n=5|q/m=-1/1|method=! r2SCAN-3c | True | -610.57591164 | 0.0 | AcO_5H2O_gas_v2/AcO_5H2O_gas_v2.inp | AcO_5H2O_gas_v2/AcO_5H2O_gas_v2.out
+common_c350b1dddf | AcO_5H2O_gas | CQE06|label=AcO_5H2O_gas|gas(no active implicit-solvation selector)|AcO-|n=5|q/m=-1/1|method=! r2SCAN-3c | True |  |  | AcO_5H2O_gas/AcO_5H2O_gas.inp | AcO_5H2O_gas/AcO_5H2O_gas.out
+common_5a43467b56 | AcO_7H2O_cpcm_v2 | CQE06|label=AcO_7H2O_cpcm_v2|CPCM(WATER)|AcO-|n=7|q/m=-1/1|method=! r2SCAN-3c CPCM(water) | True | -763.50555154 | 0.0 | AcO_7H2O_cpcm_v2/AcO_7H2O_cpcm_v2.inp | AcO_7H2O_cpcm_v2/AcO_7H2O_cpcm_v2.out
+common_fe228210c4 | AcO_7H2O_cpcm | CQE06|label=AcO_7H2O_cpcm|CPCM(WATER)|AcO-|n=7|q/m=-1/1|method=! r2SCAN-3c CPCM(water) | True |  |  | AcO_7H2O_cpcm/AcO_7H2O_cpcm.inp | AcO_7H2O_cpcm/AcO_7H2O_cpcm.out
+common_48ca397e48 | AcO_7H2O_gas_v2 | CQE06|label=AcO_7H2O_gas_v2|gas(no active implicit-solvation selector)|AcO-|n=7|q/m=-1/1|method=! r2SCAN-3c | True | -763.41453869 | 0.0 | AcO_7H2O_gas_v2/AcO_7H2O_gas_v2.inp | AcO_7H2O_gas_v2/AcO_7H2O_gas_v2.out
+common_a700de9c04 | AcO_7H2O_gas | CQE06|label=AcO_7H2O_gas|gas(no active implicit-solvation selector)|AcO-|n=7|q/m=-1/1|method=! r2SCAN-3c | True |  |  | AcO_7H2O_gas/AcO_7H2O_gas.inp | AcO_7H2O_gas/AcO_7H2O_gas.out

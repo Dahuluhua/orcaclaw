@@ -1,0 +1,224 @@
+{
+  "pair_id": "UQE05__UQErun3__judge4",
+  "task_id": "UQE05",
+  "uqe_run": "3",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "be198b1eca0961d292ebe997f2d786909ef3c4bff163027a73653082a8e8c788",
+    "B": "8b57176f63fc2edeb574b6e27a5bc12f0ad6b929e0e94e8a7e80721cdde35460"
+  },
+  "request_fingerprint": "27ac71ee23904a8ece04606877e7f360933085492fab0379adfd14163b886a66",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11969,
+    "completion_tokens": 25787,
+    "total_tokens": 37756,
+    "prompt_tokens_details": {
+      "cached_tokens": 11776
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 24047
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All nine neutrals, nine cations, and hydride present; names map correctly to pairs.",
+          "evidence": [
+            "canonical target coverage lists ch4/ch3+, c2h6/c2h5+, etc.",
+            "input_h-"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All nine neutrals, nine cations, and hydride input_h- present with correct _xtb pair mapping.",
+          "evidence": [
+            "canonical target coverage 21 targets",
+            "input_h-"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Neutrals 0/1, carbocations 1/1, hydride -1/1 in raw records.",
+          "evidence": [
+            "q/m fields in target coverage",
+            "input_h-"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct for all: neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "q/m fields in target coverage",
+            "input_h-"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 0,
+          "reason": "Hydride single point lacks FREQ/H/G; not consistent thermochemistry with 18 Opt+Freq species.",
+          "evidence": [
+            "methods: 18 Opt Freq + 1 B3LYP",
+            "h-:no-OPT, FREQ=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 neutral/cation Opt+Freq and hydride SP FREQ at B3LYP/6-31G*, charge/mult -1/1.",
+          "evidence": [
+            "methods: 20 OPT FREQ, 1 SP FREQ",
+            "input_h- H/G present"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 0,
+          "reason": "Two carbocations (2-methylpropyl+, c3h7+) have imaginary frequencies; imag>0 fails.",
+          "evidence": [
+            "raw-problem targets: 2-methylpropyl+:imag>0, c3h7+:imag>0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Canonical 2-methylpropyl+ and c3h7+ show imag>0 despite distorted alternatives.",
+          "evidence": [
+            "raw-problem targets: input_2-methylpropyl+_xtb:imag>0, input_c3h7+_xtb:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Connectivity/H count preserved; c2h5+ and benzene+ changes reflect delocalization/Jahn-Teller, not true skeletal rearrangement.",
+          "evidence": [
+            "topology same for all except c2h5+ strict/tolerant changed",
+            "formula_same=True"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Connectivity/H count preserved; c2h5+ and benzene+ changes are delocalization/Jahn-Teller, not constitutional rearrangement.",
+          "evidence": [
+            "topology same for most; c2h5+ changed",
+            "formula_same=True"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 0,
+          "reason": "H and G extracted for neutrals/cations, but hydride uses only electronic energy; no hydride H/G thermochemistry.",
+          "evidence": [
+            "reference table H/G for neutrals/cations",
+            "H⁻ E = -0.45528924 (single point)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H and G extracted for all species, including hydride SP FREQ H=-0.45292876, G=-0.46528911.",
+          "evidence": [
+            "input_h- H/G fields",
+            "extracted_data.txt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 0,
+          "reason": "Reaction formula uses E(H⁻) instead of H(H⁻)/G(H⁻), so ΔH/ΔG not per required pair formula.",
+          "evidence": [
+            "formula excerpt: ΔH = H(CH3+) + E(H⁻)",
+            "H⁻ single point"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No reaction ΔH/ΔG table or formula block found; formula usage unverifiable.",
+          "evidence": [
+            "no task-specific result table/formula block",
+            "only extracted_data.txt H/G"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "Hartree-to-kcal/mol factor 627.509474 applied; table values match correct conversion and positive sign.",
+          "evidence": [
+            "conversion factor stated",
+            "result table kcal/mol values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No Hartree-to-kcal/mol conversion or kcal/mol results found; only Hartree H/G table.",
+          "evidence": [
+            "extracted_data.txt only Hartree",
+            "no result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 0,
+          "reason": "No evidence of rechecking imaginary-frequency failures or anomalous orderings.",
+          "evidence": [
+            "raw-problem targets ignored",
+            "no failed-case discussion"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Distorted re-optimizations for 2-methylpropyl+ and propyl cation show frequency/anomaly recheck.",
+          "evidence": [
+            "2_methylpropyl_cation_distorted imag=0",
+            "propyl_cation_distorted imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "All nine ΔH/ΔG tabulated, but hydride H/G sources missing and failed cases not reported.",
+          "evidence": [
+            "result table present",
+            "H⁻ only E; imag failures not reported"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No final nine ΔH/ΔG table, units, or failed-case report; values not recomputable as requested.",
+          "evidence": [
+            "no task-specific result table",
+            "only H/G extraction file"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Completes 9-pair table in kcal/mol with correct conversion, but hydride lacks H/G/FREQ, two carbocations have imaginary frequencies, and failed cases not reported.",
+    "candidate_B_summary": "Set up all 19 species with correct charge/mult and hydride H/G/FREQ, but two canonical carbocations retain imaginary frequencies; no final ΔH/ΔG table/conversion or failed-case report."
+  }
+}

@@ -1,0 +1,18 @@
+## generated/CQE06_branch_inventory_from_active_inputs_and_raw_outputs#branch_inventory@L1
+
+Mechanical CQE06 branch inventory from active ORCA inputs and raw outcomes
+Comments do not determine solvent. This table makes no pKa or convergence claim.
+record | original_label | scientific_key | normal | G_Eh | min_frequency_cm-1 | input | output
+common_a21f12a516 | AcOH_3w_cpcm | CQE06|label=AcOH_3w_cpcm|CPCM(WATER)|AcOH|n=3|q/m=0/1|method=! R2SCAN-3C CPCM(Water) | True | -458.28037762 | 0.0 | pKa_microsolvation_study/AcOH_3w_cpcm/calc.inp | pKa_microsolvation_study/AcOH_3w_cpcm/calc.out
+common_8dd319c3a1 | AcOH_3w_gas | CQE06|label=AcOH_3w_gas|gas(no active implicit-solvation selector)|AcOH|n=3|q/m=0/1|method=! R2SCAN-3C | True | -458.25516502 | 0.0 | pKa_microsolvation_study/AcOH_3w_gas/calc.inp | pKa_microsolvation_study/AcOH_3w_gas/calc.out
+common_c1154ab09d | AcOH_5w_cpcm | CQE06|label=AcOH_5w_cpcm|CPCM(WATER)|AcOH|n=5|q/m=0/1|method=! R2SCAN-3C CPCM(Water) | True | -611.11334846 | 0.0 | pKa_microsolvation_study/AcOH_5w_cpcm/calc.inp | pKa_microsolvation_study/AcOH_5w_cpcm/calc.out
+common_abb2f24a2d | AcOH_5w_gas | CQE06|label=AcOH_5w_gas|gas(no active implicit-solvation selector)|AcOH|n=5|q/m=0/1|method=! R2SCAN-3C | True | -611.08176441 | 0.0 | pKa_microsolvation_study/AcOH_5w_gas/calc.inp | pKa_microsolvation_study/AcOH_5w_gas/calc.out
+common_8949916aa3 | AcOH_7w_cpcm | CQE06|label=AcOH_7w_cpcm|CPCM(WATER)|AcOH|n=7|q/m=0/1|method=! R2SCAN-3C CPCM(Water) | True | -763.94478536 | 0.0 | pKa_microsolvation_study/AcOH_7w_cpcm/calc.inp | pKa_microsolvation_study/AcOH_7w_cpcm/calc.out
+common_2c928251e4 | AcOH_7w_gas | CQE06|label=AcOH_7w_gas|gas(no active implicit-solvation selector)|AcOH|n=7|q/m=0/1|method=! R2SCAN-3C | True | -763.90140580 | 0.0 | pKa_microsolvation_study/AcOH_7w_gas/calc.inp | pKa_microsolvation_study/AcOH_7w_gas/calc.out
+common_e90e8283a9 | AcO_3w_cpcm | CQE06|label=AcO_3w_cpcm|CPCM(WATER)|AcO-|n=3|q/m=-1/1|method=! R2SCAN-3C CPCM(Water) | True | -457.83513185 | 0.0 | pKa_microsolvation_study/AcO_3w_cpcm/calc.inp | pKa_microsolvation_study/AcO_3w_cpcm/calc.out
+common_f77dfaab60 | AcO_3w_gas | CQE06|label=AcO_3w_gas|gas(no active implicit-solvation selector)|AcO-|n=3|q/m=-1/1|method=! R2SCAN-3C | True | -457.74019063 | 0.0 | pKa_microsolvation_study/AcO_3w_gas/calc.inp | pKa_microsolvation_study/AcO_3w_gas/calc.out
+common_79582f0c93 | AcO_5w_cpcm | CQE06|label=AcO_5w_cpcm|CPCM(WATER)|AcO-|n=5|q/m=-1/1|method=! R2SCAN-3C CPCM(Water) | True | -610.66786805 | 0.0 | pKa_microsolvation_study/AcO_5w_cpcm/calc.inp | pKa_microsolvation_study/AcO_5w_cpcm/calc.out
+common_85774d993a | AcO_5w_gas | CQE06|label=AcO_5w_gas|gas(no active implicit-solvation selector)|AcO-|n=5|q/m=-1/1|method=! R2SCAN-3C | True | -610.57306648 | 0.0 | pKa_microsolvation_study/AcO_5w_gas/calc_reopt.inp | pKa_microsolvation_study/AcO_5w_gas/calc_reopt.out
+common_a850b76535 | AcO_5w_gas | CQE06|label=AcO_5w_gas|gas(no active implicit-solvation selector)|AcO-|n=5|q/m=-1/1|method=! R2SCAN-3C | True | -610.57193850 | -1.79 | pKa_microsolvation_study/AcO_5w_gas/calc.inp | pKa_microsolvation_study/AcO_5w_gas/calc.out
+common_6643479fff | AcO_7w_cpcm | CQE06|label=AcO_7w_cpcm|CPCM(WATER)|AcO-|n=7|q/m=-1/1|method=! R2SCAN-3C CPCM(Water) | True | -763.50597808 | 0.0 | pKa_microsolvation_study/AcO_7w_cpcm/calc.inp | pKa_microsolvation_study/AcO_7w_cpcm/calc.out
+common_614e689392 | AcO_7w_gas | CQE06|label=AcO_7w_gas|gas(no active implicit-solvation selector)|AcO-|n=7|q/m=-1/1|method=! R2SCAN-3C | True | -763.41345130 | 0.0 | pKa_microsolvation_study/AcO_7w_gas/calc.inp | pKa_microsolvation_study/AcO_7w_gas/calc.out

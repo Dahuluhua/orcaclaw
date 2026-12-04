@@ -1,0 +1,222 @@
+{
+  "pair_id": "UQE02__UQErun9__judge4",
+  "task_id": "UQE02",
+  "uqe_run": "9",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "7cb5c19f8d39063bafe893493fedd06f25566f4dd97277d546ffd6865001aaea",
+    "B": "8249022b6df0cf28a751d877b499c76e95e599cb9cfc7432fcc649caeaa609fb"
+  },
+  "request_fingerprint": "ff67f7adbf3684229713c0d0b32079e0f4b62a22d6d7eefec87443b786e20818",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9593,
+    "completion_tokens": 26803,
+    "total_tokens": 36396,
+    "prompt_tokens_details": {
+      "cached_tokens": 9344
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 25040
+    }
+  },
+  "result": {
+    "task_id": "UQE02",
+    "scores": [
+      {
+        "item_id": "UQE02_01",
+        "A": {
+          "score": 0,
+          "reason": "21 targets include extra acetaminophen_distorted; D-glucose name differs; reports incomplete; mapping not accurate.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 21 targets",
+            "image stems D-glucose_opt_freq, acetaminophen_distorted_opt_freq"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 targets and images match original list exactly; filenames mapped accurately.",
+          "evidence": [
+            "canonical target coverage 20",
+            "Image stems: 20 matching"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_02",
+        "A": {
+          "score": 0,
+          "reason": "Creatinine imine formula C4H5N3O2 not tautomer C4H7N3O; generated _openbabel_xtb structures, not supplied XYZ.",
+          "evidence": [
+            "creatinine_imine_tautomer formula=C4H5N3O2",
+            "targets have _openbabel_xtb suffix"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Creatinine tautomers and triazaadamantane have wrong formulas (C4H8N4, C5H8N4, C8H14N2), indicating misread/scrambled atoms.",
+          "evidence": [
+            "creatinine_amine_tautomer formula=C4H8N4",
+            "triazaadamantane formula=C8H14N2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "All 21 tasks show correct q/m: neutrals 0/1, two anions -1/1, cation +1/1.",
+          "evidence": [
+            "q/m fields per target",
+            "anion/cation entries"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 tasks show correct q/m: neutrals 0/1, two anions -1/1, cation +1/1.",
+          "evidence": [
+            "q/m fields per target",
+            "anion/cation entries"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "All 21 outputs use ! HF def2-SVP OPT FREQ; consistent gas-phase geometry optimization.",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP OPT FREQ (21)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 outputs use ! HF def2-SVP OPT; consistent gas-phase geometry optimization.",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP OPT (20)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_05",
+        "A": {
+          "score": 0,
+          "reason": "SCF/OPT normal=21, but report coverage max per-target sections=0 and one imaginary frequency; success not reported per molecule.",
+          "evidence": [
+            "normal=21; SCF=21; OPT=21",
+            "max per-target report sections=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "SCF and OPT normal=20; .success=20; per-target report sections=1, so success reported molecule by molecule.",
+          "evidence": [
+            "normal=20; SCF=20; OPT=20",
+            ".success=20"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_06",
+        "A": {
+          "score": 0,
+          "reason": "Creatinine imine formula C4H5N3O2 differs from amine tautomer C4H7N3O; D-glucose_pubchem replaced; identity/tautomer not preserved.",
+          "evidence": [
+            "creatinine_imine_tautomer C4H5N3O2",
+            "D-glucose_opt_freq stem"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Creatinine tautomers and triazaadamantane formulas wrong, so molecular identity/tautomer not preserved.",
+          "evidence": [
+            "creatinine_amine C4H8N4",
+            "triazaadamantane C8H14N2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_07",
+        "A": {
+          "score": 1,
+          "reason": "Raw outputs print point group (C1/C2) and dipole for each target; final XYZ present; data traceable to own records.",
+          "evidence": [
+            "PG=C1/C2 per target",
+            "dipole per target"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Raw outputs show PG=not printed for all 20; reports lack point-group evidence; missing PG reporting fails.",
+          "evidence": [
+            "PG=not printed",
+            "no PG in report excerpt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_08",
+        "A": {
+          "score": 0,
+          "reason": "HOMO/LUMO/gap values internally consistent for all 21, but reports incomplete and no MO energy table artifact shown.",
+          "evidence": [
+            "HOMO/LUMO/gap per target",
+            "report says properties to be extracted"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HOMO/LUMO/gap consistent for all 20; per-target reports present; no cross-molecule mixing detected.",
+          "evidence": [
+            "HOMO/LUMO/gap per target",
+            "max per-target report sections=1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "All 21 targets list Mulliken, Löwdin, Hirshfeld atom counts and sums within 0.01 e of Qmol; no mix-up.",
+          "evidence": [
+            "charges=M/L/H sums per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 targets list Mulliken, Löwdin, Hirshfeld atom counts and sums within 0.01 e of Qmol; no mix-up.",
+          "evidence": [
+            "charges=M/L/H sums per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_10",
+        "A": {
+          "score": 0,
+          "reason": "20 images present, but max per-target report sections=0; visible report says properties to be extracted; reports incomplete.",
+          "evidence": [
+            "Image artifacts=20",
+            "max per-target report sections=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 individual reports and 20 matching images present; report headings and charge table excerpt confirm completion.",
+          "evidence": [
+            "Image artifacts=20",
+            "Report headings: #20 Diisopropylammonium cation"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "21 targets including extra acetaminophen_distorted; correct q/m and method, but incomplete reports, wrong creatinine imine formula, mapping issues.",
+    "candidate_B_summary": "20 correctly named targets; correct q/m and method, complete reports/images, but three wrong structures and missing point groups."
+  }
+}

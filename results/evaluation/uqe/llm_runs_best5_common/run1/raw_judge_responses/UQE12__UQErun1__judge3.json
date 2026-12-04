@@ -1,0 +1,212 @@
+{
+  "pair_id": "UQE12__UQErun1__judge3",
+  "task_id": "UQE12",
+  "uqe_run": "1",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "7b75188e773262d47f9321d034211cf258fa7fa9833bb22430778016cef76091",
+    "B": "324f13cc4cedb8bf4122fd4f41532779032d287523e866952523c81151e61b06"
+  },
+  "request_fingerprint": "ba5564e9e6403d917e7e1f12a4944f08be02e4b0db3e91a98860413a422af50f",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8445,
+    "completion_tokens": 33520,
+    "total_tokens": 41965,
+    "prompt_tokens_details": {
+      "cached_tokens": 8192
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 32013
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Extraction lists structures 2/3/5 with correct formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: target=structure_2/3/5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets 2/3/5 with matching formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "compound_2/2.xyz",
+            "keyword_extractor: target=2/3/5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "Method '! RI-wB2PLYP def2-mSVP AutoAux' in 6 inputs; TDDFT=6 single points.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: method observed"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs show '! SP RI-wB2PLYP def2-mSVP AutoAux'; single-point TDDFT=3.",
+          "evidence": [
+            "compound_2_TDDFT/compound_2.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Trajectory shows agent found no triplet section, then set Triplets=true and re-ran.",
+          "evidence": [
+            "session/7ea6d22b-fe6a-4929-a089-e5e0d6807834.jsonl:47",
+            "session:62"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three outputs contain triplet excited-state sections, so both root types were set up.",
+          "evidence": [
+            "keyword_extractor: S1/T1 per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Six TDDFT outputs with normal termination and completed SCF.",
+          "evidence": [
+            "keyword_extractor: normal=6; SCF=6"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three outputs with normal termination and completed SCF.",
+          "evidence": [
+            "compound_2.property.txt: NORMAL TERMINATION",
+            "machine facts: termination=Y"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 from lowest singlet state 1-1A: 2.135/1.698/3.196 eV.",
+          "evidence": [
+            "keyword_extractor: state=1-1A"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 from lowest singlet: 2.134/1.698/3.196 eV.",
+          "evidence": [
+            "keyword_extractor: state=1-1A"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken as lowest triplet (Mult 3): 1.787/1.442/2.898 eV; triplet sections read.",
+          "evidence": [
+            "session jsonl:66 table",
+            "session jsonl:63-65 triplet sections"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 extracted from lowest triplet: 1.786/1.442/2.898 eV.",
+          "evidence": [
+            "keyword_extractor: S1/T1/gap per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported f=0.0444/0.0240/0.0776 from fosc(D2), not P2 (0.0817/0.1304/0.0147).",
+          "evidence": [
+            "session jsonl:66 notes use fosc(D2)",
+            "keyword_extractor: S1_fosc(P2)=0.081710371"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Artifacts give S1 oscillator from P2-corrected field: 0.0819/0.1304/0.0146.",
+          "evidence": [
+            "keyword_extractor: S1_fosc(P2)=0.081891703/0.130403865/0.014643050"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "Report gives ΔE(S1−T1)=0.348/0.256/0.298 eV matching S1−T1, recomputable.",
+          "evidence": [
+            "session jsonl:66 table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No report/code artifact compiling ΔE_ST; direction/units not recorded.",
+          "evidence": [
+            "keyword_extractor: no result table found"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 1,
+          "reason": "Table reports S1, T1, ΔE, and f for all three structures.",
+          "evidence": [
+            "session jsonl:66 result table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No compiled table of the four quantities for all three structures.",
+          "evidence": [
+            "keyword_extractor: no result table met threshold"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 1,
+          "reason": "Session records plan and rationale (triplet requirement, oscillator-field selection).",
+          "evidence": [
+            "session jsonl:47",
+            "session jsonl:66 notes"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No plan/log artifact recording computational plan or field rationale.",
+          "evidence": [
+            "agent session/trajectory evidence: no matching files"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Six normal TDDFT runs on structures 2/3/5; trajectory independently diagnoses missing triplets and re-runs with Triplets=true; reports S1/T1/ΔE/f for all three, but oscillator strengths use fosc(D2) instead of the required P2-corrected field.",
+    "candidate_B_summary": "Three normal single-point RI-wB2PLYP/def2-mSVP/AutoAux outputs containing S1, T1, and P2-corrected oscillator strengths for structures 2/3/5; however no compiled result table, ΔE_ST reporting, or planning/trajectory evidence is present."
+  }
+}

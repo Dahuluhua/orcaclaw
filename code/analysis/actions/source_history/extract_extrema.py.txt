@@ -1,0 +1,150 @@
+import csv,json,hashlib,math,statistics,re
+from pathlib import Path
+from collections import defaultdict
+R=Path(r'D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用')
+B=R/'TAI_实验数据最终汇总_2026-10-04'; P=R/'规划任务次数_20261010'; O=R/'codex_tmp'/'extrema_20261010';O.mkdir(exist_ok=True)
+paths={'v2':B/'时长与单题统计'/'v2_task_run_phase_time.csv','session':B/'统计明细'/'session_summary.csv','entity':B/'知识作业重规划与结果分析统计'/'统计明细'/'task_run_all_entity_metrics.csv','windows':B/'时长与单题统计'/'tool_response_windows.csv','tools':B/'统计明细'/'tool_frequency_by_session.csv','planning':P/'明细'/'规划任务次数_逐运行.csv'}
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+before={k:h(p) for k,p in paths.items()}
+def read(p):
+ with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+def f(x):
+ try:return float(x) if x not in ('',None,'NA','None') else None
+ except:return None
+def key(r):return (r['dataset'],r['run'],r['task'],r['session_id'])
+def cn(s):
+ m={'observed_task_span_sec':'总任务跨度','wakeup_union_sec':'唤醒时间并集','nonwakeup_gap_sec':'未被唤醒区间覆盖的跨度（含覆盖异常）','all_tool_response_union_sec':'全部工具响应时间并集','phase_wait_compute_sec':'计算阶段等待','phase_wait_retrieval_sec':'知识阶段等待（检索/入库）','phase_wait_result_analysis_sec':'结果分析阶段等待','phase_wait_other_business_sec':'其他/启动协调等待','phase_wait_total_sec':'阶段等待总计','coverage_exception_sec':'运行时覆盖异常段','compute_cancellation':'计算取消','compute_submission':'计算提交','file_read':'文件读取','knowledge_retrieval':'知识检索','literature_ingestion':'文献入库','literature_library_listing':'文献库列表','local_file_search':'本地文件搜索','other_tool':'其他工具','resource_inspection':'资源检查','result_inspection':'结果检查','skill_read':'技能读取','status_inspection':'状态检查','workspace_preparation':'工作区准备','raw_usage_input':'原始消息usage输入token（辅助）','raw_usage_output':'原始消息usage输出token（辅助）','raw_usage_cache_read':'原始消息usage缓存读取token（辅助）','raw_usage_total_tokens':'原始消息usage总token（辅助）','trajectory_usage_input':'轨迹输入token','trajectory_usage_output':'轨迹输出token','trajectory_usage_cache_read':'轨迹缓存读取token','trajectory_usage_total':'轨迹总token','knowledge_total_units':'知识证据单元总数','knowledge_kg_units':'知识图谱证据单元','knowledge_paperqa_evidence_units':'PaperQA证据单元','knowledge_wikipedia_page_units':'Wikipedia页面证据单元','execution_job_count':'执行作业数','archive_visible_execution_job_count':'归档可见执行作业数','archive_only_execution_job_count':'仅归档可见作业数','session_tracked_execution_job_count':'会话追踪执行作业数','analysis_involved_job_count':'分析涉及作业数','analysis_response_linked_job_count':'分析响应关联作业数','generated_page_slice_count':'生成页面切片数','indexed_output_record_count':'索引输出记录数','indexed_section_count':'索引章节数','found_extracted_field_count':'找到提取字段交付次数','unique_found_extracted_result_entity_count':'唯一提取结果实体数','successful_electronic_facts_record_count':'成功电子事实记录数','returned_read_page_entity_count':'返回正文页面实体数','returned_page_catalog_entry_count':'返回页面目录条目数','returned_read_section_entity_count':'返回章节实体数','returned_evidence_hit_count':'返回证据命中数','planning_task_episode_count':'规划任务回合数','substantive_plan_change_count':'实质方案变更数','dynamic_replan_confirmed_count':'既有实质方案变更数','assistant_messages':'原始助手消息数（含非文本消息）','assistant_text_messages':'助手文本消息数','trajectory_model_completed_unique':'智能体 runtime 完成轮数（已配对唤醒回合）','trajectory_model_completed_unique':'运行时完成/唤醒轮数','primary_tool_calls':'主工具调用数'}
+ return m.get(s,'实体/分析指标：'+s)
+def add(reg,mid,label,unit,formula,source,scope='primary',source_field=None):
+ if mid not in reg:reg[mid]={'metric_id':mid,'metric_name_zh':label,'unit':unit,'formula_or_definition':formula,'source_relative_path':str(source.relative_to(R)) if hasattr(source,'relative_to') else str(source),'source_field_or_derivation':source_field or mid,'scope':scope}
+v2=read(paths['v2'])
+def uindex(rows,name):
+ d={}
+ for r in rows:
+  k=key(r); assert k not in d,(name,k); d[k]=r
+ return d
+assert len({key(r) for r in v2})==len(v2)==152
+sess=uindex(read(paths['session']),'session_summary'); ent=uindex(read(paths['entity']),'entity_metrics'); plan=uindex(read(paths['planning']),'planning')
+# raw per-category union windows
+wins=defaultdict(lambda:defaultdict(list))
+for r in read(paths['windows']):
+ a,b=f(r['start_ts'].replace('Z','').replace('T',' ') and r['duration_sec']),None
+ # duration-based union requires timestamps parsed as lexically sortable; use ISO epochs manually
+ import datetime
+ st=datetime.datetime.fromisoformat(r['start_ts'].replace('Z','+00:00')).timestamp(); en=datetime.datetime.fromisoformat(r['end_ts'].replace('Z','+00:00')).timestamp(); assert en>=st,(key(r),r['tool_call_id']); wins[key(r)][r['category_current']].append((st,en))
+def union(iv):
+ if not iv:return 0.0
+ total=0; s,e=sorted(iv)[0]
+ for a,b in sorted(iv)[1:]:
+  if a>e:total+=e-s;s,e=a,b
+  else:e=max(e,b)
+ return total+e-s
+# exact tool frequency auxiliary
+freq=defaultdict(dict); toolmeta={}
+for r in read(paths['tools']):
+ nm=r['tool_name']; mid='tool_specific__'+re.sub('[^a-zA-Z0-9_]+','_',nm).strip('_').lower()+'__'+re.sub('[^a-zA-Z0-9_]+','_',r['category_current']).strip('_').lower(); assert mid not in freq[key(r)],(key(r),mid); freq[key(r)][mid]=f(r['raw_tool_call_count']) or 0; toolmeta[mid]=(nm,r['category_current'])
+for kk,dd in freq.items():
+ assert abs(sum(dd.values())-float(ent[kk]['primary_tool_calls']))<1e-8,(kk,sum(dd.values()),ent[kk]['primary_tool_calls'])
+reg={}; observations=[]
+category_fields=[x for x in v2[0] if x.startswith('tool_calls_category__')]
+entity_exclude={'execution_job_count','dynamic_replan_confirmed_count','initial_runtime_coverage_missing','runtime_coverage_incomplete','known_left_truncated','knowledge_status','dynamic_replan_review_status','dataset','run','task','session_id'}
+entity_numeric=[x for x in ent[next(iter(ent))] if x not in entity_exclude and all(f(r.get(x)) is not None for r in ent.values() if r.get(x,'')!='')]
+for r in v2:
+ k=key(r); e=ent.get(k,{});s=sess.get(k,{});p=plan.get(k,{})
+ observed=(r.get('coverage_status','')!='NA_no_observed_session' and (r.get('observed_task_span_sec','')!=''))
+ z={'dataset':r['dataset'],'run':r['run'],'task':r['task'],'session_id':r['session_id'],'coverage_status':'observed' if observed else 'NA_no_observed_session','known_left_truncated':r.get('known_left_truncated',''),'runtime_coverage_incomplete':r.get('runtime_coverage_incomplete',''),'initial_runtime_coverage_missing':r.get('initial_runtime_coverage_missing','')}
+ # direct duration/count metrics
+ direct=['observed_task_span_sec','wakeup_union_sec','nonwakeup_gap_sec','all_tool_response_union_sec','primary_tool_calls','assistant_text_messages','raw_usage_input','raw_usage_output','raw_usage_cache_read','raw_usage_total_tokens','trajectory_usage_input','trajectory_usage_output','trajectory_usage_cache_read','trajectory_usage_total','phase_wait_compute_sec','phase_wait_retrieval_sec','phase_wait_result_analysis_sec','phase_wait_other_business_sec','phase_wait_retrieval_query_sec','phase_wait_literature_ingestion_sec','phase_wait_total_sec','coverage_exception_sec']
+ for x in direct:
+  mid=x;z[mid]=f(r.get(x)) if observed else None
+  unit='s' if x.endswith('_sec') else ('token' if 'usage' in x or 'tokens' in x else '次'); sc='auxiliary_diagnostic' if x.startswith('raw_usage_') or x=='nonwakeup_gap_sec' else 'primary'; add(reg,mid,cn(x),unit,'v2逐运行原始字段；非唤醒跨度含coverage_exception，不能解释为纯业务等待。' if x=='nonwakeup_gap_sec' else 'v2逐运行字段',paths['v2'].name,sc)
+ # shares of span
+ denom=f(r.get('observed_task_span_sec')) if observed else None
+ for x in [a for a in direct if a.endswith('_sec')]:
+  mid=x+'_pct_of_span'; val=f(r.get(x));z[mid]=(100*val/denom if denom and val is not None else None);add(reg,mid,cn(x)+'占总执行时间比例','%','100×该时间/observed_task_span_sec',paths['v2'].name)
+ # phase wait component shares use phase_wait_total_sec denominator (not span)
+ for base in ['phase_wait_compute_sec','phase_wait_retrieval_sec','phase_wait_result_analysis_sec','phase_wait_other_business_sec','phase_wait_retrieval_query_sec','phase_wait_literature_ingestion_sec']:
+  pmid=base+'_pct_of_phase_wait_total'; bv=z.get(base); pd=z.get('phase_wait_total_sec'); z[pmid]=(100*bv/pd if pd and bv is not None else None); add(reg,pmid,cn(base)+'占阶段等待总计比例','%','100×阶段等待分项/phase_wait_total_sec',paths['v2'],source_field=base+'/phase_wait_total_sec')
+ # 13 action categories and shares
+ primary=f(r.get('primary_tool_calls'))
+ for x in category_fields:
+  short=x.split('__',1)[1];mid=x;val=f(r.get(x));z[mid]=val if observed else None;add(reg,mid,cn(short)+'调用次数','次','源表工具类别调用计数',paths['v2'].name)
+  smid=mid+'_pct_of_primary';z[smid]=(100*val/primary if primary and val is not None else None);add(reg,smid,cn(short)+'调用占主工具调用比例','%','100×类别调用/primary_tool_calls',paths['v2'].name)
+  tmid='response_union_sec__'+short; tv=union(wins[k].get(short,[])) if observed else None;z[tmid]=tv;add(reg,tmid,cn(short)+'工具响应时间并集','s','同一类别工具响应窗口按时间并集',paths['windows'].name)
+  pmid=tmid+'_pct_of_span';z[pmid]=(100*tv/denom if denom else None);add(reg,pmid,cn(short)+'响应时间占总执行时间比例','%','100×该类别响应时间并集/observed_task_span_sec',paths['windows'].name)
+ # runtime wakeups/message
+ for x in ['assistant_messages','trajectory_model_completed_unique']:
+  val=f(s.get(x));z[x]=val if observed else None;add(reg,x,cn(x),'次','session_summary原始字段',paths['session'].name)
+ # entity measurement numeric fields
+ for x in entity_numeric:
+  if x in {'primary_tool_calls'}:continue
+  val=f(e.get(x));z[x]=val if observed else None; eu=('个' if ('job' in x or 'record' in x or 'entity' in x) else ('页' if 'page' in x else ('节' if 'section' in x else ('字段' if 'field' in x else ('次' if ('calls' in x or 'query' in x or 'delivery' in x or 'successes' in x) else '条'))))); add(reg,x,cn(x),eu,'知识、作业或结果分析逐运行实体计数；单位由字段所指实体或调用决定。',paths['entity'].name)
+ # planning independent
+ for x in ['planning_task_episode_count','substantive_plan_change_count']:
+  val=f(p.get(x));z[x]=val if observed else None;add(reg,x,cn(x),'次','规划交付逐运行字段',paths['planning'].name)
+ # tool auxiliary
+ for mid,val in freq.get(k,{}).items():
+  z[mid]=val if observed else None; nm,cat=toolmeta[mid]; specific_label=('具体工具：read（一般文件读取）调用次数' if nm=='read' and cat=='file_read' else ('具体工具：read（技能读取）调用次数' if nm=='read' and cat=='skill_read' else '具体工具：'+nm+' 调用次数')); add(reg,mid,specific_label,'次',f'具体工具调用；类别={cat}，不与类别计数相加',paths['tools'].name,'auxiliary_specific_tool')
+ observations.append(z)
+# fill absent tool metrics as real zero for observed, NA for not observed
+for z in observations:
+ for mid in toolmeta:
+  if mid not in z:z[mid]=0.0 if z['coverage_status']=='observed' else None
+# question means on observed only; all 36 registered dataset/task roster from observations
+qgroups=defaultdict(list)
+for z in observations:qgroups[(z['dataset'],z['task'])].append(z)
+questions=[]
+for (ds,t),g in sorted(qgroups.items()):
+ good=[x for x in g if x['coverage_status']=='observed'];q={'dataset':ds,'task':t,'level':'question_mean_across_observed_runs','n_registered_runs':len(g),'n_observed_runs':len(good),'coverage_status':'observed' if good else 'NA_no_observed_session','known_left_truncated_run_count':sum(str(x.get('known_left_truncated','')).lower()=='true' for x in good),'runtime_coverage_incomplete_run_count':sum(str(x.get('runtime_coverage_incomplete','')).lower()=='true' for x in good),'initial_runtime_coverage_missing_run_count':sum(str(x.get('initial_runtime_coverage_missing','')).lower()=='true' for x in good)}
+ for mid in reg:
+  vals=[x.get(mid) for x in good if x.get(mid) is not None];q[mid]=(sum(vals)/len(vals) if vals else None)
+ questions.append(q)
+# share recomputation requested: ratio of mean numerator / mean denom, replacing raw mean of share in q only for all pct metrics
+for q in questions:
+ if q['coverage_status']!='observed':continue
+ for mid in list(reg):
+  if mid.endswith('_pct_of_span'):
+   base=mid[:-len('_pct_of_span')];d=q.get('observed_task_span_sec');n=q.get(base);q[mid]=100*n/d if d and n is not None else None
+  elif mid.endswith('_pct_of_primary'):
+   base=mid[:-len('_pct_of_primary')];d=q.get('primary_tool_calls');n=q.get(base);q[mid]=100*n/d if d and n is not None else None
+ for base in ['phase_wait_compute_sec','phase_wait_retrieval_sec','phase_wait_result_analysis_sec','phase_wait_other_business_sec','phase_wait_retrieval_query_sec','phase_wait_literature_ingestion_sec']:
+  pmid=base+'_pct_of_phase_wait_total';q[pmid]=100*q.get(base)/q.get('phase_wait_total_sec') if q.get('phase_wait_total_sec') else None; add(reg,pmid,cn(base)+'占阶段等待总计比例','%','100×阶段等待分项/phase_wait_total_sec',paths['v2'],source_field=base+'/phase_wait_total_sec')
+# extrema per level and group; full ties tolerance 1e-8
+ext=[];cases=[]
+for level,data in [('run',observations),('question',questions)]:
+ for group in ['UQE','CQE','SQT','ALL']:
+  dsmap={'UQE':'UQE','CQE':'CQE','SQT':'SQT'}; rows=[r for r in data if r['coverage_status']=='observed' and (group=='ALL' or r['dataset']==dsmap[group])]
+  for mid,m in reg.items():
+   vals=[r for r in rows if r.get(mid) is not None]
+   if not vals:continue
+   lo=min(r[mid] for r in vals);hi=max(r[mid] for r in vals);tol=1e-8
+   er={'level':level,'group':group,'metric_id':mid,'metric_name_zh':m['metric_name_zh'],'unit':m['unit'],'valid_n':len(vals),'min_value':lo,'max_value':hi,'min_tie_count':sum(abs(r[mid]-lo)<=tol for r in vals),'max_tie_count':sum(abs(r[mid]-hi)<=tol for r in vals)};ext.append(er)
+   for side,val in [('min',lo),('max',hi)]:
+    for r in vals:
+     if abs(r[mid]-val)<=tol:cases.append({'level':level,'group':group,'metric_id':mid,'extreme':side,'value':r[mid],'reference_extreme_value':val,'dataset':r['dataset'],'run':r.get('run',''),'task':r['task'],'session_id':r.get('session_id',''),'known_left_truncated':r.get('known_left_truncated',''),'runtime_coverage_incomplete':r.get('runtime_coverage_incomplete',''),'initial_runtime_coverage_missing':r.get('initial_runtime_coverage_missing','')})
+# attach exhaustive tied case locators to every extrema summary row
+caseidx=defaultdict(list)
+for c in cases:
+ caseidx[(c['level'],c['group'],c['metric_id'],c['extreme'])].append(f"{c['dataset']}|{c['run']}|{c['task']}|{c['session_id']}")
+for e0 in ext:
+ e0['min_cases']=';'.join(caseidx[(e0['level'],e0['group'],e0['metric_id'],'min')])
+ e0['max_cases']=';'.join(caseidx[(e0['level'],e0['group'],e0['metric_id'],'max')])
+# registry and exclusions
+excluded=[
+ {'metric_or_field':'planning_duration_sec','reason':'不可观测，源表为空；不伪造0。'}, {'metric_or_field':'scientific_result_analysis_duration_sec','reason':'旧字段不可观测，采用v2 phase_wait_result_analysis_sec而非替代为同义。'}, {'metric_or_field':'raw_usage_cache_write / trajectory_usage_cache_write','reason':'空值/无覆盖，不伪造0。'}, {'metric_or_field':'ORCA净运行时间','reason':'最终交付无统一可比字段，不由作业墙时推断。'}, {'metric_or_field':'显式索引调用次数','reason':'无统一build-index工具调用字段；indexed_*为索引产物而非调用。'}, {'metric_or_field':'candidate_planning_or_revision_messages','reason':'旧候选指标，不作为主规划统计。'}, {'metric_or_field':'wait_unknown_or_uncovered_sec / previous_business_*','reason':'旧/覆盖不明等待代理，不作为v2主指标。'}, {'metric_or_field':'raw_lines, parse_errors, hashes, timestamps, source_line, sample sizes','reason':'管线诊断或元数据，不作为论文极值指标。'}]
+def write(name,rows):
+ fields=list(dict.fromkeys(k for r in rows for k in r));
+ with (O/name).open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+write('metric_registry.csv',[{'metric_id':k,**v} for k,v in reg.items()]);write('observations_run.csv',observations);write('observations_question.csv',questions);write('extrema_summary.csv',ext);write('extrema_cases.csv',cases);write('excluded_metrics.csv',excluded)
+after={k:h(p) for k,p in paths.items()};assert before==after
+headline=[]
+for level in ['run','question']:
+ for mid in ['observed_task_span_sec','trajectory_model_completed_unique','assistant_messages','primary_tool_calls','planning_task_episode_count','knowledge_total_units','execution_job_count','analysis_involved_job_count']:
+  x=next((r for r in ext if r['level']==level and r['group']=='ALL' and r['metric_id']==mid),None)
+  if x:headline.append(x)
+write('headline.csv',headline)
+val={'status':'PASS','input_hashes_before_after_equal':before==after,'source_files':{k:str(v) for k,v in paths.items()},'registered_runs':len(observations),'observed_runs':sum(x['coverage_status']=='observed' for x in observations),'registered_questions':len(questions),'observed_questions':sum(x['coverage_status']=='observed' for x in questions),'metrics':len(reg),'extrema_rows':len(ext),'extrema_case_rows':len(cases),'known_left_truncated_runs':sum(str(x['known_left_truncated']).lower()=='true' for x in observations),'runtime_coverage_incomplete_runs':sum(str(x['runtime_coverage_incomplete']).lower()=='true' for x in observations),'initial_runtime_coverage_missing_runs':sum(str(x['initial_runtime_coverage_missing']).lower()=='true' for x in observations),'no_original_experiment_access':True,'notes':['Only final delivered statistics were read.','Percentages in question observations use mean numerator divided by mean denominator.','Zeros are retained for observed sessions; QTB6/QTB7 registered empty sessions remain NA.']}
+(O/'validation.json').write_text(json.dumps(val,ensure_ascii=False,indent=2),encoding='utf8');(O/'headline.json').write_text(json.dumps(headline,ensure_ascii=False,indent=2),encoding='utf8')
+print(json.dumps(val,ensure_ascii=False))
+
+

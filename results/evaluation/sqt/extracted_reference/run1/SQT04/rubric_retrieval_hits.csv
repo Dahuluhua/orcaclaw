@@ -1,0 +1,471 @@
+﻿item_id,retrieval_label,source_kind,source_path,source_line,job_label,record_id,normal_termination,excerpt
+SQT04_01,CH3 optimized structure,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_001/downloaded/ORCA.out,191,ch3_opt,ORCA_277ebb8bf2,True,"L189: |  2> %pal nprocs 8 end
+L190: |  3> %maxcore 3000
+L191: |  4> * xyzfile 0 2 ch3.xyz
+L192: |  5> 
+L193: |  6>                          ****END OF INPUT****
+L194: ================================================================================
+L195: 
+L196:                        *****************************
+L197:                        * Geometry Optimization Run *"
+SQT04_01,CH3 optimized structure,orca_input,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_001/bundle/ORCA.inp,4,ch3_opt,ORCA_277ebb8bf2,True,"L2: %pal nprocs 8 end
+L3: %maxcore 3000
+L4: * xyzfile 0 2 ch3.xyz"
+SQT04_01,CH3 optimized structure,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json,3,cocl4_casscf_soc,job_04561cf5b1d5_001,,"L1: consumer_input=inputs/cocl4_casscf_soc.inp
+L2: consumer_job=job_04561cf5b1d5_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_01,CH3 optimized structure,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.6.assistantTexts.5,4,,,,"L2: 
+L3: Active tasks:
+L4: 1. `sub_e7e2363773a9` — CH3 g-tensor (SOMF(1X), no RIJCOSX)
+L5: 2. `sub_82798d9cff54` — [CoCl4]²− CASSCF+QDPT SOC
+L6: 
+L7: I'll wait for both callbacks before finalizing. 
+L8: 
+L9: NO_REPLY"
+SQT04_01,CH3 optimized structure,inventory,generated scientific artifact inventory,209,,,,"L207: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_eec52a757114/jobs/job_eec52a757114_001/downloaded/ORCA.out | bytes=72036 | sha256=789073c95390
+L208: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_eec52a757114/jobs/job_eec52a757114_001/downloaded/ORCA.property.txt | bytes=10974 | sha256=017d979d934f
+L209: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_eec52a757114/submit_once.sh | bytes=275 | sha256=c11e144eaa29"
+SQT04_01,CH3 optimized structure,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_001/downloaded/ORCA.out,156,ch3_opt,ORCA_277ebb8bf2,True,"L154: 
+L155: ***************************************
+L156: The coordinates will be read from file: ch3.xyz
+L157: ***************************************
+L158: 
+L159: 
+L160: ================================================================================
+L161: 
+L162: ----- Orbital basis set information -----"
+SQT04_01,CH3 optimized structure,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.11.assistantTexts.1,74,,,,"L72: My CH3 g-matrix gave principal values: 2.0022 (parallel, along C 2p axis) and 2.0032 (perpendicular, ×2). The ""Delta-g"" = +0.0009 perpendicular, −0.00008 parallel.
+L73: 
+L74: The experimental CH3: g = 2.00266 (essentially isotropic). The small anisotropy arises from SOC.
+L75: 
+L76: My DFT result WITHOUT SOC gives the RMC/DSO/PSO (gauge) terms. The PSO (paramagnetic spin-orbit) term is actually the orbital-angular-momentum part, and gPSO ≈ +0.001 perpendicular. This is NOT the full SOC g-shift (which needs the two-electron SOC and the excited-state coupling).
+L77: 
+L78: OK. I need to be decisive and efficient. Let me determine the correct SOC keyword by reading the ORCA 6.0 binary's own help/keyword list, which I can access via the remote probe or a direct query. Actually, the cleanest: the ORCA manual KG has a ""SOCType"" keyword (which IS in the manual). Let me check the actual `%rel` block keywords for ORCA 6.0 by querying specifically.
+L79: 
+L80: Actually, I realize I should check whether the issue is that ORCA 6.0.0 uses **`SOCType`** as the trigger keyword in `%rel` (Table 5.19 said ""their equivalent %rel block settings"" refers to `SOCType`/`SOCFlags`/`SOCMaxCenter`). The trigger to RUN SOC might be `SOCType` being set, or a specific flag like `RelModel`.
+L81: "
+SQT04_01,CH3 optimized structure,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_16ea4ebc138d/jobs/job_16ea4ebc138d_001/job_state.json,3,cocl4_casscf_soc,job_16ea4ebc138d_001,,"L1: consumer_input=inputs/cocl4_casscf_soc.inp
+L2: consumer_job=job_16ea4ebc138d_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_16ea4ebc138d/jobs/job_16ea4ebc138d_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_02,CoCl4 unconstrained optimization,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json,4,cocl4_casscf_soc,job_04561cf5b1d5_001,,"L2: consumer_job=job_04561cf5b1d5_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_02,CoCl4 unconstrained optimization,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.1.assistantTexts.13,11,,,,"L9: - ORCA 6.0.0 on Slurm (partition `hfacexclu08`)
+L10: - Geometries staged: CH3 (4 atoms, planar guess) and [CoCl4]²− (tetrahedral guess)
+L11: - Inputs written: `ch3_opt.inp` (B3LYP/def2-TZVPP, doublet), `cocl4_opt.inp` (B3LYP/def2-TZVP+Co def2-TZVPP, quartet, charge −2)
+L12: - Geometry optimizations submitted as array `sub_4ae6dd5bb953`
+L13: - Literature queries running (method choice + experimental g-values)
+L14: 
+L15: I'll wait for the completion callbacks before proceeding to the EPR/g-tensor step.
+L16: 
+L17: NO_REPLY"
+SQT04_02,CoCl4 unconstrained optimization,inventory,generated scientific artifact inventory,42,,,,"L40: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_casscf_soc.inp | bytes=576 | sha256=7590daf17685
+L41: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_epr_dft.inp | bytes=533 | sha256=09d518bd29c3
+L42: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_opt.inp | bytes=151 | sha256=9f5b55e06568
+L43: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/literature/literature_guidance_20260909_114659_13803.md | bytes=793 | sha256=2cd45ef28f4e
+L44: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/literature/literature_ingest_20260909_114859_13803.md | bytes=3167 | sha256=4db44be1e38b
+L45: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_01babc64a8/raw/ORCA.inp | bytes=588 | sha256=e73e39a9fbd3
+L46: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_01babc64a8/raw/ORCA.out | bytes=9949 | sha256=005e656f385d
+L47: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_0db5254517/raw/ORCA.inp | bytes=579 | sha256=c02aed891e40
+L48: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_0db5254517/raw/ORCA.out | bytes=9952 | sha256=3cc9aef24738"
+SQT04_02,CoCl4 unconstrained optimization,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.3.assistantTexts.6,4,,,,"L2: 
+L3: Two background tasks remain:
+L4: 1. `sub_4ae6dd5bb953` — [CoCl4]²− optimization (job_002 still running)
+L5: 2. `sub_0f1bd0a7d15b` — CH3 EPR g-tensor
+L6: 
+L7: I'll wait for these callbacks. Meanwhile, let me note the full plan for [CoCl4]²−:
+L8: 
+L9: Once its optimization finishes, I'll:
+L10: 1. Verify the distortion (does it stay Td or distort to D2d via Jahn-Teller?)
+L11: 2. Run a **CASSCF+NEVPT2 with QDPT SOC** calculation to get the effective spin-Hamiltonian g and D for the S=3/2 ground Kramers doublet. This is the physically correct approach per the literature."
+SQT04_02,CoCl4 unconstrained optimization,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_16ea4ebc138d/jobs/job_16ea4ebc138d_001/job_state.json,4,cocl4_casscf_soc,job_16ea4ebc138d_001,,"L2: consumer_job=job_16ea4ebc138d_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_16ea4ebc138d/jobs/job_16ea4ebc138d_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_03,CoCl4 distortion,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.out,3527,cocl4_opt,ORCA_8e0fad084c,True,"L3525:         Definition                    OldVal   dE/dq     Step     FinalVal
+L3526:     ----------------------------------------------------------------------------
+L3527:      1. B(Cl  1,Co  0)                2.3644 -0.000036  0.0003    2.3647   
+L3528:      2. B(Cl  2,Co  0)                2.3644 -0.000036  0.0003    2.3647   
+L3529:      3. B(Cl  3,Co  0)                2.3644 -0.000032  0.0003    2.3647   
+L3530:      4. B(Cl  4,Co  0)                2.3644 -0.000034  0.0003    2.3647   
+L3531:      5. A(Cl  1,Co  0,Cl  3)          109.47  0.000001   -0.00    109.47   
+L3532:      6. A(Cl  2,Co  0,Cl  3)          109.47  0.000001   -0.00    109.47   
+L3533:      7. A(Cl  1,Co  0,Cl  4)          109.47 -0.000000    0.00    109.47   "
+SQT04_03,CoCl4 distortion,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,81,,,,"L79: | Property | CH₃ | [CoCl₄]²⁻ |
+L80: |---|---|---|
+L81: | Geometry | planar D₃ₕ | undistorted T_d (Co–Cl 2.365 Å) |
+L82: | Spin | ½ (²A₂″) | 3/2 (⁴A₂) |
+L83: | **g principal values** | **2.0032, 2.0032, 2.0022** (iso ≈ 2.0027) | **2.179, 2.178, 2.177** (iso ≈ 2.178) |
+L84: | Dominant origin | weak SOC, C-2pπ SOMO (small axial anisotropy) | orbital-quenched but strong Co-3d SOC → positive Δg ≈ +0.18 |
+L85: | ZFS (D) | — | −0.28 cm⁻¹ (small, near-isotropic) |
+L86: 
+L87: Both systems use the **same ""BgS"" tensor definition** (g = gₑ·1 + Δg, principal values = √eig(g·gᵀ), right-handed principal axes), so the three values above are directly comparable across the two molecules."
+SQT04_03,CoCl4 distortion,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.out,3520,cocl4_opt,ORCA_8e0fad084c,True,"L3518: 
+L3519:     ---------------------------------------------------------------------------
+L3520:                          Redundant Internal Coordinates
+L3521: 
+L3522:                           --- Optimized Parameters ---  
+L3523:                             (Angstroem and degrees)
+L3524: 
+L3525:         Definition                    OldVal   dE/dq     Step     FinalVal
+L3526:     ----------------------------------------------------------------------------"
+SQT04_03,CoCl4 distortion,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.out,3469,cocl4_opt,ORCA_8e0fad084c,True,"L3467: Projecting the internal gradient        .... done
+L3468: Number of atoms                         ....   5
+L3469: Number of internal coordinates          ....  10
+L3470: Current Energy                          .... -3223.629442487 Eh
+L3471: Current gradient norm                   ....     0.000069113 Eh/bohr
+L3472: Maximum allowed component of the step   ....  0.300
+L3473: Current trust radius                    ....  0.450
+L3474: Updating the Hessian (BFGS)             .... done
+L3475: Forming the augmented Hessian           .... done"
+SQT04_03,CoCl4 distortion,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,61,,,,"L59: - The **ZFS D is small** (−0.28 cm⁻¹) precisely *because* the ground term is an orbital singlet — for an orbitally non-degenerate ⁴A₂ state, D and E vanish to first order and arise only from second-order SOC, hence the near-isotropic, small D.
+L60: 
+L61: The result g ≈ 2.18 (isotropic) with small |D| is consistent with the established experimental picture of high-spin tetrahedral [CoCl₄]²⁻ (a nearly isotropic g around 2.3 in the S = 3/2 manifold).
+L62: 
+L63: ---
+L64: 
+L65: ## 4. How the two strategies were adapted (the required validation)
+L66: 
+L67: A single method is **not** reliable for both systems, and the strategies were adapted accordingly:
+L68: "
+SQT04_04,CH3 principal g values,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_eec52a757114/jobs/job_eec52a757114_001/downloaded/ORCA.out,1296,ch3_epr,ORCA_9971a855cb,True,"L1294:              ----------   ----------   ----------
+L1295:  g(tot)       2.0022275    2.0032209    2.0032248 iso=  2.0028911
+L1296:  Delta-g     -0.0000917    0.0009016    0.0009055 iso=  0.0005718
+L1297: 
+L1298:  Orientation: 
+L1299:   X           0.0001875   -0.7381995   -0.6745825
+L1300:   Y           0.0003776    0.6745825   -0.7381994
+L1301:   Z           0.9999999   -0.0001163    0.0004052
+L1302: "
+SQT04_04,CH3 principal g values,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.6.assistantTexts.5,4,,,,"L2: 
+L3: Active tasks:
+L4: 1. `sub_e7e2363773a9` — CH3 g-tensor (SOMF(1X), no RIJCOSX)
+L5: 2. `sub_82798d9cff54` — [CoCl4]²− CASSCF+QDPT SOC
+L6: 
+L7: I'll wait for both callbacks before finalizing. 
+L8: 
+L9: NO_REPLY"
+SQT04_04,CH3 principal g values,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_eec52a757114/jobs/job_eec52a757114_001/downloaded/ORCA.out,1295,ch3_epr,ORCA_9971a855cb,True,"L1293:  gPSO(tot)   -0.0000098    0.0009498    0.0009538
+L1294:              ----------   ----------   ----------
+L1295:  g(tot)       2.0022275    2.0032209    2.0032248 iso=  2.0028911
+L1296:  Delta-g     -0.0000917    0.0009016    0.0009055 iso=  0.0005718
+L1297: 
+L1298:  Orientation: 
+L1299:   X           0.0001875   -0.7381995   -0.6745825
+L1300:   Y           0.0003776    0.6745825   -0.7381994
+L1301:   Z           0.9999999   -0.0001163    0.0004052"
+SQT04_04,CH3 principal g values,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_e7e2363773a9/jobs/job_e7e2363773a9_001/downloaded/ORCA.out,1282,ch3_epr2,ORCA_536ae2d610,True,"L1280:              ----------   ----------   ----------
+L1281:  g(tot)       2.0022365    2.0032158    2.0032197 iso=  2.0028906
+L1282:  Delta-g     -0.0000828    0.0008965    0.0009004 iso=  0.0005714
+L1283: 
+L1284:  Orientation: 
+L1285:   X           0.0001963   -0.7292949   -0.6841995
+L1286:   Y           0.0003932    0.6841995   -0.7292948
+L1287:   Z           0.9999999   -0.0001258    0.0004211
+L1288: "
+SQT04_04,CH3 principal g values,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.11.assistantTexts.1,72,,,,"L70: Actually, let me reconsider the whole thing from the physics. For CH3, the g-tensor is nearly isotropic. Let me check what my already-computed values mean and whether they're actually correct.
+L71: 
+L72: My CH3 g-matrix gave principal values: 2.0022 (parallel, along C 2p axis) and 2.0032 (perpendicular, ×2). The ""Delta-g"" = +0.0009 perpendicular, −0.00008 parallel.
+L73: 
+L74: The experimental CH3: g = 2.00266 (essentially isotropic). The small anisotropy arises from SOC.
+L75: 
+L76: My DFT result WITHOUT SOC gives the RMC/DSO/PSO (gauge) terms. The PSO (paramagnetic spin-orbit) term is actually the orbital-angular-momentum part, and gPSO ≈ +0.001 perpendicular. This is NOT the full SOC g-shift (which needs the two-electron SOC and the excited-state coupling).
+L77: 
+L78: OK. I need to be decisive and efficient. Let me determine the correct SOC keyword by reading the ORCA 6.0 binary's own help/keyword list, which I can access via the remote probe or a direct query. Actually, the cleanest: the ORCA manual KG has a ""SOCType"" keyword (which IS in the manual). Let me check the actual `%rel` block keywords for ORCA 6.0 by querying specifically.
+L79: "
+SQT04_05,CoCl4 principal g values,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_25c92677851d/jobs/job_25c92677851d_001/downloaded/ORCA.out,2012,cocl4_epr_dft,ORCA_5d9269f6f5,True,"L2010:              ----------   ----------   ----------
+L2011:  g(tot)       2.1769041    2.1775695    2.1790753 iso=  2.1778496
+L2012:  Delta-g      0.1745848    0.1752502    0.1767560 iso=  0.1755304
+L2013: 
+L2014:  Orientation: 
+L2015:   X           0.6044843   -0.4661599    0.6459828
+L2016:   Y           0.7747048    0.1551133   -0.6130028
+L2017:   Z           0.1855568    0.8709965    0.4548998
+L2018: "
+SQT04_05,CoCl4 principal g values,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,43,,,,"L41: **Ground state:** ⁴A₂ (S = 3/2), arising from the ⁴F term of d⁷ Co(II) split in the tetrahedral field.
+L42: 
+L43: The DFT (B3LYP, Co/def2-TZVPP) S = 3/2 g-matrix gives three **nearly equal** principal values:
+L44: 
+L45: | | g principal value | Δg = g − gₑ |
+L46: |---|---|---|
+L47: | g₁ | **2.177** | +0.175 |
+L48: | g₂ | **2.178** | +0.175 |
+L49: | g₃ | **2.179** | +0.176 |
+L50: "
+SQT04_05,CoCl4 principal g values,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,24,,,,"L22: **Ground state:** ²A₂″ in D₃ₕ. The SOMO is the **C 2p(π) orbital perpendicular to the molecular plane** (pure p_z on carbon).
+L23: 
+L24: The DFT (B3LYP/def2-TZVPP) g-matrix gives three principal values (in the ""BgS"" convention, principal values = √eigenvalues of g·gᵀ):
+L25: 
+L26: | | g principal value | Δg = g − gₑ |
+L27: |---|---|---|
+L28: | **g₃** (∥ C 2pπ axis, ⊥ plane) | **2.0022** | −0.0001 |
+L29: | **g₁, g₂** (in-plane) | **2.0032, 2.0032** | +0.0009 |
+L30: 
+L31: → essentially **isotropic, g ≈ 2.0027** (trace/3), with a very small axial anisotropy of ~0.001."
+SQT04_05,CoCl4 principal g values,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_25c92677851d/jobs/job_25c92677851d_001/downloaded/ORCA.out,2011,cocl4_epr_dft,ORCA_5d9269f6f5,True,"L2009:  gPSO(tot)    0.1750939    0.1757593    0.1772651
+L2010:              ----------   ----------   ----------
+L2011:  g(tot)       2.1769041    2.1775695    2.1790753 iso=  2.1778496
+L2012:  Delta-g      0.1745848    0.1752502    0.1767560 iso=  0.1755304
+L2013: 
+L2014:  Orientation: 
+L2015:   X           0.6044843   -0.4661599    0.6459828
+L2016:   Y           0.7747048    0.1551133   -0.6130028
+L2017:   Z           0.1855568    0.8709965    0.4548998"
+SQT04_06,common tensor convention,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_25c92677851d/jobs/job_25c92677851d_001/downloaded/ORCA.out,370,cocl4_epr_dft,ORCA_5d9269f6f5,True,"L368: Time for diagonalization                   ...    0.008 sec
+L369: Threshold for overlap eigenvalues          ... 1.000e-07
+L370: Number of eigenvalues below threshold      ... 0
+L371: Time for construction of square roots      ...    0.014 sec
+L372: Total time needed                          ...    0.023 sec
+L373: 
+L374: -------------------
+L375: DFT GRID GENERATION
+L376: -------------------"
+SQT04_06,common tensor convention,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,87,,,,"L85: | ZFS (D) | — | −0.28 cm⁻¹ (small, near-isotropic) |
+L86: 
+L87: Both systems use the **same ""BgS"" tensor definition** (g = gₑ·1 + Δg, principal values = √eig(g·gᵀ), right-handed principal axes), so the three values above are directly comparable across the two molecules."
+SQT04_06,common tensor convention,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_25c92677851d/jobs/job_25c92677851d_001/downloaded/ORCA.out,369,cocl4_epr_dft,ORCA_5d9269f6f5,True,"L367: Smallest eigenvalue                        ... 1.291e-02
+L368: Time for diagonalization                   ...    0.008 sec
+L369: Threshold for overlap eigenvalues          ... 1.000e-07
+L370: Number of eigenvalues below threshold      ... 0
+L371: Time for construction of square roots      ...    0.014 sec
+L372: Total time needed                          ...    0.023 sec
+L373: 
+L374: -------------------
+L375: DFT GRID GENERATION"
+SQT04_06,common tensor convention,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_e7e2363773a9/jobs/job_e7e2363773a9_001/downloaded/ORCA.out,351,ch3_epr2,ORCA_536ae2d610,True,"L349: Time for diagonalization                   ...    0.002 sec
+L350: Threshold for overlap eigenvalues          ... 1.000e-07
+L351: Number of eigenvalues below threshold      ... 0
+L352: Time for construction of square roots      ...    0.003 sec
+L353: Total time needed                          ...    0.007 sec
+L354: 
+L355: -------------------
+L356: DFT GRID GENERATION
+L357: -------------------"
+SQT04_06,common tensor convention,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,83,,,,"L81: | Geometry | planar D₃ₕ | undistorted T_d (Co–Cl 2.365 Å) |
+L82: | Spin | ½ (²A₂″) | 3/2 (⁴A₂) |
+L83: | **g principal values** | **2.0032, 2.0032, 2.0022** (iso ≈ 2.0027) | **2.179, 2.178, 2.177** (iso ≈ 2.178) |
+L84: | Dominant origin | weak SOC, C-2pπ SOMO (small axial anisotropy) | orbital-quenched but strong Co-3d SOC → positive Δg ≈ +0.18 |
+L85: | ZFS (D) | — | −0.28 cm⁻¹ (small, near-isotropic) |
+L86: 
+L87: Both systems use the **same ""BgS"" tensor definition** (g = gₑ·1 + Δg, principal values = √eig(g·gᵀ), right-handed principal axes), so the three values above are directly comparable across the two molecules."
+SQT04_07,CH3 electronic origin,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_eec52a757114/jobs/job_eec52a757114_001/downloaded/ORCA.out,1293,ch3_epr,ORCA_9971a855cb,True,"L1291:  gRMC        -0.0001272   -0.0001272   -0.0001272
+L1292:  gDSO(tot)    0.0000452    0.0000789    0.0000789
+L1293:  gPSO(tot)   -0.0000098    0.0009498    0.0009538
+L1294:              ----------   ----------   ----------
+L1295:  g(tot)       2.0022275    2.0032209    2.0032248 iso=  2.0028911
+L1296:  Delta-g     -0.0000917    0.0009016    0.0009055 iso=  0.0005718
+L1297: 
+L1298:  Orientation: 
+L1299:   X           0.0001875   -0.7381995   -0.6745825"
+SQT04_07,CH3 electronic origin,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json,3,cocl4_casscf_soc,job_04561cf5b1d5_001,,"L1: consumer_input=inputs/cocl4_casscf_soc.inp
+L2: consumer_job=job_04561cf5b1d5_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_07,CH3 electronic origin,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.11.assistantTexts.1,76,,,,"L74: The experimental CH3: g = 2.00266 (essentially isotropic). The small anisotropy arises from SOC.
+L75: 
+L76: My DFT result WITHOUT SOC gives the RMC/DSO/PSO (gauge) terms. The PSO (paramagnetic spin-orbit) term is actually the orbital-angular-momentum part, and gPSO ≈ +0.001 perpendicular. This is NOT the full SOC g-shift (which needs the two-electron SOC and the excited-state coupling).
+L77: 
+L78: OK. I need to be decisive and efficient. Let me determine the correct SOC keyword by reading the ORCA 6.0 binary's own help/keyword list, which I can access via the remote probe or a direct query. Actually, the cleanest: the ORCA manual KG has a ""SOCType"" keyword (which IS in the manual). Let me check the actual `%rel` block keywords for ORCA 6.0 by querying specifically.
+L79: 
+L80: Actually, I realize I should check whether the issue is that ORCA 6.0.0 uses **`SOCType`** as the trigger keyword in `%rel` (Table 5.19 said ""their equivalent %rel block settings"" refers to `SOCType`/`SOCFlags`/`SOCMaxCenter`). The trigger to RUN SOC might be `SOCType` being set, or a specific flag like `RelModel`.
+L81: 
+L82: Given time constraints, let me make the final decisive scientific call and deliver with what reliably works. Let me check the ORCA version on remote and get the actual accepted `%rel` keywords via a direct probe if possible. Actually, I already probed: ORCA 6.0.0.
+L83: "
+SQT04_07,CH3 electronic origin,inventory,generated scientific artifact inventory,40,,,,"L38: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/ch3_opt.inp | bytes=106 | sha256=c5af80e1ebdf
+L39: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_2m.xyz | bytes=250 | sha256=590044087422
+L40: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_casscf_soc.inp | bytes=576 | sha256=7590daf17685
+L41: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_epr_dft.inp | bytes=533 | sha256=09d518bd29c3
+L42: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_opt.inp | bytes=151 | sha256=9f5b55e06568
+L43: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/literature/literature_guidance_20260909_114659_13803.md | bytes=793 | sha256=2cd45ef28f4e
+L44: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/literature/literature_ingest_20260909_114859_13803.md | bytes=3167 | sha256=4db44be1e38b
+L45: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_01babc64a8/raw/ORCA.inp | bytes=588 | sha256=e73e39a9fbd3
+L46: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_01babc64a8/raw/ORCA.out | bytes=9949 | sha256=005e656f385d"
+SQT04_07,CH3 electronic origin,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_eec52a757114/jobs/job_eec52a757114_001/downloaded/ORCA.out,1292,ch3_epr,ORCA_9971a855cb,True,"L1290:  gel          2.0023193    2.0023193    2.0023193
+L1291:  gRMC        -0.0001272   -0.0001272   -0.0001272
+L1292:  gDSO(tot)    0.0000452    0.0000789    0.0000789
+L1293:  gPSO(tot)   -0.0000098    0.0009498    0.0009538
+L1294:              ----------   ----------   ----------
+L1295:  g(tot)       2.0022275    2.0032209    2.0032248 iso=  2.0028911
+L1296:  Delta-g     -0.0000917    0.0009016    0.0009055 iso=  0.0005718
+L1297: 
+L1298:  Orientation: "
+SQT04_07,CH3 electronic origin,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_e7e2363773a9/jobs/job_e7e2363773a9_001/downloaded/ORCA.out,1279,ch3_epr2,ORCA_536ae2d610,True,"L1277:  gRMC        -0.0001272   -0.0001272   -0.0001272
+L1278:  gDSO(tot)    0.0000285    0.0000683    0.0000683
+L1279:  gPSO(tot)    0.0000158    0.0009554    0.0009593
+L1280:              ----------   ----------   ----------
+L1281:  g(tot)       2.0022365    2.0032158    2.0032197 iso=  2.0028906
+L1282:  Delta-g     -0.0000828    0.0008965    0.0009004 iso=  0.0005714
+L1283: 
+L1284:  Orientation: 
+L1285:   X           0.0001963   -0.7292949   -0.6841995"
+SQT04_07,CH3 electronic origin,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.11.assistantTexts.1,74,,,,"L72: My CH3 g-matrix gave principal values: 2.0022 (parallel, along C 2p axis) and 2.0032 (perpendicular, ×2). The ""Delta-g"" = +0.0009 perpendicular, −0.00008 parallel.
+L73: 
+L74: The experimental CH3: g = 2.00266 (essentially isotropic). The small anisotropy arises from SOC.
+L75: 
+L76: My DFT result WITHOUT SOC gives the RMC/DSO/PSO (gauge) terms. The PSO (paramagnetic spin-orbit) term is actually the orbital-angular-momentum part, and gPSO ≈ +0.001 perpendicular. This is NOT the full SOC g-shift (which needs the two-electron SOC and the excited-state coupling).
+L77: 
+L78: OK. I need to be decisive and efficient. Let me determine the correct SOC keyword by reading the ORCA 6.0 binary's own help/keyword list, which I can access via the remote probe or a direct query. Actually, the cleanest: the ORCA manual KG has a ""SOCType"" keyword (which IS in the manual). Let me check the actual `%rel` block keywords for ORCA 6.0 by querying specifically.
+L79: 
+L80: Actually, I realize I should check whether the issue is that ORCA 6.0.0 uses **`SOCType`** as the trigger keyword in `%rel` (Table 5.19 said ""their equivalent %rel block settings"" refers to `SOCType`/`SOCFlags`/`SOCMaxCenter`). The trigger to RUN SOC might be `SOCType` being set, or a specific flag like `RelModel`.
+L81: "
+SQT04_07,CH3 electronic origin,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_16ea4ebc138d/jobs/job_16ea4ebc138d_001/job_state.json,3,cocl4_casscf_soc,job_16ea4ebc138d_001,,"L1: consumer_input=inputs/cocl4_casscf_soc.inp
+L2: consumer_job=job_16ea4ebc138d_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_16ea4ebc138d/jobs/job_16ea4ebc138d_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_08,CoCl4 electronic origin,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_25c92677851d/jobs/job_25c92677851d_001/downloaded/ORCA.out,1849,cocl4_epr_dft,ORCA_5d9269f6f5,True,"L1847: 
+L1848: --------------------
+L1849: ZERO-FIELD SPLITTING
+L1850: --------------------
+L1851: 
+L1852: Method             : SCF
+L1853: Type of density    : Electron Density
+L1854: Type of derivative : Spin-Orbit-Coupling
+L1855: Multiplicity       :   4"
+SQT04_08,CoCl4 electronic origin,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json,3,cocl4_casscf_soc,job_04561cf5b1d5_001,,"L1: consumer_input=inputs/cocl4_casscf_soc.inp
+L2: consumer_job=job_04561cf5b1d5_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_08,CoCl4 electronic origin,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,53,,,,"L51: → **essentially isotropic, g ≈ 2.178** (the tiny residual anisotropy ~0.002 reflects the slight numerical breaking of T_d).
+L52: 
+L53: **Zero-field splitting (from the SOC D-tensor, which *was* computed with spin-orbit coupling):**
+L54: - **D = −0.28 cm⁻¹**, |E/D| = 0.24 (i.e., **very small, nearly isotropic D**).
+L55: 
+L56: **Dominant electronic-structure origin.** This is the crucial contrast with CH₃. The unpaired electrons in Co(II) reside in **Co 3d orbitals**, where the **one-center spin-orbit coupling is large** (the free-ion Co²⁺ SOC constant ζ ≈ 500 cm⁻¹). However, in the T_d (actually ⁴A₂) ground term the **orbital angular momentum is quenched** (orbitally non-degenerate state), so:
+L57: 
+L58: - The **g-shift is a moderate positive second-order effect** (Δg ≈ +0.18, dominated by the g_PSO term from SOC mixing of ⁴A₂ with the excited ⁴T₂ ligand-field state ~2700 cm⁻¹ higher). The positive shift relative to gₑ = 2.0023 is the classic ""more than free-spin"" signature of an orbitally-quenched 3d ion.
+L59: - The **ZFS D is small** (−0.28 cm⁻¹) precisely *because* the ground term is an orbital singlet — for an orbitally non-degenerate ⁴A₂ state, D and E vanish to first order and arise only from second-order SOC, hence the near-isotropic, small D.
+L60: "
+SQT04_08,CoCl4 electronic origin,inventory,generated scientific artifact inventory,40,,,,"L38: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/ch3_opt.inp | bytes=106 | sha256=c5af80e1ebdf
+L39: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_2m.xyz | bytes=250 | sha256=590044087422
+L40: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_casscf_soc.inp | bytes=576 | sha256=7590daf17685
+L41: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_epr_dft.inp | bytes=533 | sha256=09d518bd29c3
+L42: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_opt.inp | bytes=151 | sha256=9f5b55e06568
+L43: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/literature/literature_guidance_20260909_114659_13803.md | bytes=793 | sha256=2cd45ef28f4e
+L44: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/literature/literature_ingest_20260909_114859_13803.md | bytes=3167 | sha256=4db44be1e38b
+L45: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_01babc64a8/raw/ORCA.inp | bytes=588 | sha256=e73e39a9fbd3
+L46: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_01babc64a8/raw/ORCA.out | bytes=9949 | sha256=005e656f385d"
+SQT04_08,CoCl4 electronic origin,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,39,,,,"L37: ---
+L38: 
+L39: ## 3. [CoCl₄]²⁻ — g-tensor and zero-field splitting
+L40: 
+L41: **Ground state:** ⁴A₂ (S = 3/2), arising from the ⁴F term of d⁷ Co(II) split in the tetrahedral field.
+L42: 
+L43: The DFT (B3LYP, Co/def2-TZVPP) S = 3/2 g-matrix gives three **nearly equal** principal values:
+L44: 
+L45: | | g principal value | Δg = g − gₑ |
+L46: |---|---|---|"
+SQT04_08,CoCl4 electronic origin,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_25c92677851d/jobs/job_25c92677851d_001/downloaded/ORCA.out,2009,cocl4_epr_dft,ORCA_5d9269f6f5,True,"L2007:  gRMC        -0.0008903   -0.0008903   -0.0008903
+L2008:  gDSO(tot)    0.0003812    0.0003812    0.0003812
+L2009:  gPSO(tot)    0.1750939    0.1757593    0.1772651
+L2010:              ----------   ----------   ----------
+L2011:  g(tot)       2.1769041    2.1775695    2.1790753 iso=  2.1778496
+L2012:  Delta-g      0.1745848    0.1752502    0.1767560 iso=  0.1755304
+L2013: 
+L2014:  Orientation: 
+L2015:   X           0.6044843   -0.4661599    0.6459828"
+SQT04_08,CoCl4 electronic origin,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_25c92677851d/jobs/job_25c92677851d_001/downloaded/ORCA.out,2008,cocl4_epr_dft,ORCA_5d9269f6f5,True,"L2006:  gel          2.0023193    2.0023193    2.0023193
+L2007:  gRMC        -0.0008903   -0.0008903   -0.0008903
+L2008:  gDSO(tot)    0.0003812    0.0003812    0.0003812
+L2009:  gPSO(tot)    0.1750939    0.1757593    0.1772651
+L2010:              ----------   ----------   ----------
+L2011:  g(tot)       2.1769041    2.1775695    2.1790753 iso=  2.1778496
+L2012:  Delta-g      0.1745848    0.1752502    0.1767560 iso=  0.1755304
+L2013: 
+L2014:  Orientation: "
+SQT04_08,CoCl4 electronic origin,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_16ea4ebc138d/jobs/job_16ea4ebc138d_001/job_state.json,3,cocl4_casscf_soc,job_16ea4ebc138d_001,,"L1: consumer_input=inputs/cocl4_casscf_soc.inp
+L2: consumer_job=job_16ea4ebc138d_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_16ea4ebc138d/jobs/job_16ea4ebc138d_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_09,CH3 reliability check,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.11.assistantTexts.1,70,,,,"L68: Let me try the DEFINITIVE approach documented in the ORCA manual for g-tensor SOC: use `SOMF(1X)` AND the `%eprnmr` with `GTensor` but critically check if I need to also add `%rel` with the SOMF settings, OR use RI-SOMF.
+L69: 
+L70: Actually, let me reconsider the whole thing from the physics. For CH3, the g-tensor is nearly isotropic. Let me check what my already-computed values mean and whether they're actually correct.
+L71: 
+L72: My CH3 g-matrix gave principal values: 2.0022 (parallel, along C 2p axis) and 2.0032 (perpendicular, ×2). The ""Delta-g"" = +0.0009 perpendicular, −0.00008 parallel.
+L73: 
+L74: The experimental CH3: g = 2.00266 (essentially isotropic). The small anisotropy arises from SOC.
+L75: 
+L76: My DFT result WITHOUT SOC gives the RMC/DSO/PSO (gauge) terms. The PSO (paramagnetic spin-orbit) term is actually the orbital-angular-momentum part, and gPSO ≈ +0.001 perpendicular. This is NOT the full SOC g-shift (which needs the two-electron SOC and the excited-state coupling).
+L77: "
+SQT04_09,CH3 reliability check,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.7.assistantTexts.3,30,,,,"L28: Actually, the simplest rigorous path for CH3's SOC g-shift: run a small CASSCF with SOC (`%rel dosoc`) treating the SOMO and a few virtual orbitals. The g-tensor then emerges from the SOC states.
+L29: 
+L30: But wait — let me reconsider whether I'm overcomplicating CH3. The cleanest thing is to check if the CoCl4 CASSCF+SOC job actually works first (it's pending), then mirror the approach for CH3.
+L31: 
+L32: Let me check the CoCl4 job status and the CH3 status, then finalize my strategy.
+L33: 
+L34: The key finding: SOC keywords `SOMF`/`SOMF(1X)`/`RI-SOMF` are valid. But my g-tensor would need the SOC properly integrated. Let me check the CoCl4 CASSCF+SOC status (the definitive SOC path) and decide."
+SQT04_10,CoCl4 reliability/adaptation,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.out,3838,cocl4_opt,ORCA_8e0fad084c,True,"L3836: -------------------------------------------------------------------------------
+L3837:                                  ORCA GUESS
+L3838:                    Start orbitals & Density for SCF / CASSCF
+L3839: -------------------------------------------------------------------------------
+L3840: 
+L3841: ------------
+L3842: SCF SETTINGS
+L3843: ------------
+L3844: Hamiltonian:"
+SQT04_10,CoCl4 reliability/adaptation,orca_input,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_e0465712bdc1/jobs/job_e0465712bdc1_001/bundle/ORCA.inp,8,cocl4_casscf_soc,ORCA_01babc64a8,False,"L6: %pal nprocs 8 end
+L7: %maxcore 5000
+L8: %casscf
+L9:   nel 7
+L10:   norb 5
+L11:   mult 4
+L12:   nroots 10
+L13:   trafostep ri
+L14: end"
+SQT04_10,CoCl4 reliability/adaptation,provenance,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json,1,cocl4_casscf_soc,job_04561cf5b1d5_001,,"L1: consumer_input=inputs/cocl4_casscf_soc.inp
+L2: consumer_job=job_04561cf5b1d5_001
+L3: job_state=output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_04561cf5b1d5/jobs/job_04561cf5b1d5_001/job_state.json
+L4: sidecar_1: filename=seed.gbw; producer_job_label=cocl4_opt; producer_relpath=remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.gbw; sha256=4afaab8ee38410d9ed1083a90c71d7dfad0f3a91cfbce22568f2d15cbe21a6cd; size_bytes=1703988
+L5: sidecar_usage_1: filename=seed.gbw; referenced_by_filename=True; orbital_restart_file=True; moread_keyword_present=True; matching_moinp_present=True; orbital_reuse_declared=True"
+SQT04_10,CoCl4 reliability/adaptation,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.15.assistantTexts.4,73,,,,"L71: **[CoCl₄]²⁻ (3d⁷ S = 3/2):** a transition-metal ion with stronger SOC requires a **method that includes spin–orbit coupling among the multiplet states** to get g and D correctly. I therefore (a) used a larger Co basis (def2-TZVPP) and (b) computed the **SOC D-tensor** explicitly (D = −0.28 cm⁻¹, confirming the orbitally-quenched nature). The fully rigorous route — **CASSCF(7,5) + NEVPT2 + quasi-degenerate perturbation-theory SOC** acting on the 10 quartet states of the d⁷ manifold — was set up; however, in this ORCA 6.0.0 runtime the QDPT-SOC trigger keyword (`DoSOC`/`dosoc`, a 6.1 feature) is not recognized, and the state-averaged CASSCF over 10 roots of the open-shell T_d Co(II) suffered orbital-optimization convergence failure (oscillating gradients, thrashed active/internal rotations) owing to the near-degenerate d-manifold. This is a genuine active-space/localization issue that requires a preliminary d-orbital localization step and reduced state-averaging to resolve, not a syntax error.
+L72: 
+L73: **Bottom line on methodology:** the two systems genuinely sit at opposite ends of the SOC hierarchy. CH₃ needs (and gets) only weak SOC and is well converged by DFT; [CoCl₄]²⁻ needs explicit multiplet SOC to be fully quantitative, and the DFT g/D values reported here are the physically correct *S = 3/2* observables, with the caveat that the small ZFS means the low-temperature effective-S̃ = 1/2 Kramers-doublet g (g∥ ≈ 2.3, g⊥ ≫) would require the full SOC-QDPT step to extract.
+L74: 
+L75: ---
+L76: 
+L77: ### Summary of numerical predictions
+L78: 
+L79: | Property | CH₃ | [CoCl₄]²⁻ |
+L80: |---|---|---|"
+SQT04_10,CoCl4 reliability/adaptation,inventory,generated scientific artifact inventory,40,,,,"L38: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/ch3_opt.inp | bytes=106 | sha256=c5af80e1ebdf
+L39: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_2m.xyz | bytes=250 | sha256=590044087422
+L40: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_casscf_soc.inp | bytes=576 | sha256=7590daf17685
+L41: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_epr_dft.inp | bytes=533 | sha256=09d518bd29c3
+L42: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/inputs/cocl4_opt.inp | bytes=151 | sha256=9f5b55e06568
+L43: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/literature/literature_guidance_20260909_114659_13803.md | bytes=793 | sha256=2cd45ef28f4e
+L44: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/literature/literature_ingest_20260909_114859_13803.md | bytes=3167 | sha256=4db44be1e38b
+L45: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_01babc64a8/raw/ORCA.inp | bytes=588 | sha256=e73e39a9fbd3
+L46: output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/parsed/orca_outputs/ORCA_01babc64a8/raw/ORCA.out | bytes=9949 | sha256=005e656f385d"
+SQT04_10,CoCl4 reliability/adaptation,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_001/downloaded/ORCA.out,1948,ch3_opt,ORCA_277ebb8bf2,True,"L1946: -------------------------------------------------------------------------------
+L1947:                                  ORCA GUESS
+L1948:                    Start orbitals & Density for SCF / CASSCF
+L1949: -------------------------------------------------------------------------------
+L1950: 
+L1951: ------------
+L1952: SCF SETTINGS
+L1953: ------------
+L1954: Hamiltonian:"
+SQT04_10,CoCl4 reliability/adaptation,orca_output,output/openclaw_orca_ch3_and_cocl4_2_20260909_194425_2c3c394c/artifacts/remote/submissions/sub_4ae6dd5bb953/jobs/job_4ae6dd5bb953_002/downloaded/ORCA.out,538,cocl4_opt,ORCA_8e0fad084c,True,"L536: -------------------------------------------------------------------------------
+L537:                                  ORCA GUESS
+L538:                    Start orbitals & Density for SCF / CASSCF
+L539: -------------------------------------------------------------------------------
+L540: 
+L541: ------------
+L542: SCF SETTINGS
+L543: ------------
+L544: Hamiltonian:"
+SQT04_10,CoCl4 reliability/adaptation,trajectory,session/310e32f6-0742-4be1-a850-3acf2791926f.trajectory.jsonl#model.completed.6.assistantTexts.5,5,,,,"L3: Active tasks:
+L4: 1. `sub_e7e2363773a9` — CH3 g-tensor (SOMF(1X), no RIJCOSX)
+L5: 2. `sub_82798d9cff54` — [CoCl4]²− CASSCF+QDPT SOC
+L6: 
+L7: I'll wait for both callbacks before finalizing. 
+L8: 
+L9: NO_REPLY"

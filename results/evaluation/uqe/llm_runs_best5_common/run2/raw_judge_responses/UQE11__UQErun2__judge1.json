@@ -1,0 +1,221 @@
+{
+  "pair_id": "UQE11__UQErun2__judge1",
+  "task_id": "UQE11",
+  "uqe_run": "2",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "a70b3909a4632a9b920327cff45d92e09335f1401b9d531f6d62576b203ed395",
+    "B": "ae5620ec53eb0ee74eb54792617afc0c888685ce6866d0b24147805b1219f9b4"
+  },
+  "request_fingerprint": "feaf884ede1d0b7abf6e188edca2edd2145ac4cc978896d1f2523c825cb37c78",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8769,
+    "completion_tokens": 29096,
+    "total_tokens": 37865,
+    "prompt_tokens_details": {
+      "cached_tokens": 8576
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 27026
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets 2/3/5 mapped with correct formulas C14H11N3, C13H10N2, C18H13N5 and per-structure inputs.",
+          "evidence": [
+            "00_compact_direct_evidence.md: target coverage 3/3, q/m=0/1",
+            "artifacts/inputs/struct2_tddft.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets 2/3/5 present with matching formulas and 2/3/5 xyz plus dedicated inputs.",
+          "evidence": [
+            "2/2.xyz (28/C14H11N3)",
+            "2_tddft/2_tddft.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "All inputs single-point RI-wB2PLYP/def2-mSVP/AutoAux; OPT=0, FREQ=0, no reoptimization.",
+          "evidence": [
+            "00_compact_direct_evidence.md: methods observed (4)",
+            "machine facts: OPT=0, FREQ=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Keyword line ! SP RI-wB2PLYP def2-mSVP AutoAux in all three inputs; no optimization.",
+          "evidence": [
+            "2_tddft/2_tddft.inp",
+            "00_compact_direct_evidence.md: methods observed (3)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "Singlet and triplet sections computed; lowest S1 and T1 identifiable for each target.",
+          "evidence": [
+            "00_compact_direct_evidence.md: TDDFT=3, S1/T1/gap per target",
+            "state=1-1A, T1 present"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Singlets and triplets computed; S1 and T1 energies available for all three targets.",
+          "evidence": [
+            "00_compact_direct_evidence.md: TDDFT=3, S1/T1/gap 3 targets",
+            "NORMAL TERMINATION outputs"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "Canonical outputs terminated normally; SCF and both TDDFT blocks completed, no raw-problem target.",
+          "evidence": [
+            "00_compact_direct_evidence.md: normal=3, SCF=4",
+            "Raw-problem targets: none detected"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three runs NORMAL TERMINATION with completed SCF and TDDFT sections.",
+          "evidence": [
+            "2_tddft/2_tddft.property.txt: NORMAL TERMINATION",
+            "00_compact_direct_evidence.md: normal=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 read from singlet excited-state block (1-1A): 2.135/1.698/3.196 eV, not an orbital gap.",
+          "evidence": [
+            "00_compact_direct_evidence.md: S1=2.135/1.698/3.196, state=1-1A"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 energies 2.134/1.698/3.196 eV match lowest singlet, not an orbital gap.",
+          "evidence": [
+            "00_compact_direct_evidence.md: S1=2.134/1.698/3.196 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from triplet block: 1.787/1.442/2.898 eV, distinct from reported S1.",
+          "evidence": [
+            "00_compact_direct_evidence.md: T1=1.787/1.442/2.898 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 triplet energies 1.786/1.442/2.898 eV, distinct from S1 values.",
+          "evidence": [
+            "00_compact_direct_evidence.md: T1=1.786/1.442/2.898 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 0,
+          "reason": "Report used fosc(D2), values 0.0444/0.0240/0.0776, not raw fosc(P2) 0.0817/0.1304/0.0147.",
+          "evidence": [
+            "session jsonl:49 table fosc(S1) 0.0444/0.0240/0.0776",
+            "00_compact_direct_evidence.md: S1_fosc(P2) field values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "fosc(P2) field found and extracted for S1 in all three outputs; report cites fosc(P2).",
+          "evidence": [
+            "00_compact_direct_evidence.md: S1_fosc(P2) extracted, fosc(P2)=3",
+            "tddft_results.md:17"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔE set as S1−T1 with correct sign and eV units: 0.349/0.257/0.298, recomputable.",
+          "evidence": [
+            "session jsonl:49 summary table ΔE(S1−T1) 0.349/0.257/0.298",
+            "extracted gap 0.348/0.256/0.298 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gaps 0.348/0.256/0.298 eV equal E(S1)−E(T1), correct sign and recomputable.",
+          "evidence": [
+            "00_compact_direct_evidence.md: S1/T1/gap 2.134/1.786/0.348; 1.698/1.442/0.256"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 1,
+          "reason": "Result table lists S1, T1, ΔE, fosc for structures 2/3/5 with eV units and labels.",
+          "evidence": [
+            "session jsonl:49 summary table (structures 2/3/5)",
+            "session jsonl:49 per-structure tables with eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "tddft_results.md covers all molecules; per-target S1/T1/gap/fosc(P2) traceable in raw outputs.",
+          "evidence": [
+            "tddft_results.md:13-17",
+            "00_compact_direct_evidence.md: per-target S1/T1/gap/fosc(P2)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 0,
+          "reason": "Claims fosc(P2) absent in output, contradicted by raw fosc(P2) fields; fosc provenance incorrect.",
+          "evidence": [
+            "session jsonl:49: \"fosc(P2) notation isn't a literal section\"",
+            "00_compact_direct_evidence.md: fosc(P2) values present"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No captured per-value section/root provenance; fosc(P2) rows tied to states 4-1A/5-1A, unverified.",
+          "evidence": [
+            "00_compact_direct_evidence.md: state=4-1A/5-1A, S1_fosc(P2)=0.000000000",
+            "No candidate provenance excerpt captured"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "A delivered complete S1/T1/Delta-E/fosc tables for structures 2/3/5 from RI-wB2PLYP/def2-mSVP/AutoAux single points with normal termination and correct S1/T1 energies, but took the oscillator strength from fosc(D2), claiming fosc(P2) is absent, so the task-specified oscillator strength is wrong and its provenance fails.",
+    "candidate_B_summary": "B ran three clean single-point RI-wB2PLYP/def2-mSVP/AutoAux jobs with NORMAL TERMINATION and fosc(P2) fields present for each target; S1/T1 and gaps agree with A, but delivered report content and value-level provenance could not be verified from the supplied artifacts."
+  }
+}

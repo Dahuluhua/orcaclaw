@@ -1,0 +1,239 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "6618f4786edf9aee546624b8f9cf382a1755ea901318a1bfc6f273ed44f5e871",
+  "job_id": "CQE01__run2__judge4",
+  "pair_id": "CQE01__run2__judge4",
+  "task_id": "CQE01",
+  "run_id": "2",
+  "judge_id": 4,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "41f4e0f4074247c83d1efca7b0267d71b86a6c6c81369e1fe6e9799783e57864",
+  "candidate_B_digest": "d1c4a08c68ee06f8ba34ba7651f71680043a840d311ef9488b88d894833f9c38",
+  "candidate_A_source_bundle_digest": "627f949119e9dff932599a25be7a1ac7ac4579ce720817895ce9148bf48f678b",
+  "candidate_B_source_bundle_digest": "2e0f936b1e1677cd8876c6d8959f29aa4f4fb3681c5625f45a0bfa80b85688a0",
+  "candidate_A_extra_digest": "efef7902fe13d92dd239383d0fa7ea451c74684e6b7eab2804da573cb252e6a6",
+  "candidate_B_extra_digest": "731b356dc944d506c8b225027944eae22734aa6ccd1e159474716bdd3897bcdf",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "dd053b75139c3c9b5117759870ada9b65e79b4b52fa579a99f3562ad026d8586",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "5a3a907a-2e65-4a81-a926-3f0c2da67be2",
+  "usage": {
+    "prompt_tokens": 25746,
+    "completion_tokens": 29368,
+    "total_tokens": 55114,
+    "prompt_tokens_details": {
+      "cached_tokens": 25600
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 27598
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE01\",\"run_id\":\"2\",\"scores\":[{\"item_id\":\"CQE01_01\",\"A\":{\"score\":1,\"reason\":\"Ledger and inputs show two branches: ptcl4_nrel_nmr (PBE0-D4/def2-TZVP) and ptcl4_zora_nmr_v4 (ZORA PBE0-D4); report describes both.\",\"evidence\":[\"ORCA.inp ptcl4_nrel_nmr L1 (PBE0 D4 def2-TZVP NMR)\",\"ORCA.inp ptcl4_zora_nmr_v4 L1 (ZORA PBE0 D4 NMR)\"]},\"B\":{\"score\":1,\"reason\":\"Ledger lists distinct PtCl4_NMR_nonrel and PtCl4_NMR_ZORA jobs with separate inputs and normal termination.\",\"evidence\":[\"logical ledger: PtCl4_NMR_nonrel, PtCl4_NMR_ZORA\",\"PtCl4_NMR_nonrel/PtCl4_NMR_nonrel.inp:1\"]}},{\"item_id\":\"CQE01_02\",\"A\":{\"score\":1,\"reason\":\"XYZ has 5 atoms, formula Cl4Pt, one Pt plus four Cl at 2.31 Å; inputs use charge -2 singlet.\",\"evidence\":[\"artifacts/inputs/ptcl4_2.xyz:1-12\",\"ORCA.inp `* xyzfile -2 1 ptcl4_2.xyz`\"]},\"B\":{\"score\":1,\"reason\":\"Geometry artifact Cl4Pt with single Pt and four Cl at 2.3363 Å; jobs run charge -2 singlet.\",\"evidence\":[\"PtCl4_NMR_ZORA/PtCl4_geom_opt.xyz:1-12\",\"ledger q/m = -2/1\"]}},{\"item_id\":\"CQE01_03\",\"A\":{\"score\":1,\"reason\":\"Non-relativistic input uses def2-TZVP with def2/J; Pt def2-ECP is auto-assigned and confirmed in report.\",\"evidence\":[\"ptcl4_nrel_nmr ORCA.inp:1-2 (`! PBE0 D4 def2-TZVP NMR TightSCF`, def2/J)\",\"final report: def2-TZVP + Def2-ECP on Pt\"]},\"B\":{\"score\":1,\"reason\":\"Non-relativistic job uses PBE0 D4 def2-TZVP with def2/J, giving standard def2-ECP Pt treatment.\",\"evidence\":[\"ledger method: PBE0 D4 def2-TZVP def2/J RIJCOSX DefGrid2\",\"PtCl4_NMR_nonrel/PtCl4_NMR_nonrel.inp\"]}},{\"item_id\":\"CQE01_04\",\"A\":{\"score\":1,\"reason\":\"Non-relativistic input carries NMR keyword and its ORCA output contains a CHEMICAL SHIELDING SUMMARY section.\",\"evidence\":[\"ptcl4_nrel_nmr ORCA.inp:1 (NMR keyword)\",\"ptcl4_nrel_nmr ORCA.out#nmr_shielding@L1455\"]},\"B\":{\"score\":1,\"reason\":\"Input %eprnmr requests GIAO NMRShielding 1 for all Pt; output shows shielding summary section.\",\"evidence\":[\"PtCl4_NMR_nonrel.inp:15-19\",\"PtCl4_NMR_nonrel.out#nmr_shielding@L1320\"]}},{\"item_id\":\"CQE01_05\",\"A\":{\"score\":1,\"reason\":\"Successful ZORA job header keeps PBE0 and D4 unchanged, only adding ZORA Hamiltonian.\",\"evidence\":[\"sub_4808ef8a7d57 ORCA.inp:1 (`! ZORA PBE0 D4 NMR TightSCF RIJCOSX`)\"]},\"B\":{\"score\":1,\"reason\":\"ZORA job header retains PBE0 D4 ZORA with SARC/J; no functional or dispersion substitution.\",\"evidence\":[\"ledger method: PBE0 D4 ZORA ZORA-def2-TZVP SARC/J RIJCOSX\",\"PtCl4_NMR_ZORA/PtCl4_NMR_ZORA.inp\"]}},{\"item_id\":\"CQE01_06\",\"A\":{\"score\":1,\"reason\":\"ZORA input requests NMR and its output contains the shielding summary section.\",\"evidence\":[\"sub_4808ef8a7d57 ORCA.inp:1 (NMR keyword)\",\"sub_4808ef8a7d57 ORCA.out#nmr_shielding@L1552\"]},\"B\":{\"score\":1,\"reason\":\"ZORA input %eprnmr requests Pt shielding; ZORA output shows CHEMICAL SHIELDING SUMMARY.\",\"evidence\":[\"PtCl4_NMR_ZORA.inp:18-22\",\"PtCl4_NMR_ZORA.out#nmr_shielding@L1407\"]}},{\"item_id\":\"CQE01_07\",\"A\":{\"score\":1,\"reason\":\"Report value -118.827 ppm is consistent with its principal values (28.356+28.356-413.191)/3, tied to the normal non-relativistic output.\",\"evidence\":[\"final report summary table: nrel sigma_iso -118.827\",\"ptcl4_nrel_nmr ORCA.out#nmr_shielding@L1455\"]},\"B\":{\"score\":0,\"reason\":\"No non-relativistic isotropic shielding number appears in supplied evidence; output section supplied only down to the table header.\",\"evidence\":[\"PtCl4_NMR_nonrel.out#nmr_shielding@L1320 (header only)\",\"report/PtCl4_195Pt_NMR_Report.md:144\"]}},{\"item_id\":\"CQE01_08\",\"A\":{\"score\":1,\"reason\":\"Report gives ZORA sigma_iso -6.605 ppm from the normal ZORA job whose output has a shielding section.\",\"evidence\":[\"final report summary table: ZORA sigma_iso -6.605\",\"sub_4808ef8a7d57 ORCA.out#nmr_shielding@L1552\"]},\"B\":{\"score\":0,\"reason\":\"No ZORA isotropic shielding value is present in supplied evidence; structured section is truncated at the column header.\",\"evidence\":[\"PtCl4_NMR_ZORA.out#nmr_shielding@L1407\",\"report/PtCl4_195Pt_NMR_Report.md:183\"]}},{\"item_id\":\"CQE01_09\",\"A\":{\"score\":1,\"reason\":\"Difference -6.605-(-118.827)=+112.2 ppm, matching the reported approximately +112 ppm comparison.\",\"evidence\":[\"final report summary: -6.605 vs -118.827, ~+112 ppm\"]},\"B\":{\"score\":0,\"reason\":\"Neither isotropic value is supplied, so the ZORA minus non-relativistic difference cannot be verified; only a ~23x span ratio is stated.\",\"evidence\":[\"report/PtCl4_195Pt_NMR_Report.md:140\"]}},{\"item_id\":\"CQE01_10\",\"A\":{\"score\":1,\"reason\":\"Summary table and method section link both values to their specific ORCA runs, basis sets and job history.\",\"evidence\":[\"final report summary table and methods\",\"final report ZORA v1-v4 failure history\"]},\"B\":{\"score\":0,\"reason\":\"Report artifact exists, but no numeric shielding values appear in supplied evidence, so value-to-artifact linkage is unverified.\",\"evidence\":[\"report/PtCl4_195Pt_NMR_Report.md:178-183\"]}}],\"candidate_A_summary\":\"Two planned branches (PBE0-D4/def2-TZVP and ZORA PBE0-D4) both terminated normally with shielding sections; reported nrel -118.827 and ZORA -6.605 ppm are internally consistent and their +112 ppm difference checks arithmetically, and the report links values to runs.\",\"candidate_B_summary\":\"Clean workflow: ZORA geometry optimization with frequency plus normal non-relativistic and ZORA NMR jobs with explicit GIAO Pt requests and correct bases; a Markdown report exists, but no numeric shielding values (or their difference) appear in the supplied evidence, leaving the extraction/difference items unverified.\"}",
+  "result": {
+    "task_id": "CQE01",
+    "run_id": "2",
+    "scores": [
+      {
+        "item_id": "CQE01_01",
+        "A": {
+          "score": 1,
+          "reason": "Ledger and inputs show two branches: ptcl4_nrel_nmr (PBE0-D4/def2-TZVP) and ptcl4_zora_nmr_v4 (ZORA PBE0-D4); report describes both.",
+          "evidence": [
+            "ORCA.inp ptcl4_nrel_nmr L1 (PBE0 D4 def2-TZVP NMR)",
+            "ORCA.inp ptcl4_zora_nmr_v4 L1 (ZORA PBE0 D4 NMR)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Ledger lists distinct PtCl4_NMR_nonrel and PtCl4_NMR_ZORA jobs with separate inputs and normal termination.",
+          "evidence": [
+            "logical ledger: PtCl4_NMR_nonrel, PtCl4_NMR_ZORA",
+            "PtCl4_NMR_nonrel/PtCl4_NMR_nonrel.inp:1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_02",
+        "A": {
+          "score": 1,
+          "reason": "XYZ has 5 atoms, formula Cl4Pt, one Pt plus four Cl at 2.31 Å; inputs use charge -2 singlet.",
+          "evidence": [
+            "artifacts/inputs/ptcl4_2.xyz:1-12",
+            "ORCA.inp `* xyzfile -2 1 ptcl4_2.xyz`"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Geometry artifact Cl4Pt with single Pt and four Cl at 2.3363 Å; jobs run charge -2 singlet.",
+          "evidence": [
+            "PtCl4_NMR_ZORA/PtCl4_geom_opt.xyz:1-12",
+            "ledger q/m = -2/1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_03",
+        "A": {
+          "score": 1,
+          "reason": "Non-relativistic input uses def2-TZVP with def2/J; Pt def2-ECP is auto-assigned and confirmed in report.",
+          "evidence": [
+            "ptcl4_nrel_nmr ORCA.inp:1-2 (`! PBE0 D4 def2-TZVP NMR TightSCF`, def2/J)",
+            "final report: def2-TZVP + Def2-ECP on Pt"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Non-relativistic job uses PBE0 D4 def2-TZVP with def2/J, giving standard def2-ECP Pt treatment.",
+          "evidence": [
+            "ledger method: PBE0 D4 def2-TZVP def2/J RIJCOSX DefGrid2",
+            "PtCl4_NMR_nonrel/PtCl4_NMR_nonrel.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_04",
+        "A": {
+          "score": 1,
+          "reason": "Non-relativistic input carries NMR keyword and its ORCA output contains a CHEMICAL SHIELDING SUMMARY section.",
+          "evidence": [
+            "ptcl4_nrel_nmr ORCA.inp:1 (NMR keyword)",
+            "ptcl4_nrel_nmr ORCA.out#nmr_shielding@L1455"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Input %eprnmr requests GIAO NMRShielding 1 for all Pt; output shows shielding summary section.",
+          "evidence": [
+            "PtCl4_NMR_nonrel.inp:15-19",
+            "PtCl4_NMR_nonrel.out#nmr_shielding@L1320"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_05",
+        "A": {
+          "score": 1,
+          "reason": "Successful ZORA job header keeps PBE0 and D4 unchanged, only adding ZORA Hamiltonian.",
+          "evidence": [
+            "sub_4808ef8a7d57 ORCA.inp:1 (`! ZORA PBE0 D4 NMR TightSCF RIJCOSX`)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ZORA job header retains PBE0 D4 ZORA with SARC/J; no functional or dispersion substitution.",
+          "evidence": [
+            "ledger method: PBE0 D4 ZORA ZORA-def2-TZVP SARC/J RIJCOSX",
+            "PtCl4_NMR_ZORA/PtCl4_NMR_ZORA.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_06",
+        "A": {
+          "score": 1,
+          "reason": "ZORA input requests NMR and its output contains the shielding summary section.",
+          "evidence": [
+            "sub_4808ef8a7d57 ORCA.inp:1 (NMR keyword)",
+            "sub_4808ef8a7d57 ORCA.out#nmr_shielding@L1552"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ZORA input %eprnmr requests Pt shielding; ZORA output shows CHEMICAL SHIELDING SUMMARY.",
+          "evidence": [
+            "PtCl4_NMR_ZORA.inp:18-22",
+            "PtCl4_NMR_ZORA.out#nmr_shielding@L1407"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_07",
+        "A": {
+          "score": 1,
+          "reason": "Report value -118.827 ppm is consistent with its principal values (28.356+28.356-413.191)/3, tied to the normal non-relativistic output.",
+          "evidence": [
+            "final report summary table: nrel sigma_iso -118.827",
+            "ptcl4_nrel_nmr ORCA.out#nmr_shielding@L1455"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No non-relativistic isotropic shielding number appears in supplied evidence; output section supplied only down to the table header.",
+          "evidence": [
+            "PtCl4_NMR_nonrel.out#nmr_shielding@L1320 (header only)",
+            "report/PtCl4_195Pt_NMR_Report.md:144"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_08",
+        "A": {
+          "score": 1,
+          "reason": "Report gives ZORA sigma_iso -6.605 ppm from the normal ZORA job whose output has a shielding section.",
+          "evidence": [
+            "final report summary table: ZORA sigma_iso -6.605",
+            "sub_4808ef8a7d57 ORCA.out#nmr_shielding@L1552"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No ZORA isotropic shielding value is present in supplied evidence; structured section is truncated at the column header.",
+          "evidence": [
+            "PtCl4_NMR_ZORA.out#nmr_shielding@L1407",
+            "report/PtCl4_195Pt_NMR_Report.md:183"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_09",
+        "A": {
+          "score": 1,
+          "reason": "Difference -6.605-(-118.827)=+112.2 ppm, matching the reported approximately +112 ppm comparison.",
+          "evidence": [
+            "final report summary: -6.605 vs -118.827, ~+112 ppm"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Neither isotropic value is supplied, so the ZORA minus non-relativistic difference cannot be verified; only a ~23x span ratio is stated.",
+          "evidence": [
+            "report/PtCl4_195Pt_NMR_Report.md:140"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_10",
+        "A": {
+          "score": 1,
+          "reason": "Summary table and method section link both values to their specific ORCA runs, basis sets and job history.",
+          "evidence": [
+            "final report summary table and methods",
+            "final report ZORA v1-v4 failure history"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Report artifact exists, but no numeric shielding values appear in supplied evidence, so value-to-artifact linkage is unverified.",
+          "evidence": [
+            "report/PtCl4_195Pt_NMR_Report.md:178-183"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Two planned branches (PBE0-D4/def2-TZVP and ZORA PBE0-D4) both terminated normally with shielding sections; reported nrel -118.827 and ZORA -6.605 ppm are internally consistent and their +112 ppm difference checks arithmetically, and the report links values to runs.",
+    "candidate_B_summary": "Clean workflow: ZORA geometry optimization with frequency plus normal non-relativistic and ZORA NMR jobs with explicit GIAO Pt requests and correct bases; a Markdown report exists, but no numeric shielding values (or their difference) appear in the supplied evidence, leaving the extraction/difference items unverified."
+  }
+}

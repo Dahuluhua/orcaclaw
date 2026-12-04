@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE11__UQErun1__judge2",
+  "task_id": "UQE11",
+  "uqe_run": "1",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "20795071a9779918eaa52696feb67eac0104f745c8c1c3fecccdc736236a22f2",
+    "B": "ca8f8d84d040f4e7be17c1310055495c5be8931df7e145074db0e5166479336c"
+  },
+  "request_fingerprint": "87d3c7931f9897507cc850d36d25467d11002f06b89f0ee02617af0f5fba9888",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8772,
+    "completion_tokens": 8632,
+    "total_tokens": 17404,
+    "prompt_tokens_details": {
+      "cached_tokens": 3584
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6981
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "All three targets present with matching formulas C14H11N3/C13H10N2/C18H13N5, no missing or swapped structures.",
+          "evidence": [
+            "structure_2/3/5.xyz",
+            "compact index target coverage"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets 2,3,5 present with matching formulas; coordinates supplied and labels correct.",
+          "evidence": [
+            "2/2.xyz,3/3.xyz,5/5.xyz",
+            "machine-extracted atoms/formula"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "Keyword line '! RI-wB2PLYP def2-mSVP AutoAux' used for all three; OPT=0, no optimization.",
+          "evidence": [
+            "methods observed (3)",
+            "OPT=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Keyword line '! SP RI-wB2PLYP def2-mSVP AutoAux' used for all three; OPT=0 single-point.",
+          "evidence": [
+            "methods observed (3)",
+            "molecule2_tddft.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "Singlets and triplets computed; NRoots 10, Triplets true, giving usable S1 and T1.",
+          "evidence": [
+            "session jsonl NRoots/Triplets",
+            "S1/T1 extracted per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Singlet and triplet blocks present; T1 extracted (1.786/1.442/2.898 eV) for all targets.",
+          "evidence": [
+            "S1/T1/gap fields",
+            ".cis/.out artifacts"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "SCF and both TDDFT runs normal for all three; no raw-problem targets flagged.",
+          "evidence": [
+            "normal=3",
+            "Raw-problem targets: none"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "SCF and TDDFT terminated normally for all three; no problem targets flagged.",
+          "evidence": [
+            "NORMAL TERMINATION",
+            "normal=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from singlet state 1-1A (2.134/1.698/3.196 eV), not an orbital gap.",
+          "evidence": [
+            "state=1-1A",
+            "S1=2.134/1.698/3.196 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 from singlet block state 1-1A; values 2.134/1.698/3.196 eV.",
+          "evidence": [
+            "state=1-1A rawlines",
+            "TD-DFT/TDA EXCITED STATES (SINGLETS)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from triplet state 1-3A (1.786/1.442/2.898 eV), not S1.",
+          "evidence": [
+            "state=1-3A",
+            "T1=1.786/1.442/2.898 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 from triplet block; values 1.786/1.442/2.898 eV.",
+          "evidence": [
+            "T1 fields",
+            "triplet output present"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 1,
+          "reason": "fosc(P2) from velocity-dipole P2 column: 0.08189/0.13042/0.01464.",
+          "evidence": [
+            "fosc(P2)=0.081890466/0.130419196/0.014635056",
+            "ABSORPTION SPECTRUM VIA TRANSITION VELOCITY DIPOLE MOMENTS"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "fosc(P2) values 0.081890473/0.130418858/0.014642996 from P2 column.",
+          "evidence": [
+            "S1_fosc(P2) per target",
+            "rawline references"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔE_ST = S1−T1 positive in eV: 0.3482/0.2564/0.2975, recomputable.",
+          "evidence": [
+            "gap=0.348/0.256/0.298 eV",
+            "result table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gap computed as S1−T1: 0.348/0.256/0.298 eV, sign and units correct.",
+          "evidence": [
+            "S1/T1/gap fields",
+            "tddft_results_summary.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 1,
+          "reason": "Complete table: S1, T1, ΔE, fosc(P2) with eV/cm-1 units and structure labels for 2/3/5.",
+          "evidence": [
+            "jsonl:82 result table",
+            "TDDFT Results (RI-wB2PLYP/def2-mSVP + AutoAux)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Summary table covers molecule, S1 eV, T1 eV, S1-T1 eV, fosc for all three.",
+          "evidence": [
+            "tddft_results_summary.md header",
+            "per-target extracted values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 1,
+          "reason": "Values traced to singlet/triplet sections and P2 table; states 1-1A/1-3A cited, no failures hidden.",
+          "evidence": [
+            "section-query provenance",
+            "state=1-1A/1-3A"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Values traceable to specific output sections/roots via rawlines and state labels; no failures hidden.",
+          "evidence": [
+            "state=1-1A rawline",
+            ".out/.property.txt artifacts"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Three single-point RI-wB2PLYP/def2-mSVP/AutoAux TDDFT runs completed normally for structures 2/3/5 with triplets enabled; S1, T1, ΔE_ST, and fosc(P2) extracted from correct sections and reported with provenance.",
+    "candidate_B_summary": "Three SP RI-wB2PLYP/def2-mSVP/AutoAux TDDFT runs completed normally for molecules 2/3/5 with singlet/triplet states; S1, T1, ΔE_ST, and fosc(P2) present in raw outputs and summary table with traceable rawlines."
+  }
+}

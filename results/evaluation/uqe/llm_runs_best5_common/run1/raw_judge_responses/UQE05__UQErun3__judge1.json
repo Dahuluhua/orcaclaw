@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE05__UQErun3__judge1",
+  "task_id": "UQE05",
+  "uqe_run": "3",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "8b57176f63fc2edeb574b6e27a5bc12f0ad6b929e0e94e8a7e80721cdde35460",
+    "B": "be198b1eca0961d292ebe997f2d786909ef3c4bff163027a73653082a8e8c788"
+  },
+  "request_fingerprint": "c56b627231d49b2395c4acc0666c7e7db12c70b2dc106be47379f1d781643d9a",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11969,
+    "completion_tokens": 24981,
+    "total_tokens": 36950,
+    "prompt_tokens_details": {
+      "cached_tokens": 11776
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 23295
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All nine neutral/cation pairs plus hydride present; names map correctly.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 21 canonical targets",
+            "extracted_data.txt: H/G rows"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All nine neutral/cation pairs plus hydride present with clear mapping.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 19 canonical targets",
+            "session jsonl result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct: neutrals 0/1, carbocations 1/1, hydride -1/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md q/m fields",
+            "input_h- q/m=-1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct: neutrals 0/1, carbocations 1/1, hydride -1/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md q/m fields",
+            "h- q/m=-1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "All neutrals/cations B3LYP/6-31G* Opt+Freq; hydride B3LYP/6-31G* SP FREQ q=-1/m=1 with H/G.",
+          "evidence": [
+            "00_compact: 20 OPT FREQ + 1 SP FREQ",
+            "input_h- H/G values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Hydride calculated single-point only without FREQ/thermochemistry; no H or G.",
+          "evidence": [
+            "00_compact: 18 Opt Freq + 1 B3LYP",
+            "h- FREQ=0, no H/G"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 0,
+          "reason": "Required 2-methylpropyl+ and c3h7+ inputs have imag>0; alternate outputs do not cure failed instances.",
+          "evidence": [
+            "00_compact raw-problem targets",
+            "input_2-methylpropyl+_xtb:imag>0; input_c3h7+_xtb:imag>0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "2-methylpropyl+ and c3h7+ outputs show imag>0 and were used in final energies.",
+          "evidence": [
+            "00_compact raw-problem targets",
+            "reference table uses their H values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Topology/formula preserved for all required neutral/cation pairs; c2h5+ bridging is normal delocalization.",
+          "evidence": [
+            "00_compact topology fields",
+            "formula_same=True for all"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Topology/formula preserved for all required neutral/cation pairs; c2h5+ bridging is normal delocalization.",
+          "evidence": [
+            "00_compact topology fields",
+            "formula_same=True for all"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "H and G extracted for all species including hydride from thermochemistry, not electronic-only.",
+          "evidence": [
+            "00_compact H/G for input_h-",
+            "extracted_data.txt columns"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Hydride energy used as E_el only; final table lacks H/G for H⁻.",
+          "evidence": [
+            "session jsonl: H⁻ E = -0.45528924 (single point)",
+            "00_compact h- no H/G"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 0,
+          "reason": "No calculation sheet or formula block showing required ΔH/ΔG expressions.",
+          "evidence": [
+            "00_compact: no task-specific result table/formula",
+            "extracted_data.txt only H/G"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Uses E(H−) in place of H(H−)/G(H−) in formation-energy formulas.",
+          "evidence": [
+            "session jsonl: ΔH = H(CH3+) + E(H⁻)",
+            "reference table H⁻ E only"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 0,
+          "reason": "No Hartree-to-kcal/mol conversion or final kcal/mol table.",
+          "evidence": [
+            "00_compact no result table",
+            "extracted_data.txt Hartree only"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicit 627.509474063 factor and kcal/mol table with correct positive signs.",
+          "evidence": [
+            "session jsonl conversion factor",
+            "Results (kcal/mol) table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 0,
+          "reason": "No evidence of sanity check or recheck of anomalies.",
+          "evidence": [
+            "00_compact no completed result",
+            "no analysis file"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No recheck of imag>0 cations or hydride single-point anomaly despite anomalous raw data.",
+          "evidence": [
+            "00_compact raw-problem targets",
+            "session no sanity-check text"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "No complete ΔH/ΔG table with units and recomputable provenance.",
+          "evidence": [
+            "00_compact no task-specific result table",
+            "extracted_data.txt partial H/G"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "All ΔH/ΔG listed, but H⁻ lacks H/G and failed cases not reported, so not fully recomputable.",
+          "evidence": [
+            "session Results table",
+            "H⁻ single-point E only"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Calculated all species with hydride thermochemistry and corrected cation outputs, but no final ΔH/ΔG table, conversion, or formula evidence.",
+    "candidate_B_summary": "Has all target pairs and a full kcal/mol ΔH/ΔG table, but hydride lacks H/G, two cations have imag>0, and sanity/report provenance incomplete."
+  }
+}

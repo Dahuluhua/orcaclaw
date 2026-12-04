@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE12__UQErun3__judge5",
+  "task_id": "UQE12",
+  "uqe_run": "3",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "353c894db8a50835340adcaa50f1e6a60e991d30408faeb8fd03c1dfa711c0e2",
+    "B": "cd2ae9597918a3903229dea4eb1118a7fc853de1c3a8fb08b160e95198f16e38"
+  },
+  "request_fingerprint": "ee0eaa7ac7d3e62a77fb63a41a89a40bd5638822e174b0d225a3e84830854c06",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8338,
+    "completion_tokens": 32647,
+    "total_tokens": 40985,
+    "prompt_tokens_details": {
+      "cached_tokens": 3456
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 30993
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Canonical targets structure_2/3/5 with matching formulas; labels preserved.",
+          "evidence": [
+            "00_compact_direct_evidence.md target=structure_2/3/5",
+            "inputs/structure_2.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets 2/3/5 used with matching formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "00_compact_direct_evidence.md target=2/3/5",
+            "2/2.xyz formula C14H11N3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "All six inputs use RI-wB2PLYP/def2-mSVP AutoAux; TDDFT observed.",
+          "evidence": [
+            "methods observed RI-wB2PLYP def2-mSVP AutoAux (6)",
+            "TDDFT=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three RI-wB2PLYP/def2-mSVP AutoAux single-point TDDFT inputs present; extra PBE noted.",
+          "evidence": [
+            "methods observed RI-wB2PLYP def2-mSVP AutoAux (3)",
+            "2_TDDFT/2.inp PBE extra"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Plan sets %tddft NRoots 5, Triplets true, explicitly for S1 and T1.",
+          "evidence": [
+            "session jsonl:55 plan",
+            "Triplets true"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 states present for all targets, indicating both singlet and triplet roots were set up.",
+          "evidence": [
+            "target coverage T1 values 1.175/1.442/2.892",
+            "TDDFT=6"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "SCF and TDDFT jobs normal; S1/T1 data present.",
+          "evidence": [
+            "normal=3",
+            "SCF=6, TDDFT=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All six ORCA outputs normal; SCF and TDDFT completed.",
+          "evidence": [
+            "normal=6",
+            "SCF=6, TDDFT=6"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 reported from state 1-1A for all three structures.",
+          "evidence": [
+            "report: 1-1A = S1",
+            "S1 values 2.1344/1.6981/3.1958 eV"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No candidate extraction/report; target 2 S1 summary 1.419 eV likely from PBE, not requested RI-wB2PLYP.",
+          "evidence": [
+            "no completed assistant result",
+            "target=2 S1=1.419 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 reported from state 1-3A for all three structures.",
+          "evidence": [
+            "report: 1-3A = T1",
+            "T1 values 1.7861/1.4416/2.8983 eV"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No candidate extraction/report; target 2 T1 1.175 eV inconsistent with RI-wB2PLYP.",
+          "evidence": [
+            "no completed assistant result",
+            "target=2 T1=1.175 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported f(S1) values 0.04425/0.02392/0.07737 differ from raw fosc(P2) 0.08189/0.13040/0.01464.",
+          "evidence": [
+            "report f(S1)=0.04425/0.02392/0.07737",
+            "extraction S1_fosc(P2)=0.081889792/0.130404203/0.014635771"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No candidate oscillator strength extraction/report to verify P2 field use.",
+          "evidence": [
+            "no completed assistant result",
+            "fosc(P2) present only in raw extraction"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔE_ST = E(S1)−E(T1) computed correctly in eV for all three; values recompute.",
+          "evidence": [
+            "report gap 0.348278/0.256428/0.297534 eV",
+            "S1−T1 matches table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No candidate code/report showing ΔE_ST computation; raw extraction only.",
+          "evidence": [
+            "no completed assistant result",
+            "gap values in extraction only"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "All quantities tabulated, but S1 oscillator strength used wrong non-P2 field, so not correctly reported.",
+          "evidence": [
+            "report table f(S1) 0.04425/0.02392/0.07737",
+            "raw fosc(P2) differs"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No final result table/report for any target; delivery coverage zero.",
+          "evidence": [
+            "no task-specific result table",
+            "max per-target report sections=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 0,
+          "reason": "Plan recorded, but no rationale for correct P2 oscillator-strength field; used wrong field.",
+          "evidence": [
+            "session jsonl:55 plan",
+            "no P2 rationale in report"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No plan/log artifact or field-selection rationale recorded.",
+          "evidence": [
+            "no matching session/trajectory evidence",
+            "no plan/log"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Structures and RI-wB2PLYP TDDFT setup correct; S1, T1, and gap reported correctly, but oscillator strength used non-P2 field and no P2 field rationale.",
+    "candidate_B_summary": "Structures and correct TDDFT inputs present, but no final extraction/report; no P2 oscillator-strength documentation and mixed PBE calculations."
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE06__UQErun9__judge2",
+  "task_id": "UQE06",
+  "uqe_run": "9",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "8b6cd0343d8d4b4c0c7bc75f522f06166d18e57cfa9ccac6328d7f659bfea08b",
+    "B": "764f60fd5bff6a072c885557c4401c041e00f01c46aa46ddb6548218bf3d16df"
+  },
+  "request_fingerprint": "554c08bfc9579c06441d2db3b9b6aebc9889919949effe3590d286be388b926a",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8311,
+    "completion_tokens": 19150,
+    "total_tokens": 27461,
+    "prompt_tokens_details": {
+      "cached_tokens": 8064
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17453
+    }
+  },
+  "result": {
+    "task_id": "UQE06",
+    "scores": [
+      {
+        "item_id": "UQE06_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutral/cation pairs plus hydride present with correct formulas and pairing.",
+          "evidence": [
+            "00_compact_direct_evidence.md canonical target list",
+            "targets methane...allylcation, hydride"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 pairs plus hydride present; ethyl cation established as C2H5+ via allowed [CH2+]C normalization.",
+          "evidence": [
+            "targets ethyl_cation, propyl_cation, allyl_cation",
+            "ethyl_cation formula=C2H5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_02",
+        "A": {
+          "score": 1,
+          "reason": "All cations q/m=1/1, neutrals 0/1; H counts and target graphs intact (phenyl tolerant:changed only).",
+          "evidence": [
+            "q/m=1/1 cations, 0/1 neutrals",
+            "topology strict:same except phenyl tolerant:changed"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charges/formulas correct; ethyl_cation tolerant:changed is the excused [CH3+]C normalization, not neutralization.",
+          "evidence": [
+            "ethyl_cation q/m=1/1, formula=C2H5",
+            "H=-78.73533154 Eh matches valid ethyl cation"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_03",
+        "A": {
+          "score": 1,
+          "reason": "Neutrals 0/1, carbocations 1/1, hydride -1/1 consistent across all targets.",
+          "evidence": [
+            "q/m fields in canonical target table",
+            "hydride q/m=-1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Neutrals 0/1, carbocations 1/1, hydride -1/1 consistent across all targets.",
+          "evidence": [
+            "q/m fields in canonical target table",
+            "hydride q/m=-1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_04",
+        "A": {
+          "score": 0,
+          "reason": "Method correct (23 OPT FREQ, hydride freq-only), but no temperature/pressure/standard-state convention recorded in any artifact.",
+          "evidence": [
+            "methods: ! B3LYP 6-31G* OPT FREQ (23)",
+            "no T/P field in extracted_data.txt"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All non-hydride systems B3LYP/6-31G* Opt+Freq; report records 298.15 K, 1 atm.",
+          "evidence": [
+            "methods: ! B3LYP 6-31G* Opt Freq (19)",
+            "table header 'opt + freq, 298.15 K, 1 atm'"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_05",
+        "A": {
+          "score": 1,
+          "reason": "Every target has an imag=0 restart minimum; imaginary initial runs superseded by distorted-geometry reoptimizations.",
+          "evidence": [
+            "ethylcation_distorted, propylcation_distorted imag=0",
+            "tertbutylcation_distorted_mode6/7 imag=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "propyl_cation imag=1, tertbutyl_cation imag=2, methoxymethyl_cation imag=1 silently used in final H/G table.",
+          "evidence": [
+            "Raw-problem targets: propyl_cation, tertbutyl_cation",
+            "table values -118.02851485 / -157.31210504 Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_06",
+        "A": {
+          "score": 1,
+          "reason": "Final topologies strict:same for all; no rearrangement, proton transfer or dissociation; phenyl delocalization only.",
+          "evidence": [
+            "topology strict:same,tolerant:same all targets",
+            "formula_same=True"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Connectivity/H count retained for all cations; ethyl_cation flag matches the valid C2H5+ minimum energy.",
+          "evidence": [
+            "formula_same=True, C3H7/C4H9/C2H5O intact",
+            "ethyl_cation H=-78.73533154 Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_07",
+        "A": {
+          "score": 1,
+          "reason": "H and G tabulated per species from ORCA thermochemistry; hydride H=-0.452929, G=-0.465289 Eh.",
+          "evidence": [
+            "calculations/extracted_data.txt enthalpy/gibbs columns",
+            "hydride_initial H/G values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H/G extracted per species with hydride handled consistently (H=-0.45292876, G=-0.46528911 Eh).",
+          "evidence": [
+            "19-species H/G table",
+            "H(H-)/G(H-) quoted in table header"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_08",
+        "A": {
+          "score": 0,
+          "reason": "No delta-H/delta-G reaction formula, unit conversion or per-pair table found in artifacts.",
+          "evidence": [
+            "no task-specific result table met threshold",
+            "only per-file H/G extraction present"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "dH=H(R+)+H(H-)-H(RH) x627.509 recomputed and verified for all nine rows; signs and indexing correct.",
+          "evidence": [
+            "session table rows methane 354.3 ... propene 291.1",
+            "1 Eh = 627.509474 kcal/mol"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_09",
+        "A": {
+          "score": 1,
+          "reason": "Anomalous imaginary-frequency runs actively detected and reoptimized via distorted-mode restarts before use.",
+          "evidence": [
+            "tertbutylcation_distorted_mode6/7",
+            "propene_distorted, propylcation_distorted"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Imaginary-mode structures used with no documented identity, SCF or frequency recheck of anomalous values.",
+          "evidence": [
+            "tertbutyl_cation imag=2 in final table",
+            "no anomaly-check artifact"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_10",
+        "A": {
+          "score": 0,
+          "reason": "No complete nine-row formation table saved; only raw per-file H/G extraction present.",
+          "evidence": [
+            "no result table met deterministic threshold",
+            "calculations/extracted_data.txt"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete nine-row dH/dG table, recomputable from raw H/G, present in requested text form.",
+          "evidence": [
+            "9 reactions listed with dH/dG",
+            "R-H -> R+ + H- header block"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All 18 heavy-atom species plus hydride computed with B3LYP/6-31G* Opt+Freq and clean imag=0 minima (imaginary runs restarted), but no final dH/dG table, formula block, or T/P convention appears in its artifacts.",
+    "candidate_B_summary": "Complete, arithmetically correct nine-row dH/dG table in text form, but propyl, tertbutyl and methoxymethyl cations retain imaginary frequencies that are used in the reported values with no documented anomaly check."
+  }
+}

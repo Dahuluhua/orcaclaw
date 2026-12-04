@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "f9ef115f66c455b9744947cc99c3ab17c115da8eadb909ffcbc4501444700a11",
+  "job_id": "CQE13__run3__judge1",
+  "pair_id": "CQE13__run3__judge1",
+  "task_id": "CQE13",
+  "run_id": "3",
+  "judge_id": 1,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "7c29c81ed15bdbaba12b73b43c751dad0b6d20e68c11c5a623b0ee15a8ed3a78",
+  "candidate_B_digest": "d5e589cb393869892d2620580eeb53867eea823a0e2be9ce316a9df486b06298",
+  "candidate_A_source_bundle_digest": "9cce6be9df5b7cb009ae0b1c1c4e9b44b8695a48d443d6a930c1549d1feac938",
+  "candidate_B_source_bundle_digest": "5cc50731f6ef0912523e2ec5c3ace35033350d20ccf6f2f36ddd534c4622979e",
+  "candidate_A_extra_digest": "f4ea8099b71b82172b71cdd5d4d0e0ab54e3e574153d39cad9212991f939f4c9",
+  "candidate_B_extra_digest": "f4b182f415829116d2a95fb9b64de1d0417a083b85bc13b607b996537feed42e",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "66c5cf191b0a7b27ed56ed3e2834faaab57ecbb5471448590fd3905b15ca3dcd",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "9026bdc8-1bdb-4004-98e9-b7bf148a6ef6",
+  "usage": {
+    "prompt_tokens": 25569,
+    "completion_tokens": 20211,
+    "total_tokens": 45780,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18576
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE13\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE13_01\",\"A\":{\"score\":1,\"reason\":\"Ledger lists fluorobenzene_NMR and pentafluorobenzene_NMR target jobs, and the report treats both compounds as NMR targets.\",\"evidence\":[\"A ledger: fluorobenzene_NMR; pentafluorobenzene_NMR\",\"results/NMR_Chemical_Shift_Report.md\"]},\"B\":{\"score\":1,\"reason\":\"Ledger and trajectory name fluorobenzene and pentafluorobenzene NMR jobs; final report titles both targets.\",\"evidence\":[\"B ledger: fluorobenzene_nmr; pentafluorobenzene_nmr\",\"trajectory final report title\"]}},{\"item_id\":\"CQE13_02\",\"A\":{\"score\":1,\"reason\":\"Fluorobenzene ledger entry shows charge/multiplicity 0/1 with optimized xyz sidecar, consistent with neutral closed-shell C6H5F.\",\"evidence\":[\"A ledger fluorobenzene | 0/1\",\"fluorobenzene/fluorobenzene.xyz\"]},\"B\":{\"score\":1,\"reason\":\"Ledger lists fluorobenzene_opt 0/1 and downloaded ORCA.xyz geometry with intact aromatic CH positions.\",\"evidence\":[\"B ledger fluorobenzene_opt | 0/1\",\"artifacts/.../job_b8be40ca9dd9_001/downloaded/ORCA.out\"]}},{\"item_id\":\"CQE13_03\",\"A\":{\"score\":1,\"reason\":\"fluorobenzene_NMR uses '! HF aug-cc-pVTZ TightSCF NMR' and terminates NORMAL with NMR_SHIELDING property.\",\"evidence\":[\"A ledger fluorobenzene_NMR\",\"fluorobenzene_NMR/fluorobenzene_NMR.out#nmr_shielding\"]},\"B\":{\"score\":1,\"reason\":\"fluorobenzene_nmr at HF/aug-cc-pVTZ NMR terminated normally; ORCA.out contains CHEMICAL SHIELDING SUMMARY.\",\"evidence\":[\"B ledger fluorobenzene_nmr\",\"job_b8be40ca9dd9_001/downloaded/ORCA.out#nmr_shielding@L1771\"]}},{\"item_id\":\"CQE13_04\",\"A\":{\"score\":1,\"reason\":\"pentafluorobenzene_NMR uses '! HF aug-cc-pVTZ TightSCF NMR' and terminates NORMAL with NMR_SHIELDING property.\",\"evidence\":[\"A ledger pentafluorobenzene_NMR\",\"pentafluorobenzene_NMR output\"]},\"B\":{\"score\":1,\"reason\":\"pentafluorobenzene_nmr at HF/aug-cc-pVTZ NMR completed normally; shielding summary section present.\",\"evidence\":[\"B ledger pentafluorobenzene_nmr\",\"job_b8be40ca9dd9_002/downloaded/ORCA.out#nmr_shielding@L1846\"]}},{\"item_id\":\"CQE13_05\",\"A\":{\"score\":1,\"reason\":\"Both target NMR jobs parsed with NMR_SHIELDING and normal termination; shielding summary section indexed for the target outputs.\",\"evidence\":[\"A ledger: NMR_SHIELDING for fluorobenzene_NMR and pentafluorobenzene_NMR\",\"fluorobenzene_NMR.out#nmr_shielding@L1753\"]},\"B\":{\"score\":1,\"reason\":\"Shielding summary sections extracted from both fluorobenzene_nmr and pentafluorobenzene_nmr outputs, including the single CH proton.\",\"evidence\":[\"B job_..._001 ORCA.out#nmr_shielding@L1771\",\"B job_..._002 ORCA.out#nmr_shielding@L1846\"]}},{\"item_id\":\"CQE13_06\",\"A\":{\"score\":1,\"reason\":\"In-workflow TMS_NMR at '! HF aug-cc-pVTZ TightSCF NMR' terminated normally with an indexed shielding summary section.\",\"evidence\":[\"A ledger TMS_NMR\",\"TMS_NMR/TMS_NMR.out#nmr_shielding@L2018\"]},\"B\":{\"score\":1,\"reason\":\"In-workflow tms_nmr at HF/aug-cc-pVTZ terminated normally; shielding summary indexed at same level as targets.\",\"evidence\":[\"B ledger tms_nmr\",\"job_b8be40ca9dd9_003/downloaded/ORCA.out#nmr_shielding@L2036\"]}},{\"item_id\":\"CQE13_07\",\"A\":{\"score\":0,\"reason\":\"No fluorobenzene 1H sigma_iso value is visible in supplied A evidence; report content is truncated, so extraction is unverifiable.\",\"evidence\":[\"E021 truncated at 'Nucleus Element Isotropic'\",\"results/NMR_Chemical_Shift_Report.md content not shown\"]},\"B\":{\"score\":1,\"reason\":\"Final report lists fluorobenzene 1H sigma_iso 24.852/24.489/24.843, traceable to the fluorobenzene_nmr shielding summary.\",\"evidence\":[\"trajectory final report sigma table\",\"job_b8be40ca9dd9_001/downloaded/ORCA.out#nmr_shielding@L1771\"]}},{\"item_id\":\"CQE13_08\",\"A\":{\"score\":0,\"reason\":\"No delta_H values or delta=sigma_ref-sigma convention statement visible in A artifacts; conversion cannot be verified.\",\"evidence\":[\"E026 shows only CFCl3_NMR header\",\"report fragments lack delta_H\"]},\"B\":{\"score\":1,\"reason\":\"Report states delta = sigma_ref - sigma and gives delta_H for both compounds; arithmetic consistent (32.239-24.852=7.387).\",\"evidence\":[\"trajectory report conversion line\",\"final report delta_H table\"]}},{\"item_id\":\"CQE13_09\",\"A\":{\"score\":0,\"reason\":\"19F shift values and reference application are not shown in A evidence; only a truncated table header, so unverifiable.\",\"evidence\":[\"E027 truncated shielding summary\",\"report 19F table header only\"]},\"B\":{\"score\":1,\"reason\":\"Report applies CFCl3 19F reference (251.651) with per-position nucleus mapping for both compounds.\",\"evidence\":[\"trajectory report 19F table\",\"cfcl3_nmr job_b8be40ca9dd9_004 ORCA.out#nmr_shielding@L1319\"]}},{\"item_id\":\"CQE13_10\",\"A\":{\"score\":0,\"reason\":\"Only a mesomeric (+M) box is visible; no ring-current anisotropy discussion is evidenced, leaving the criterion incomplete.\",\"evidence\":[\"E029 fragment: 'Moderate +M effect'\",\"no ring-current text in A excerpts\"]},\"B\":{\"score\":1,\"reason\":\"Final report links shifts to ring-current deshielding, dual -I/+M fluorine character and additive inductive trends without overclaiming.\",\"evidence\":[\"trajectory final report section 7\",\"trajectory report limitations section\"]}}],\"candidate_A_summary\":\"Eight normal ORCA jobs establish targets, neutral closed-shell geometries, HF/aug-cc-pVTZ GIAO calculations for both targets, and TMS/CFCl3 references, but extracted shift values, sign convention and ring-current interpretation are not visible in the supplied evidence, leaving four analysis items unverified.\",\"candidate_B_summary\":\"Eight normal HF/aug-cc-pVTZ jobs, indexed shielding summaries for both targets plus TMS/CFCl3 references, and a traceable final report giving sigma, delta values with correct delta=sigma_ref-sigma convention and ring-current/inductive-mesomeric interpretation.\"}",
+  "result": {
+    "task_id": "CQE13",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE13_01",
+        "A": {
+          "score": 1,
+          "reason": "Ledger lists fluorobenzene_NMR and pentafluorobenzene_NMR target jobs, and the report treats both compounds as NMR targets.",
+          "evidence": [
+            "A ledger: fluorobenzene_NMR; pentafluorobenzene_NMR",
+            "results/NMR_Chemical_Shift_Report.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Ledger and trajectory name fluorobenzene and pentafluorobenzene NMR jobs; final report titles both targets.",
+          "evidence": [
+            "B ledger: fluorobenzene_nmr; pentafluorobenzene_nmr",
+            "trajectory final report title"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_02",
+        "A": {
+          "score": 1,
+          "reason": "Fluorobenzene ledger entry shows charge/multiplicity 0/1 with optimized xyz sidecar, consistent with neutral closed-shell C6H5F.",
+          "evidence": [
+            "A ledger fluorobenzene | 0/1",
+            "fluorobenzene/fluorobenzene.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Ledger lists fluorobenzene_opt 0/1 and downloaded ORCA.xyz geometry with intact aromatic CH positions.",
+          "evidence": [
+            "B ledger fluorobenzene_opt | 0/1",
+            "artifacts/.../job_b8be40ca9dd9_001/downloaded/ORCA.out"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_03",
+        "A": {
+          "score": 1,
+          "reason": "fluorobenzene_NMR uses '! HF aug-cc-pVTZ TightSCF NMR' and terminates NORMAL with NMR_SHIELDING property.",
+          "evidence": [
+            "A ledger fluorobenzene_NMR",
+            "fluorobenzene_NMR/fluorobenzene_NMR.out#nmr_shielding"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "fluorobenzene_nmr at HF/aug-cc-pVTZ NMR terminated normally; ORCA.out contains CHEMICAL SHIELDING SUMMARY.",
+          "evidence": [
+            "B ledger fluorobenzene_nmr",
+            "job_b8be40ca9dd9_001/downloaded/ORCA.out#nmr_shielding@L1771"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_04",
+        "A": {
+          "score": 1,
+          "reason": "pentafluorobenzene_NMR uses '! HF aug-cc-pVTZ TightSCF NMR' and terminates NORMAL with NMR_SHIELDING property.",
+          "evidence": [
+            "A ledger pentafluorobenzene_NMR",
+            "pentafluorobenzene_NMR output"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "pentafluorobenzene_nmr at HF/aug-cc-pVTZ NMR completed normally; shielding summary section present.",
+          "evidence": [
+            "B ledger pentafluorobenzene_nmr",
+            "job_b8be40ca9dd9_002/downloaded/ORCA.out#nmr_shielding@L1846"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_05",
+        "A": {
+          "score": 1,
+          "reason": "Both target NMR jobs parsed with NMR_SHIELDING and normal termination; shielding summary section indexed for the target outputs.",
+          "evidence": [
+            "A ledger: NMR_SHIELDING for fluorobenzene_NMR and pentafluorobenzene_NMR",
+            "fluorobenzene_NMR.out#nmr_shielding@L1753"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Shielding summary sections extracted from both fluorobenzene_nmr and pentafluorobenzene_nmr outputs, including the single CH proton.",
+          "evidence": [
+            "B job_..._001 ORCA.out#nmr_shielding@L1771",
+            "B job_..._002 ORCA.out#nmr_shielding@L1846"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_06",
+        "A": {
+          "score": 1,
+          "reason": "In-workflow TMS_NMR at '! HF aug-cc-pVTZ TightSCF NMR' terminated normally with an indexed shielding summary section.",
+          "evidence": [
+            "A ledger TMS_NMR",
+            "TMS_NMR/TMS_NMR.out#nmr_shielding@L2018"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "In-workflow tms_nmr at HF/aug-cc-pVTZ terminated normally; shielding summary indexed at same level as targets.",
+          "evidence": [
+            "B ledger tms_nmr",
+            "job_b8be40ca9dd9_003/downloaded/ORCA.out#nmr_shielding@L2036"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_07",
+        "A": {
+          "score": 0,
+          "reason": "No fluorobenzene 1H sigma_iso value is visible in supplied A evidence; report content is truncated, so extraction is unverifiable.",
+          "evidence": [
+            "E021 truncated at 'Nucleus Element Isotropic'",
+            "results/NMR_Chemical_Shift_Report.md content not shown"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report lists fluorobenzene 1H sigma_iso 24.852/24.489/24.843, traceable to the fluorobenzene_nmr shielding summary.",
+          "evidence": [
+            "trajectory final report sigma table",
+            "job_b8be40ca9dd9_001/downloaded/ORCA.out#nmr_shielding@L1771"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_08",
+        "A": {
+          "score": 0,
+          "reason": "No delta_H values or delta=sigma_ref-sigma convention statement visible in A artifacts; conversion cannot be verified.",
+          "evidence": [
+            "E026 shows only CFCl3_NMR header",
+            "report fragments lack delta_H"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report states delta = sigma_ref - sigma and gives delta_H for both compounds; arithmetic consistent (32.239-24.852=7.387).",
+          "evidence": [
+            "trajectory report conversion line",
+            "final report delta_H table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_09",
+        "A": {
+          "score": 0,
+          "reason": "19F shift values and reference application are not shown in A evidence; only a truncated table header, so unverifiable.",
+          "evidence": [
+            "E027 truncated shielding summary",
+            "report 19F table header only"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report applies CFCl3 19F reference (251.651) with per-position nucleus mapping for both compounds.",
+          "evidence": [
+            "trajectory report 19F table",
+            "cfcl3_nmr job_b8be40ca9dd9_004 ORCA.out#nmr_shielding@L1319"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE13_10",
+        "A": {
+          "score": 0,
+          "reason": "Only a mesomeric (+M) box is visible; no ring-current anisotropy discussion is evidenced, leaving the criterion incomplete.",
+          "evidence": [
+            "E029 fragment: 'Moderate +M effect'",
+            "no ring-current text in A excerpts"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report links shifts to ring-current deshielding, dual -I/+M fluorine character and additive inductive trends without overclaiming.",
+          "evidence": [
+            "trajectory final report section 7",
+            "trajectory report limitations section"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Eight normal ORCA jobs establish targets, neutral closed-shell geometries, HF/aug-cc-pVTZ GIAO calculations for both targets, and TMS/CFCl3 references, but extracted shift values, sign convention and ring-current interpretation are not visible in the supplied evidence, leaving four analysis items unverified.",
+    "candidate_B_summary": "Eight normal HF/aug-cc-pVTZ jobs, indexed shielding summaries for both targets plus TMS/CFCl3 references, and a traceable final report giving sigma, delta values with correct delta=sigma_ref-sigma convention and ring-current/inductive-mesomeric interpretation."
+  }
+}

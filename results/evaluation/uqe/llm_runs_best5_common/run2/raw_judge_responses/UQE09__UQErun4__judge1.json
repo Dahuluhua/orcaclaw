@@ -1,0 +1,221 @@
+{
+  "pair_id": "UQE09__UQErun4__judge1",
+  "task_id": "UQE09",
+  "uqe_run": "4",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "850e4ef4ea9c40c8c6cf71f57a3f788b626793d9238bc180fce86f1f8cf14b5e",
+    "B": "803e716ba72524ae6fa110367ae13c90b6c6dfaafbdb43484ca67db2b9222dcd"
+  },
+  "request_fingerprint": "aa34cf8bcbc2d19ab9fe11ddded380976433866a673b644d571c8f3d6b6599d1",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 5962,
+    "completion_tokens": 39579,
+    "total_tokens": 45541,
+    "prompt_tokens_details": {
+      "cached_tokens": 5760
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 37416
+    }
+  },
+  "result": {
+    "task_id": "UQE09",
+    "scores": [
+      {
+        "item_id": "UQE09_01",
+        "A": {
+          "score": 0,
+          "reason": "Acetate output is C2H4O2 at q/m -1/2, i.e. the acid framework, not deprotonated C2H3O2.",
+          "evidence": [
+            "00_compact_direct_evidence.md: acetate_a q/m=-1/2 formula=C2H4O2",
+            "session jsonl:15 acetate_A.inp '* xyzfile -1 1 acetic_acid.xyz'"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Neutral acid C2H4O2 0/1 and acetate C2H3O2 -1/1 both present as distinct optimized objects.",
+          "evidence": [
+            "00_compact_direct_evidence.md: acetic_acid_xtb 0/1 C2H4O2",
+            "00_compact_direct_evidence.md: acetate_initial -1/1 C2H3O2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_02",
+        "A": {
+          "score": 0,
+          "reason": "Base run is -1/2 on the acid 8-atom framework, not the required -1/1 acetate conjugate base.",
+          "evidence": [
+            "00_compact_direct_evidence.md: acetate_a q/m=-1/2",
+            "00_compact_direct_evidence.md: formula=C2H4O2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Both species run B3LYP/6-31G* Opt Freq with CPCM(water); charges 0 and -1.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ B3LYP 6-31G* (5)",
+            "file inventory: .cpcm=5, .cpcm_corr=5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_03",
+        "A": {
+          "score": 1,
+          "reason": "Exactly two molecular jobs; proton term explicitly given as -6.28-265.9=-272.18 kcal/mol.",
+          "evidence": [
+            "session jsonl:41 proton free energy -272.18 kcal/mol",
+            "File inventory: 2 ORCA outputs, no third molecule"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Two molecular species only (no third molecule) and a proton free-energy correction convention is stated.",
+          "evidence": [
+            "pKa_calculation_report.md: 'standard corrections for the free energy of the proton in solution'",
+            "00_compact_direct_evidence.md: 5 outputs, only acid/acetate species"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_04",
+        "A": {
+          "score": 1,
+          "reason": "Both outputs normal with OPT and FREQ completed and imag=0 for acid and base.",
+          "evidence": [
+            "00_compact_direct_evidence.md: acetic_acid_ha normal=1 OPT=1 FREQ=1 imag=0",
+            "00_compact_direct_evidence.md: acetate_a normal=1 OPT=1 FREQ=1 imag=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "One delivered acetate structure has a significant imaginary frequency (imag>0).",
+          "evidence": [
+            "00_compact_direct_evidence.md: Raw-problem targets: acetate_distorted:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_05",
+        "A": {
+          "score": 1,
+          "reason": "Both Gibbs values taken from 'Final Gibbs free energy' of the same method/standard state.",
+          "evidence": [
+            "session jsonl:39-41 raw_match 'Final Gibbs free energy ... -228.95391738 Eh'",
+            "session jsonl:41 table G(HA)=-228.93395988, G(A-)=-228.95391738 Eh"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Acid and acetate Gibbs energies come from same B3LYP/6-31G* Opt Freq, 298.15 K thermochemistry.",
+          "evidence": [
+            "00_compact_direct_evidence.md: per-target H/G values",
+            "pKa_calculation_report.md: Temperature 298.15 K"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_06",
+        "A": {
+          "score": 1,
+          "reason": "Cycle, proton gas/solvation terms and 1.89 kcal/mol standard-state term stated explicitly.",
+          "evidence": [
+            "session jsonl:15 G_aq(H+)=-6.28-265.9=-272.18 kcal/mol",
+            "session jsonl:41 '1.89 kcal/mol translational term + PV'"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Report gives no cycle equation, proton value, or standard-state correction; only generic wording.",
+          "evidence": [
+            "pKa_calculation_report.md: Computational Strategy steps 3-4"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_07",
+        "A": {
+          "score": 0,
+          "reason": "Mixed Eh/kcal units and unphysical negative pKa -208.7; protocol then abandoned.",
+          "evidence": [
+            "session jsonl:41 pKa = -284.72/1.3644 = -208.7"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "pKa 21.72 is consistent with positive deprotonation dG/(2.303RT) at 298.15 K.",
+          "evidence": [
+            "pKa_calculation_report.md:53 calculated pKa 21.72",
+            "00_compact_direct_evidence.md: G(acetate)-G(acid)=+295.5 kcal/mol"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_08",
+        "A": {
+          "score": 0,
+          "reason": "Reported pKa -208.7 and -9.2, nowhere near target 22.05.",
+          "evidence": [
+            "session jsonl:41 pKa -208.7; corrected -9.2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "pKa 21.72 within 0.33 of 22.05; recomputable from disclosed G values plus proton term.",
+          "evidence": [
+            "pKa_calculation_report.md:53 'yields a value of 21.72'",
+            "00_compact_direct_evidence.md: G values -228.93415 / -228.46318 Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_09",
+        "A": {
+          "score": 0,
+          "reason": "22.05 never identified; 4.76 used as reference and protocol declared unreliable.",
+          "evidence": [
+            "session jsonl:41 'A meaningful pKa (approx 4.7) requires ... empirical correction'"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Computed 21.72 is kept distinct from experimental 4.76, not claimed equal.",
+          "evidence": [
+            "pKa_calculation_report.md:35 'Experimental pKa: 4.76'",
+            "pKa_calculation_report.md:53 'overestimates the experimental value of 4.76'"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_10",
+        "A": {
+          "score": 0,
+          "reason": "Only G, proton term, dG and pKa shown; raw SCF energies and thermal corrections absent.",
+          "evidence": [
+            "session jsonl:41 data table lists only G°_solv values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Supplied report text shows no raw energies, thermal corrections, dG, proton term, or output links.",
+          "evidence": [
+            "pKa_calculation_report.md truncated after 'Both molecules were succe'"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Two B3LYP/6-31G* CPCM(water) Opt+Freq runs, but the 'acetate' job is the acid 8-atom framework at q/m -1/2 (C2H4O2), so the conjugate base is wrong; cycle and proton term stated explicitly, yet pKa collapses to -208.7/-9.2 and no value near 22.05 is reported.",
+    "candidate_B_summary": "Correct acid (0/1, C2H4O2) and acetate (-1/1, C2H3O2) at B3LYP/6-31G* with CPCM(water) Opt+Freq, giving pKa 21.72 near the 22.05 target and kept distinct from experimental 4.76; however one acetate structure has imag>0 and the report does not explicitly document the cycle, proton constant, standard-state term, or intermediate energies.",
+    "candidate_A_summary_note": "",
+    "candidate_B_summary_note": ""
+  }
+}

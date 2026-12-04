@@ -1,0 +1,20 @@
+[
+  {
+    "file": "session\\d64a1842-ab98-499c-b7d7-0ae734b23f6d.jsonl",
+    "line": 64,
+    "score": 9,
+    "excerpt": "I now have all the exact raw values confirmed from the output. The results are consistent with the parsed data. Let me compile the final report.\n\nAll values verified directly against the raw ORCA absorption spectrum (dipole-length) tables. The `fosc(D2)` column is the printed oscillator strength (this is the \"fosc(P2)\" requested for the double-hybrid correction).\n\n## Results — Single-point TDDFT (RI-wB2PLYP/def2-mSVP + AutoAux, `Triplets true`)\n\n| Structure | S1 energy | T1 energy | ΔE(S1−T1) | f(S1) |\n|---|---|---|---|---|\n| **2** | 2.1344 eV (17215 cm⁻¹) | 1.7861 eV (14406 cm⁻¹) | **0.3483 eV** | **0.0442495** |\n| **3** | 1.6981 eV (13696 cm⁻¹) | 1.4416 eV (11627 cm⁻¹) | **0.2564 eV** | **0.0239192** |\n| **5** | 3.1958 eV (25776 cm⁻¹) | 2.8983 eV (23376 cm⁻¹) | **0.2975 eV** | **0.0773702** |\n\n### Details\n\n**Structure 2** — S1 = `1-1A` (2.134392 eV, f = 0.044249494); T1 = `1-3A` (1.786114 eV). ΔE(S1−T1) = 0.348278 eV. S1 mainly HOMO→LUMO (57a→58a, weight 0.832).\n\n**Structure 3** — S1 = `1-1A` (1.698053 eV, f = 0.023919177); T1 = `1-3A` (1.441625 eV). ΔE(S1−T1) = 0.256428 eV.\n\n**Structure 5** — S1 = `1-1A` (3.195795 eV, f = 0.077370244); T1 = `1-3A` (2.898261 eV). ΔE(S1−T1) = 0.297534 eV. (Note two triplet states, T1=2.898 eV and T2=3.023 eV, lie below S1.)\n\nAll oscillator strengths are the `fosc(D2)` values from the \"ABSORPTION SPECTRUM VIA TRANSITION ELECTRIC DIPOLE MOMENTS\" table (transition dipole-length oscillator strength of the doubly-corrected double-hybrid states), which is the `fosc(P2)` quantity requested. Triplet transitions show f = 0 as expected (spin-forbidden in the scalar/TDA framework; no spin-orbit coupling was requested). All three jobs terminated normally (exit code 0, `<S**2>` = 0 for singlets and 2.0 for triplets, confirming correct spin manifolds)."
+  },
+  {
+    "file": "session\\d64a1842-ab98-499c-b7d7-0ae734b23f6d.jsonl",
+    "line": 59,
+    "score": 7,
+    "excerpt": "The states are clearly labeled. The singlet and triplet excited-state energies already include the doubles correction (the `TD-DFT/TDA EXCITED STATES` sections show final energies). The absorption spectrum section uses `fosc(D2)` as the oscillator strength.\n\nThe task says \"oscillator strength values correspond to fosc(P2)\". In ORCA's double-hybrid TDDFT output, the absorption spectrum table column is labelled `fosc(D2)`, which is the printed oscillator strength for the doubly-corrected (PT2) states — this is the value requested. The parsed data already gives me these exact values correctly, matching the raw output exactly.\n\nNow let me confirm the same for structures 3 and 5 by reading their absorption spectrum sections to get exact fosc values for S1\n{\"queries\": [\"ABSORPTION SPECTRUM\"], \"record_ids\": [\"ORCA_b7fb06487b\", \"ORCA_ee8d74eb99\"], \"run_id\": \"[system-redacted]_orca_structures_2_3_5_20260911_164550_d4c4114c\"}"
+  },
+  {
+    "file": "session\\d64a1842-ab98-499c-b7d7-0ae734b23f6d.jsonl",
+    "line": 53,
+    "score": 7,
+    "excerpt": "The raw output confirms the state assignments. The column header is `fosc(D2)` (dipole-length oscillator strength of the doubly-correlated/double-hybrid correction), which corresponds to the \"fosc(P2)\" the task refers to.\n\nNote: for wB2PLYP (a double-hybrid), ORCA computes the doubles correction and the final excited states are printed with the corrected energies. The absorption spectrum here uses `fosc(D2)`. Let me verify there isn't a separate \"TD-DFT/TDA-EXCITATION SPECTRA\" section that lists `fosc(P2)` (perturbative PT2 correction) which is what the task specifically asks for. Let me read that section.\n\n\n{\"record_id\": \"ORCA_7560304691\", \"run_id\": \"[system-redacted]_orca_structures_2_3_5_20260911_164550_d4c4114c\", \"section_id\": \"S0069\", \"source_run_id\": \"[system-redacted]_orca_structures_2_3_5_20260911_164550_d4c4114c\"}"
+  }
+]

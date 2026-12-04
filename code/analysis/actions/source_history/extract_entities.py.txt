@@ -1,0 +1,249 @@
+"""Offline, read-only extraction of knowledge evidence, jobs, and replans."""
+from __future__ import annotations
+import csv, hashlib, json, re
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean
+
+BASE = Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用\codex_tmp\knowledge_jobs_replans")
+OUT = BASE / "results"
+PAPER = Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用")
+DETAIL_CALLS = PAPER / "统计明细" / "details" / "tool_calls.csv"
+RUN_TABLE = PAPER / "时长与单题统计" / "v2_task_run_phase_time.csv"
+
+K_TOOLS = {"orca__query_orca_manual_kg": "kg", "orca__query_literature_guidance": "paperqa", "orca__query_wikipedia_background": "wikipedia"}
+TERMINAL = {"completed", "failed", "cancelled", "application_failed", "missing_output"}
+
+def sha256(p):
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda:f.read(1048576), b""): h.update(b)
+    return h.hexdigest()
+def fnum(x):
+    try:return float(x) if x not in (None,"") else None
+    except ValueError:return None
+def text(c):
+    if isinstance(c,str): return c
+    if isinstance(c,list): return "\n".join(str(x.get("text", "")) for x in c if isinstance(x,dict))
+    return ""
+def write(path, rows, fields=None):
+    fields=fields or sorted({k for r in rows for k in r})
+    with path.open("w",newline="",encoding="utf-8-sig") as f:
+        w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(rows)
+def stable(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:20]
+def parse_obj(s):
+    try:return json.loads(s)
+    except Exception:return None
+def walk(obj):
+    if isinstance(obj,dict):
+        yield obj
+        for v in obj.values(): yield from walk(v)
+    elif isinstance(obj,list):
+        for v in obj: yield from walk(v)
+def args_obj(value):
+    if isinstance(value,dict): return value
+    if isinstance(value,str): return parse_obj(value) or {}
+    return {}
+
+# Frozen call map supplies source paths/category without importing project code.
+call_map={}; raw_paths=set()
+with DETAIL_CALLS.open(encoding="utf-8-sig") as f:
+    for r in csv.DictReader(f):
+        call_map[(r["dataset"],r["session_id"],r["tool_call_id"])]=r
+        raw_paths.add(Path(r["source_file"]))
+roster=list(csv.DictReader(RUN_TABLE.open(encoding="utf-8-sig")))
+inputs=[DETAIL_CALLS,RUN_TABLE,*sorted(raw_paths)]
+before={str(p):sha256(p) for p in inputs}
+
+entity_rows=[]; job_rows=[]; analysis_rows=[]; replan_rows=[]; run_state={}
+
+def add_knowledge(state, typ, key, line, tool, query_id="", extra=""):
+    item=state["knowledge"][typ].setdefault(key,{"line":line,"tool":tool,"query_id":query_id,"extra":extra,"context_aliases":set()})
+    if extra.startswith("context_id="): item["context_aliases"].add(extra.split("=",1)[1])
+
+def walk_selected(x):
+    """Walk actual selected result payloads, excluding resolver candidate arrays."""
+    if isinstance(x,dict):
+        yield x
+        for k,v in x.items():
+            if k in {"attempts","superseded_attempts"}: continue
+            yield from walk_selected(v)
+    elif isinstance(x,list):
+        for v in x: yield from walk_selected(v)
+
+for raw in sorted(raw_paths):
+    # identify this session from its frozen calls; files are one session each
+    related=[r for r in call_map.values() if Path(r["source_file"]) == raw]
+    if not related: continue
+    dataset,sid,run,task=related[0]["dataset"],related[0]["session_id"],related[0]["run"],related[0]["task"]
+    key=(dataset,run,task,sid)
+    state={"knowledge":{x:{} for x in ("kg","paperqa","wikipedia")},"k_calls":defaultdict(int),"k_visible":defaultdict(bool),"k_terminal_no_visible":defaultdict(int),"k_unparsed":defaultdict(int),"jobs":{},"analysis":{},"analysis_direct_selectors":{},"record_jobs":{},"messages":[]}
+    calls={}
+    with raw.open(encoding="utf-8") as f:
+        for line_no,line in enumerate(f,1):
+            try: rec=json.loads(line)
+            except json.JSONDecodeError: continue
+            msg=rec.get("message") if rec.get("type")=="message" else None
+            if not isinstance(msg,dict): continue
+            role=msg.get("role")
+            if role=="assistant":
+                chunks=[]
+                for part in msg.get("content",[]) if isinstance(msg.get("content"),list) else []:
+                    if not isinstance(part,dict):continue
+                    if part.get("type")=="toolCall":
+                        cid=str(part.get("id") or ""); frozen=call_map.get((dataset,sid,cid),{})
+                        calls[cid]={"name":str(part.get("name") or ""),"args":args_obj(part.get("arguments")),"line":line_no,"category":frozen.get("category_current","")}
+                    elif part.get("type") in {"text","thinking"} and part.get("text"):
+                        chunks.append(str(part.get("text")))
+                    elif part.get("type")=="thinking" and part.get("thinking"):
+                        chunks.append(str(part.get("thinking")))
+                if chunks: state["messages"].append((line_no,"\n".join(chunks)))
+            elif role=="toolResult":
+                cid=str(msg.get("toolCallId") or ""); call=calls.get(cid)
+                if not call: continue
+                name=call["name"]
+                if name in K_TOOLS: state["k_calls"][K_TOOLS[name]]+=1
+                obj=parse_obj(text(msg.get("content")))
+                if not isinstance(obj,dict):
+                    if name in K_TOOLS: state["k_unparsed"][K_TOOLS[name]]+=1
+                    continue
+                data=obj.get("data") if isinstance(obj.get("data"),dict) else {}
+                # Knowledge evidence: entity IDs only from arrays actually exposed.
+                if name in K_TOOLS:
+                    typ=K_TOOLS[name]; visible_here=False
+                    status=str(obj.get("status") or "").lower()
+                    if typ=="kg" and any(k in data for k in ("citations","direct_evidence","related_evidence","version_evidence")):
+                        state["k_visible"][typ]=True; visible_here=True
+                        qid=str(data.get("kg_query_id") or "")
+                        for field in ("citations","direct_evidence","related_evidence","version_evidence"):
+                            for item in data.get(field,[]) if isinstance(data.get(field),list) else []:
+                                ident=str(item.get("uid") or stable(item)) if isinstance(item,dict) else str(item)
+                                add_knowledge(state,typ,ident,line_no,name,qid,field)
+                    elif typ=="paperqa" and "evidence" in data:
+                        state["k_visible"][typ]=True; visible_here=True; qid=str(data.get("literature_query_id") or "")
+                        for item in data.get("evidence",[]) if isinstance(data.get("evidence"),list) else []:
+                            if isinstance(item,dict):
+                                source=str(item.get("source") or ""); context=str(item.get("context_id") or "")
+                                # A context_id can vary for identical returned text; content identity is primary.
+                                ident=source+"|"+stable({k:item.get(k) for k in ("chunk","excerpt")})
+                                add_knowledge(state,typ,ident,line_no,name,qid,"context_id="+context)
+                    elif typ=="wikipedia" and "results" in data:
+                        state["k_visible"][typ]=True; visible_here=True
+                        for result in data.get("results",[]) if isinstance(data.get("results"),list) else []:
+                            for page in result.get("pages",[]) if isinstance(result,dict) and isinstance(result.get("pages"),list) else []:
+                                if isinstance(page,dict):
+                                    ident="|".join(str(page.get(k) or "") for k in ("language","canonical_url","url","title","revision_id"))
+                                    add_knowledge(state,typ,ident or stable(page),line_no,name,"","page")
+                    if status in TERMINAL and not visible_here: state["k_terminal_no_visible"][typ]+=1
+                # Submitted jobs are the principal execution registry.
+                if name=="orca__submit_orca_remote_jobs":
+                    sub=data.get("submission") if isinstance(data.get("submission"),dict) else {}
+                    scientific=str(obj.get("run_id") or call["args"].get("run_id") or "")
+                    for j in sub.get("jobs",[]) if isinstance(sub.get("jobs"),list) else []:
+                        if not isinstance(j,dict) or not j.get("job_id"):continue
+                        ident=str(j["job_id"]); entry=state["jobs"].setdefault((scientific,ident),{"job_id":ident,"scientific_run_id":scientific,"origin":"observed_submit","submit_lines":[],"states":set(),"evidence_lines":set()})
+                        entry["submit_lines"].append(line_no); entry["states"].add(str(j.get("state") or "unknown")); entry["evidence_lines"].add(line_no)
+                # Status/list results may provide real job objects; references alone do not invent a registry job.
+                if call["category"]=="status_inspection":
+                    scientific=str(obj.get("run_id") or call["args"].get("run_id") or "")
+                    for node in walk(data):
+                        if isinstance(node,dict) and node.get("job_id"):
+                            ident=str(node["job_id"]); entry=state["jobs"].setdefault((scientific,ident),{"job_id":ident,"scientific_run_id":scientific,"origin":"observed_registry_not_submit","submit_lines":[],"states":set(),"evidence_lines":set()})
+                            for sf in ("state","job_state","execution_state"):
+                                if node.get(sf) not in (None,""): entry["states"].add(str(node[sf]))
+                            entry["evidence_lines"].add(line_no)
+                # Record-to-job links and analysis involvement derive from actual result responses.
+                response_nodes=walk_selected(data) if call["category"]=="result_inspection" else walk(data)
+                for node in response_nodes:
+                    if not isinstance(node,dict):continue
+                    record=str(node.get("record_id") or "")
+                    jid=str(node.get("job_id") or node.get("source_job_id") or "")
+                    if record and jid: state["record_jobs"][record]=jid
+                if call["category"]=="result_inspection":
+                    ids=set()
+                    for node in walk_selected(data):
+                        if isinstance(node,dict):
+                            for fld in ("job_id","source_job_id"):
+                                if node.get(fld): ids.add(str(node[fld]))
+                    rec=str(call["args"].get("record_id") or "")
+                    if rec and rec in state["record_jobs"]: ids.add(state["record_jobs"][rec])
+                    for ident in ids:
+                        state["analysis"].setdefault(ident,{"job_id":ident,"response_lines":set(),"call_lines":set(),"record_ids":set(),"selected":False})["response_lines"].add(line_no)
+                    for ident in ids:
+                        state["analysis"][ident]["call_lines"].add(call["line"])
+                    if rec:
+                        for ident in ids: state["analysis"][ident]["record_ids"].add(rec)
+                    # A direct selector that names an already known registry job is an attempted analysis,
+                    # even when the response has no returned entity (e.g., failed/missing output).
+                    for fld in ("job_id","source_job_id"):
+                        ident=str(call["args"].get(fld) or "")
+                        if ident: state["analysis_direct_selectors"].setdefault(ident,{"call_lines":set()})["call_lines"].add(call["line"])
+    # Admit only direct selector IDs that match an observed registry job; unknown/notfound selectors never create jobs.
+    registry_ids={entry["job_id"] for entry in state["jobs"].values()}
+    response_analysis_count=len(state["analysis"])
+    for ident, sel in state["analysis_direct_selectors"].items():
+        if ident in registry_ids:
+            ent=state["analysis"].setdefault(ident,{"job_id":ident,"response_lines":set(),"call_lines":set(),"record_ids":set(),"selected":True})
+            ent["call_lines"].update(sel["call_lines"])
+    state["analysis_response_linked_count"]=response_analysis_count
+    # Conservative candidate ledger for later confirmed-replan rule: never used as a count by itself.
+    for line_no, body in state["messages"]:
+        low=body.lower()
+        if re.search(r"\b(instead of|rather than|switch(?:ing)? to|revis(?:e|ing)|adjust(?:ing)?|retry|re-run|fallback|recover)\b",low) and re.search(r"\b(will|need to|should|let me|use|submit|inspect|run|try)\b",low):
+            replan_rows.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"source_file":str(raw),"source_line":line_no,"candidate_text":body[:1000],"classification":"candidate_only_not_counted"})
+    for typ, items in state["knowledge"].items():
+        for ident, meta in items.items(): entity_rows.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"entity_type":typ,"entity_key":ident,"source_file":str(raw),"source_line":meta["line"],"tool_name":meta["tool"],"query_id":meta["query_id"],"context_id_aliases":";".join(sorted(meta["context_aliases"])),"array_field":meta["extra"]})
+    for (_,ident), entry in state["jobs"].items():
+        job_rows.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"job_id":ident,"scientific_run_id":entry["scientific_run_id"],"origin":entry["origin"],"observed_states":";".join(sorted(entry["states"])) or "unknown","submit_source_lines":";".join(map(str,entry["submit_lines"])),"evidence_source_lines":";".join(map(str,sorted(entry["evidence_lines"]))),"source_file":str(raw)})
+    for ident, entry in state["analysis"].items(): analysis_rows.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"job_id":ident,"analysis_response_lines":";".join(map(str,sorted(entry["response_lines"]))),"analysis_call_lines":";".join(map(str,sorted(entry["call_lines"]))),"record_ids":";".join(sorted(entry["record_ids"])),"source_file":str(raw)})
+    run_state[key]=state
+
+# One run-level row for each roster record, including QTB6/QTB7 as NA.
+metrics=[]
+for r in roster:
+    key=(r["dataset"],r["run"],r["task"],r["session_id"]); st=run_state.get(key)
+    out={k:r.get(k,"") for k in ("dataset","run","task","session_id","known_left_truncated","runtime_coverage_incomplete","initial_runtime_coverage_missing","primary_tool_calls")}
+    if not st:
+        out.update({"knowledge_total_units":"","knowledge_kg_units":"","knowledge_paperqa_evidence_units":"","knowledge_wikipedia_page_units":"","knowledge_status":"NA_no_observed_session","execution_job_count":"","analysis_involved_job_count":"","analysis_response_linked_job_count":"","dynamic_replan_confirmed_count":""})
+    else:
+        counts={typ:len(st["knowledge"][typ]) for typ in ("kg","paperqa","wikipedia")}
+        queried=[typ for typ in counts if st["k_calls"][typ]]
+        unobserved=[typ for typ in queried if not st["k_visible"][typ]]
+        out.update({"knowledge_total_units":sum(counts.values()),"knowledge_kg_units":counts["kg"],"knowledge_paperqa_evidence_units":counts["paperqa"],"knowledge_wikipedia_page_units":counts["wikipedia"],"knowledge_status":"observed_evidence_lower_bound"+(";unresolved="+";".join(unobserved) if unobserved else ""),"knowledge_kg_query_calls":st["k_calls"]["kg"],"knowledge_paperqa_query_calls":st["k_calls"]["paperqa"],"knowledge_wikipedia_query_calls":st["k_calls"]["wikipedia"],"knowledge_terminal_no_visible_response_count":sum(st["k_terminal_no_visible"].values()),"knowledge_unparsed_response_count":sum(st["k_unparsed"].values()),"execution_job_count":len(st["jobs"]),"analysis_involved_job_count":len(st["analysis"]),"analysis_response_linked_job_count":st["analysis_response_linked_count"],"dynamic_replan_confirmed_count":""})
+    metrics.append(out)
+
+def av(rows, field):
+    vals=[fnum(r.get(field)) for r in rows]; vals=[v for v in vals if v is not None]
+    return mean(vals) if vals else ""
+numeric=["knowledge_total_units","knowledge_kg_units","knowledge_paperqa_evidence_units","knowledge_wikipedia_page_units","execution_job_count","analysis_involved_job_count","analysis_response_linked_job_count","dynamic_replan_confirmed_count","primary_tool_calls"]
+byq=defaultdict(list)
+for r in metrics:
+    if r["knowledge_status"]!="NA_no_observed_session": byq[(r["dataset"],r["task"])].append(r)
+qrows=[]
+for (d,t), rows in sorted(byq.items()):
+    qrows.append({"level":"question_mean_across_runs","dataset":d,"task":t,"n_roster_runs":len(rows),"n_observed_runs":sum(r["knowledge_status"]!="NA_no_observed_session" for r in rows),**{f:av(rows,f) for f in numeric}})
+validq=[r for r in qrows if r["n_observed_runs"]]
+summary=[]
+for d in sorted({r["dataset"] for r in validq}):
+    group=[r for r in validq if r["dataset"]==d]
+    summary.append({"level":"dataset_macro_across_questions","dataset":d,"task":"","n_questions":len(group),"n_task_runs":sum(r["n_roster_runs"] for r in group),**{f:av(group,f) for f in numeric}})
+summary.append({"level":"all_macro_across_questions","dataset":"ALL","task":"","n_questions":len(validq),"n_task_runs":sum(r["n_roster_runs"] for r in validq),**{f:av(validq,f) for f in numeric}})
+for d in sorted({r["dataset"] for r in metrics}):
+    group=[r for r in metrics if r["dataset"]==d and r["knowledge_status"]!="NA_no_observed_session"]
+    summary.append({"level":"dataset_run_weighted","dataset":d,"task":"","n_questions":len([r for r in validq if r["dataset"]==d]),"n_task_runs":len(group),**{f:av(group,f) for f in numeric}})
+group=[r for r in metrics if r["knowledge_status"]!="NA_no_observed_session"]
+summary.append({"level":"all_run_weighted","dataset":"ALL","task":"","n_questions":len(validq),"n_task_runs":len(group),**{f:av(group,f) for f in numeric}})
+
+OUT.mkdir(exist_ok=True)
+write(OUT/"knowledge_evidence_entities.csv",entity_rows)
+write(OUT/"execution_jobs.csv",job_rows)
+write(OUT/"analysis_job_links.csv",analysis_rows)
+write(OUT/"replan_candidate_ledger.csv",replan_rows)
+write(OUT/"task_run_entity_metrics.csv",metrics)
+write(OUT/"question_entity_means.csv",qrows)
+write(OUT/"summary_entity_metrics.csv",summary)
+after={str(p):sha256(p) for p in inputs}
+write(OUT/"source_hashes_before_after.csv",[{"path":p,"sha256_before":before[p],"sha256_after":after[p],"unchanged":before[p]==after[p]} for p in before])
+assert all(before[p]==after[p] for p in before)
+(OUT/"coverage.json").write_text(json.dumps({"roster_rows":len(roster),"observed_sessions":len(run_state),"source_files_read":len(inputs),"planning_note":"candidate ledger only; confirmed count remains NA pending explicit before/after decision rule."},ensure_ascii=False,indent=2),encoding="utf-8")

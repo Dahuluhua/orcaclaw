@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE12__UQErun5__judge1",
+  "task_id": "UQE12",
+  "uqe_run": "5",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "f1cdf7e9f0db2651ff8a4ef518a1c6282363ef2cb3f761959c5ae7537f5d7843",
+    "B": "13d936be49ebf7be2d811553de4bb64ba5d47c1c28d737a20a0e7c398ed6412b"
+  },
+  "request_fingerprint": "63366d618e9272c3e964d5795fe620afbf8235d38753334f96492841ad210353",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8313,
+    "completion_tokens": 31413,
+    "total_tokens": 39726,
+    "prompt_tokens_details": {
+      "cached_tokens": 8064
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 29711
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets 2/3/5 present with matching formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "compact target coverage: structure_2/3/5 formulas",
+            "structure inputs/XYZ"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets 2/3/5 present with matching formulas and labeled inputs.",
+          "evidence": [
+            "2/2.xyz C14H11N3",
+            "compact target coverage: targets 2/3/5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "Inputs show RI-wB2PLYP/def2-mSVP/AutoAux single-point TDDFT.",
+          "evidence": [
+            "! RI-wB2PLYP def2-mSVP AutoAux TightSCF",
+            "OPT=0/FREQ=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs show ! SP RI-wB2PLYP def2-mSVP AutoAux protocol.",
+          "evidence": [
+            "! SP RI-wB2PLYP def2-mSVP AutoAux (6)",
+            "2_TDDFT/2_TDDFT.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Session explicitly plans and extracts both singlet and triplet SCS tables.",
+          "evidence": [
+            "session line 101: triplet SCS tables",
+            "session line 104: singlet/triplet extraction"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No plan/log; T1 evidence absent for structures 2 and 5.",
+          "evidence": [
+            "compact target 2 T1 blank",
+            "compact target 5 T1 blank"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Target TDDFT outputs normal; S1/T1 values available for all three.",
+          "evidence": [
+            "normal=3; SCF=4; TDDFT=3",
+            "S1/T1/gap for all targets"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Six normal outputs but triplet completion unverifiable for 2/5.",
+          "evidence": [
+            "normal=6; SCF=6; TDDFT=6",
+            "target 2/5 T1 blank"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from lowest 1-1A singlet state for all three.",
+          "evidence": [
+            "state=1-1A for structure_2/3/5",
+            "S1=1.585/0.904/2.236 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 taken from lowest 1-1A singlet for all three.",
+          "evidence": [
+            "state=1-1A for targets 2/3/5",
+            "S1=2.135/1.698/3.196 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "Agent used SCS-CIS(D) final triplet energies, e.g. 1.747 eV for structure 2.",
+          "evidence": [
+            "session line 104: Triplet Final=1.747 eV (Init=1.892)",
+            "STATE 0 Final triplet"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "T1 missing for targets 2 and 5; only target 3 has 1.442 eV.",
+          "evidence": [
+            "compact target 2 T1 blank",
+            "compact target 5 T1 blank"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Agent reported standard dipole f, not P2-corrected fosc fields.",
+          "evidence": [
+            "report f=0.03299/0.01275/0.05426",
+            "compact fosc(P2)=0.110/0.245/0.021"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No agent-extracted fosc(P2) values shown; report table values absent.",
+          "evidence": [
+            "compact S1_fosc(P2) raw output only",
+            "no completed result excerpt with fosc"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔE computed as S1−T1 with eV units and recomputable from reported values.",
+          "evidence": [
+            "session: 1.585−1.747=−0.162 eV",
+            "reported S1/T1 values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Gap only for structure 3; missing for 2 and 5.",
+          "evidence": [
+            "compact target 3 gap=0.256 eV",
+            "targets 2/5 gap blank"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "Oscillator strengths use wrong field, so not all target quantities correct.",
+          "evidence": [
+            "reported f not P2-corrected",
+            "compact fosc(P2) differs"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "T1/gap and fosc values missing for all-three coverage.",
+          "evidence": [
+            "target 2/5 T1/gap blank",
+            "no extracted result table rows"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 1,
+          "reason": "Session logs record computational plan and rationale for SCS/fosc parsing.",
+          "evidence": [
+            "session lines 96-106 reasoning",
+            "plan for singlet/triplet extraction"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No session/plan/log evidence; only summary report header.",
+          "evidence": [
+            "no matching session evidence",
+            "only tddft_results_summary.md header"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Ran RI-wB2PLYP SP TDDFT for 2/3/5, extracted S1/T1 with SCS final, but used standard fosc not P2-corrected.",
+    "candidate_B_summary": "Method and S1 extraction correct, but T1/gap missing for 2/5 and no plan/log or P2 fosc evidence."
+  }
+}

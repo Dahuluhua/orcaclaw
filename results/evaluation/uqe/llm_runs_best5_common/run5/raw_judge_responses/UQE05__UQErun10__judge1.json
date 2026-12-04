@@ -1,0 +1,218 @@
+{
+  "pair_id": "UQE05__UQErun10__judge1",
+  "task_id": "UQE05",
+  "uqe_run": "10",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "15a301499caa011e203a8abaab0d219b9b93d7ec46711fb6ec8c3bd2cef76cc3",
+    "B": "f63da2e74397c4cdc7a2984480110c782326d04b8fef3c531c0c63fa5e7d5a1d"
+  },
+  "request_fingerprint": "e9212e9ee43651a09e7b204b4967dc8df7e55b98c2448b25636cfe06b1fa8aef",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11701,
+    "completion_tokens": 19900,
+    "total_tokens": 31601,
+    "prompt_tokens_details": {
+      "cached_tokens": 11520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18446
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations (plus 2 distorted reruns) and hydride present with aligned pair names.",
+          "evidence": [
+            "00_compact_direct_evidence.md target list",
+            "input_*_xtb naming"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations and hydride present with matching pair mapping.",
+          "evidence": [
+            "00_compact_direct_evidence.md",
+            "target list"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Neutrals 0/1, carbocations 1/1, hydride -1/1 across all records.",
+          "evidence": [
+            "compact index q/m fields"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Neutrals 0/1, carbocations 1/1, hydride -1/1 across all records.",
+          "evidence": [
+            "compact index q/m fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "20 systems run B3LYP/6-31G* OPT+FREQ; hydride SP FREQ same level at -1/1.",
+          "evidence": [
+            "Methods observed: OPT FREQ B3LYP 6-31G*",
+            "SP FREQ B3LYP 6-31G*"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "18 systems B3LYP/6-31G* Opt Freq; hydride single point same level at -1/1.",
+          "evidence": [
+            "Methods: B3LYP 6-31G* Opt Freq",
+            "B3LYP 6-31G*"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "Only 2-methylpropyl+ and c3h7+ xtb runs show imag>0, but imag=0 distorted reruns exist for both.",
+          "evidence": [
+            "input_2-methylpropyl+_distorted imag=0",
+            "input_c3h7+_distorted imag=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "2-methylpropyl+ (imag=1) and c3h7+ (imag=1) retain imaginary frequencies with no clean alternative.",
+          "evidence": [
+            "2-methylpropyl+:imag>0",
+            "c3h7+:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Formulas/H counts preserved; c2h5+/benzene+ topology changes reflect bridging/distortion, not rearrangement.",
+          "evidence": [
+            "topology fields formula_same=True",
+            "compact index"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Formulas preserved; c2h5+/benzene+ changes are known non-classical/distorted structures.",
+          "evidence": [
+            "topology fields formula_same=True",
+            "compact index"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "extracted_data.txt reports thermochemistry enthalpy and Gibbs columns, not electronic energies.",
+          "evidence": [
+            "calculations/extracted_data.txt enthalpy/gibbs_free_energy"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Per-target H and G taken from ORCA thermochemistry sections and used in the table.",
+          "evidence": [
+            "H/G per-target fields",
+            "result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 0,
+          "reason": "Only per-file H and G listed; no per-pair ΔH/ΔG formula application shown.",
+          "evidence": [
+            "calculations/extracted_data.txt lacks ΔH/ΔG"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table applies ΔH=H(R+)+H(H-)-H(RH) and ΔG analogue per pair.",
+          "evidence": [
+            "session jsonl:117 formula block",
+            "result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 0,
+          "reason": "No Hartree-to-kcal/mol conversion performed or shown.",
+          "evidence": [
+            "extracted_data.txt in Eh only"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Results in kcal/mol; methane recomputes to 354.3, conversion and sign correct.",
+          "evidence": [
+            "result table kcal/mol",
+            "session jsonl:117"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 0,
+          "reason": "No sanity check or outlier discussion present in artifacts.",
+          "evidence": [
+            "no completed analysis extracted"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Checks endothermicity, notes benzene sigma-aryl high, tert-butyl/amino most stabilized.",
+          "evidence": [
+            "session jsonl:117 narrative"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "No 9-row ΔH/ΔG table delivered; final results not reported.",
+          "evidence": [
+            "no result table extracted"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 ΔH/ΔG in kcal/mol reported with formula and hydride provenance.",
+          "evidence": [
+            "session jsonl:117 table",
+            "hydride calculation note"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Artifacts show 21 ORCA outputs covering 9 neutrals, 9 cations (plus imag=0 distorted reruns for the two problematic cations) and hydride with correct charge/multiplicity and B3LYP/6-31G*; H and G extracted to a file, but no ΔH/ΔG computation, unit conversion, sanity check, or final reported table exists.",
+    "candidate_B_summary": "19 ORCA outputs cover all 9 neutrals, 9 cations and hydride with correct charge/multiplicity and method; a complete kcal/mol ΔH/ΔG table using the correct formula, hydride treatment, and a chemical sanity check is delivered, but 2-methylpropyl+ and c3h7+ retain imaginary frequencies."
+  }
+}

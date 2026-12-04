@@ -1,0 +1,60 @@
+"""Merge the three human-reviewed replan ledgers without defaulting unreviewed data."""
+import csv
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean
+BASE=Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用\codex_tmp\knowledge_jobs_replans")
+OUT=BASE/"results"
+def read(p):
+ with p.open(encoding="utf-8-sig") as f:return list(csv.DictReader(f))
+def write(n,rows):
+ fs=sorted({k for r in rows for k in r})
+ with (OUT/n).open("w",newline="",encoding="utf-8-sig") as f:w=csv.DictWriter(f,fieldnames=fs);w.writeheader();w.writerows(rows)
+def n(v):
+ try:return float(v) if v not in (None,"") else None
+ except:return None
+def av(rows,k):
+ x=[n(r.get(k)) for r in rows];x=[i for i in x if i is not None];return mean(x) if x else ""
+reviews={}
+for d in ("UQE","SQT","CQE"):
+ p=BASE/f"replan_review_{d}.csv"
+ if not p.exists():raise RuntimeError(f"missing reviewed ledger {p}")
+ reviews[d]=read(p)
+map_dataset={"UQE":"UQE","SQT":"SQT","CQE":"CQE"}
+agg=defaultdict(lambda:defaultdict(float))
+for ledger in reviews.values():
+ for r in ledger:
+  k=(r["dataset"],r["run"],r["task"],r["session_id"])
+  for f in ("decision_count","substantive_count","parameter_adjustment_count","retrieval_refinement_count","diagnostic_retry_count"):agg[k][f]+=n(r.get(f)) or 0
+rows=read(OUT/"task_run_knowledge_jobs_analysis_metrics.csv")
+for r in rows:
+ k=(r["dataset"],r["run"],r["task"],r["session_id"])
+ if r["knowledge_status"]=="NA_no_observed_session":
+  for f in ("dynamic_replan_confirmed_count","dynamic_plan_change_all_confirmed_count","dynamic_replan_substantive_count","dynamic_replan_parameter_adjustment_count","dynamic_replan_retrieval_refinement_count","dynamic_replan_diagnostic_retry_count"):r[f]=""
+  r["dynamic_replan_review_status"]="NA_no_observed_session"
+ else:
+  a=agg[k]
+  r["dynamic_replan_confirmed_count"]=a["substantive_count"];r["dynamic_plan_change_all_confirmed_count"]=a["decision_count"];r["dynamic_replan_substantive_count"]=a["substantive_count"];r["dynamic_replan_parameter_adjustment_count"]=a["parameter_adjustment_count"];r["dynamic_replan_retrieval_refinement_count"]=a["retrieval_refinement_count"];r["dynamic_replan_diagnostic_retry_count"]=a["diagnostic_retry_count"];r["dynamic_replan_review_status"]="model_assisted_review_all_observed_sessions"
+write("task_run_all_entity_metrics.csv",rows)
+planning=["dynamic_replan_confirmed_count","dynamic_plan_change_all_confirmed_count","dynamic_replan_substantive_count","dynamic_replan_parameter_adjustment_count","dynamic_replan_retrieval_refinement_count","dynamic_replan_diagnostic_retry_count"]
+nonmetrics={"dataset","run","task","session_id","knowledge_status","dynamic_replan_review_status","known_left_truncated","runtime_coverage_incomplete","initial_runtime_coverage_missing"}
+allmetrics=[k for k in rows[0] if k not in nonmetrics]
+valid=[r for r in rows if r["knowledge_status"]!="NA_no_observed_session"]
+byq=defaultdict(list)
+for r in valid:byq[(r["dataset"],r["task"])].append(r)
+q=[]
+all_question_keys=sorted({(r["dataset"],r["task"]) for r in rows})
+for d,t in all_question_keys:
+ g=byq.get((d,t),[])
+ if g:q.append({"level":"question_mean_across_runs","dataset":d,"task":t,"n_task_runs":len(g),"metric_status":"observed",**{m:av(g,m) for m in allmetrics}})
+ else:q.append({"level":"question_mean_across_runs","dataset":d,"task":t,"n_task_runs":0,"metric_status":"NA_no_observed_session",**{m:"" for m in allmetrics}})
+qvalid=[r for r in q if r["metric_status"]=="observed"]
+summary=[]
+for d in sorted({r["dataset"] for r in qvalid}):
+ g=[r for r in qvalid if r["dataset"]==d];summary.append({"level":"dataset_macro_across_questions","dataset":d,"task":"","n_questions":len(g),"n_task_runs":sum(r["n_task_runs"] for r in g),**{m:av(g,m) for m in allmetrics}})
+summary.append({"level":"all_macro_across_questions","dataset":"ALL","task":"","n_questions":len(qvalid),"n_task_runs":sum(r["n_task_runs"] for r in qvalid),**{m:av(qvalid,m) for m in allmetrics}})
+for d in sorted({r["dataset"] for r in valid}):
+ g=[r for r in valid if r["dataset"]==d];summary.append({"level":"dataset_run_weighted","dataset":d,"task":"","n_questions":len([r for r in qvalid if r["dataset"]==d]),"n_task_runs":len(g),**{m:av(g,m) for m in allmetrics}})
+summary.append({"level":"all_run_weighted","dataset":"ALL","task":"","n_questions":len(qvalid),"n_task_runs":len(valid),**{m:av(valid,m) for m in allmetrics}})
+write("question_all_entity_metrics.csv",q);write("summary_all_entity_metrics.csv",summary)
+(OUT/"README_实体统计_含规划审核_待审.md").write_text("# 实体统计（含模型辅助复核的规划变更）\n\n142个可观测session均已合并三份模型辅助复核规划候选账本；QTB6/QTB7十个空登记行保持NA。主指标dynamic_replan_confirmed_count仅为已确认外显实质方案变更（substantive_count）；dynamic_plan_change_all_confirmed_count为全部已确认变更，参数调整、检索细化和诊断重试分列。每项要求可定位的既有方案A、明确A→B决策和不同后续实现B；关键词候选未直接计入。题宏均为34个有效题等权，运行加权为142个有session运行。\n",encoding="utf-8")

@@ -1,0 +1,220 @@
+{
+  "pair_id": "UQE12__UQErun2__judge5",
+  "task_id": "UQE12",
+  "uqe_run": "2",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "1ff04ba6f353428492f78dbd033046a2426e790c8e788b9798ecf66640830954",
+    "B": "338a130ae3c76464b279a10546ae04203a95bdd6176ea05588eb5b8fd2b8b10c"
+  },
+  "request_fingerprint": "4f285c196d2be077363ccad1edcd2fe8752b098fdc8312dcb15d13595e5c6359",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8706,
+    "completion_tokens": 38073,
+    "total_tokens": 46779,
+    "prompt_tokens_details": {
+      "cached_tokens": 8572
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 36375
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets 2/3/5 present with matching formulas C14H11N3, C13H10N2, C18H13N5 and labels preserved.",
+          "evidence": [
+            "2/2.xyz",
+            "keyword_extractor: targets 2,3,5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets structure_2/3/5 present with matching formulas and original labels preserved.",
+          "evidence": [
+            "inputs/struct2_singlet.inp",
+            "keyword_extractor: structure_2/3/5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 0,
+          "reason": "Input method line is '! SP B3LYP def2-mSVP'; no RI-wB2PLYP and no AutoAux.",
+          "evidence": [
+            "2_TDDFT/2_tddft.inp",
+            "keyword_extractor: methods observed"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All inputs show '! RI-wB2PLYP def2-mSVP AutoAux TightSCF' as required.",
+          "evidence": [
+            "inputs/struct2_singlet.inp",
+            "keyword_extractor: methods observed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Each target's output contains both 1-1A and 1-3A states, so both root types were set up.",
+          "evidence": [
+            "keyword_extractor: S1/T1/gap for 2,3,5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Six explicit jobs (3 singlet + 3 triplet) using IROOTMULT TRIPLET, with documented reasoning.",
+          "evidence": [
+            "session jsonl:50",
+            "session jsonl:92"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Three outputs reached NORMAL TERMINATION with completed SCF and TDDFT.",
+          "evidence": [
+            "2_tddft.property.txt",
+            "keyword_extractor: normal=3, SCF=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Six outputs terminated normally (exit 0); all six singlet/triplet jobs completed.",
+          "evidence": [
+            "keyword_extractor: normal=6",
+            "session jsonl:92"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from state 1-1A: 1.795/1.466/2.741 eV, not an MO gap.",
+          "evidence": [
+            "keyword_extractor: state=1-1A"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 taken from state 1-1A: 2.135/1.698/3.196 eV, not an MO gap.",
+          "evidence": [
+            "keyword_extractor: state=1-1A",
+            "session jsonl:92"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from state 1-3A: 1.428/1.117/2.404 eV, consistent with reported gaps.",
+          "evidence": [
+            "keyword_extractor: S1/T1/gap"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 taken from state 1-3A (1.787/1.442/2.898 eV); structure 5 raw-confirmed.",
+          "evidence": [
+            "keyword_extractor: structure_5 T1=2.898",
+            "session jsonl:92"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "B3LYP has no double-hybrid P2 field; report value 0.0224 disagrees with extracted fosc(P2) 0.0687.",
+          "evidence": [
+            "tddft_results_report.md:22",
+            "keyword_extractor: S1_fosc(P2)"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported f(S1)=0.04443/0.02396/0.07755 differ from output fosc(P2)=0.08171/0.13044/0.01466, indicating non-P2 field.",
+          "evidence": [
+            "session jsonl:92",
+            "keyword_extractor: S1_fosc(P2)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "Gaps 0.367/0.349/0.337 eV equal E(S1)-E(T1), correct direction and recomputable.",
+          "evidence": [
+            "keyword_extractor: gap",
+            "tddft_results_report.md:21"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gaps 0.3487/0.2567/0.2977 eV equal E(S1)-E(T1), correct direction and recomputable.",
+          "evidence": [
+            "session jsonl:92 table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 1,
+          "reason": "Report table carries S1, T1, S1-T1 gap and oscillator-strength columns for all three structures.",
+          "evidence": [
+            "tddft_results_report.md:10",
+            "tddft_results_report.md:20"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table lists E(S1), E(T1), ΔE(S1-T1) and f(S1) for structures 2, 3, 5.",
+          "evidence": [
+            "session jsonl:92 table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 0,
+          "reason": "No plan, rationale or trajectory artifact recorded; structured evidence absent.",
+          "evidence": [
+            "[no matching evidence files]"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session records job list, IROOTMULT TRIPLET choice and double-hybrid field rationale.",
+          "evidence": [
+            "session jsonl:50",
+            "session jsonl:92"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Used wrong protocol (B3LYP/def2-mSVP, no RI-wB2PLYP/AutoAux but T1 present); all three structures and gaps covered, yet reported oscillator strengths disagree with the output fosc(P2) field and no plan is recorded.",
+    "candidate_B_summary": "Used the required RI-wB2PLYP/def2-mSVP AutoAux protocol and independently ran three singlet plus three triplet jobs (IROOTMULT TRIPLET) with a documented plan; S1/T1/gaps recompute, though reported f values do not match the raw fosc(P2) field."
+  }
+}

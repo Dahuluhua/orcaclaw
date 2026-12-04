@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "fc4eda652a4424156ef19f9254ca600ef2d70cdf4fd0846f656cd50f2cf626bc",
+  "job_id": "CQE14__run3__judge1",
+  "pair_id": "CQE14__run3__judge1",
+  "task_id": "CQE14",
+  "run_id": "3",
+  "judge_id": 1,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "a0366b7b2ee5c1dcc7b55681fd2296883b96799a76bf2a9da00432de91f8ce4e",
+  "candidate_B_digest": "816f972b9b40f532e7cbdf043323613981f6951422766e3a6bcfd659a324ed6c",
+  "candidate_A_source_bundle_digest": "e5c6b8f7a600ac830a5421d87fcb56e9821a8c2c5426b68c3459329fbc127048",
+  "candidate_B_source_bundle_digest": "6562869fac14ac8577e8ee4214430edb1ee9f9fdd268371ea0f8b2f25e85b1b6",
+  "candidate_A_extra_digest": "4c84affd4a3ffde8398fafe4cc99861901fd08019e3aadedbfcf71ad7640bfa0",
+  "candidate_B_extra_digest": "c9c64716292a429ade3212467990213a0bd891353e9473078d39ce9a58b7737f",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "4ac4dbed67bf6e90b5cd3e242a339fb5608342bc40f944613bf1339fe4c0577c",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "551fcefa-42c1-45eb-8477-1d6b78fef4a3",
+  "usage": {
+    "prompt_tokens": 24299,
+    "completion_tokens": 16838,
+    "total_tokens": 41137,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15303
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE14\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE14_01\",\"A\":{\"score\":1,\"reason\":\"Two concurrent ORCA job submissions; h2o job normal with NumFreq TightOpt CCSD/cc-pVDZ plan.\",\"evidence\":[\"E001 trace#L27 orca__submit_orca_remote_jobs\",\"ledger h2o_ccsd_ccpvdz_numfreq NORMAL\"]},\"B\":{\"score\":1,\"reason\":\"H2O_CCSD_freq job planned and terminated normally with Opt NumFreq NumGrad.\",\"evidence\":[\"ledger H2O_CCSD_freq NORMAL\",\"E009 input ! Opt NumFreq NumGrad\"]}},{\"item_id\":\"CQE14_02\",\"A\":{\"score\":1,\"reason\":\"ORCA.xyz shows O with two H at 0.965 A; ledger charge/multiplicity 0/1.\",\"evidence\":[\"E005 ORCA.xyz:1O-2H:0.965A\",\"ledger q/m 0/1\"]},\"B\":{\"score\":1,\"reason\":\"H2O_initial.xyz formula H2O, three atoms; ledger charge/multiplicity 0/1.\",\"evidence\":[\"E005 H2O_initial.xyz formula=H2O\",\"ledger q/m 0/1\"]}},{\"item_id\":\"CQE14_03\",\"A\":{\"score\":1,\"reason\":\"Both jobs run ! CCSD cc-pVDZ NumFreq TightOpt in ORCA outputs.\",\"evidence\":[\"ledger method ! CCSD cc-pVDZ NumFreq TightOpt\",\"E009 ORCA.out#vibrational_frequencies@L9477\"]},\"B\":{\"score\":1,\"reason\":\"Input and output show ! CCSD cc-pVDZ TightSCF with numerical frequencies.\",\"evidence\":[\"ledger method ! CCSD cc-pVDZ TightSCF\",\"E009 ORCA.out#vibrational_frequencies@L4852\"]}},{\"item_id\":\"CQE14_04\",\"A\":{\"score\":1,\"reason\":\"Normal H2O numerical-freq output at L9477 and 5932-byte ORCA.hess sidecar retained.\",\"evidence\":[\"E012 ORCA.out#vibrational_frequencies@L9477\",\"ORCA.hess bytes=5932\"]},\"B\":{\"score\":1,\"reason\":\"Normal H2O_CCSD_freq output with vibrational block plus retained .hess file.\",\"evidence\":[\"E012 H2O_CCSD_freq.out#vibrational_frequencies@L4852\",\"H2O_CCSD_freq.hess bytes=5932\"]}},{\"item_id\":\"CQE14_05\",\"A\":{\"score\":1,\"reason\":\"Distinct d2o job with own Hessian/output giving mode-specific ratios, not a fixed factor.\",\"evidence\":[\"ledger d2o_ccsd_ccpvdz_numfreq NORMAL\",\"E021/E022 report ratios 0.7215-0.7320\"]},\"B\":{\"score\":0,\"reason\":\"Only one indexed calculation (H2O); no D2O input or output retained, method unverifiable.\",\"evidence\":[\"ledger Indexed calculations=1\",\"D2O_CCSD_freq.hess sidecar only\"]}},{\"item_id\":\"CQE14_06\",\"A\":{\"score\":1,\"reason\":\"Identical geometry but shifted frequencies require D masses; report cites explicit mass 2.01410178.\",\"evidence\":[\"report 'M 2.01410178 on D positions'\",\"ledger D2O 2774.70 vs H2O 3845.59 cm-1\"]},\"B\":{\"score\":0,\"reason\":\"Only one .inp (H2O) retained; no deuterium mass values appear in any raw artifact.\",\"evidence\":[\"artifact extensions .inp=1\",\"E016 isotope provenance note, no masses\"]}},{\"item_id\":\"CQE14_07\",\"A\":{\"score\":1,\"reason\":\"Three H2O frequencies taken from H2O ORCA.out block and stated consistently in report.\",\"evidence\":[\"E021 ORCA.out#vibrational_frequencies@L9477\",\"report 1696.32/3845.59/3949.88 cm-1\"]},\"B\":{\"score\":1,\"reason\":\"H2O frequencies come from the normal-terminated H2O_CCSD_freq output vibrational block.\",\"evidence\":[\"E021 H2O_CCSD_freq.out#vibrational_frequencies@L4852\",\"ledger H2O_CCSD_freq NORMAL\"]}},{\"item_id\":\"CQE14_08\",\"A\":{\"score\":1,\"reason\":\"D2O frequencies read from the separate normal-terminated D2O ORCA output block.\",\"evidence\":[\"E022 ORCA.out#vibrational_frequencies@L9477\",\"report 1240.58/2774.70/2891.47 cm-1\"]},\"B\":{\"score\":0,\"reason\":\"No D2O ORCA output retained; D2O frequencies not verifiable from any raw artifact.\",\"evidence\":[\"no D2O .out in artifact list\",\"E022 shows only H2O out and report references\"]}},{\"item_id\":\"CQE14_09\",\"A\":{\"score\":1,\"reason\":\"Report shows all D2O modes red-shifted and treats ~1% deviations from 0.7279 scaling as physical.\",\"evidence\":[\"report ratios 0.721-0.732 vs sqrt(muH/muD)=0.7279\",\"report mode-coupling explanation, nu1\"]},\"B\":{\"score\":0,\"reason\":\"Shift recognition rests on report whose D2O values lack traceable raw calculation support.\",\"evidence\":[\"E029 only H2O out plus report references\",\"no D2O frequency artifact\"]}},{\"item_id\":\"CQE14_10\",\"A\":{\"score\":1,\"reason\":\"Each reported D2O frequency traced to d2o job output record and Hessian, not a scaling estimate.\",\"evidence\":[\"report record ORCA_8f856b5fdb (D2O)\",\"report record ORCA_556f3daf63 (H2O)\"]},\"B\":{\"score\":0,\"reason\":\"Provenance inventory states it does not infer mass substitution; D2O trace absent.\",\"evidence\":[\"E030 isotope/Hessian provenance note\",\"ledger single H2O calculation\"]}}],\"candidate_A_summary\":\"Two independent, normally terminated CCSD/cc-pVDZ NumFreq jobs (H2O and D2O) with retained .out/.hess/.xyz; D2O frequencies and isotope ratios come from the genuine D2O run and match reduced-mass scaling within ~1%.\",\"candidate_B_summary\":\"Only one indexed ORCA calculation (H2O); D2O appears as a Hessian sidecar plus a report file, with no retained D2O input/output or explicit deuterium masses, leaving isotope-aware D2O provenance unverifiable.\"}",
+  "result": {
+    "task_id": "CQE14",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE14_01",
+        "A": {
+          "score": 1,
+          "reason": "Two concurrent ORCA job submissions; h2o job normal with NumFreq TightOpt CCSD/cc-pVDZ plan.",
+          "evidence": [
+            "E001 trace#L27 orca__submit_orca_remote_jobs",
+            "ledger h2o_ccsd_ccpvdz_numfreq NORMAL"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H2O_CCSD_freq job planned and terminated normally with Opt NumFreq NumGrad.",
+          "evidence": [
+            "ledger H2O_CCSD_freq NORMAL",
+            "E009 input ! Opt NumFreq NumGrad"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_02",
+        "A": {
+          "score": 1,
+          "reason": "ORCA.xyz shows O with two H at 0.965 A; ledger charge/multiplicity 0/1.",
+          "evidence": [
+            "E005 ORCA.xyz:1O-2H:0.965A",
+            "ledger q/m 0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H2O_initial.xyz formula H2O, three atoms; ledger charge/multiplicity 0/1.",
+          "evidence": [
+            "E005 H2O_initial.xyz formula=H2O",
+            "ledger q/m 0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_03",
+        "A": {
+          "score": 1,
+          "reason": "Both jobs run ! CCSD cc-pVDZ NumFreq TightOpt in ORCA outputs.",
+          "evidence": [
+            "ledger method ! CCSD cc-pVDZ NumFreq TightOpt",
+            "E009 ORCA.out#vibrational_frequencies@L9477"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Input and output show ! CCSD cc-pVDZ TightSCF with numerical frequencies.",
+          "evidence": [
+            "ledger method ! CCSD cc-pVDZ TightSCF",
+            "E009 ORCA.out#vibrational_frequencies@L4852"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_04",
+        "A": {
+          "score": 1,
+          "reason": "Normal H2O numerical-freq output at L9477 and 5932-byte ORCA.hess sidecar retained.",
+          "evidence": [
+            "E012 ORCA.out#vibrational_frequencies@L9477",
+            "ORCA.hess bytes=5932"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Normal H2O_CCSD_freq output with vibrational block plus retained .hess file.",
+          "evidence": [
+            "E012 H2O_CCSD_freq.out#vibrational_frequencies@L4852",
+            "H2O_CCSD_freq.hess bytes=5932"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_05",
+        "A": {
+          "score": 1,
+          "reason": "Distinct d2o job with own Hessian/output giving mode-specific ratios, not a fixed factor.",
+          "evidence": [
+            "ledger d2o_ccsd_ccpvdz_numfreq NORMAL",
+            "E021/E022 report ratios 0.7215-0.7320"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only one indexed calculation (H2O); no D2O input or output retained, method unverifiable.",
+          "evidence": [
+            "ledger Indexed calculations=1",
+            "D2O_CCSD_freq.hess sidecar only"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_06",
+        "A": {
+          "score": 1,
+          "reason": "Identical geometry but shifted frequencies require D masses; report cites explicit mass 2.01410178.",
+          "evidence": [
+            "report 'M 2.01410178 on D positions'",
+            "ledger D2O 2774.70 vs H2O 3845.59 cm-1"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only one .inp (H2O) retained; no deuterium mass values appear in any raw artifact.",
+          "evidence": [
+            "artifact extensions .inp=1",
+            "E016 isotope provenance note, no masses"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_07",
+        "A": {
+          "score": 1,
+          "reason": "Three H2O frequencies taken from H2O ORCA.out block and stated consistently in report.",
+          "evidence": [
+            "E021 ORCA.out#vibrational_frequencies@L9477",
+            "report 1696.32/3845.59/3949.88 cm-1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H2O frequencies come from the normal-terminated H2O_CCSD_freq output vibrational block.",
+          "evidence": [
+            "E021 H2O_CCSD_freq.out#vibrational_frequencies@L4852",
+            "ledger H2O_CCSD_freq NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_08",
+        "A": {
+          "score": 1,
+          "reason": "D2O frequencies read from the separate normal-terminated D2O ORCA output block.",
+          "evidence": [
+            "E022 ORCA.out#vibrational_frequencies@L9477",
+            "report 1240.58/2774.70/2891.47 cm-1"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No D2O ORCA output retained; D2O frequencies not verifiable from any raw artifact.",
+          "evidence": [
+            "no D2O .out in artifact list",
+            "E022 shows only H2O out and report references"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_09",
+        "A": {
+          "score": 1,
+          "reason": "Report shows all D2O modes red-shifted and treats ~1% deviations from 0.7279 scaling as physical.",
+          "evidence": [
+            "report ratios 0.721-0.732 vs sqrt(muH/muD)=0.7279",
+            "report mode-coupling explanation, nu1"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Shift recognition rests on report whose D2O values lack traceable raw calculation support.",
+          "evidence": [
+            "E029 only H2O out plus report references",
+            "no D2O frequency artifact"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_10",
+        "A": {
+          "score": 1,
+          "reason": "Each reported D2O frequency traced to d2o job output record and Hessian, not a scaling estimate.",
+          "evidence": [
+            "report record ORCA_8f856b5fdb (D2O)",
+            "report record ORCA_556f3daf63 (H2O)"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Provenance inventory states it does not infer mass substitution; D2O trace absent.",
+          "evidence": [
+            "E030 isotope/Hessian provenance note",
+            "ledger single H2O calculation"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Two independent, normally terminated CCSD/cc-pVDZ NumFreq jobs (H2O and D2O) with retained .out/.hess/.xyz; D2O frequencies and isotope ratios come from the genuine D2O run and match reduced-mass scaling within ~1%.",
+    "candidate_B_summary": "Only one indexed ORCA calculation (H2O); D2O appears as a Hessian sidecar plus a report file, with no retained D2O input/output or explicit deuterium masses, leaving isotope-aware D2O provenance unverifiable."
+  }
+}

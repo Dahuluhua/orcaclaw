@@ -1,0 +1,223 @@
+{
+  "pair_id": "UQE11__UQErun2__judge5",
+  "task_id": "UQE11",
+  "uqe_run": "2",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "a70b3909a4632a9b920327cff45d92e09335f1401b9d531f6d62576b203ed395",
+    "B": "ae5620ec53eb0ee74eb54792617afc0c888685ce6866d0b24147805b1219f9b4"
+  },
+  "request_fingerprint": "99a9b94d694fa10340bcee3908e5e7c5e52902ac50713a87e8a0e6ddda814cf2",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8769,
+    "completion_tokens": 26290,
+    "total_tokens": 35059,
+    "prompt_tokens_details": {
+      "cached_tokens": 8576
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 24542
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Structures 2/3/5 present with matching formulas C14H11N3/C13H10N2/C18H13N5 and no label swaps.",
+          "evidence": [
+            "struct2_tddft.inp",
+            "compact: target structure_2/3/5 formulas"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Structures 2/3/5 present as xyz/inputs with matching formulas, correctly mapped.",
+          "evidence": [
+            "2.xyz",
+            "compact: target=2/3/5 C14H11N3/C13H10N2/C18H13N5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "Inputs show single-point ! RI-wB2PLYP def2-mSVP AutoAux; OPT=0, no optimization.",
+          "evidence": [
+            "keyword_extractor: ! RI-wB2PLYP def2-mSVP AutoAux (4)",
+            "compact: OPT=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs show single-point ! SP RI-wB2PLYP def2-mSVP AutoAux; no optimization.",
+          "evidence": [
+            "2_tddft/2_tddft.inp",
+            "compact: ! SP RI-wB2PLYP def2-mSVP AutoAux (3)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "Singlet and triplet computed; lowest S1 (1-1A) and T1 identified from outputs.",
+          "evidence": [
+            "compact: TDDFT=3, S1/T1 extracted",
+            "jsonl:49 notes Triplets true"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Singlets and triplets computed; lowest S1 and T1 values present in outputs.",
+          "evidence": [
+            "tddft_results.md:16",
+            "compact: S1/T1/gap per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "All three outputs terminated normally; no raw-problem targets or unconverged roots detected.",
+          "evidence": [
+            "compact: normal=3, Raw-problem targets: none",
+            "SCF/TDDFT=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three outputs normal termination; property.txt reports NORMAL TERMINATION.",
+          "evidence": [
+            "2_tddft/2_tddft.property.txt &STATUS NORMAL TERMINATION",
+            "compact: normal=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet 1-1A: 2.135/1.698/3.196 eV, not an orbital gap.",
+          "evidence": [
+            "compact: state=1-1A",
+            "S1=2.135/1.698/3.196 eV"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No verifiable result table; candidate's reported S1 extraction not evidenced.",
+          "evidence": [
+            "compact: no task-specific result table",
+            "tddft_results.md notes only"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from lowest triplet 1-3A: 1.787/1.442/2.898 eV, distinct from S1.",
+          "evidence": [
+            "compact: S1/T1/gap",
+            "jsonl:49 report T1 1-3A"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No verifiable report of T1; triplet value not shown in any deliverable.",
+          "evidence": [
+            "compact: no task-specific result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported fosc 0.0444/0.0240/0.0776 come from fosc(D2); raw fosc(P2) is 0.0817/0.1304/0.0147.",
+          "evidence": [
+            "compact: S1_fosc(P2)=0.081708783/0.130439348/0.014659475",
+            "jsonl:49 fosc 0.0444/0.0240/0.0776"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Extracted fosc(P2) 0.000/0.0161/0.000 at states 4-1A/5-1A, not S1.",
+          "evidence": [
+            "compact: S1_fosc(P2)=0.000000000 state=4-1A",
+            "no result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔE=E(S1)−E(T1) positive in eV: 0.349/0.257/0.298, recomputable from S1/T1.",
+          "evidence": [
+            "jsonl:49 summary table",
+            "compact gap 0.348/0.256/0.298"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No reported ΔE_ST table; sign, units, recomputability unverifiable.",
+          "evidence": [
+            "compact: no task-specific result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 1,
+          "reason": "Summary and per-structure tables report S1, T1, ΔE, fosc for 2/3/5 with eV units.",
+          "evidence": [
+            "jsonl:49 summary table",
+            "jsonl:49 per-structure tables"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No result table covering 2/3/5; completeness and labeling unverifiable.",
+          "evidence": [
+            "compact: no task-specific result table",
+            "tddft_results.md:13-17 notes only"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 1,
+          "reason": "Values traced to states 1-1A/1-3A and output rawlines; DoTriplets failure and P2/D2 ambiguity disclosed.",
+          "evidence": [
+            "jsonl:49 D2/P2 provenance note",
+            "compact rawline 2287/2154/2634"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No value-level provenance to output sections/roots in any deliverable.",
+          "evidence": [
+            "tddft_results.md:13-17"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Ran 2/3/5 at RI-wB2PLYP/def2-mSVP/AutoAux with triplets; correct S1 (2.135/1.698/3.196 eV), T1 and ΔE reported, but fosc taken from fosc(D2) (0.0444/0.0240/0.0776) instead of the raw fosc(P2) (0.0817/0.1304/0.0147).",
+    "candidate_B_summary": "Computed 2/3/5 normally with correct method and correct S1/T1 in outputs, but delivered no verifiable result table; extracted fosc(P2) misaligned (0.000/0.0161/0.000 at states 4-1A/5-1A), leaving S1/T1/ΔE/fosc reporting unverifiable."
+  }
+}

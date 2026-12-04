@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE03__UQErun2__judge3",
+  "task_id": "UQE03",
+  "uqe_run": "2",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "a48fd034deb0d12705376f83ad47ccb48866180f4857aacd9b2af4cc4c5691f9",
+    "B": "acdb0e9add8b5066d804a6a13a83467c761f3c37e2bb4357581556ecf53985b3"
+  },
+  "request_fingerprint": "513226347ac11ef43f8bf67120f60f70b0f4768b300e308420139c6fa0df9700",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6836,
+    "completion_tokens": 33922,
+    "total_tokens": 40758,
+    "prompt_tokens_details": {
+      "cached_tokens": 6656
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 31953
+    }
+  },
+  "result": {
+    "task_id": "UQE03",
+    "scores": [
+      {
+        "item_id": "UQE03_01",
+        "A": {
+          "score": 1,
+          "reason": "Manifest shows three per-target ORCA jobs, three images and three reports for all named compounds.",
+          "evidence": [
+            "file inventory: .inp=3, .out=6, .png=3, .md=3",
+            "00_compact_direct_evidence.md: canonical targets=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three named targets (cr_co6, clf3, fluorophosphate_anion) with three report headings and three images.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets=3",
+            "report headings #1 Cr(CO)6, #2 ClF3, #3 HPO3F-"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_02",
+        "A": {
+          "score": 1,
+          "reason": "Topology strict:same for all three; Cr bonded to six carbons; anion retains H and -1 graph.",
+          "evidence": [
+            "00_compact: topology strict:same, formula_same=True",
+            "coverage: Cr CN=6 lig=C6"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Same topology checks pass; Cr carbon-bound CN=6 and HFO3P anion with -1 charge preserved.",
+          "evidence": [
+            "00_compact: topology strict:same, formula_same=True",
+            "coverage: Cr lig=C6, P lig=F1,O3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_03",
+        "A": {
+          "score": 1,
+          "reason": "Input records give charge/multiplicity 0/1, 0/1, -1/1, with Cr(CO)6 treated as singlet.",
+          "evidence": [
+            "00_compact: q/m=0/1, 0/1, -1/1",
+            "*.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Same 0/1, 0/1, -1/1 charge/multiplicity set recorded for the three inputs.",
+          "evidence": [
+            "00_compact: q/m=0/1, 0/1, -1/1",
+            "*.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_04",
+        "A": {
+          "score": 1,
+          "reason": "All three inputs specify ! OPT FREQ HF def2-SVP, gas phase, with no solvent or method change.",
+          "evidence": [
+            "00_compact: methods ! OPT FREQ HF def2-SVP (3)",
+            "*.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three inputs specify ! HF def2-SVP Opt TightOpt in gas phase, no implicit solvent.",
+          "evidence": [
+            "00_compact: methods ! HF def2-SVP Opt TightOpt (3)",
+            "*.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_05",
+        "A": {
+          "score": 1,
+          "reason": "Raw outputs normal for all three; SCF/OPT done, zero imaginary modes; final ClF3 energy matches converged reference.",
+          "evidence": [
+            "00_compact: normal=3, SCF=3, OPT=3, imag=0",
+            "chlorine_trifluoride_xyz_for_report.txt E=-757.093699"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three outputs terminated normally with completed SCF and OPT; no oscillation or instability markers.",
+          "evidence": [
+            "00_compact: normal=3, SCF=3, OPT=3",
+            "*.out"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_06",
+        "A": {
+          "score": 1,
+          "reason": "Cr CN=6, six carbon-bound CO (lig=C6, r=2.012 Å), 12 near-90° and 3 near-180° angles.",
+          "evidence": [
+            "00_compact: Cr#1 CN=6 lig=C6 r=2.012A",
+            "angles 90/180 = 12/3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Cr CN=6 with C-bound CO ligands, uniform 2.012 Å, octahedral angle counts 12 and 3.",
+          "evidence": [
+            "00_compact: Cr#1 CN=6 lig=C6 r=2.012A",
+            "angles 90/180 = 12/3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_07",
+        "A": {
+          "score": 1,
+          "reason": "ClF3 Cl CN=3 with one ~172° and two ~86° angles; HPO3F- P CN=4, q=-1, tetrahedral-like.",
+          "evidence": [
+            "00_compact: Cl CN=3, angles 2×~90°/1×~180°",
+            "P#2 CN=4 lig=F1,O3, q=-1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Identical T-shaped ClF3 angle pattern and tetrahedral P CN=4 monoanion geometry verified.",
+          "evidence": [
+            "00_compact: Cl CN=3 lig=F3",
+            "P#1 CN=4 lig=F1,O3, q=-1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_08",
+        "A": {
+          "score": 1,
+          "reason": "Per-target final coordinates, energies, dipoles and reported point groups (C2v, C1, C1) are self-consistent.",
+          "evidence": [
+            "00_compact: PG=C2v/C1/C1 with dipoles 0.998/0.0015/3.193 D",
+            "final XYZ/report"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final coordinates/energies/dipoles per target; report-supplied Oh, C2v, C1 compatible though output prints none.",
+          "evidence": [
+            "session jsonl: Point group Oh/C2v/C1 tables",
+            "00_compact: PG=not printed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_09",
+        "A": {
+          "score": 1,
+          "reason": "MO energies and eV gaps from final wavefunction; Mulliken/Lowdin/Hirshfeld sums within 0.01 e of 0, 0, -1.",
+          "evidence": [
+            "00_compact: HOMO/LUMO/gap in eV, sums 0/0/-1",
+            "reports\\Fluorophosphoric_Acid_report.md charge sections"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "MO table, eV gaps and tri-scheme charges from final wavefunction; all sums satisfy the 0.01 e tolerance.",
+          "evidence": [
+            "session jsonl: MO energy table, Key Results gaps",
+            "00_compact: sums 0/-0.000312/-0.999985"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE03_10",
+        "A": {
+          "score": 1,
+          "reason": "Three reports, three structure images and three ORCA inputs/outputs map one-to-one; no abnormal final species.",
+          "evidence": [
+            "Image stems chlorine_trifluoride/chromium_hexacarbonyl/fluorophosphoric_acid",
+            "reports/*.md, .inp=3, .out=3 unique"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three report sections, images and outputs map per molecule; geometry-based point-group assignment disclosed.",
+          "evidence": [
+            "report headings #1-#3, images=3",
+            "session jsonl: PG assigned from optimized Cartesian geometries"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All three HF/def2-SVP gas-phase optimizations terminated with correct species, charge/multiplicity, C-bound octahedral Cr(CO)6, T-shaped ClF3 and tetrahedral HPO3F-; MO/gap and tri-scheme charges verified, three reports and images present. A stale diagnostic file mentions non-convergence, but final ClF3 energy matches the converged reference.",
+    "candidate_B_summary": "Same three converged targets with correct geometry, charge/multiplicity and electronic data; reports delivered with Key Results tables, MO energy tables and Mulliken/Lowdin/Hirshfeld charges, with point groups assigned from optimized geometries as explicitly disclosed."
+  }
+}

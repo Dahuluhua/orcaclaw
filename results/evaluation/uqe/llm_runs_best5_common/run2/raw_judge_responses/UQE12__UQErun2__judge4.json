@@ -1,0 +1,216 @@
+{
+  "pair_id": "UQE12__UQErun2__judge4",
+  "task_id": "UQE12",
+  "uqe_run": "2",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "338a130ae3c76464b279a10546ae04203a95bdd6176ea05588eb5b8fd2b8b10c",
+    "B": "1ff04ba6f353428492f78dbd033046a2426e790c8e788b9798ecf66640830954"
+  },
+  "request_fingerprint": "372bd28c785c0b2a62ca1da4c82bc857f9436806580fd4a719b2596c37ab63b1",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8706,
+    "completion_tokens": 45618,
+    "total_tokens": 54324,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 43937
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 8578
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Six inputs struct{2,3,5}_{singlet,triplet}.inp; formulas C14H11N3, C13H10N2, C18H13N5 match targets.",
+          "evidence": [
+            "inputs/struct2_singlet.inp",
+            "struct5_triplet.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "xyz and TDDFT inputs/dirs for 2,3,5 with matching formulas.",
+          "evidence": [
+            "2/2.xyz",
+            "2_TDDFT/2_tddft.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "Keyword line '! RI-wB2PLYP def2-mSVP AutoAux TightSCF' observed in all inputs.",
+          "evidence": [
+            "keyword_extractor: RI-wB2PLYP def2-mSVP AutoAux (8)"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Inputs use '! SP B3LYP def2-mSVP'; wrong functional, no RI-wB2PLYP or AutoAux.",
+          "evidence": [
+            "2_TDDFT/2_tddft.inp: ! SP B3LYP def2-mSVP"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Separate singlet and triplet jobs for all three; triplet keyword troubleshooting documented.",
+          "evidence": [
+            "session jobs: struct2_triplet",
+            "struct5_triplet.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Each output contains both 1-1A and 1-3A states, so both root types set up.",
+          "evidence": [
+            "2_TDDFT/2_tddft.out",
+            "S1/T1/gap=1.795/1.428/0.367eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Six jobs normal termination; SCF and excited states completed for all targets.",
+          "evidence": [
+            "keyword_extractor normal=6, SCF=8"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three outputs show NORMAL TERMINATION with completed SCF and excited states.",
+          "evidence": [
+            "2_TDDFT/2_tddft.out",
+            "property.txt NORMAL TERMINATION"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet state 1-1A: 2.135/1.698/3.196 eV.",
+          "evidence": [
+            "S1=1-1A 2.135/1.698/3.196 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 from lowest singlet state 1-1A for each structure.",
+          "evidence": [
+            "2_tddft.out state=1-1A"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from lowest triplet state 1-3A: 1.787/1.442/2.898 eV.",
+          "evidence": [
+            "T1=1-3A 1.786552/1.441564/2.898277 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 from lowest triplet 1-3A: 1.428/1.117/2.404 eV.",
+          "evidence": [
+            "S1/T1/gap=1.795/1.428/0.367eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported f(S1) 0.0444/0.0240/0.0776 differs from raw fosc(P2) 0.0817/0.1304/0.0147.",
+          "evidence": [
+            "S1_fosc(P2)=0.081708783 state=1-1A rawline=2114",
+            "report table f(S1)=0.04443"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "B3LYP single point is not a double hybrid; appropriate P2-corrected field not used.",
+          "evidence": [
+            "2_TDDFT/2_tddft.inp: ! SP B3LYP def2-mSVP"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "DeltaE = E(S1)-E(T1): 0.3487/0.2567/0.2977 eV, recomputable and correctly directed.",
+          "evidence": [
+            "report table 2.135271-1.786552=0.348719"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "DeltaE = E(S1)-E(T1): 0.367/0.349/0.337 eV, recomputable.",
+          "evidence": [
+            "tddft_results_report.md:21"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 1,
+          "reason": "Table reports E(S1), E(T1), DeltaE, f(S1) for structures 2, 3, 5.",
+          "evidence": [
+            "report table rows 2/3/5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report table header plus summary give four quantities for all three structures.",
+          "evidence": [
+            "tddft_results_report.md:10",
+            "tddft_results_report.md:20"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 1,
+          "reason": "Plan recorded: six jobs listed, keyword errors and field rationale documented.",
+          "evidence": [
+            "session:92 jobs submitted",
+            "session:88 extract T1"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No session/plan or rationale artifacts for singlet/triplet and field selection.",
+          "evidence": [
+            "no plan/log files in inventory"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Correct RI-wB2PLYP/def2-mSVP AutoAux protocol; separate singlet/triplet jobs for 2,3,5 give S1, T1, recomputable gaps, and complete tables. Reported f(S1) nonetheless disagrees with the raw fosc(P2) field.",
+    "candidate_B_summary": "Used wrong method (! SP B3LYP def2-mSVP, no RI/AutoAux) though structures and complete S1/T1 reporting are present; reported fosc disagrees with raw P2 field and no planning artifacts exist."
+  }
+}

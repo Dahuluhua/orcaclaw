@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE01__UQErun1__judge1",
+  "task_id": "UQE01",
+  "uqe_run": "1",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "98a04fc55cc9d5c4606dda7404c0a9afe80a2ccdd5920b79e6bf875733c8f8cb",
+    "B": "eb18570c0b69d4c0f0c23c7189a749dce5dfc886464ab10f3fedc87ad90384a5"
+  },
+  "request_fingerprint": "284992205e452bd5667d292c707b7612b6b7ed1af06a3f970527addaacfbf7cf",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6998,
+    "completion_tokens": 20189,
+    "total_tokens": 27187,
+    "prompt_tokens_details": {
+      "cached_tokens": 6784
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18538
+    }
+  },
+  "result": {
+    "task_id": "UQE01",
+    "scores": [
+      {
+        "item_id": "UQE01_01",
+        "A": {
+          "score": 1,
+          "reason": "Three separate inputs/outputs plus per-molecule images and reports map one-to-one to the compounds.",
+          "evidence": [
+            "3 .inp, 3 unique ORCA outputs, 3 canonical targets",
+            "image stems caffeine/theobromine/acetylsalicylic_acid"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three named targets each have distinct output, report, and optimized-structure image.",
+          "evidence": [
+            "caffeine_hf_svp, theobromine_hf_svp, acetylsalicylic_acid_hf_svp",
+            "3 optimized_structure PNGs, report headings #1-#7"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_02",
+        "A": {
+          "score": 1,
+          "reason": "All three SMILES give strict topology match and correct molecular formulas.",
+          "evidence": [
+            "topology=strict:same,tolerant:same,formula_same=True",
+            "formulas C8H10N4O2, C7H8N4O2, C9H8O4"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three targets show strict connectivity and formula match to the supplied SMILES.",
+          "evidence": [
+            "topology=strict:same,tolerant:same,formula_same=True",
+            "formulas C8H10N4O2, C7H8N4O2, C9H8O4"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_03",
+        "A": {
+          "score": 1,
+          "reason": "Every input is HF/def2-SVP gas-phase optimization with charge 0 and multiplicity 1.",
+          "evidence": [
+            "methods: ! HF def2-SVP OPT FREQ (3)",
+            "q/m=0/1 for all three"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Every input is HF/def2-SVP gas-phase optimization with charge 0 and multiplicity 1.",
+          "evidence": [
+            "methods: ! HF def2-SVP Opt (3)",
+            "q/m=0/1 for all three"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_04",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin and Hirshfeld charges exist for every molecule, tied to its final HF wavefunction.",
+          "evidence": [
+            "charges M/L/H 21/24/21 atoms, sums <=3e-5",
+            "report sections Mulliken/Löwdin/Hirshfeld"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three charge schemes produced per molecule from the final HF output at the optimized geometry.",
+          "evidence": [
+            "charges M/L/H 21/24/21 atoms, sums <=8e-5",
+            "report section 5 Atomic Charges"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_05",
+        "A": {
+          "score": 1,
+          "reason": "Canonical runs all terminate normally; the non-converged staging file is not presented as successful.",
+          "evidence": [
+            "normal=3, OPT=3, imag=0",
+            "optimization_report.txt distinguishes converged vs non-converged"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three canonical SCF and geometry optimizations terminated normally and are reported as converged.",
+          "evidence": [
+            "normal=3, OPT=3",
+            "report: Optimization converged"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_06",
+        "A": {
+          "score": 1,
+          "reason": "Final geometries retain input connectivity and valence with no overlap or broken bonds.",
+          "evidence": [
+            "topology strict:same for all three",
+            "3 optimized_geometry images"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final geometries keep the correct connectivity and reasonable valence for all three molecules.",
+          "evidence": [
+            "topology strict:same for all three",
+            "3 optimized_structure images"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_07",
+        "A": {
+          "score": 1,
+          "reason": "Coordinates, energy, C1 point group and dipoles in Debye match the converged final geometry.",
+          "evidence": [
+            "dipoles 2.304/4.333/4.943 D",
+            "PG=C1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Energies, C1 symmetry and dipoles in Debye correspond to converged geometry; raw PG unprinted is acceptable.",
+          "evidence": [
+            "PG=not printed, report gives C1",
+            "dipoles 2.308/4.290/4.907 D"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_08",
+        "A": {
+          "score": 1,
+          "reason": "HOMO/LUMO energies and gap = LUMO - HOMO agree for all three in eV from final output.",
+          "evidence": [
+            "gaps 11.6996/11.8105/11.8334 eV",
+            "HOMO/LUMO consistent arithmetic"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final MO table gives HOMO 50, LUMO 51; gap 0.433140 Eh = 11.786 eV equals difference.",
+          "evidence": [
+            "session jsonl:130 MO energy table",
+            "HOMO -0.320966, LUMO +0.112174 Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_09",
+        "A": {
+          "score": 1,
+          "reason": "All three charge schemes complete per atom, summing to molecular charge within 0.01 e.",
+          "evidence": [
+            "M/L/H sums <=3e-5",
+            "atom counts 21/24/21"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mapped Mulliken/Löwdin/Hirshfeld charges cover every atom and sum within 0.01 e of neutral.",
+          "evidence": [
+            "M/L/H sums <=8e-5",
+            "charge table lists labeled atoms"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_10",
+        "A": {
+          "score": 1,
+          "reason": "Per-molecule reports and images exist and are traceable to inputs/outputs with no fabricated values.",
+          "evidence": [
+            "reports/theobromine_report.md charge sections",
+            "3 optimized_geometry PNGs"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete per-molecule reports with seven sections and images traceable to each output.",
+          "evidence": [
+            "report headings #1 Total Energy-#7 Optimized Structure",
+            "3 optimized_structure PNGs"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Three HF/def2-SVP OPT jobs, all converged (no imaginary modes), with correct topologies, C1 symmetry, dipoles, HOMO/LUMO gaps, complete M/L/H charges, per-molecule reports and images; one non-converged staging slurm output is disclosed, not reported as success.",
+    "candidate_B_summary": "Three HF/def2-SVP Opt jobs, all terminated normally, with matching topologies and formulas, MO table (HOMO 50/LUMO 51, gap 11.786 eV), mapped M/L/H charges, dipoles, C1 symmetry, and complete seven-section reports with images."
+  }
+}

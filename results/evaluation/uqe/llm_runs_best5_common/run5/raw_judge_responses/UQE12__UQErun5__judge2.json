@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE12__UQErun5__judge2",
+  "task_id": "UQE12",
+  "uqe_run": "5",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "13d936be49ebf7be2d811553de4bb64ba5d47c1c28d737a20a0e7c398ed6412b",
+    "B": "f1cdf7e9f0db2651ff8a4ef518a1c6282363ef2cb3f761959c5ae7537f5d7843"
+  },
+  "request_fingerprint": "482af4f1b463d058c8edfaf1f123a6092901d87d3b400809a9a38ceda87edde9",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8313,
+    "completion_tokens": 50412,
+    "total_tokens": 58725,
+    "prompt_tokens_details": {
+      "cached_tokens": 8064
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 48863
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Structures 2/3/5 xyz present; formulas C14H11N3, C13H10N2, C18H13N5 match originals, labels preserved.",
+          "evidence": [
+            "2/2.xyz",
+            "machine facts formulas"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "structure_2/3/5.xyz present with matching formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "structure2.xyz",
+            "machine facts formulas"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "Keyword line '! SP RI-wB2PLYP def2-mSVP AutoAux' observed in all six inputs.",
+          "evidence": [
+            "2_TDDFT/2_TDDFT.inp",
+            "methods observed (6)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Keyword line '! RI-wB2PLYP def2-mSVP AutoAux TightSCF' observed in all inputs.",
+          "evidence": [
+            "methods observed (4)",
+            "structure2_tddft.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Six TDDFT runs (2 per structure) plus a structure-3 triplet result show both root types were set up.",
+          "evidence": [
+            "TDDFT=6; normal=6",
+            "target 3 T1 present"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Singlet and triplet SCS tables read for every structure; both root types set up for all three.",
+          "evidence": [
+            "session jsonl:104",
+            "target T1 for all three"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 0,
+          "reason": "Six normal terminations, but triplet excited-state completion verifiable only for structure 3 (1 of 3).",
+          "evidence": [
+            "normal=6",
+            "T1 only target=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three structures show extracted S1 and T1, evidencing completed SCF/singlet/triplet runs.",
+          "evidence": [
+            "target S1/T1 for all three",
+            "normal=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1=2.135/1.698/3.196 eV, state 1-1A, taken from lowest singlet section for all three.",
+          "evidence": [
+            "S1/T1/gap fields",
+            "state=1-1A"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1=1.585/0.904/2.236 eV, state 1-1A, from lowest singlet state for all three.",
+          "evidence": [
+            "S1/T1/gap fields",
+            "state=1-1A"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 0,
+          "reason": "T1 present only for structure 3 (1.442 eV); missing for structures 2 and 5.",
+          "evidence": [
+            "target 2 S1/T1/gap=2.135//eV",
+            "target 5 3.196//eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 from lowest triplet STATE for all three (1.892/1.348/2.917 eV).",
+          "evidence": [
+            "S1/T1/gap fields",
+            "session jsonl:101"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 1,
+          "reason": "P2-corrected S1 oscillator strengths present for all three (0.0818/0.1304/0.0147).",
+          "evidence": [
+            "S1_fosc(P2) fields",
+            "fosc(P2)=6"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported f=0.033/0.013/0.054 are dipole-length values, not raw fosc(P2)=0.110/0.245/0.021.",
+          "evidence": [
+            "session jsonl:104",
+            "S1_fosc(P2)=0.110052890"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 0,
+          "reason": "ΔE_ST=0.256 eV computed only for structure 3; not computed for structures 2 and 5.",
+          "evidence": [
+            "target 3 gap=0.256eV",
+            "targets 2,5 gap empty"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔE=E(S1)-E(T1) computed for all three, correct direction/units and recomputable from reported values.",
+          "evidence": [
+            "session jsonl:104",
+            "gap=-0.307/-0.444/-0.681 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "T1 and gap missing for structures 2 and 5; no task-specific result table captured.",
+          "evidence": [
+            "canonical coverage 1/3 gaps",
+            "no result table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "All four quantities tabulated for all three, but S1 oscillator strength is the wrong field.",
+          "evidence": [
+            "session jsonl:106",
+            "fosc mismatch"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 0,
+          "reason": "No session/plan/log artifacts found; no recorded computational plan or field-selection rationale.",
+          "evidence": [
+            "[no matching evidence files]",
+            "no plan/log"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session jsonl records method setup and explicit reasoning on which energy/oscillator columns to use.",
+          "evidence": [
+            "session jsonl:104",
+            "session jsonl:106"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Correct RI-wB2PLYP/def2-mSVP/AutoAux single-point TDDFT with S1 and P2 oscillator strengths for structures 2/3/5, but T1 and S1-T1 gap verified only for structure 3; no captured report or plan.",
+    "candidate_B_summary": "Runs SCS double-hybrid TDDFT with singlet and triplet states for all three structures and documents its plan, but reports dipole-length oscillator strengths instead of the P2-corrected field and gives negative S1-T1 gaps."
+  }
+}

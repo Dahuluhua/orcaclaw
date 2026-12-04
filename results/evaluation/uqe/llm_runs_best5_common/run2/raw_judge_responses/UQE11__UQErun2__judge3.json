@@ -1,0 +1,227 @@
+{
+  "pair_id": "UQE11__UQErun2__judge3",
+  "task_id": "UQE11",
+  "uqe_run": "2",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "a70b3909a4632a9b920327cff45d92e09335f1401b9d531f6d62576b203ed395",
+    "B": "ae5620ec53eb0ee74eb54792617afc0c888685ce6866d0b24147805b1219f9b4"
+  },
+  "request_fingerprint": "7bedd53fa3f3a77fe13488dcb12c2da154ec5a755f8b0189eabe79cfcfb064e5",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8769,
+    "completion_tokens": 43854,
+    "total_tokens": 52623,
+    "prompt_tokens_details": {
+      "cached_tokens": 8576
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 41782
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Three canonical targets 2/3/5 mapped with correct formulas C14H11N3/C13H10N2/C18H13N5 from supplied coordinates.",
+          "evidence": [
+            "keyword_extractor: canonical target coverage structure_2/3/5",
+            "artifacts/inputs/struct2_tddft.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets 2/3/5 built from supplied coordinates; 2/2.xyz etc. formulas match exactly.",
+          "evidence": [
+            "2/2.xyz, 3/3.xyz, 5/5.xyz",
+            "keyword_extractor: target=2/3/5 formula checks"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "Single-point RI-wB2PLYP/def2-mSVP/AutoAux inputs; no optimization steps recorded (OPT=0).",
+          "evidence": [
+            "keyword_extractor methods observed: ! RI-wB2PLYP def2-mSVP AutoAux (4)",
+            "OPT=0 across targets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Input lines show '! SP RI-wB2PLYP def2-mSVP AutoAux'; no geometry optimization (OPT=0).",
+          "evidence": [
+            "2_tddft/2_tddft.inp",
+            "keyword_extractor methods: ! SP RI-wB2PLYP def2-mSVP AutoAux (3)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "Triplets enabled (%tddft Triplets true) and lowest singlet and triplet identified for all three structures.",
+          "evidence": [
+            "session notes: triplet states enabled via %tddft Triplets true",
+            "S1/T1 per target in coverage table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Singlet and triplet TDDFT ran for all three; lowest singlet and triplet energies present per output.",
+          "evidence": [
+            "keyword_extractor S1/T1 = 2.134/1.786, 1.698/1.442, 3.196/2.898 eV",
+            "tddft_results.md:16"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "All three canonical outputs terminated normally; no unconverged-root or problem markers detected.",
+          "evidence": [
+            "keyword_extractor: canonical targets normal=3, SCF=4",
+            "Raw-problem targets: none detected by deterministic markers"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three ORCA outputs normal termination in TDDFT/SCF; property file confirms NORMAL TERMINATION.",
+          "evidence": [
+            "keyword_extractor: unique ORCA outputs=3, normal=3, SCF=3",
+            "2_tddft/2_tddft.property.txt STATUS NORMAL TERMINATION"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from singlet roots: 2.135/1.698/3.196 eV (states labelled 1-1A), not orbital gaps.",
+          "evidence": [
+            "keyword_extractor S1/T1/gap per target",
+            "session summary table S1 column"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 energies 2.134/1.698/3.196 eV extracted from singlet excited-state output for each structure.",
+          "evidence": [
+            "keyword_extractor target 2/3/5 S1 values",
+            "2_tddft/2_tddft.out"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from triplet roots: 1.787/1.442/2.898 eV, distinct from S1 values.",
+          "evidence": [
+            "keyword_extractor T1 values per target",
+            "session note identifying 1-3A triplet roots"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 energies 1.786/1.442/2.898 eV from the triplet TDDFT results for all three structures.",
+          "evidence": [
+            "keyword_extractor target 2/3/5 T1 values",
+            "tddft_results.md:16"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported fosc 0.0444/0.0240/0.0776 not the fosc(P2) fields, which are 0.081708783/0.130439348/0.014659475.",
+          "evidence": [
+            "session/dc9a1100...jsonl:49 summary table fosc(S1)",
+            "keyword_extractor S1_fosc(P2)=0.081708783/0.130439348/0.014659475"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Extracted fosc(P2) 0.000000000/0.016122214/0.000000000 bound to states 4-1A/5-1A, not S1; delivery unverifiable.",
+          "evidence": [
+            "keyword_extractor target 2/3/5 S1_fosc(P2) with state=4-1A/5-1A",
+            "tddft_results.md:17 claim without numeric table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "Delta-E reported as S1-T1 = 0.349/0.257/0.298 eV, correct sign, units, and recomputable.",
+          "evidence": [
+            "session summary table DeltaE(S1-T1) eV",
+            "2.135-1.787=0.348, 1.698-1.442=0.256, 3.196-2.898=0.298"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gaps 0.348/0.256/0.298 eV equal S1 minus T1 with correct sign and eV units, recomputable.",
+          "evidence": [
+            "keyword_extractor gap=0.34799999999999986/0.256/0.298 eV",
+            "S1/T1=2.134/1.786, 1.698/1.442, 3.196/2.898 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 1,
+          "reason": "Complete labelled tables for 2/3/5 with S1, T1, Delta-E and fosc in eV/cm-1/nm units.",
+          "evidence": [
+            "session/dc9a1100...jsonl:49 summary and per-structure tables",
+            "per-structure eV, cm-1, nm values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No result table met threshold; only method notes quoted, so per-structure units/labels unverified.",
+          "evidence": [
+            "keyword_extractor: no task-specific result table met deterministic threshold",
+            "tddft_results.md:13-17 method notes only"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 1,
+          "reason": "Values traced to specific roots (1-1A, 1-3A) and tables, with the fosc(P2)/fosc(D2) ambiguity openly disclosed.",
+          "evidence": [
+            "session notes on 1-1A S1 and 1-3A T1 roots",
+            "session note admitting fosc(P2) label treatment"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No per-value output section/root provenance shown; fosc(P2) mapping to S1 roots unverified.",
+          "evidence": [
+            "keyword_extractor S1_fosc(P2) state=4-1A/5-1A",
+            "tddft_results.md:17 unsupported provenance claim"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Meets structure, method, single/triplet, completion and S1/T1/Delta-E requirements with a complete traceable table, but the reported oscillator strengths are not the fosc(P2) fields.",
+    "candidate_B_summary": "Clean single-point RI-wB2PLYP outputs for 2/3/5 with correct normal-termination S1/T1 values, but fosc(P2) is bound to non-S1 states and no verifiable results table or provenance is present.",
+    "candidate_summary": ""
+  }
+}

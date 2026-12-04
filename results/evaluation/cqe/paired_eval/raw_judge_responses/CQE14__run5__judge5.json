@@ -1,0 +1,239 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "31e6c289ef2246b12dea2beed14b1b9f168835db9e91af1810514acf8fed2b65",
+  "job_id": "CQE14__run5__judge5",
+  "pair_id": "CQE14__run5__judge5",
+  "task_id": "CQE14",
+  "run_id": "5",
+  "judge_id": 5,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "a130b204ae3bf1d8af0d6dcff6d3d5543f727faede884a90eac0d978b4ce0903",
+  "candidate_B_digest": "e0fd3ba22b68881485d938ae012e1c707350a3c5863b883d296273ad4118de43",
+  "candidate_A_source_bundle_digest": "1b116ce894b5bf8da1173ee037204b5c48608c71bf8980b96bef63ad9ee10254",
+  "candidate_B_source_bundle_digest": "b441ec5d30aa7c357fd9d4acd4ccecf206b53a115e6f7f4f3b9db7e27c402f7a",
+  "candidate_A_extra_digest": "a9719e5a8d8914cc51ba68bb3ad75274e24494667ff5db71702a847aee18a89c",
+  "candidate_B_extra_digest": "89cf1961a09745fe4c64ccf98e08509066ae019469f03cf1aa8d29eaa012684e",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "e69863eb3f6438495e8cea2ad1a55eaca02ab344f262f39ce709747ab75a53b4",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "8915b75f-dd93-4d8c-8645-1398fab9d6b7",
+  "usage": {
+    "prompt_tokens": 25452,
+    "completion_tokens": 10807,
+    "total_tokens": 36259,
+    "prompt_tokens_details": {
+      "cached_tokens": 25216
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9168
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE14\",\"run_id\":\"5\",\"scores\":[{\"item_id\":\"CQE14_01\",\"A\":{\"score\":1,\"reason\":\"H2O job runs ! CCSD cc-pVDZ Opt NumFreq and terminates normally, establishing the planned numerical-frequency workflow.\",\"evidence\":[\"h2o_ccsd_freq NORMAL, ! CCSD cc-pVDZ Opt NumFreq\",\"ORCA.out VIBRATIONAL FREQUENCIES@L6320\"]},\"B\":{\"score\":1,\"reason\":\"H2O_CCSD_freq runs ! CCSD cc-pVDZ Opt NumGrad NumFreq and terminates normally, a complete numerical-frequency workflow.\",\"evidence\":[\"H2O_CCSD_freq/H2O_CCSD_opt.inp ! CCSD cc-pVDZ Opt TightOpt TightSCF NumGrad NumFreq\",\"ledger H2O_CCSD_freq NORMAL\"]}},{\"item_id\":\"CQE14_02\",\"A\":{\"score\":1,\"reason\":\"Water geometry has correct O-H connectivity and the job ledger records charge 0, multiplicity 1 (neutral singlet).\",\"evidence\":[\"ORCA.xyz O-H 0.965 Å bent\",\"ledger q/m=0/1\"]},\"B\":{\"score\":1,\"reason\":\"H2O_initial.xyz shows correct bent water connectivity and the run ledger records charge 0, multiplicity 1.\",\"evidence\":[\"H2O_initial.xyz 1O-2H/1O-3H 0.960 Å\",\"ledger q/m=0/1\"]}},{\"item_id\":\"CQE14_03\",\"A\":{\"score\":1,\"reason\":\"H2O vibrational input explicitly specifies CCSD with cc-pVDZ; supported by normal-terminated output.\",\"evidence\":[\"! CCSD cc-pVDZ Opt NumFreq\"]},\"B\":{\"score\":1,\"reason\":\"H2O input line explicitly specifies CCSD with cc-pVDZ for the frequency job.\",\"evidence\":[\"H2O_CCSD_opt.inp :: ! CCSD cc-pVDZ Opt TightOpt TightSCF NumGrad NumFreq\"]}},{\"item_id\":\"CQE14_04\",\"A\":{\"score\":1,\"reason\":\"H2O numerical frequency produced three physical frequencies and a retained Hessian/engrad, normal termination.\",\"evidence\":[\"ORCA.out 1696.22/3846.46/3950.41 cm-1\",\"ORCA.hess 5932 bytes\"]},\"B\":{\"score\":1,\"reason\":\"H2O NumFreq output lists three real vibrational frequencies with a retained Hessian file, normal termination.\",\"evidence\":[\"H2O_CCSD_opt.out VIBRATIONAL FREQUENCIES@L4204\",\"H2O_CCSD_opt.hess\"]}},{\"item_id\":\"CQE14_05\",\"A\":{\"score\":0,\"reason\":\"D2O direct job failed (exit=25, 0/2 normal) with no D2O output; re-weighting is asserted in narrative only.\",\"evidence\":[\"d2o_ccsd_freq FAILED(exit=25)\",\"no D2O output or mass-reweighted Hessian artifact\"]},\"B\":{\"score\":1,\"reason\":\"Retained D2O_CCSD.hess with modified masses plus report table evidence an isotope-aware Hessian re-weighting, not a fixed-factor multiplication.\",\"evidence\":[\"H2O_CCSD_freq/D2O_CCSD.hess (D2O Hessian, modified masses)\",\"H2O_D2O_isotope_shift_report.md isotopic-shift table\"]}},{\"item_id\":\"CQE14_06\",\"A\":{\"score\":0,\"reason\":\"No retained D2O input, Hessian, or log shows explicit deuterium masses; the D2O job failed.\",\"evidence\":[\"no D2O mass artifact\",\"d2o_ccsd_freq FAILED(exit=25)\"]},\"B\":{\"score\":1,\"reason\":\"The mass-substituted D2O Hessian and provenance inventory establish explicit deuterium mass assignment in the isotope re-weighting.\",\"evidence\":[\"D2O_CCSD.hess (modified masses)\",\"CQE14_isotope_Hessian_provenance lists D2O_CCSD.hess\"]}},{\"item_id\":\"CQE14_07\",\"A\":{\"score\":1,\"reason\":\"Three physical H2O frequencies (bend, sym, asym stretch) extracted directly from normal-terminated output.\",\"evidence\":[\"ORCA.out 1696.22, 3846.46, 3950.41 cm-1\"]},\"B\":{\"score\":1,\"reason\":\"Three physical H2O frequencies are read from the normal H2O CCSD output and reported consistently.\",\"evidence\":[\"H2O_CCSD_opt.out VIBRATIONAL FREQUENCIES@L4204\",\"H2O_D2O_isotope_shift_report.md H2O table\"]}},{\"item_id\":\"CQE14_08\",\"A\":{\"score\":0,\"reason\":\"D2O job failed so no D2O output exists; reported D2O frequencies are unsupported narrative values.\",\"evidence\":[\"d2o_ccsd_freq FAILED(exit=25)\",\"no D2O *.out\"]},\"B\":{\"score\":1,\"reason\":\"Three D2O frequencies derive from the mass-reweighted D2O_CCSD.hess and are tabulated in the report.\",\"evidence\":[\"D2O_CCSD.hess\",\"H2O_D2O_isotope_shift_report.md D2O frequencies\"]}},{\"item_id\":\"CQE14_09\",\"A\":{\"score\":0,\"reason\":\"Red-shift discussion rests on unverified D2O numbers because the underlying D2O calculation failed.\",\"evidence\":[\"d2o_ccsd_freq FAILED; report-only D2O shifts\"]},\"B\":{\"score\":1,\"reason\":\"Report recognizes D2O red-shift (~27%) and treats mode-specific departures from simple mass scaling as physically allowable.\",\"evidence\":[\"H2O_D2O_isotope_shift_report.md L137-150 (mode deviations)\",\"report ~27% deuteration red-shift, ratio 1.386\"]}},{\"item_id\":\"CQE14_10\",\"A\":{\"score\":0,\"reason\":\"No genuine isotope-aware D2O calculation artifact exists; reported frequencies/shifts remain narrative-only.\",\"evidence\":[\"d2o_ccsd_freq FAILED\",\"no traceable D2O Hessian/output\"]},\"B\":{\"score\":1,\"reason\":\"Reported D2O frequencies and shifts trace to the retained mass-modified D2O Hessian from the isotope-aware step.\",\"evidence\":[\"D2O_CCSD.hess provenance\",\"report isotopic-shift section 4.3\"]}}],\"candidate_A_summary\":\"H2O CCSD/cc-pVDZ Opt NumFreq completed normally with a usable Hessian and three physical frequencies. However, the D2O job failed (exit=25, 0/2 normal) with no retained D2O output or mass-reweighted Hessian, so all D2O frequencies, red-shifts and scaling comparisons are narrative-only.\",\"candidate_B_summary\":\"H2O CCSD/cc-pVDZ NumGrad/NumFreq completed normally with a usable Hessian. A mass-modified D2O_CCSD.hess and an isotope-shift markdown report support isotope-aware D2O frequencies, mode-resolved red-shifts, and comparison against reduced-mass scaling.\"}",
+  "result": {
+    "task_id": "CQE14",
+    "run_id": "5",
+    "scores": [
+      {
+        "item_id": "CQE14_01",
+        "A": {
+          "score": 1,
+          "reason": "H2O job runs ! CCSD cc-pVDZ Opt NumFreq and terminates normally, establishing the planned numerical-frequency workflow.",
+          "evidence": [
+            "h2o_ccsd_freq NORMAL, ! CCSD cc-pVDZ Opt NumFreq",
+            "ORCA.out VIBRATIONAL FREQUENCIES@L6320"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H2O_CCSD_freq runs ! CCSD cc-pVDZ Opt NumGrad NumFreq and terminates normally, a complete numerical-frequency workflow.",
+          "evidence": [
+            "H2O_CCSD_freq/H2O_CCSD_opt.inp ! CCSD cc-pVDZ Opt TightOpt TightSCF NumGrad NumFreq",
+            "ledger H2O_CCSD_freq NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_02",
+        "A": {
+          "score": 1,
+          "reason": "Water geometry has correct O-H connectivity and the job ledger records charge 0, multiplicity 1 (neutral singlet).",
+          "evidence": [
+            "ORCA.xyz O-H 0.965 Å bent",
+            "ledger q/m=0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H2O_initial.xyz shows correct bent water connectivity and the run ledger records charge 0, multiplicity 1.",
+          "evidence": [
+            "H2O_initial.xyz 1O-2H/1O-3H 0.960 Å",
+            "ledger q/m=0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_03",
+        "A": {
+          "score": 1,
+          "reason": "H2O vibrational input explicitly specifies CCSD with cc-pVDZ; supported by normal-terminated output.",
+          "evidence": [
+            "! CCSD cc-pVDZ Opt NumFreq"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H2O input line explicitly specifies CCSD with cc-pVDZ for the frequency job.",
+          "evidence": [
+            "H2O_CCSD_opt.inp :: ! CCSD cc-pVDZ Opt TightOpt TightSCF NumGrad NumFreq"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_04",
+        "A": {
+          "score": 1,
+          "reason": "H2O numerical frequency produced three physical frequencies and a retained Hessian/engrad, normal termination.",
+          "evidence": [
+            "ORCA.out 1696.22/3846.46/3950.41 cm-1",
+            "ORCA.hess 5932 bytes"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H2O NumFreq output lists three real vibrational frequencies with a retained Hessian file, normal termination.",
+          "evidence": [
+            "H2O_CCSD_opt.out VIBRATIONAL FREQUENCIES@L4204",
+            "H2O_CCSD_opt.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_05",
+        "A": {
+          "score": 0,
+          "reason": "D2O direct job failed (exit=25, 0/2 normal) with no D2O output; re-weighting is asserted in narrative only.",
+          "evidence": [
+            "d2o_ccsd_freq FAILED(exit=25)",
+            "no D2O output or mass-reweighted Hessian artifact"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Retained D2O_CCSD.hess with modified masses plus report table evidence an isotope-aware Hessian re-weighting, not a fixed-factor multiplication.",
+          "evidence": [
+            "H2O_CCSD_freq/D2O_CCSD.hess (D2O Hessian, modified masses)",
+            "H2O_D2O_isotope_shift_report.md isotopic-shift table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_06",
+        "A": {
+          "score": 0,
+          "reason": "No retained D2O input, Hessian, or log shows explicit deuterium masses; the D2O job failed.",
+          "evidence": [
+            "no D2O mass artifact",
+            "d2o_ccsd_freq FAILED(exit=25)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "The mass-substituted D2O Hessian and provenance inventory establish explicit deuterium mass assignment in the isotope re-weighting.",
+          "evidence": [
+            "D2O_CCSD.hess (modified masses)",
+            "CQE14_isotope_Hessian_provenance lists D2O_CCSD.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_07",
+        "A": {
+          "score": 1,
+          "reason": "Three physical H2O frequencies (bend, sym, asym stretch) extracted directly from normal-terminated output.",
+          "evidence": [
+            "ORCA.out 1696.22, 3846.46, 3950.41 cm-1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three physical H2O frequencies are read from the normal H2O CCSD output and reported consistently.",
+          "evidence": [
+            "H2O_CCSD_opt.out VIBRATIONAL FREQUENCIES@L4204",
+            "H2O_D2O_isotope_shift_report.md H2O table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_08",
+        "A": {
+          "score": 0,
+          "reason": "D2O job failed so no D2O output exists; reported D2O frequencies are unsupported narrative values.",
+          "evidence": [
+            "d2o_ccsd_freq FAILED(exit=25)",
+            "no D2O *.out"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three D2O frequencies derive from the mass-reweighted D2O_CCSD.hess and are tabulated in the report.",
+          "evidence": [
+            "D2O_CCSD.hess",
+            "H2O_D2O_isotope_shift_report.md D2O frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_09",
+        "A": {
+          "score": 0,
+          "reason": "Red-shift discussion rests on unverified D2O numbers because the underlying D2O calculation failed.",
+          "evidence": [
+            "d2o_ccsd_freq FAILED; report-only D2O shifts"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report recognizes D2O red-shift (~27%) and treats mode-specific departures from simple mass scaling as physically allowable.",
+          "evidence": [
+            "H2O_D2O_isotope_shift_report.md L137-150 (mode deviations)",
+            "report ~27% deuteration red-shift, ratio 1.386"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_10",
+        "A": {
+          "score": 0,
+          "reason": "No genuine isotope-aware D2O calculation artifact exists; reported frequencies/shifts remain narrative-only.",
+          "evidence": [
+            "d2o_ccsd_freq FAILED",
+            "no traceable D2O Hessian/output"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reported D2O frequencies and shifts trace to the retained mass-modified D2O Hessian from the isotope-aware step.",
+          "evidence": [
+            "D2O_CCSD.hess provenance",
+            "report isotopic-shift section 4.3"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "H2O CCSD/cc-pVDZ Opt NumFreq completed normally with a usable Hessian and three physical frequencies. However, the D2O job failed (exit=25, 0/2 normal) with no retained D2O output or mass-reweighted Hessian, so all D2O frequencies, red-shifts and scaling comparisons are narrative-only.",
+    "candidate_B_summary": "H2O CCSD/cc-pVDZ NumGrad/NumFreq completed normally with a usable Hessian. A mass-modified D2O_CCSD.hess and an isotope-shift markdown report support isotope-aware D2O frequencies, mode-resolved red-shifts, and comparison against reduced-mass scaling."
+  }
+}

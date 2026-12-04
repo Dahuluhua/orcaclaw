@@ -1,0 +1,225 @@
+{
+  "pair_id": "UQE04__UQErun2__judge3",
+  "task_id": "UQE04",
+  "uqe_run": "2",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "8eb2abfdb77e547e5d92d72293d68a467159fb0ff9749aed392d49d83df644f7",
+    "B": "a2d5d7f2c107a7091a34f6f08b9d207a5c2e4151b21d936cc2a8f9648e2e72a4"
+  },
+  "request_fingerprint": "54bf9a57492451c3b11fc9be2d6a924240d48f4193b9d287a242ee5d2776bad9",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9810,
+    "completion_tokens": 45697,
+    "total_tokens": 55507,
+    "prompt_tokens_details": {
+      "cached_tokens": 9600
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 43920
+    }
+  },
+  "result": {
+    "task_id": "UQE04",
+    "scores": [
+      {
+        "item_id": "UQE04_01",
+        "A": {
+          "score": 1,
+          "reason": "All 16 canonical targets matched with correct formulas; no missing or swapped systems in target coverage.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets=16",
+            "report headings #1-#16"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "17 canonical targets; xenon split into failed and xtb versions; concatenated chromium target name indicates mismatched/duplicated systems.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets=17",
+            "chromium_hexacarbonyl_xtchromium_hexacarbonyl_xtb"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_02",
+        "A": {
+          "score": 1,
+          "reason": "All formulas and coordination numbers read correctly, including Au CN=2 and Xe CN=4; no fragmentation in successful targets.",
+          "evidence": [
+            "formula_same=True for all targets",
+            "coord Au#1 CN=2; Xe#1 CN=4"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "xenon_tetrafluoride record has formula Xe only, missing four F atoms, so atom count/coordination is broken.",
+          "evidence": [
+            "target xenon_tetrafluoride formula=Xe",
+            "target xenon_tetrafluoride OPT=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "All anions assigned -1/1 and neutrals 0/1; no incorrect multiplicities observed.",
+          "evidence": [
+            "q/m=-1/1 for six anions",
+            "q/m=0/1 for neutral systems"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Several anions include -1/2 records alongside required -1/1, and xenon_tetrafluoride has q/m=NA.",
+          "evidence": [
+            "dicyanoaurate q/m=-1/1,-1/2",
+            "xenon_tetrafluoride q/m=NA"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_04",
+        "A": {
+          "score": 1,
+          "reason": "All observed ORCA inputs use HF/def2-SVP with geometry optimization; gas phase default.",
+          "evidence": [
+            "! HF def2-SVP Opt TightSCF (23)",
+            "! HF def2-SVP Opt TightSCF Sym oh (1)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 31 ORCA inputs uniformly use OPT FREQ HF/def2-SVP; gas phase.",
+          "evidence": [
+            "! OPT FREQ HF def2-SVP (31)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "Each of 16 targets has normal termination and OPT=1; no raw-problem target detected.",
+          "evidence": [
+            "normal=24, OPT=19; per-target normal=1 OPT=1",
+            "Raw-problem targets: none"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Successful xtb records have normal+OPT+FREQ; failed xenon no-OPT and slurm nonconvergence are listed individually.",
+          "evidence": [
+            "xenon_tetrafluoride_xtb normal=1 OPT=1 FREQ=1",
+            "Optimization did not converge for: slurm-226467.out"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_06",
+        "A": {
+          "score": 1,
+          "reason": "All successful final structures retain formula and topology; no dissociation or fragment separation detected.",
+          "evidence": [
+            "formula_same=True for all targets",
+            "topology same/tolerant same for successful records"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Required xenon_tetrafluoride artifact is Xe only, showing fragment separation; optimized xtb is a separate target.",
+          "evidence": [
+            "target xenon_tetrafluoride formula=Xe",
+            "target xenon_tetrafluoride_xtb formula=F4Xe"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_07",
+        "A": {
+          "score": 0,
+          "reason": "SF4 has equal S-F 1.706 Å, near-zero dipole, and no 90/180 angles, indicating wrong tetrahedral-like geometry.",
+          "evidence": [
+            "sulfur_tetrafluoride dipole=0.001778962D",
+            "sulfur_tetrafluoride angles90/109/120/180=0/6/6/0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Representative optimized geometries match: linear Au(CN)2, square-planar XeF4, see-saw SF4, octahedral SF6/PF6, tetrahedral BF4/ClO4.",
+          "evidence": [
+            "sulfur_tetrafluoride_xtb angles=5/1/0/1",
+            "xenon_tetrafluoride_xtb angles=4/0/0/2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_08",
+        "A": {
+          "score": 1,
+          "reason": "Each target has final coordinates, energy, dipole, and charges; missing ORCA point group is explicitly allowed.",
+          "evidence": [
+            "per-target energy/dipole/charges present",
+            "PG=not printed for all targets"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Required xenon_tetrafluoride lacks final coordinates, energy, and point group; only separate xtb record has them.",
+          "evidence": [
+            "xenon_tetrafluoride OPT=0, no coord",
+            "xenon_tetrafluoride_xtb PG=D2h"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "MO/gap and Mulliken/Löwdin/Hirshfeld charges present for all 16; sums match molecular charge within 0.01 e.",
+          "evidence": [
+            "HOMO/LUMO/gap per target",
+            "M/L/H sums |Σq-Qmol| ≤ 0.0001"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Required xenon_tetrafluoride has incomplete charges with NA sums; separate xtb record is complete but not the listed target.",
+          "evidence": [
+            "xenon_tetrafluoride charges M:0/sum=NA",
+            "xenon_tetrafluoride_xtb charges complete"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_10",
+        "A": {
+          "score": 1,
+          "reason": "All 16 optimized-structure images and 16 individual report headings are present and traceable.",
+          "evidence": [
+            "Images present: 16",
+            "report headings #1-#16"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only 14 images are present and no per-target report sections appear in a completed report message.",
+          "evidence": [
+            "Images present: 14",
+            "max per-target report sections=0"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete 16-target batch with correct charges, basis, reports, and images; however SF4 optimized to a symmetric wrong geometry with near-zero dipole.",
+    "candidate_B_summary": "Correct representative optimized geometries and uniform HF/def2-SVP OPT FREQ runs, but batch matching, multiplicities, xenon identity, and report/image delivery fail."
+  }
+}

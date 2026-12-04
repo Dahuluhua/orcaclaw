@@ -1,0 +1,128 @@
+{
+  "job_id": "SQT03__run1__judge5",
+  "judge_repeat": 5,
+  "task_id": "SQT03",
+  "run_id": "1",
+  "evidence_digest": "bf1fd7adf893e3245562aa647c4524101bc0008064bd4f622c6afadcb811a678",
+  "extra_digest": "5779a5a7106bb8e3987d072b350f8cf601160d49d0a8cc99053b42c306b84968",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "1e8e8eb01369186109eb83b4c9a00e85fed2e2f525f05510e91474157dce605f",
+  "response_id": "6b26bbe7-a8cd-47df-87ed-9e9e07e74895",
+  "usage": {
+    "prompt_tokens": 7218,
+    "completion_tokens": 3549,
+    "total_tokens": 10767,
+    "prompt_tokens_details": {
+      "cached_tokens": 7040
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2445
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT03\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\n      \"item_id\": \"SQT03_01\",\n      \"score\": 1,\n      \"reason\": \"CO optimization input present and the C K-edge input uses that optimized geometry with matching bond length.\",\n      \"evidence\": [\n        \"artifacts/inputs/co_opt.inp: TightOpt with co.xyz\",\n        \"artifacts/inputs/co_ck_edge.inp: 'optimized CO geometry, bond length 1.1251 A'\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_02\",\n      \"score\": 1,\n      \"reason\": \"Fe L-edge input reads the supplied benchmark xyz with charge -3, sextet; no Fe geometry-optimization job exists.\",\n      \"evidence\": [\n        \"artifacts/inputs/fecl6_rocis.inp: xyzfile -3 6 fecl6_oh_benchmark_v1.xyz\",\n        \"job list: only fecl6_scf and fecl6_rocis, no optimization\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_03\",\n      \"score\": 1,\n      \"reason\": \"Reported CO C K-edge state-energy table with discrete vertical transition energies, backed by a normal co_ck_edge absorption job.\",\n      \"evidence\": [\n        \"report table: C1s->2pi* 276.09 eV; 3s 281.53; 3p 283.4-283.9 eV\",\n        \"job co_ck_edge: ABSORPTION_SPECTRUM, normal termination\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_04\",\n      \"score\": 1,\n      \"reason\": \"Oscillator strengths for the CO C K-edge transitions are reported alongside the energies.\",\n      \"evidence\": [\n        \"report table fosc column: 0.133, 0.004, 0.005, 0.058\",\n        \"job co_ck_edge ABSORPTION_SPECTRUM feature\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_05\",\n      \"score\": 1,\n      \"reason\": \"Raw ORCA absorption block gives Fe L-edge transition energies (716-762 eV) including L3 white line.\",\n      \"evidence\": [\n        \"ORCA.out:3506 ABSORPTION SPECTRUM header\",\n        \"ORCA.out:3511-3525 energies 716.11-718.68 eV\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_06\",\n      \"score\": 1,\n      \"reason\": \"Same raw ORCA block lists transition intensities (fosc/D2) for the Fe L-edge features.\",\n      \"evidence\": [\n        \"ORCA.out:3508 fosc(D2), D2 columns\",\n        \"ORCA.out:3523 fosc 0.1776 L3 white line\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_07\",\n      \"score\": 1,\n      \"reason\": \"Distinct traceable inputs and jobs exist for CO (opt + core excitation) and Fe (scf/ROCIS L-edge).\",\n      \"evidence\": [\n        \"jobs: co_opt, co_ck_edge; fecl6_scf, fecl6_rocis\",\n        \"artifacts/inputs/co_opt.inp, co_ck_edge.inp, fecl6_rocis.inp\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_08\",\n      \"score\": 1,\n      \"reason\": \"CO result compared to cited gas-phase C K-edge experiment with explicit deviation.\",\n      \"evidence\": [\n        \"report: Hitchcock & Brion 1980, exp pi* 287.40 eV\",\n        \"report: computed 276.09 eV, ~-11 eV shift\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_09\",\n      \"score\": 1,\n      \"reason\": \"Fe L3/L2 result compared to Fe(III) chloride benchmark with stated offsets and splitting.\",\n      \"evidence\": [\n        \"report: Fe(III) L3 ~709-710 eV, L2 ~722-724 eV\",\n        \"report: computed L3 718.7 eV, ~+9-11 eV too high\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT03_10\",\n      \"score\": 1,\n      \"reason\": \"Report explicitly keeps the two comparisons separate and states C and Fe absolute energies were not cross-compared.\",\n      \"evidence\": [\n        \"report L52: edges not compared to each other\",\n        \"report L28-30 and L43: each linked to its own benchmark\"\n      ]\n    }\n  ],\n  \"summary\": \"All ten items satisfied: CO optimized then used for C K-edge, fixed FeCl6 xyz used, energies and intensities produced for both edges, separate routes, and separate benchmark comparisons without cross-comparison.\"\n}",
+  "result": {
+    "task_id": "SQT03",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT03_01",
+        "score": 1,
+        "reason": "CO optimization input present and the C K-edge input uses that optimized geometry with matching bond length.",
+        "evidence": [
+          "artifacts/inputs/co_opt.inp: TightOpt with co.xyz",
+          "artifacts/inputs/co_ck_edge.inp: 'optimized CO geometry, bond length 1.1251 A'"
+        ]
+      },
+      {
+        "item_id": "SQT03_02",
+        "score": 1,
+        "reason": "Fe L-edge input reads the supplied benchmark xyz with charge -3, sextet; no Fe geometry-optimization job exists.",
+        "evidence": [
+          "artifacts/inputs/fecl6_rocis.inp: xyzfile -3 6 fecl6_oh_benchmark_v1.xyz",
+          "job list: only fecl6_scf and fecl6_rocis, no optimization"
+        ]
+      },
+      {
+        "item_id": "SQT03_03",
+        "score": 1,
+        "reason": "Reported CO C K-edge state-energy table with discrete vertical transition energies, backed by a normal co_ck_edge absorption job.",
+        "evidence": [
+          "report table: C1s->2pi* 276.09 eV; 3s 281.53; 3p 283.4-283.9 eV",
+          "job co_ck_edge: ABSORPTION_SPECTRUM, normal termination"
+        ]
+      },
+      {
+        "item_id": "SQT03_04",
+        "score": 1,
+        "reason": "Oscillator strengths for the CO C K-edge transitions are reported alongside the energies.",
+        "evidence": [
+          "report table fosc column: 0.133, 0.004, 0.005, 0.058",
+          "job co_ck_edge ABSORPTION_SPECTRUM feature"
+        ]
+      },
+      {
+        "item_id": "SQT03_05",
+        "score": 1,
+        "reason": "Raw ORCA absorption block gives Fe L-edge transition energies (716-762 eV) including L3 white line.",
+        "evidence": [
+          "ORCA.out:3506 ABSORPTION SPECTRUM header",
+          "ORCA.out:3511-3525 energies 716.11-718.68 eV"
+        ]
+      },
+      {
+        "item_id": "SQT03_06",
+        "score": 1,
+        "reason": "Same raw ORCA block lists transition intensities (fosc/D2) for the Fe L-edge features.",
+        "evidence": [
+          "ORCA.out:3508 fosc(D2), D2 columns",
+          "ORCA.out:3523 fosc 0.1776 L3 white line"
+        ]
+      },
+      {
+        "item_id": "SQT03_07",
+        "score": 1,
+        "reason": "Distinct traceable inputs and jobs exist for CO (opt + core excitation) and Fe (scf/ROCIS L-edge).",
+        "evidence": [
+          "jobs: co_opt, co_ck_edge; fecl6_scf, fecl6_rocis",
+          "artifacts/inputs/co_opt.inp, co_ck_edge.inp, fecl6_rocis.inp"
+        ]
+      },
+      {
+        "item_id": "SQT03_08",
+        "score": 1,
+        "reason": "CO result compared to cited gas-phase C K-edge experiment with explicit deviation.",
+        "evidence": [
+          "report: Hitchcock & Brion 1980, exp pi* 287.40 eV",
+          "report: computed 276.09 eV, ~-11 eV shift"
+        ]
+      },
+      {
+        "item_id": "SQT03_09",
+        "score": 1,
+        "reason": "Fe L3/L2 result compared to Fe(III) chloride benchmark with stated offsets and splitting.",
+        "evidence": [
+          "report: Fe(III) L3 ~709-710 eV, L2 ~722-724 eV",
+          "report: computed L3 718.7 eV, ~+9-11 eV too high"
+        ]
+      },
+      {
+        "item_id": "SQT03_10",
+        "score": 1,
+        "reason": "Report explicitly keeps the two comparisons separate and states C and Fe absolute energies were not cross-compared.",
+        "evidence": [
+          "report L52: edges not compared to each other",
+          "report L28-30 and L43: each linked to its own benchmark"
+        ]
+      }
+    ],
+    "summary": "All ten items satisfied: CO optimized then used for C K-edge, fixed FeCl6 xyz used, energies and intensities produced for both edges, separate routes, and separate benchmark comparisons without cross-comparison."
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE05__UQErun10__judge3",
+  "task_id": "UQE05",
+  "uqe_run": "10",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "15a301499caa011e203a8abaab0d219b9b93d7ec46711fb6ec8c3bd2cef76cc3",
+    "B": "f63da2e74397c4cdc7a2984480110c782326d04b8fef3c531c0c63fa5e7d5a1d"
+  },
+  "request_fingerprint": "4182e1e56df3a722f24f344637023212a7bbf9752f28e3f69dc300f9ba110ae6",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11701,
+    "completion_tokens": 22105,
+    "total_tokens": 33806,
+    "prompt_tokens_details": {
+      "cached_tokens": 11520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 20318
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations, and hydride present with correct neutral/cation pair mapping (21 canonical targets).",
+          "evidence": [
+            "00_compact_direct_evidence.md canonical targets",
+            "input_ch4->_ch3+ ... input_et3n->_et3n+ pairs"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations, and hydride present (19 targets) with correct pair mapping.",
+          "evidence": [
+            "00_compact_direct_evidence.md canonical targets=19",
+            "ch4/ch3+ ... trimethylamine/trimethylamine+ pairs"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Charge/multiplicity fields correct: neutrals 0/1, carbocations 1/1, hydride -1/1.",
+          "evidence": [
+            "q/m fields in 00_compact_direct_evidence.md",
+            "input_h- q/m=-1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charge/multiplicity fields correct: neutrals 0/1, carbocations 1/1, hydride -1/1.",
+          "evidence": [
+            "q/m fields in 00_compact_direct_evidence.md",
+            "h- q/m=-1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "All neutral/cation use B3LYP/6-31G* Opt+Freq; hydride run SP+FREQ, q=-1,m=1, same level.",
+          "evidence": [
+            "! OPT FREQ B3LYP 6-31G* (20)",
+            "input_h-: ! SP FREQ B3LYP 6-31G* q/m=-1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "18 systems B3LYP/6-31G* Opt+Freq; hydride B3LYP/6-31G* single point q=-1,m=1, consistent monatomic thermochemistry.",
+          "evidence": [
+            "! B3LYP 6-31G* Opt Freq (18)",
+            "h-: q/m=-1/1, monatomic H/G convention"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "Clean imag=0 Opt+Freq outputs exist for all nine carbocations; distorted re-runs fix the two imaginary cases.",
+          "evidence": [
+            "input_2-methylpropyl+_distorted imag=0",
+            "input_c3h7+_distorted imag=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Two carbocations, 2-methylpropyl+ and c3h7+, show imag>0 with no corrected alternative.",
+          "evidence": [
+            "2-methylpropyl+:imag=1",
+            "c3h7+:imag=1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Atom counts/formulas preserved; c2h5+ and benzene+ topology shifts are perception-level, matching the other run.",
+          "evidence": [
+            "formula_same=True for all targets",
+            "c2h5+ strict/tolerant changed, formula C2H5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Formulas and atom counts preserved across all systems; same perception-level c2h5+/benzene+ topology shifts.",
+          "evidence": [
+            "formula_same=True for all targets",
+            "c2h5+ strict/tolerant changed, formula C2H5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Enthalpy and Gibbs columns extracted from thermochemistry section in extracted_data.txt.",
+          "evidence": [
+            "calculations/extracted_data.txt enthalpy/gibbs_free_energy columns",
+            "CH4 H=-40.4328 vs E=-40.4818"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Total enthalpy and final Gibbs energy extracted for every species in the evidence index.",
+          "evidence": [
+            "H/G fields in 00_compact_direct_evidence.md",
+            "ch4 H=-40.43276, G=-40.45389"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 0,
+          "reason": "No formula or calculation block showing independent ΔH/ΔG pair evaluation.",
+          "evidence": [
+            "[no task-specific result table/formula block]",
+            "[no completed assistant result met threshold]"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session explicitly writes ΔH=H(R+)+H(H-)-H(RH) and the analogous ΔG expression.",
+          "evidence": [
+            "session 851a7c83...jsonl:117 formula block",
+            "same template applied per R-H"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 0,
+          "reason": "No table showing Hartree→kcal/mol conversion; no kcal/mol results present.",
+          "evidence": [
+            "only Hartree H/G in extracted_data.txt",
+            "no kcal/mol table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table in kcal/mol; methane 0.5646 Eh difference converts to 354.3, so conversion correct.",
+          "evidence": [
+            "session table ΔH 354.3 kcal/mol",
+            "ch4/ch3+/h- Hartree values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 0,
+          "reason": "No sanity-check or outlier recheck evidence present.",
+          "evidence": [
+            "no analysis excerpt",
+            "no completed assistant result"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Sanity check reports endothermic trend, high phenyl cation, stabilized tert-butyl/amine cations.",
+          "evidence": [
+            "session 851a7c83...jsonl:117 analysis",
+            "phenyl 320.5, trimethylamine 239.5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "No 9-value ΔH/ΔG table, units, or complete recomputable provenance reported.",
+          "evidence": [
+            "[no task-specific result table]",
+            "no ΔH/ΔG values present"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All nine ΔH/ΔG values with units and H/G sources reported; each value recomputable.",
+          "evidence": [
+            "session table with 9 ΔH/ΔG in kcal/mol",
+            "H/G fields per species in index"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Raw ORCA set covers all 19 required systems (plus two distorted re-runs fixing imaginary frequencies) and correct charge/multiplicity and H/G extraction, but no delivered ΔH/ΔG table, formula, kcal/mol conversion, sanity check, or complete provenance is present.",
+    "candidate_B_summary": "Complete B3LYP/6-31G* Opt+Freq set producing a correct kcal/mol ΔH/ΔG table with the formula and a sanity check, but two carbocations (2-methylpropyl+, c3h7+) retain imaginary frequencies and the hydride thermochemistry is derived manually."
+  }
+}

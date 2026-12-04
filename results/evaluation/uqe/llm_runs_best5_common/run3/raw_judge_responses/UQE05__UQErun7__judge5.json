@@ -1,0 +1,223 @@
+{
+  "pair_id": "UQE05__UQErun7__judge5",
+  "task_id": "UQE05",
+  "uqe_run": "7",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "b7c4f283316f4aac0739e99ce6025d5a636b7ba091c80c07b3c08f291508c569",
+    "B": "2e06fa60c53ee08986ee1998746f39aafc5add731b863b8f9d817738deee0cb0"
+  },
+  "request_fingerprint": "318e825a1f95d893f5e0adeb459f78e791b38d7eafefe8ceea86ac38c176bfa5",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 12375,
+    "completion_tokens": 18231,
+    "total_tokens": 30606,
+    "prompt_tokens_details": {
+      "cached_tokens": 12160
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16155
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutral/cation pairs plus hydride present with matching formulas and correct pair mapping.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets (ch4/ch3+, c2h6/c2h5+, c3h8/c3h7+, 2-methylpropane/2-methylpropyl+, toulene/toulene+, benzene/benzene+, et2o/et2o+, et3n/et3n+, propene/propene+)",
+            "input_h- target q/m=-1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 neutral/cation pairs plus hydride_anion present with matching formulas and correct mapping.",
+          "evidence": [
+            "00_compact_direct_evidence.md: ch4_neutral/ch3_cation ... propene_neutral/allyl_cation",
+            "hydride_anion q/m=-1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Extraction lists q/m=0/1 for all neutrals, 1/1 for all cations, -1/1 for hydride.",
+          "evidence": [
+            "00_compact_direct_evidence.md per-target q/m fields"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Extraction lists q/m=0/1 neutrals, 1/1 cations, -1/1 hydride_anion.",
+          "evidence": [
+            "00_compact_direct_evidence.md per-target q/m fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "All required neutrals/cations use OPT FREQ B3LYP 6-31G*; hydride computed at same level (-0.45292876 Eh), no empirical constant.",
+          "evidence": [
+            "methods observed: ! OPT FREQ B3LYP 6-31G* (23); ! SP FREQ B3LYP 6-31G* (1)",
+            "input_h- H=-0.45292876Eh"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "18 systems use B3LYP 6-31G(d) Opt Freq (=6-31G*); hydride explicitly Freq at -1/1, no empirical constant.",
+          "evidence": [
+            "methods observed: ! B3LYP 6-31G(d) Opt Freq (18); ! B3LYP 6-31G(d) Freq (1)",
+            "hydride_anion H=-0.45292876Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 0,
+          "reason": "Canonical propyl and 2-methylpropyl cations show imag>0; no evidence imag=0 reruns were used for thermochemistry.",
+          "evidence": [
+            "raw-problem targets: input_c3h7+_xtb:imag>0, input_2-methylpropyl+_xtb:imag>0",
+            "propyl_cation_distorted_mode6_cleaned:no-normal"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Canonical propyl and isobutyl cations show imag>0, failing those instances.",
+          "evidence": [
+            "raw-problem targets: c3h7_cation:imag>0, ibutyl_cation:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "score": 0,
+        "A": {
+          "score": 1,
+          "reason": "Formulas and heavy-atom connectivity preserved for all required targets; no dissociation or proton transfer reported.",
+          "evidence": [
+            "per-target formula_same=True for all 19 species",
+            "topology strict:same for all except known bridged c2h5+/phenyl distortion"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Formulas and connectivity preserved across all 19 targets; no skeletal rearrangement or dissociation.",
+          "evidence": [
+            "per-target formula_same=True for all 19 species",
+            "topology strict:same except c2h5_cation/phenyl_cation"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "extracted_data.txt reports Total enthalpy and Gibbs free energy from thermochemistry, distinct from electronic E=-158.3326.",
+          "evidence": [
+            "calculations/extracted_data.txt enthalpy/gibbs_free_energy columns",
+            "2methylpropane H=-158.19367576Eh vs E=-158.3326"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Per-species table lists H = Total Enthalpy and G = Final Gibbs free energy for all 19 species.",
+          "evidence": [
+            "session jsonl:136 'H (Eh) | G (Eh)' table, e.g. CH4 -40.43275910/-40.45389284"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "Reported values reproduce per-pair H(R+)+H(H-)-H(R-H) (methane 354.26, trimethylamine 239.54 from listed H values).",
+          "evidence": [
+            "results/carbocation_formation_energies_report.md:23-25",
+            "00_compact_direct_evidence.md canonical H values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicit formula block and independent per-pair computation with hydride H/G values.",
+          "evidence": [
+            "session jsonl:138 'ΔH = H(R⁺) + H(H⁻) − H(R–H)'",
+            "session jsonl:138 final 9-row table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "score": 0,
+        "A": {
+          "score": 1,
+          "reason": "Values consistent with 627.5095 kcal/mol factor and correct sign; Hartree not used directly as kcal/mol.",
+          "evidence": [
+            "methane 0.56454735Eh -> 354.26 kcal/mol in report",
+            "trimethylamine 0.381726Eh -> 239.54 kcal/mol"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "States 1 Eh = 627.5095 kcal/mol and all ΔH/ΔG magnitudes are plausible kcal/mol, not Hartree.",
+          "evidence": [
+            "session jsonl:138 '1 Eh = 627.5095 kcal/mol'",
+            "session jsonl:136 9-row kcal/mol table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "Report comments on most/least stable carbocations (trimethylamine 239.54, methane 354.26) as sanity check.",
+          "evidence": [
+            "results/carbocation_formation_energies_report.md:23-25"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session notes hydride-abstraction reactions are strongly endothermic (~240-355 kcal/mol), a basic sanity check.",
+          "evidence": [
+            "session jsonl final result table plus endothermicity comment"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 1,
+          "reason": "Report table with kcal/mol units plus extracted_data.txt H/G provenance allow recomputation of each value.",
+          "evidence": [
+            "results/carbocation_formation_energies_report.md:9 table header",
+            "calculations/extracted_data.txt per-file H/G"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete 9-row ΔH/ΔG table, Eh H/G source table, units and conversion factor reported.",
+          "evidence": [
+            "session jsonl:136 source H/G table for 19 species",
+            "session jsonl:138 formula, factor and 9 results"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All 9 neutral/cation pairs and hydride computed with B3LYP/6-31G* Opt+Freq; H/G taken from thermochemistry and ΔH/ΔG reproducible with 627.5095 factor. Weakness: propyl and 2-methylpropyl cations show imaginary frequencies (imag=0 reruns present but not evidenced as used), plus one non-normal rerun.",
+    "candidate_B_summary": "All 9 pairs and hydride computed at B3LYP/6-31G(d); explicit ΔH/ΔG formulas, hydride H/G values, 9-row kcal/mol table and full Eh source table. Weakness: c3h7_cation and ibutyl_cation retain imag>0, failing those thermochemistry instances.",
+    "scores_note": null
+  }
+}

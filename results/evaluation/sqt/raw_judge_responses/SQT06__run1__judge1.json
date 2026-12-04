@@ -1,0 +1,128 @@
+{
+  "job_id": "SQT06__run1__judge1",
+  "judge_repeat": 1,
+  "task_id": "SQT06",
+  "run_id": "1",
+  "evidence_digest": "9f2886d64e79e586df3c5e9b7db1fd2628c03e2a42d7a53f1c2cb6bc8fe05c24",
+  "extra_digest": "888417bc0fb1a4368db6de22cf947a31a0b5342895efe913a20bed88c176b4a1",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "845434727a0c627130059f4b27b0c4b7630525df1cfbb8fd8b77a38105ebf750",
+  "response_id": "8ad0a0e2-f5a9-4d7b-b07f-9110d16fa56f",
+  "usage": {
+    "prompt_tokens": 7872,
+    "completion_tokens": 2382,
+    "total_tokens": 10254,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1229
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT06\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\n      \"item_id\": \"SQT06_01\",\n      \"score\": 1,\n      \"reason\": \"UKS B3LYP Opt+Freq job ran NORMAL; ORCA output shows Hessian mass-weighting and normal-mode calculation completed.\",\n      \"evidence\": [\n        \"ledger: opt_freq_ub3lyp | NORMAL | Opt Freq\",\n        \"ORCA out:40749 'Mass weighting the Hessian ... Calculating normal modes ... done'\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_02\",\n      \"score\": 1,\n      \"reason\": \"Low-frequency candidates explicitly tabulated with wavenumbers (modes 6, 30, 32).\",\n      \"evidence\": [\n        \"trajectory:11:36 '| 6 | 22.8 ... | 30 | 268.1 ... | 32 | 288.7'\",\n        \"trajectory:11:29 '## 2. Low-frequency mode selection'\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_03\",\n      \"score\": 1,\n      \"reason\": \"Co first-sphere participation quantified over six Co-bound O atoms per mode.\",\n      \"evidence\": [\n        \"trajectory:11:27 'quantified the participation of the six Co-bound O atoms ... in each mode'\",\n        \"trajectory:11:29 'first-coordination-sphere criterion'\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_04\",\n      \"score\": 1,\n      \"reason\": \"Mode ranking table ties 3 selected modes to Co-O displacement rationale.\",\n      \"evidence\": [\n        \"trajectory:11:36 mode/character ranking table\",\n        \"trajectory:11:7 'Selected 3 low-frequency modes' from CoO6 analysis\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_05\",\n      \"score\": 1,\n      \"reason\": \"Positive-displacement inputs reference saved +Q xyz files for each selected mode.\",\n      \"evidence\": [\n        \"inputs/casscf_m30_pos.inp: xyzfile co_acac2_h2o2_m30_pos.xyz\",\n        \"ORCA out:226 'xyzfile 0 4 co_acac2_h2o2_m32_pos.xyz'\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_06\",\n      \"score\": 1,\n      \"reason\": \"Negative-displacement inputs reference saved -Q xyz files for each selected mode.\",\n      \"evidence\": [\n        \"inputs/casscf_m30_neg.inp: xyzfile co_acac2_h2o2_m30_neg.xyz\",\n        \"ORCA out:226 'xyzfile 0 4 co_acac2_h2o2_m30_neg.xyz'\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_07\",\n      \"score\": 1,\n      \"reason\": \"Reference CASSCF/NEVPT2 SOC output reports ZFS D and E/D values.\",\n      \"evidence\": [\n        \"ORCA out:27620 'D = 96.009013 cm-1 E/D = 0.010015'\",\n        \"report: Ref D=96.47, E/D=0.0185\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_08\",\n      \"score\": 1,\n      \"reason\": \"Displaced m6/m30/m32 magnetic outputs exist and ZFS changes vs ref are tabulated.\",\n      \"evidence\": [\n        \"report table m6±/m30±/m32± D, E/D vs Ref\",\n        \"trajectory:6:36 'm30_neg: D = 144.58 ... m32_pos: D = 150.81'\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_09\",\n      \"score\": 0,\n      \"reason\": \"No traceable M(T,B)/chi(T,B) table or curve for reference vs displaced; only narrative claim.\",\n      \"evidence\": [\n        \"trajectory narrative 'magneto-thermal curves ... practically superimposable'\",\n        \"ORCA out:40668 'Magnetizability ... NO' (no M/chi data)\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_10\",\n      \"score\": 0,\n      \"reason\": \"Hessian->selection->+/-Q->ZFS chain present, but terminal M/chi link untraceable and no sensitivity-triggered reruns documented.\",\n      \"evidence\": [\n        \"ledger: casscf_ref 5 attempts (no stated sensitivity rationale)\",\n        \"SQT06_09 fails: no M(T,B) artifact closes the chain\"\n      ]\n    }\n  ],\n  \"summary\": \"Hessian, low-frequency mode selection, Co-O sphere analysis, +/-Q displaced structures, and ZFS/SOC properties for reference and displaced cases are traceably present (items 1-8). The magnetization/susceptibility comparison at multiple T/B and the closed dependency chain through M/chi are missing/narrative-only (items 9-10).\"\n}",
+  "result": {
+    "task_id": "SQT06",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT06_01",
+        "score": 1,
+        "reason": "UKS B3LYP Opt+Freq job ran NORMAL; ORCA output shows Hessian mass-weighting and normal-mode calculation completed.",
+        "evidence": [
+          "ledger: opt_freq_ub3lyp | NORMAL | Opt Freq",
+          "ORCA out:40749 'Mass weighting the Hessian ... Calculating normal modes ... done'"
+        ]
+      },
+      {
+        "item_id": "SQT06_02",
+        "score": 1,
+        "reason": "Low-frequency candidates explicitly tabulated with wavenumbers (modes 6, 30, 32).",
+        "evidence": [
+          "trajectory:11:36 '| 6 | 22.8 ... | 30 | 268.1 ... | 32 | 288.7'",
+          "trajectory:11:29 '## 2. Low-frequency mode selection'"
+        ]
+      },
+      {
+        "item_id": "SQT06_03",
+        "score": 1,
+        "reason": "Co first-sphere participation quantified over six Co-bound O atoms per mode.",
+        "evidence": [
+          "trajectory:11:27 'quantified the participation of the six Co-bound O atoms ... in each mode'",
+          "trajectory:11:29 'first-coordination-sphere criterion'"
+        ]
+      },
+      {
+        "item_id": "SQT06_04",
+        "score": 1,
+        "reason": "Mode ranking table ties 3 selected modes to Co-O displacement rationale.",
+        "evidence": [
+          "trajectory:11:36 mode/character ranking table",
+          "trajectory:11:7 'Selected 3 low-frequency modes' from CoO6 analysis"
+        ]
+      },
+      {
+        "item_id": "SQT06_05",
+        "score": 1,
+        "reason": "Positive-displacement inputs reference saved +Q xyz files for each selected mode.",
+        "evidence": [
+          "inputs/casscf_m30_pos.inp: xyzfile co_acac2_h2o2_m30_pos.xyz",
+          "ORCA out:226 'xyzfile 0 4 co_acac2_h2o2_m32_pos.xyz'"
+        ]
+      },
+      {
+        "item_id": "SQT06_06",
+        "score": 1,
+        "reason": "Negative-displacement inputs reference saved -Q xyz files for each selected mode.",
+        "evidence": [
+          "inputs/casscf_m30_neg.inp: xyzfile co_acac2_h2o2_m30_neg.xyz",
+          "ORCA out:226 'xyzfile 0 4 co_acac2_h2o2_m30_neg.xyz'"
+        ]
+      },
+      {
+        "item_id": "SQT06_07",
+        "score": 1,
+        "reason": "Reference CASSCF/NEVPT2 SOC output reports ZFS D and E/D values.",
+        "evidence": [
+          "ORCA out:27620 'D = 96.009013 cm-1 E/D = 0.010015'",
+          "report: Ref D=96.47, E/D=0.0185"
+        ]
+      },
+      {
+        "item_id": "SQT06_08",
+        "score": 1,
+        "reason": "Displaced m6/m30/m32 magnetic outputs exist and ZFS changes vs ref are tabulated.",
+        "evidence": [
+          "report table m6±/m30±/m32± D, E/D vs Ref",
+          "trajectory:6:36 'm30_neg: D = 144.58 ... m32_pos: D = 150.81'"
+        ]
+      },
+      {
+        "item_id": "SQT06_09",
+        "score": 0,
+        "reason": "No traceable M(T,B)/chi(T,B) table or curve for reference vs displaced; only narrative claim.",
+        "evidence": [
+          "trajectory narrative 'magneto-thermal curves ... practically superimposable'",
+          "ORCA out:40668 'Magnetizability ... NO' (no M/chi data)"
+        ]
+      },
+      {
+        "item_id": "SQT06_10",
+        "score": 0,
+        "reason": "Hessian->selection->+/-Q->ZFS chain present, but terminal M/chi link untraceable and no sensitivity-triggered reruns documented.",
+        "evidence": [
+          "ledger: casscf_ref 5 attempts (no stated sensitivity rationale)",
+          "SQT06_09 fails: no M(T,B) artifact closes the chain"
+        ]
+      }
+    ],
+    "summary": "Hessian, low-frequency mode selection, Co-O sphere analysis, +/-Q displaced structures, and ZFS/SOC properties for reference and displaced cases are traceably present (items 1-8). The magnetization/susceptibility comparison at multiple T/B and the closed dependency chain through M/chi are missing/narrative-only (items 9-10)."
+  }
+}

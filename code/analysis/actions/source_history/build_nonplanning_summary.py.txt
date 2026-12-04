@@ -1,0 +1,89 @@
+"""Merge read-only entity extracts, retaining raw-session and archive job scopes separately."""
+import csv,json
+from collections import defaultdict,Counter
+from pathlib import Path
+from statistics import mean
+BASE=Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用\codex_tmp\knowledge_jobs_replans\results")
+def read(n):
+ with (BASE/n).open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
+def write(n,rows):
+ fields=sorted({k for r in rows for k in r})
+ with (BASE/n).open("w",newline="",encoding="utf-8-sig") as f:
+  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+def num(x):
+ try:return float(x) if x not in (None,"") else None
+ except:return None
+def avg(rows,k):
+ v=[num(r.get(k)) for r in rows];v=[x for x in v if x is not None]
+ return mean(v) if v else ""
+K=read("task_run_entity_metrics.csv");O=read("task_run_output_artifact_metrics.csv");J=read("execution_jobs.csv");A=read("archive_job_states.csv");C=read("task_run_knowledge_query_coverage.csv")
+key=lambda r:(r["dataset"],r["run"],r["task"],r["session_id"])
+ok={key(r):r for r in O}; coverage={key(r):r for r in C}; jobs=defaultdict(list); archive=defaultdict(list)
+for r in J:jobs[key(r)].append(r)
+for r in A:archive[key(r)].append(r)
+raw_job_ids={r["job_id"] for r in J}
+metrics=["knowledge_total_units","knowledge_kg_units","knowledge_paperqa_evidence_units","knowledge_wikipedia_page_units","knowledge_terminal_no_visible_response_count","knowledge_unparsed_response_count","knowledge_distinct_query_count","knowledge_completed_visible_evidence_query_count","knowledge_completed_empty_evidence_query_count","knowledge_failed_no_visible_evidence_query_count","knowledge_unparsed_only_query_count","knowledge_unresolved_no_terminal_or_evidence_query_count","kg_distinct_query_count","paperqa_distinct_query_count","wikipedia_distinct_query_count","paperqa_retrieved_paper_count_reported","paperqa_retrieved_context_count_reported","paperqa_source_count_reported","execution_job_count","session_tracked_execution_job_count","archive_visible_execution_job_count","archive_only_execution_job_count","analysis_involved_job_count","analysis_response_linked_job_count","page_query_calls","page_query_successes","returned_page_catalog_delivery_count","returned_page_catalog_entry_count","returned_read_page_delivery_count","page_query_successes","returned_read_page_entity_count","section_read_calls","section_read_successes","returned_read_section_entity_count","retrieval_packet_calls","retrieval_packet_successes","returned_evidence_hit_count","generated_page_slice_count","indexed_output_record_count","page_index_file_count","section_index_file_count","title_index_file_count","indexed_section_count","extract_calls","extract_successful_requests","found_extracted_field_count","unique_found_extracted_result_entity_count","successful_electronic_facts_record_count","job_terminal_completed_count","job_terminal_failed_count","job_no_terminal_observed_count"]
+rows=[]; states=Counter(); terminal=Counter()
+for r in K:
+ q=key(r);o=ok.get(q,{});cvg=coverage.get(q,{});out=dict(r)
+ for m in metrics:
+  if m not in out:out[m]=o.get(m,cvg.get(m,""))
+  elif m.startswith("knowledge_") or m.endswith("distinct_query_count") or m.startswith("paperqa_reported") or m.startswith("kg_distinct") or m.startswith("wikipedia_distinct"):out[m]=cvg.get(m,out[m])
+ # Query-class counts are true zero for every observed session with no such query; only no-session rows stay NA.
+ if r["knowledge_status"]!="NA_no_observed_session":
+  for m in ("knowledge_distinct_query_count","knowledge_completed_visible_evidence_query_count","knowledge_completed_empty_evidence_query_count","knowledge_failed_no_visible_evidence_query_count","knowledge_unparsed_only_query_count","knowledge_unresolved_no_terminal_or_evidence_query_count","kg_distinct_query_count","paperqa_distinct_query_count","wikipedia_distinct_query_count","paperqa_retrieved_paper_count_reported","paperqa_retrieved_context_count_reported","paperqa_source_count_reported"):
+   out[m]=cvg.get(m) or 0
+ raw=len(jobs[q]); arc=archive[q]
+ out["execution_job_count"]=raw # retained legacy-compatible raw-session field
+ out["session_tracked_execution_job_count"]=raw
+ out["archive_visible_execution_job_count"]=len(arc)
+ out["archive_only_execution_job_count"]=sum(x["job_id"] not in raw_job_ids for x in arc)
+ tc=Counter(x["archive_terminal_class"] for x in arc)
+ out["job_terminal_completed_count"]=tc["completed"] if arc else ""
+ out["job_terminal_failed_count"]=tc["failed"] if arc else ""
+ out["job_no_terminal_observed_count"]=tc["no_terminal"] if arc else ""
+ states.update(x["archive_job_state"] for x in arc);terminal.update(tc)
+ rows.append(out)
+valid=[r for r in rows if r["knowledge_status"]!="NA_no_observed_session"]
+byq=defaultdict(list)
+for r in valid:byq[(r["dataset"],r["task"])].append(r)
+qrows=[]
+for (d,t),g in sorted(byq.items()):qrows.append({"level":"question_mean_across_runs","dataset":d,"task":t,"n_task_runs":len(g),**{m:avg(g,m) for m in metrics}})
+summary=[]
+for d in sorted({r["dataset"] for r in qrows}):
+ g=[r for r in qrows if r["dataset"]==d];summary.append({"level":"dataset_macro_across_questions","dataset":d,"task":"","n_questions":len(g),"n_task_runs":sum(r["n_task_runs"] for r in g),**{m:avg(g,m) for m in metrics}})
+summary.append({"level":"all_macro_across_questions","dataset":"ALL","task":"","n_questions":len(qrows),"n_task_runs":sum(r["n_task_runs"] for r in qrows),**{m:avg(qrows,m) for m in metrics}})
+for d in sorted({r["dataset"] for r in valid}):
+ g=[r for r in valid if r["dataset"]==d];summary.append({"level":"dataset_run_weighted","dataset":d,"task":"","n_questions":len([r for r in qrows if r["dataset"]==d]),"n_task_runs":len(g),**{m:avg(g,m) for m in metrics}})
+summary.append({"level":"all_run_weighted","dataset":"ALL","task":"","n_questions":len(qrows),"n_task_runs":len(valid),**{m:avg(valid,m) for m in metrics}})
+write("task_run_knowledge_jobs_analysis_metrics.csv",rows);write("question_knowledge_jobs_analysis_means.csv",qrows);write("summary_knowledge_jobs_analysis.csv",summary)
+write("job_terminal_status_summary.csv",[{"scope":"archive_all_visible","category":"job_state", "state_or_class":k,"job_count":v} for k,v in sorted(states.items())]+[{"scope":"archive_all_visible","category":"terminal_class", "state_or_class":k,"job_count":v} for k,v in sorted(terminal.items())])
+dictionary={
+ "session_tracked_execution_job_count":"原始会话submit/status/workflow返回真实job的去重数（1,489总计）；保留会话可追踪范围，未宣称所有归档输出都在会话中被投递。",
+ "archive_visible_execution_job_count":"输出归档job_state.json可确认的全部唯一job（1,491总计）；包含2个仅归档可见job。",
+ "archive_only_execution_job_count":"archive可见、但未出现在原始会话job registry的job数（2总计）。",
+ "execution_job_count":"兼容字段，等同session_tracked_execution_job_count；主报告应同时列archive_visible_execution_job_count。",
+ "job_terminal_completed_count":"archive job_state的completed数。",
+ "job_terminal_failed_count":"archive job_state为application_failed、failed、missing_output或cancelled之和。",
+ "job_no_terminal_observed_count":"archive job_state为created或staged等未终态数。",
+ "knowledge_total_units":"Task-run内KG UID、PaperQA已返回内容证据块和Wikipedia修订页面摘要的去重数之和；跨task-run相加。它是已观测返回证据量下界，非全局去重、非潜在后台检索总量。",
+ "knowledge_distinct_query_count":"按服务query ID（缺失时tool call ID）去重的知识查询数；query coverage的completed_visible、completed_empty、failed、unparsed_only、unresolved分列，失败或未终态不被解释为零潜在知识。",
+ "paperqa_retrieved_paper_count_reported":"PaperQA按distinct query加总的已报告服务端候选文献数（未查询或未报告按零入task-run和均值）；逐query原始缺失保持在coverage账本。与已返回内容证据块主量分开，不能相加。",
+ "paperqa_retrieved_context_count_reported":"PaperQA按distinct query加总的已报告服务端候选上下文数（未查询或未报告按零入task-run和均值）；逐query原始缺失保持在coverage账本。与已返回内容证据块主量分开，不能相加。",
+ "analysis_involved_job_count":"主分析涉及job：选定结果响应（排除attempts/superseded_attempts候选列表）可关联job，与直接指定且命中会话registry的job参数尝试的并集；与执行job集合可重叠，不能相加。",
+ "analysis_response_linked_job_count":"辅助口径：仅选定结果响应可关联的job；排除未选择候选列表和仅直接参数尝试。",
+ "generated_page_slice_count":"归档page_index.json的pages实体数；不代表agent实际读取页数。",
+ "returned_page_catalog_delivery_count":"read_orca_output_pages成功响应中catalog页目录的交付次数。",
+ "returned_page_catalog_entry_count":"read_orca_output_pages成功响应中catalog页目录按record_id+page_id去重的条目数。",
+ "returned_read_page_delivery_count":"read_orca_output_pages成功响应中data.page正文页的交付次数。",
+ "returned_read_page_entity_count":"read_orca_output_pages成功响应中data.page正文页按record_id+page_id去重的实际返回页数。",
+ "returned_read_section_entity_count":"read_orca_output_section成功响应中可见(section)键的去重数。",
+ "returned_evidence_hit_count":"retrieve_orca_output_evidence成功响应中可见record/section命中的去重数。",
+ "indexed_output_record_count":"同时存在page_index和section_index的输出record数；没有显式index-build工具，index_build_call_count为NA。",
+ "found_extracted_field_count":"output_values文件中found=true字段的交付次数（含同一结果的重复交付）。",
+ "unique_found_extracted_result_entity_count":"output_values中found=true字段按session、record和内容身份去重后的结果实体数。",
+ "successful_electronic_facts_record_count":"electronic_structure_facts.json有非空job_blocks的输出记录数。",
+ "planning":"规划变更已根据三份模型辅助语义复核账本合并；主指标仅为已确认外显实质方案变更，宽变更和参数调整、检索细化、诊断重试分列。"}
+(BASE/"nonplanning_metric_dictionary.json").write_text(json.dumps(dictionary,ensure_ascii=False,indent=2),encoding="utf-8")
+(BASE/"README_非规划实体统计_待审.md").write_text("# 知识、计算 job 与分析输出统计（待审）\n\n本批汇总已观测知识实体、原始会话job、归档可见job、分析关联与输出产物；规划变更等待人工审核表回填。152个登记行中142个有session，QTB6/QTB7十行保持NA。题宏均在34个有效题上等权计算；运行加权在142个有session运行上计算。知识总量是每个task-run内去重后相加，不跨任务全局去重。执行job并列给出会话追踪1,489与归档可见并集1,491；后者含2个仅归档可见job。\n",encoding="utf-8")
+print("valid",len(valid),"raw",sum(len(v) for v in jobs.values()),"archive",sum(len(v) for v in archive.values()),"states",dict(states),"terminal",dict(terminal))

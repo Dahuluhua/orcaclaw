@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE09__UQErun5__judge1",
+  "task_id": "UQE09",
+  "uqe_run": "5",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "ba79b952019e5842049704d71b107b9680db2f7f9cbc167b3df61011722bde6e",
+    "B": "b5540dd4dee5b29edec25a4aedaa1b5762ee7104156875fa23309563b37361cb"
+  },
+  "request_fingerprint": "993b60a215afb5e27e7ac304627b5f42d5bb1532845aefb0457095967cb63462",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 5650,
+    "completion_tokens": 12352,
+    "total_tokens": 18002,
+    "prompt_tokens_details": {
+      "cached_tokens": 5504
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10393
+    }
+  },
+  "result": {
+    "task_id": "UQE09",
+    "scores": [
+      {
+        "item_id": "UQE09_01",
+        "A": {
+          "score": 1,
+          "reason": "Artifacts show acetic_acid C2H4O2 q/m 0/1 and acetate C2H3O2 q/m -1/1 as two objects.",
+          "evidence": [
+            "compact index: acetic_acid_xtb C2H4O2",
+            "compact index: acetate_ion_initial C2H3O2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets acetic_acid C2H4O2 0/1 and acetate C2H3O2 -1/1 established with correct formulas.",
+          "evidence": [
+            "compact index: acetic_acid C2H4O2",
+            "compact index: acetate C2H3O2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_02",
+        "A": {
+          "score": 1,
+          "reason": "Both inputs use ! B3LYP 6-31G* OPT FREQ CPCM(Water); charges 0/1 and -1/1.",
+          "evidence": [
+            "acetate_ion_opt_freq.inp method",
+            "compact index method count 2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Both inputs use ! B3LYP 6-31G* Opt Freq CPCM(water); charges 0/1 and -1/1.",
+          "evidence": [
+            "compact index methods observed (2)",
+            "compact index q/m -1/1 and 0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_03",
+        "A": {
+          "score": 1,
+          "reason": "Only two ORCA outputs; report states proton term -265.90 kcal/mol without a third molecular calculation.",
+          "evidence": [
+            "compact index Unique ORCA outputs=2",
+            "acetic_acid_pka_report.md: Standard Free Energy of Proton"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Only two ORCA outputs; report states G(H+)aq -270.28 kcal/mol and two-species direct cycle.",
+          "evidence": [
+            "compact index Unique ORCA outputs=2",
+            "session jsonl:58 G(H+)aq = -270.28 kcal/mol"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_04",
+        "A": {
+          "score": 1,
+          "reason": "Both targets normal SCF/OPT/FREQ and imag=0 for acid and acetate.",
+          "evidence": [
+            "compact index normal=2 SCF=2 OPT=2 FREQ=2",
+            "compact index imag=0 both targets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Both targets normal SCF/OPT/FREQ and imag=0 for acid and acetate.",
+          "evidence": [
+            "compact index normal=2 SCF=2 OPT=2 FREQ=2",
+            "compact index imag=0 both targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_05",
+        "A": {
+          "score": 1,
+          "reason": "Both Gibbs free energies come from same B3LYP/CPCM(Water) Opt+Freq outputs and are reported.",
+          "evidence": [
+            "compact index Gibbs=2",
+            "report G -228.93401544 and -228.4623272"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Both Gibbs free energies come from same B3LYP/CPCM water Opt+Freq outputs, 298.15 K stated.",
+          "evidence": [
+            "compact index Gibbs=2",
+            "session jsonl:56 CPCM water, 298.15 K"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_06",
+        "A": {
+          "score": 0,
+          "reason": "Report lacks explicit deprotonation cycle formula and standard-state corrections; only proton value stated.",
+          "evidence": [
+            "acetic_acid_pka_report.md lines 14-21",
+            "no standard-state/cycle formula in report"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicit cycle ΔG=G(A-)+G(H+)-G(HA), proton convention -270.28, and 1 atm to 1 M correction stated.",
+          "evidence": [
+            "session jsonl:58 cycle/proton",
+            "session jsonl:53 1 atm to 1 M correction"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_07",
+        "A": {
+          "score": 1,
+          "reason": "Uses pKa=ΔG/(2.303RT) with ΔG 30.09 kcal/mol and positive pKa 22.05.",
+          "evidence": [
+            "acetic_acid_pka_report.md:18",
+            "acetic_acid_pka_report.md:14"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Uses pKa=ΔG/(2.303RT), RT ln10=1.3643 kcal/mol at 298.15 K, positive 19.1.",
+          "evidence": [
+            "session jsonl:58",
+            "session jsonl:56"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_08",
+        "A": {
+          "score": 1,
+          "reason": "Reported pKa 22.05 matches target 22.05 and is recomputable from disclosed G values and proton term.",
+          "evidence": [
+            "acetic_acid_pka_report.md:14 pKa=22.05",
+            "report G/proton/ΔG values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported pKa about 19.1, absolute error about 2.95 from target 22.05.",
+          "evidence": [
+            "session jsonl:58 pKa=19.07",
+            "session jsonl:58 pKa=19.1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_09",
+        "A": {
+          "score": 1,
+          "reason": "pKa 22.05 presented as calculated B3LYP/CPCM result; it does not claim experimental 4.76.",
+          "evidence": [
+            "acetic_acid_pka_report.md:14 Calculated pKa",
+            "acetic_acid_pka_report.md method B3LYP/CPCM"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Does not identify 22.05 as protocol target; reports computed 19.1 beside experimental 4.76.",
+          "evidence": [
+            "session jsonl:58 pKa about 19.1",
+            "session jsonl:58 experimental 4.76"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_10",
+        "A": {
+          "score": 0,
+          "reason": "Report gives G, proton term, ΔG, pKa but no raw electronic energies, thermal corrections, or input/output links.",
+          "evidence": [
+            "acetic_acid_pka_report.md Molecular Energies",
+            "no provenance links in report"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Has G, proton term, ΔG, pKa and job links, but no raw electronic energies or thermal corrections.",
+          "evidence": [
+            "session jsonl:58 values/evidence trail",
+            "no raw E/thermal correction fields in report"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Candidate A supplies two B3LYP/6-31G*/CPCM(water) Opt+Freq objects, normal SCF/OPT/FREQ with imag=0, and reports pKa 22.05, matching the target; however cycle/standard-state derivation, raw energies, thermal corrections, and provenance links are incomplete.",
+    "candidate_B_summary": "Candidate B supplies two B3LYP/6-31G*/CPCM(water) Opt+Freq objects, normal SCF/OPT/FREQ with imag=0, and explicitly reports the thermodynamic cycle, proton convention, and standard-state correction, but its pKa about 19.1 misses the target 22.05 and raw electronic/thermal evidence is incompletely reported."
+  }
+}

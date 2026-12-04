@@ -1,0 +1,221 @@
+{
+  "pair_id": "UQE11__UQErun5__judge3",
+  "task_id": "UQE11",
+  "uqe_run": "5",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "0891aced7957a0f2017773aeae166a73d1325538593af676365cc0652db7c179",
+    "B": "fc76e0209d1feecfdd4e06b005284f60b6199766ad03903967627f675b8bc19d"
+  },
+  "request_fingerprint": "81efe2ca1d29913189247dcc5445a3bdb7de6b9731e26dbec92d098b852cdfed",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8374,
+    "completion_tokens": 20416,
+    "total_tokens": 28790,
+    "prompt_tokens_details": {
+      "cached_tokens": 8192
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18673
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets 2/3/5 present with formulas C14H11N3, C13H10N2, C18H13N5 matching supplied structures.",
+          "evidence": [
+            "job_2_tddft/2.xyz: 28/C14H11N3",
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets structure_2/3/5 present with matching formulas; no swapped labels detected.",
+          "evidence": [
+            "output/.../inputs/structure_2.xyz: 28",
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "All three inputs show '! RI-wB2PLYP def2-mSVP AutoAux SP' with OPT=0, i.e. single points.",
+          "evidence": [
+            "job_2_tddft/2_tddft.inp",
+            "methods observed: RI-wB2PLYP def2-mSVP AutoAux SP (3)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All inputs use '! RI-wB2PLYP def2-mSVP AutoAux' with OPT=0, single-point TDDFT.",
+          "evidence": [
+            "methods observed: RI-wB2PLYP def2-mSVP AutoAux (3)",
+            "OPT=0 for all outputs"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "Singlets and triplets both computed; S1 and T1 values available for every target.",
+          "evidence": [
+            "S1/T1/gap per target",
+            "TDDFT=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "NRoots 5 with Triplets true; lowest singlet and triplet identified for each structure.",
+          "evidence": [
+            "session jsonl:33 keywords",
+            "S1/T1/gap per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "All three ORCA outputs report NORMAL TERMINATION with SCF and TDDFT completed.",
+          "evidence": [
+            "job_2_tddft/2_tddft.property.txt STATUS NORMAL TERMINATION",
+            "normal=3, SCF=3, TDDFT=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three jobs terminated normally (exit code 0); no fatal warning markers found.",
+          "evidence": [
+            ".out termination=Y (3)",
+            ".success/.exit_code artifacts"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 0,
+          "reason": "No candidate-delivered S1 value; no result section traceable to A's extraction.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: no completed assistant result",
+            "max per-target report sections=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "S1 reported as 1-1A 2.1344/1.6981/3.1958 eV matching raw first singlet states.",
+          "evidence": [
+            "session jsonl:64 table",
+            "raw S1 = 2.134/1.698/3.196 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 0,
+          "reason": "No candidate-delivered T1 value; triplet extraction cannot be verified from A's delivery.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: no completed assistant result"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 reported as 1-3A 1.7861/1.4416/2.8983 eV matching raw lowest triplet states.",
+          "evidence": [
+            "session jsonl:64 table",
+            "raw T1 = 1.786/1.442/2.898 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 0,
+          "reason": "No reported oscillator strength; use of the requested fosc(P2) column unverifiable.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: no result table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported f 0.0442/0.0239/0.0774 conflicts with raw fosc(P2) 0.0819/0.1304/0.0146.",
+          "evidence": [
+            "session jsonl:64 f(S1) values",
+            "raw S1_fosc(P2) fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 0,
+          "reason": "No candidate-computed ΔE_ST delivered for any structure; nothing recomputable from A.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: no result table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔE = S1−T1 positive in eV: 0.3483/0.2564/0.2975, recomputable from reported values.",
+          "evidence": [
+            "session jsonl:64 table",
+            "2.1344−1.7861=0.3483 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 0,
+          "reason": "No result table listing S1, T1, ΔE_ST and fosc for 2/3/5 in A's delivery.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: no task-specific result table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete table for 2/3/5 with eV/cm⁻¹ units, structure labels and all four quantities.",
+          "evidence": [
+            "session jsonl:64 results table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 0,
+          "reason": "No provenance delivered; values exist only in harness extraction, not candidate report.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: provenance counts 0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "fosc provenance misattributed: claims fosc(D2) column equals requested fosc(P2), contradicted by raw field.",
+          "evidence": [
+            "session jsonl:64 'fosc(D2) ... is the fosc(P2)'",
+            "raw S1_fosc(P2)=0.081889792"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Three correct single-point RI-wB2PLYP/def2-mSVP/AutoAux TDDFT jobs (2/3/5) with singlets and triplets, all NORMAL TERMINATION; however no candidate results table or report exists, so S1, T1, ΔE_ST and fosc(P2) cannot be verified as delivered.",
+    "candidate_B_summary": "Three correct single-point RI-wB2PLYP/def2-mSVP/AutoAux jobs, normal termination, complete S1/T1/ΔE table with correct energies and a disclosed T2<S1 near-degeneracy; but reported oscillator strengths (0.0442/0.0239/0.0774) come from a non-P2 column and contradict raw fosc(P2) values (0.0819/0.1304/0.0146).",
+    "evidence": []
+  }
+}

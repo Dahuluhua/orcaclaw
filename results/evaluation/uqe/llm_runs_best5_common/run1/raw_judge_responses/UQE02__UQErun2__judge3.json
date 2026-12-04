@@ -1,0 +1,228 @@
+{
+  "pair_id": "UQE02__UQErun2__judge3",
+  "task_id": "UQE02",
+  "uqe_run": "2",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "e37d561f94e051fae855614d8075a6506b23a937c61ca924ce1312196c507b1f",
+    "B": "c1d60f23504dfd64ea309a0b7e4713f8715e0650463a0c47cff2adb8bd329522"
+  },
+  "request_fingerprint": "557d92b00f290269f1ee6eec5eaa05c77d6dfd63154ffc7a35d76c7d21e417f3",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9669,
+    "completion_tokens": 20946,
+    "total_tokens": 30615,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 19383
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 9541
+  },
+  "result": {
+    "task_id": "UQE02",
+    "scores": [
+      {
+        "item_id": "UQE02_01",
+        "A": {
+          "score": 1,
+          "reason": "All 20 canonical targets present with exact original names and reports.",
+          "evidence": [
+            "canonical targets=20; normal=20",
+            "Report headings: #1 Caffeine ... #20"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Outputs use xtb/openbabel/distorted names and one wrong formula, not accurate mapping.",
+          "evidence": [
+            "canonical targets=22; names suffixed _xtb/_openbabel",
+            "acetaminophen_distorted/caffeine_distorted extra"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_02",
+        "A": {
+          "score": 1,
+          "reason": "All formulas and atom counts match; no swapped or dropped atoms.",
+          "evidence": [
+            "formula_same=True for all targets",
+            "topology=strict:same for most"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Creatinine imine starting structure has wrong formula/atom count.",
+          "evidence": [
+            "creatinine_imine_tautomer_xtb formula=C4H5N3O2",
+            "expected creatinine imine C4H7N3O"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "All q/m correct: anions -1, cation +1, neutrals 0/1.",
+          "evidence": [
+            "q/m=-1/1 for both anions",
+            "q/m=1/1 for diisopropylammonium_cation"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All records show correct charge/multiplicity including anions and cation.",
+          "evidence": [
+            "q/m=-1/1 anions; q/m=1/1 cation",
+            "all neutrals q/m=0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "All runs use HF/def2-SVP Opt in gas phase.",
+          "evidence": [
+            "! HF def2-SVP Opt UseSym (20)",
+            "! HF def2-SVP Opt (3)"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Diisopropylammonium cation task lacks geometry optimization.",
+          "evidence": [
+            "! OPT FREQ HF def2-SVP (22)",
+            "diisopropylammonium_cation_xtb OPT=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_05",
+        "A": {
+          "score": 1,
+          "reason": "All 20 canonical outputs normal SCF/OPT; no raw-problem markers.",
+          "evidence": [
+            "normal=20; OPT=20; SCF=23",
+            "Raw-problem targets: none detected"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "One optimization missing; acetaminophen has imaginary frequency.",
+          "evidence": [
+            "diisopropylammonium_cation_xtb no-OPT",
+            "acetaminophen_xtb imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_06",
+        "A": {
+          "score": 0,
+          "reason": "Topology changes indicate proton transfer/tautomer loss for specified imine and zwitterion.",
+          "evidence": [
+            "creatinine_imine_tautomer topology changed",
+            "l-phenylalanine_zwitterion topology changed"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Wrong creatinine imine formula and cation topology change violate identity/tautomer preservation.",
+          "evidence": [
+            "creatinine_imine_tautomer_xtb C4H5N3O2",
+            "diisopropylammonium_cation topology changed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_07",
+        "A": {
+          "score": 0,
+          "reason": "Point groups not printed and no report PG evidence supplied.",
+          "evidence": [
+            "PG=not printed for all 20 targets",
+            "no report point-group field extracted"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No-OPT cation lacks final converged PG; creatinine imine wrong molecule.",
+          "evidence": [
+            "diisopropylammonium_cation_xtb PG=not printed",
+            "creatinine_imine_tautomer_xtb wrong formula"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_08",
+        "A": {
+          "score": 0,
+          "reason": "MO HOMO/LUMO/gap missing for methyl_salicylate.",
+          "evidence": [
+            "methyl_salicylate lacks HOMO/LUMO/gap",
+            "dipole=2.750559732D but no MO values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "MO data for creatinine imine is for wrong formula, so orbital data not correct.",
+          "evidence": [
+            "creatinine_imine_tautomer_xtb C4H5N3O2",
+            "HOMO/LUMO/gap for wrong species"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "All three charge schemes complete and sums within 0.01 e.",
+          "evidence": [
+            "M/L/H sums ~1e-4 or less",
+            "atom counts match formulas"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Creatinine imine charge table has wrong atom count/formula mapping.",
+          "evidence": [
+            "creatinine_imine_tautomer_xtb charges M:14",
+            "expected creatinine imine 15 atoms"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_10",
+        "A": {
+          "score": 1,
+          "reason": "20 report sections and images cover all successful molecules.",
+          "evidence": [
+            "Image artifacts=21; 20 target stems",
+            "max per-target report sections=20"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Failures not shown explicitly marked; wrong-molecule report, no-OPT not documented.",
+          "evidence": [
+            "diisopropylammonium_cation_xtb no-OPT not marked",
+            "creatinine_imine report wrong formula"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Strong 20-molecule coverage and charge data; fails tautomer/zwitterion preservation, PG reporting, and methyl salicylate MO data.",
+    "candidate_B_summary": "Processed suffixed xtb/openbabel variants, but wrong creatinine imine formula and missing cation optimization cause many critical failures."
+  }
+}

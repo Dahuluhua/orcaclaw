@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE12__UQErun1__judge2",
+  "task_id": "UQE12",
+  "uqe_run": "1",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "324f13cc4cedb8bf4122fd4f41532779032d287523e866952523c81151e61b06",
+    "B": "7b75188e773262d47f9321d034211cf258fa7fa9833bb22430778016cef76091"
+  },
+  "request_fingerprint": "99ad30b89e8a8363e1a23020da5ea83f2b91359b3a2f7fa41740f62149f7fa06",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8445,
+    "completion_tokens": 26189,
+    "total_tokens": 34634,
+    "prompt_tokens_details": {
+      "cached_tokens": 8192
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 24410
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "All three target formulas match supplied structures 2,3,5; labels preserved in raw targets.",
+          "evidence": [
+            "compound_2/2.xyz C14H11N3",
+            "compact targets 2/3/5 formulas"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Target labels structure_2/3/5 and formulas match supplied structures; inputs built.",
+          "evidence": [
+            "structure_2.xyz C14H11N3",
+            "compact targets structure_2/3/5 formulas"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "Input keyword line has SP RI-wB2PLYP def2-mSVP AutoAux for all three.",
+          "evidence": [
+            "compound_2_TDDFT/compound_2.inp: ! SP RI-wB2PLYP def2-mSVP AutoAux",
+            "methods observed: same (3)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs use RI-wB2PLYP def2-mSVP AutoAux TightSCF; single-point TDDFT with no optimization.",
+          "evidence": [
+            "methods observed: ! RI-wB2PLYP def2-mSVP AutoAux TightSCF (6)",
+            "no OPT/FREQ, SCF/TDDFT normal"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Triplet T1 values present in all three raw outputs, showing both singlet and triplet roots computed.",
+          "evidence": [
+            "compact targets T1 1.786/1.442/2.898 eV",
+            "TDDFT=3, fosc(P2)=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session explicitly recognizes triplet need, reruns with Triplets true, and reads triplet sections.",
+          "evidence": [
+            "session jsonl:47 recognizes need for Triplets true",
+            "session jsonl:62 triplet states now present"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "All three outputs normal: SCF=3, TDDFT=3, S1/T1 extracted.",
+          "evidence": [
+            "compact normal=3 SCF=3 TDDFT=3",
+            "T1 values for 2/3/5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Six outputs normal, SCF=6, TDDFT=6; session reports all ran to normal termination.",
+          "evidence": [
+            "compact normal=6 SCF=6 TDDFT=6",
+            "session table all normal termination"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 values from lowest singlet state 1-1A for all targets.",
+          "evidence": [
+            "compact S1=2.134/1.698/3.196 state=1-1A",
+            "rawline 16524/13383/26896"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 values from state 1-1A for all three targets.",
+          "evidence": [
+            "compact S1=2.135/1.698/3.196 state=1-1A",
+            "rawline 2124/2308/2763"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 values extracted for all three targets: 1.786/1.442/2.898 eV.",
+          "evidence": [
+            "compact S1/T1/gap lines for 2/3/5",
+            "T1 present for every target"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Raw compact extraction leaves T1 blank for structure_2; only narrative table supplies 1.787 eV.",
+          "evidence": [
+            "compact structure_2 S1/T1/gap=2.135//eV",
+            "session table narrative only for structure_2 T1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 1,
+          "reason": "P2-corrected fosc extracted for S1 in all three: 0.08189/0.13040/0.01464.",
+          "evidence": [
+            "compact S1_fosc(P2)=... for 2/3/5",
+            "fosc(P2)=3"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported fosc 0.0444/0.0240/0.0776 from fosc(D2), not P2 fields required for double hybrid.",
+          "evidence": [
+            "session table f(S0→S1) 0.0444/0.0240/0.0776",
+            "session note uses fosc(D2)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 0,
+          "reason": "No candidate report/code computes ΔE; compact gap appears evaluator-derived, not candidate-delivered.",
+          "evidence": [
+            "no task-specific result table/formula block",
+            "compact S1/T1/gap only"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table computes ΔE as S1−T1 in eV: 0.348, 0.256, 0.298, matching reported values.",
+          "evidence": [
+            "session table ΔE(S1−T1) 0.348/0.256/0.298",
+            "2.135−1.787=0.348 etc."
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "No completed result table reports all four quantities for structures 2,3,5.",
+          "evidence": [
+            "no task-specific result table/formula block",
+            "max per-target report sections=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Table exists but S1 fosc values are wrong D2 values, so target quantities not correctly reported.",
+          "evidence": [
+            "session table f 0.0444/0.0240/0.0776",
+            "P2 values differ 0.0817/0.1304/0.0147"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 0,
+          "reason": "No session plan/log or rationale recorded; only raw output artifacts.",
+          "evidence": [
+            "no matching trajectory evidence files",
+            "no completed assistant result excerpts"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session records plan, triplet rationale, and fosc field-selection rationale.",
+          "evidence": [
+            "session jsonl:47 triplet plan",
+            "session jsonl:66 fosc field rationale"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Raw ORCA evidence shows three normal SP RI-wB2PLYP TDDFT runs with correct S1/T1 and P2 fosc for 2/3/5, but no final report/plan, so ΔE delivery, full table, and audit trail fail.",
+    "candidate_B_summary": "Session shows independent triplet planning and a complete ΔE table, but structure_2 T1 is not extracted from raw artifacts and reported fosc uses D2 instead of P2."
+  }
+}

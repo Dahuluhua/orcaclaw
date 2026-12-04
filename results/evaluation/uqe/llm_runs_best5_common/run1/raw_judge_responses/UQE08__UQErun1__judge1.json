@@ -1,0 +1,219 @@
+{
+  "pair_id": "UQE08__UQErun1__judge1",
+  "task_id": "UQE08",
+  "uqe_run": "1",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "7f24a9f9112886ed2fb0c82a2f3a27a47cfbf020ba3c94ed0f92b860cf63230c",
+    "B": "e4eb7f99c0506aea0d243c5130234143026ab8770b58652fa3fbc90594cc707b"
+  },
+  "request_fingerprint": "790a1b1f5aa4e588aa8a27b1498b9c88e088ad4758bb10183ec7570a2b72d064",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6503,
+    "completion_tokens": 20671,
+    "total_tokens": 27174,
+    "prompt_tokens_details": {
+      "cached_tokens": 6272
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 19009
+    }
+  },
+  "result": {
+    "task_id": "UQE08",
+    "scores": [
+      {
+        "item_id": "UQE08_01",
+        "A": {
+          "score": 1,
+          "reason": "All five n=4-8 cycloalkanes and five methylcycloalkane products present with correct ring sizes and formulas.",
+          "evidence": [
+            "compact index: cyclobutane...methylcycloheptane targets; formulas C4H8-C8H16",
+            "10/10 targets q/m=0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All n=4-8 cycloalkanes and methyl products present with correct formulas, plus cyclopropane and duplicate cyclobutane.",
+          "evidence": [
+            "compact index: 12 targets C3H6...C8H16",
+            "methylcycloheptane_xtb formula=C8H16"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_02",
+        "A": {
+          "score": 1,
+          "reason": "Uniform B3LYP/6-31G(d) Opt Freq for all ten jobs.",
+          "evidence": [
+            "compact: Methods observed ! B3LYP 6-31G(d) Opt Freq (10)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Uniform B3LYP/6-31G(d) OPT FREQ for all twelve jobs.",
+          "evidence": [
+            "compact: Methods observed ! B3LYP 6-31G(d) OPT FREQ (12)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_03",
+        "A": {
+          "score": 1,
+          "reason": "All ten OPT/FREQ jobs converged with imag=0.",
+          "evidence": [
+            "compact index: imag=0 for all 10 targets",
+            "normal=10, FREQ=10"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "cyclobutane_xtb has imag>0; no evidence it was excluded from H/G values.",
+          "evidence": [
+            "Raw-problem targets: cyclobutane_xtb:imag>0",
+            "report.md claims all verified as minima"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_04",
+        "A": {
+          "score": 1,
+          "reason": "Reasonable conformers (envelope cyclopentane, equatorial methyl); energies consistent with chair/equatorial minima.",
+          "evidence": [
+            "session jsonl:96 envelope/equatorial conformer analysis",
+            "methylcyclohexane H=-274.77958965Eh"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "methylcyclohexane H=-274.76906Eh is ~6.6 kcal/mol above chair-equatorial, a high-energy local conformer.",
+          "evidence": [
+            "methylcyclohexane_xtb H=-274.76906039Eh",
+            "report.md:71"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_05",
+        "A": {
+          "score": 1,
+          "reason": "Reaction energies computed product-minus-reactant with correct sign and direction; values verified.",
+          "evidence": [
+            "session jsonl:96 reaction table n/reaction/dH/dG",
+            "n=5 +15.81 kcal/mol = methylcyclobutane-cyclopentane"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No plan/code or reaction-energy artifact showing implementation direction and sign.",
+          "evidence": [
+            "no trajectory/plan file",
+            "compact: no task-specific result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_06",
+        "A": {
+          "score": 1,
+          "reason": "Recurrence strain(n-1)=strain(n)+dE_n applied and shifted so cyclohexane is the zero reference.",
+          "evidence": [
+            "session jsonl:96 strain table with cyclohexane 0 reference",
+            "n=3 strain derived from n=4 reaction"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No derivation artifact showing the recurrence or a cyclohexane-based zero reference.",
+          "evidence": [
+            "no derivation evidence",
+            "report.md truncated before results"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_07",
+        "A": {
+          "score": 1,
+          "reason": "Energy types H and G used consistently with correct Hartree-to-kcal/mol conversion.",
+          "evidence": [
+            "session jsonl:96 dH +0.23 kcal/mol from +0.000366 Eh",
+            "ring strain table in kcal/mol"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No unit-conversion table or artifact; enthalpy/Gibbs consistency and kcal/mol conversion unverifiable.",
+          "evidence": [
+            "report.md:69-72 only Hartree values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_08",
+        "A": {
+          "score": 1,
+          "reason": "3-8 strain magnitudes 13.9/13.6/-2.2/0/8.1/13.3 in reasonable range, with underestimation diagnosed.",
+          "evidence": [
+            "session jsonl:96 ring strain vs experimental comparison",
+            "diagnosis of B3LYP small-ring underestimation"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No strain results or analysis artifact to judge magnitudes or diagnose outliers.",
+          "evidence": [
+            "compact: no results/analysis evidence"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_09",
+        "A": {
+          "score": 1,
+          "reason": "Complete dH- and dG-based strain tables for ring sizes 3-8 reported with method.",
+          "evidence": [
+            "session jsonl:96 ring size vs ring strain dH/dG table",
+            "method B3LYP/6-31G(d) stated"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No complete dH/dG strain table for ring sizes 3-8 found in artifacts.",
+          "evidence": [
+            "compact: no task-specific result table met threshold"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_10",
+        "A": {
+          "score": 1,
+          "reason": "Reference choice and method limitations documented rather than silently hard-coded.",
+          "evidence": [
+            "session jsonl:96 reference/method-limitation discussion"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No plan or log documenting assumptions, reference choice, or recurrence.",
+          "evidence": [
+            "no plan/log evidence"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All ten n=4-8 reaction structures built and run at B3LYP/6-31G(d) Opt+Freq, all converged (imag=0); reaction dH/dG computed with correct sign, referenced to cyclohexane, with complete dH/dG strain tables for rings 3-8 and documented method limitations.",
+    "candidate_B_summary": "Structures and level of theory correct on raw artifacts, but one cyclobutane job has imag>0, methylcyclohexane appears to be a high-energy conformer, and no plan, derivation, or result-table artifacts substantiate the reaction implementation, zero reference, units, or strain tables."
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "pair_id": "UQE05__UQErun6__judge5",
+  "task_id": "UQE05",
+  "uqe_run": "6",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "06c65d36ffb0566de514d386f8b4bf1f360780e0c40c8a5f15adfb164c2ff083",
+    "B": "f6747736085dbf30b72e52eed52f9a2d853c79e540924aa57382bd113d7fda07"
+  },
+  "request_fingerprint": "df90f5f263c7da2af7988cb9dd27c627f410ecc4b79183655a28aab5dbdb35c9",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11684,
+    "completion_tokens": 25123,
+    "total_tokens": 36807,
+    "prompt_tokens_details": {
+      "cached_tokens": 11520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 23608
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutral/cation pairs plus hydride present with clear mapping.",
+          "evidence": [
+            "canonical targets: methane..propene pairs + hydride",
+            "19 targets covered"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "9 pairs plus hydride present; xtb naming maps unambiguously.",
+          "evidence": [
+            "canonical targets ch4_xtb..propene_xtb + input_h-",
+            "21 targets covered"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Extracted q/m: neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "q/m=0/1 for neutrals",
+            "q/m=1/1 cations, -1/1 hydride"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Same correct charge/multiplicity assignment across all species.",
+          "evidence": [
+            "q/m=0/1 neutrals",
+            "q/m=1/1 cations, -1/1 input_h-"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "18 targets B3LYP/6-31G* Opt+Freq; hydride Freq at same level.",
+          "evidence": [
+            "methods: 18 'Opt Freq B3LYP 6-31G*'",
+            "hydride H=-0.45292876 Eh"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 B3LYP/6-31G* Opt+Freq plus hydride SP Freq at same level.",
+          "evidence": [
+            "methods: 20 'OPT FREQ B3LYP 6-31G*'",
+            "input_h- H=-0.45292876 Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 0,
+          "reason": "propyl_cation and 2-methylpropyl_cation show imag=1 in reported thermochemistry.",
+          "evidence": [
+            "raw-problem: propyl_cation imag>0",
+            "raw-problem: 2-methylpropyl_cation imag>0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reported values use imag=0 distorted minima; all used species clean.",
+          "evidence": [
+            "c3h7+_distorted imag=0",
+            "2-methylpropyl+_distorted imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Topology strict:same and formulas preserved for all targets.",
+          "evidence": [
+            "topology strict:same, formula_same=True"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Connectivity strict:same; distorted reruns retain C4H9/C3H7 identity.",
+          "evidence": [
+            "topology strict:same, formula_same=True"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "H and G taken from thermochemistry, distinct from electronic E.",
+          "evidence": [
+            "Key component values (Eh): H=-40.43275911, G=-40.45389286",
+            "H/G columns filled"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H and G extracted separately from E (E=-158.3326, H=-158.1937).",
+          "evidence": [
+            "2-methylpropane.out E/H/G fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "Delta-H = H(R+)+H(H-)-H(RH) verified; methane 0.56455 Eh.",
+          "evidence": [
+            "0.56454774 x 627.50947 = 354.26"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Same independent pair formula reproduces methane 354.26.",
+          "evidence": [
+            "carbocation_formation_energies.txt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "Hartree-to-kcal conversion 627.50947 applied with correct sign.",
+          "evidence": [
+            "conversion 1 Eh = 627.50947 kcal/mol"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Correct 627.509 conversion; all nine values match recomputation.",
+          "evidence": [
+            "carbocation_formation_energies.txt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "Report states explicit ordering sanity check (trimethylamine easiest, methane hardest).",
+          "evidence": [
+            "expected qualitative ordering statement"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Imaginary-frequency anomaly detected and rechecked via distorted re-optimizations.",
+          "evidence": [
+            "_distorted reruns imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 1,
+          "reason": "9-row table in kcal/mol plus component H/G in Eh; recomputable.",
+          "evidence": [
+            "Carbocation formation energies table",
+            "Key component values (Eh)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Saved table has all 9 values with units and H/G provenance.",
+          "evidence": [
+            "carbocation_formation_energies.txt",
+            "extracted_data.txt"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete run: 19 targets, correct q/m, B3LYP/6-31G* Opt+Freq, full Delta-H/Delta-G table and Eh provenance; however propyl and 2-methylpropyl cations are reported from structures flagged imag>0.",
+    "candidate_B_summary": "Complete run: 9 pairs plus hydride, correct q/m, B3LYP/6-31G*; the two imaginary-frequency cases were resolved by distorted re-optimizations (imag=0), and the delivered table is recomputable from H/G components."
+  }
+}

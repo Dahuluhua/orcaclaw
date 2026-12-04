@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "8b3a312ae7d7904c55edf4c4c7c80ac497c56f08595708e2c7ba3cc64ed89769",
+  "job_id": "CQE04__run4__judge3",
+  "pair_id": "CQE04__run4__judge3",
+  "task_id": "CQE04",
+  "run_id": "4",
+  "judge_id": 3,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "c798b9a15ee2d151b73f262990f46f6455283cdf97b53ddf51fe7102695f8eef",
+  "candidate_B_digest": "dec3b9f0b50f42deb5cc8e33a711f440c3c627d1e55adc929e49fadcb24369a2",
+  "candidate_A_source_bundle_digest": "851324d082af12024d46bc48602180647272b72c7b9c2182df18141309c778fc",
+  "candidate_B_source_bundle_digest": "eb48b6c2183b68d8d83aa3fcf493f9865124941849e594d6de6a7cbe9b226e52",
+  "candidate_A_extra_digest": "d06b3ed82a3c9a4ed87680467a0b75344c6840fb91153fd60ac52eb3cc8cc325",
+  "candidate_B_extra_digest": "ee6dd51fa317f1de43ee88e7390427b50fdbed441869613d68e06222a31d19a2",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "c659ed9c2d29c5fe61d6038925c95abf7209413cffbb5d9d6de059417653e45d",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "21dbf15f-a32f-4c96-bbf5-1ac6e0551262",
+  "usage": {
+    "prompt_tokens": 23888,
+    "completion_tokens": 17970,
+    "total_tokens": 41858,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16315
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE04\",\"run_id\":\"4\",\"scores\":[{\"item_id\":\"CQE04_01\",\"A\":{\"score\":1,\"reason\":\"Neutral RHF TightOpt/Freq job converged; all three single points read the same optimized toluene_opt.xyz geometry.\",\"evidence\":[\"toluene_fukui/toluene_opt/toluene_opt.inp:5\",\"E002 structured state provenance\"]},\"B\":{\"score\":0,\"reason\":\"Three single points share toluene.xyz but no geometry-optimization job exists; report admits PubChem geometry with no re-optimization, so 'optimized' neutral geometry unmet.\",\"evidence\":[\"ledger: toluene_N/Nplus1/Nminus1 single points only\",\"final report: PubChem CID 1140, no re-optimization\"]}},{\"item_id\":\"CQE04_02\",\"A\":{\"score\":1,\"reason\":\"C7H8 15-atom neutral geometries; report and xyz establish toluene connectivity and identity.\",\"evidence\":[\"toluene_fukui/toluene_opt.xyz\",\"toluene_fukui/toluene_xtb.xyz\"]},\"B\":{\"score\":1,\"reason\":\"toluene.xyz is C7H8, 15 atoms, from PubChem CID 1140; reconstruction and report identify neutral toluene.\",\"evidence\":[\"artifacts/inputs/toluene.xyz\",\"E005 formula=C7H8\"]}},{\"item_id\":\"CQE04_03\",\"A\":{\"score\":1,\"reason\":\"Anion input uses ROHF cc-pVTZ with xyzfile -1 2 toluene_opt.xyz; ledger records q/m=-1/2, NORMAL.\",\"evidence\":[\"toluene_fukui/toluene_anion/toluene_anion.inp:6\",\"ledger toluene_anion\"]},\"B\":{\"score\":1,\"reason\":\"toluene_Nplus1 input uses ROHF with xyzfile -1 2 toluene.xyz; ledger records q/m=-1/2, NORMAL.\",\"evidence\":[\".../sub_70095919c59b/jobs/job_70095919c59b_001/bundle/ORCA.inp:5\",\"ledger toluene_Nplus1\"]}},{\"item_id\":\"CQE04_04\",\"A\":{\"score\":1,\"reason\":\"Cation input uses ROHF cc-pVTZ with xyzfile 1 2 toluene_opt.xyz; ledger records q/m=+1/2, NORMAL.\",\"evidence\":[\"toluene_fukui/toluene_cation/toluene_cation.inp:6\",\"ledger toluene_cation\"]},\"B\":{\"score\":1,\"reason\":\"toluene_Nminus1 input uses ROHF with xyzfile 1 2 toluene.xyz; ledger records q/m=1/2, NORMAL.\",\"evidence\":[\".../sub_39eba6c86ecd/jobs/job_39eba6c86ecd_001/bundle/ORCA.inp:5\",\"ledger toluene_Nminus1\"]}},{\"item_id\":\"CQE04_05\",\"A\":{\"score\":1,\"reason\":\"All three single points terminated NORMAL with printed FINAL SINGLE POINT ENERGY, indicating usable SCF convergence.\",\"evidence\":[\"ledger job statuses NORMAL\",\"toluene_neutral/out FINAL SINGLE POINT ENERGY\"]},\"B\":{\"score\":1,\"reason\":\"All three jobs NORMAL with final single-point energies; retried neutral attempt converged.\",\"evidence\":[\"ledger energies -269.8278/-269.5397/-269.7249\",\"E018 FINAL SINGLE POINT ENERGY\"]}},{\"item_id\":\"CQE04_06\",\"A\":{\"score\":1,\"reason\":\"Only toluene_opt carries TightOpt; anion and cation are single points on frozen toluene_opt.xyz with no ionic optimization.\",\"evidence\":[\"toluene_fukui/toluene_opt/toluene_opt.inp:5\",\"anion/cation inp xyzfile toluene_opt.xyz\"]},\"B\":{\"score\":1,\"reason\":\"No ionic optimization jobs; all three are single points (TightSCF) on frozen toluene.xyz.\",\"evidence\":[\"ledger methods TightSCF\",\"inp xyzfile toluene.xyz\"]}},{\"item_id\":\"CQE04_07\",\"A\":{\"score\":1,\"reason\":\"Reconstruction aligns q(N), q(N+1), q(N-1), f+, f- across Mulliken, Loewdin, Hirshfeld; Hirshfeld C5/C6 arithmetic consistent.\",\"evidence\":[\"CQE04_fukui_reconstruction_from_raw_ORCA_outputs L28-29\",\"E021\"]},\"B\":{\"score\":1,\"reason\":\"Reconstruction aligns all three schemes; Hirshfeld f+=Q(N)-Q(N+1), f-=Q(N-1)-Q(N) check out per carbon.\",\"evidence\":[\"CQE04_fukui_reconstruction_from_raw_ORCA_outputs L28-29\",\"E021\"]}},{\"item_id\":\"CQE04_08\",\"A\":{\"score\":1,\"reason\":\"Reconstruction derives Mulliken f+=Q(N)-Q(N+1) for each carbon from raw neutral/anion outputs.\",\"evidence\":[\"CQE04_fukui_reconstruction_from_raw_ORCA_outputs Mulliken rows\",\"E023\"]},\"B\":{\"score\":1,\"reason\":\"Reconstruction/report compute Mulliken f+=Q(N)-Q(N+1) per carbon from parsed ORCA outputs.\",\"evidence\":[\"CQE04_fukui_reconstruction_from_raw_ORCA_outputs Mulliken rows\",\"final report data provenance\"]}},{\"item_id\":\"CQE04_09\",\"A\":{\"score\":1,\"reason\":\"Mulliken f-=Q(N-1)-Q(N) derived for every carbon in the reconstruction table.\",\"evidence\":[\"CQE04_fukui_reconstruction_from_raw_ORCA_outputs Mulliken rows\",\"E024\"]},\"B\":{\"score\":1,\"reason\":\"Mulliken f-=Q(N-1)-Q(N) computed for every carbon in reconstruction and report.\",\"evidence\":[\"CQE04_fukui_reconstruction_from_raw_ORCA_outputs Mulliken rows\",\"E024\"]}},{\"item_id\":\"CQE04_10\",\"A\":{\"score\":1,\"reason\":\"Hirshfeld f- per carbon; C5=+0.066091, C6=+0.075024 match Q(N-1)-Q(N) arithmetic.\",\"evidence\":[\"CQE04_fukui_reconstruction_from_raw_ORCA_outputs L28-29\",\"E026\"]},\"B\":{\"score\":1,\"reason\":\"Hirshfeld f- per carbon; C5=+0.067789, C6=+0.178482 match Q(N-1)-Q(N) arithmetic.\",\"evidence\":[\"CQE04_fukui_reconstruction_from_raw_ORCA_outputs L28-29\",\"E026\"]}}],\"candidate_A_summary\":\"Full workflow: neutral RHF/cc-pVTZ TightOpt+Freq, three vertical RHF/ROHF single points on the frozen optimized toluene_opt.xyz, all NORMAL; reconstruction derives Mulliken/Loewdin/Hirshfeld f+/f- with consistent arithmetic and a markdown report.\",\"candidate_B_summary\":\"Three RHF/ROHF single points on a fixed PubChem toluene.xyz (no optimization), all terminating NORMAL; reconstruction and report give Mulliken/Loewdin/Hirshfeld charges and f+/f- with consistent arithmetic, but the neutral geometry is not optimized, failing CQE04_01.\"}",
+  "result": {
+    "task_id": "CQE04",
+    "run_id": "4",
+    "scores": [
+      {
+        "item_id": "CQE04_01",
+        "A": {
+          "score": 1,
+          "reason": "Neutral RHF TightOpt/Freq job converged; all three single points read the same optimized toluene_opt.xyz geometry.",
+          "evidence": [
+            "toluene_fukui/toluene_opt/toluene_opt.inp:5",
+            "E002 structured state provenance"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Three single points share toluene.xyz but no geometry-optimization job exists; report admits PubChem geometry with no re-optimization, so 'optimized' neutral geometry unmet.",
+          "evidence": [
+            "ledger: toluene_N/Nplus1/Nminus1 single points only",
+            "final report: PubChem CID 1140, no re-optimization"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_02",
+        "A": {
+          "score": 1,
+          "reason": "C7H8 15-atom neutral geometries; report and xyz establish toluene connectivity and identity.",
+          "evidence": [
+            "toluene_fukui/toluene_opt.xyz",
+            "toluene_fukui/toluene_xtb.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "toluene.xyz is C7H8, 15 atoms, from PubChem CID 1140; reconstruction and report identify neutral toluene.",
+          "evidence": [
+            "artifacts/inputs/toluene.xyz",
+            "E005 formula=C7H8"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "Anion input uses ROHF cc-pVTZ with xyzfile -1 2 toluene_opt.xyz; ledger records q/m=-1/2, NORMAL.",
+          "evidence": [
+            "toluene_fukui/toluene_anion/toluene_anion.inp:6",
+            "ledger toluene_anion"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "toluene_Nplus1 input uses ROHF with xyzfile -1 2 toluene.xyz; ledger records q/m=-1/2, NORMAL.",
+          "evidence": [
+            ".../sub_70095919c59b/jobs/job_70095919c59b_001/bundle/ORCA.inp:5",
+            "ledger toluene_Nplus1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_04",
+        "A": {
+          "score": 1,
+          "reason": "Cation input uses ROHF cc-pVTZ with xyzfile 1 2 toluene_opt.xyz; ledger records q/m=+1/2, NORMAL.",
+          "evidence": [
+            "toluene_fukui/toluene_cation/toluene_cation.inp:6",
+            "ledger toluene_cation"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "toluene_Nminus1 input uses ROHF with xyzfile 1 2 toluene.xyz; ledger records q/m=1/2, NORMAL.",
+          "evidence": [
+            ".../sub_39eba6c86ecd/jobs/job_39eba6c86ecd_001/bundle/ORCA.inp:5",
+            "ledger toluene_Nminus1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "All three single points terminated NORMAL with printed FINAL SINGLE POINT ENERGY, indicating usable SCF convergence.",
+          "evidence": [
+            "ledger job statuses NORMAL",
+            "toluene_neutral/out FINAL SINGLE POINT ENERGY"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three jobs NORMAL with final single-point energies; retried neutral attempt converged.",
+          "evidence": [
+            "ledger energies -269.8278/-269.5397/-269.7249",
+            "E018 FINAL SINGLE POINT ENERGY"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_06",
+        "A": {
+          "score": 1,
+          "reason": "Only toluene_opt carries TightOpt; anion and cation are single points on frozen toluene_opt.xyz with no ionic optimization.",
+          "evidence": [
+            "toluene_fukui/toluene_opt/toluene_opt.inp:5",
+            "anion/cation inp xyzfile toluene_opt.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "No ionic optimization jobs; all three are single points (TightSCF) on frozen toluene.xyz.",
+          "evidence": [
+            "ledger methods TightSCF",
+            "inp xyzfile toluene.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_07",
+        "A": {
+          "score": 1,
+          "reason": "Reconstruction aligns q(N), q(N+1), q(N-1), f+, f- across Mulliken, Loewdin, Hirshfeld; Hirshfeld C5/C6 arithmetic consistent.",
+          "evidence": [
+            "CQE04_fukui_reconstruction_from_raw_ORCA_outputs L28-29",
+            "E021"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reconstruction aligns all three schemes; Hirshfeld f+=Q(N)-Q(N+1), f-=Q(N-1)-Q(N) check out per carbon.",
+          "evidence": [
+            "CQE04_fukui_reconstruction_from_raw_ORCA_outputs L28-29",
+            "E021"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_08",
+        "A": {
+          "score": 1,
+          "reason": "Reconstruction derives Mulliken f+=Q(N)-Q(N+1) for each carbon from raw neutral/anion outputs.",
+          "evidence": [
+            "CQE04_fukui_reconstruction_from_raw_ORCA_outputs Mulliken rows",
+            "E023"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reconstruction/report compute Mulliken f+=Q(N)-Q(N+1) per carbon from parsed ORCA outputs.",
+          "evidence": [
+            "CQE04_fukui_reconstruction_from_raw_ORCA_outputs Mulliken rows",
+            "final report data provenance"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken f-=Q(N-1)-Q(N) derived for every carbon in the reconstruction table.",
+          "evidence": [
+            "CQE04_fukui_reconstruction_from_raw_ORCA_outputs Mulliken rows",
+            "E024"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mulliken f-=Q(N-1)-Q(N) computed for every carbon in reconstruction and report.",
+          "evidence": [
+            "CQE04_fukui_reconstruction_from_raw_ORCA_outputs Mulliken rows",
+            "E024"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_10",
+        "A": {
+          "score": 1,
+          "reason": "Hirshfeld f- per carbon; C5=+0.066091, C6=+0.075024 match Q(N-1)-Q(N) arithmetic.",
+          "evidence": [
+            "CQE04_fukui_reconstruction_from_raw_ORCA_outputs L28-29",
+            "E026"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Hirshfeld f- per carbon; C5=+0.067789, C6=+0.178482 match Q(N-1)-Q(N) arithmetic.",
+          "evidence": [
+            "CQE04_fukui_reconstruction_from_raw_ORCA_outputs L28-29",
+            "E026"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Full workflow: neutral RHF/cc-pVTZ TightOpt+Freq, three vertical RHF/ROHF single points on the frozen optimized toluene_opt.xyz, all NORMAL; reconstruction derives Mulliken/Loewdin/Hirshfeld f+/f- with consistent arithmetic and a markdown report.",
+    "candidate_B_summary": "Three RHF/ROHF single points on a fixed PubChem toluene.xyz (no optimization), all terminating NORMAL; reconstruction and report give Mulliken/Loewdin/Hirshfeld charges and f+/f- with consistent arithmetic, but the neutral geometry is not optimized, failing CQE04_01."
+  }
+}

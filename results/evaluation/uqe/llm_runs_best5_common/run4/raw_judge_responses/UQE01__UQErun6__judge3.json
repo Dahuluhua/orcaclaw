@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE01__UQErun6__judge3",
+  "task_id": "UQE01",
+  "uqe_run": "6",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "32d40b860255d2d1ff581699589fe180778ef825d439afa9bfe913a707b15a13",
+    "B": "c02649900b5d5bbb898d9203564959734d785c7608d9f7c79dd521df320a820a"
+  },
+  "request_fingerprint": "9e90ce28268cec2e6888695a297535226bfe33df5b621ed5241b2b4ce0f2f63d",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6842,
+    "completion_tokens": 23549,
+    "total_tokens": 30391,
+    "prompt_tokens_details": {
+      "cached_tokens": 6656
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21946
+    }
+  },
+  "result": {
+    "task_id": "UQE01",
+    "scores": [
+      {
+        "item_id": "UQE01_01",
+        "A": {
+          "score": 1,
+          "reason": "Canonical index maps caffeine, theobromine, acetylsalicylic_acid to separate outputs, reports, and image stems.",
+          "evidence": [
+            "compact index canonical target coverage",
+            "image stems caffeine/theobromine/acetylsalicylic_acid"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three named targets, three reports, and three images map one-to-one to requested molecules.",
+          "evidence": [
+            "compact index canonical targets",
+            "image stems aspirin/caffeine/theobromine"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_02",
+        "A": {
+          "score": 1,
+          "reason": "All three targets show strict same topology, matching formulas, and neutral charge/multiplicity.",
+          "evidence": [
+            "compact index topology strict:same",
+            "formula_same True"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All targets show strict same topology and correct formulas; aspirin report gives correct SMILES.",
+          "evidence": [
+            "compact index topology strict:same",
+            "reports/aspirin_report.md SMILES"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_03",
+        "A": {
+          "score": 1,
+          "reason": "Observed inputs use HF/def2-SVP Opt in gas phase; all targets have q/m=0/1.",
+          "evidence": [
+            "Methods observed: HF def2-SVP Opt TightOpt",
+            "compact index q/m=0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Observed inputs use HF/def2-SVP Opt FREQ in gas phase; all targets q/m=0/1.",
+          "evidence": [
+            "Methods observed: OPT FREQ HF def2-SVP",
+            "compact index q/m=0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_04",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, Hirshfeld counts and near-zero sums extracted for all three HF final outputs.",
+          "evidence": [
+            "compact index charges M/L/H counts",
+            "caffeine charge table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three charge schemes present with atom counts and near-zero sums for each target.",
+          "evidence": [
+            "compact index charges M/L/H counts",
+            "theobromine_report.md charge sections"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_05",
+        "A": {
+          "score": 1,
+          "reason": "Three canonical ORCA outputs terminate normally and no raw-problem targets are detected.",
+          "evidence": [
+            "compact index normal=3",
+            "Raw-problem targets: none"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three ORCA outputs terminate normally; frequency runs show zero imaginary modes.",
+          "evidence": [
+            "compact index normal=3",
+            "FREQ imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_06",
+        "A": {
+          "score": 1,
+          "reason": "Final topologies remain strict:same for all targets with no bond-breaking or raw-problem markers.",
+          "evidence": [
+            "compact index topology strict:same",
+            "Raw-problem targets: none"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final topologies remain strict:same for all targets; frequency runs show no imaginary modes.",
+          "evidence": [
+            "compact index topology strict:same",
+            "FREQ imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_07",
+        "A": {
+          "score": 0,
+          "reason": "Raw outputs report PG not printed and no report point group evidence; required point group is missing.",
+          "evidence": [
+            "compact index PG=not printed",
+            "no report PG field"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Point group C1, dipole, and final geometry/energy data come from normal final HF/def2-SVP outputs.",
+          "evidence": [
+            "compact index PG=C1",
+            "dipole values per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_08",
+        "A": {
+          "score": 1,
+          "reason": "MO table shows caffeine HOMO/LUMO; all targets have consistent gap = LUMO − HOMO in eV.",
+          "evidence": [
+            "MO table in session jsonl:133",
+            "compact index HOMO/LUMO/gap values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Frontier orbital energies for all targets give correct HOMO/LUMO gaps in eV.",
+          "evidence": [
+            "compact index HOMO/LUMO/gap",
+            "gap arithmetic = LUMO − HOMO"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_09",
+        "A": {
+          "score": 1,
+          "reason": "Charge counts match atom counts and each scheme sums within 0.01 e for all targets.",
+          "evidence": [
+            "compact index charges sums",
+            "caffeine charge table atom mapping"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three charge schemes are complete per target and sums are within 0.01 e.",
+          "evidence": [
+            "compact index charges sums",
+            "theobromine_report.md charge sections"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_10",
+        "A": {
+          "score": 0,
+          "reason": "Images and report files exist, but missing required point group makes per-molecule reports incomplete.",
+          "evidence": [
+            "compact index PG=not printed",
+            "three image stems"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three reports and three structure images trace to normal ORCA outputs with required values present.",
+          "evidence": [
+            "reports/aspirin_report.md",
+            "image stems aspirin/caffeine/theobromine"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Three successful HF/def2-SVP optimizations with correct molecules, MO gaps, charges, dipoles, and images; missing point group causes two critical report failures.",
+    "candidate_B_summary": "Three successful HF/def2-SVP gas-phase OPT/FREQ runs with correct topologies, point group C1, dipoles, charges, MO data, reports, and images; all required evidence traceable."
+  }
+}

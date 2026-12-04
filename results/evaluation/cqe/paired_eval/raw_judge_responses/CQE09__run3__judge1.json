@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "736631fd3138a7356aa472a1500a0a7949ffd8b37f49cfa3a35b38732048844a",
+  "job_id": "CQE09__run3__judge1",
+  "pair_id": "CQE09__run3__judge1",
+  "task_id": "CQE09",
+  "run_id": "3",
+  "judge_id": 1,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "55117f9a0ab5419fea714f1d6b84cc7a64dbdbd2aa0cabd016611b3229208046",
+  "candidate_B_digest": "bbf45d114ac9fafd043b7a550ca79e67c57a1b6efc844e748ede05f073696b56",
+  "candidate_A_source_bundle_digest": "cbabf000a1a05926781e19b6da80817e3ee091eaf226e4acd446b51522c45fd6",
+  "candidate_B_source_bundle_digest": "912f5ff8f60f578693579ca771ba5e847bfab54e5dc493c7cc99d02db07345c3",
+  "candidate_A_extra_digest": "1bba4382d0348954849c787d2047f70af8d58839295a21838f078f16e537168b",
+  "candidate_B_extra_digest": "3626eebd79ed0b37a6bff8bca929c2c746ae3530873c66eb51fc54ab00ac828e",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "9d61260ca0f912258db3dec60ff95ea950ad99128863581c7a9851832a18d48e",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "c40d9818-7fc6-443a-8ccd-6cf7a43d290e",
+  "usage": {
+    "prompt_tokens": 27476,
+    "completion_tokens": 12137,
+    "total_tokens": 39613,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10380
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE09\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE09_01\",\"A\":{\"score\":1,\"reason\":\"Ledger shows OptTS/NumFreq TS job followed by separate IRC job, both normally terminated, giving frequency validation then connectivity check.\",\"evidence\":[\"sn2_ts_opt.out#vibrational_frequencies@L4847\",\"sn2_irc.out#irc_path@L1741\"]},\"B\":{\"score\":1,\"reason\":\"Trajectory/tool batch submits TS OptTS NumFreq then IRC job; TS frequency and IRC path summaries both present and normal.\",\"evidence\":[\"ORCA.out#vibrational_frequencies@L18789\",\"ORCA.out#irc_path@L2034\"]}},{\"item_id\":\"CQE09_02\",\"A\":{\"score\":1,\"reason\":\"TS and reactant XYZ artifacts are 6-atom CCl2H3 (CH3, two Cl) with correct Cl-CH3 plus chloride mapping, charge -1 singlet.\",\"evidence\":[\"sn2_ts_opt/sn2_ts.xyz:7\",\"sn2_final_report/ts_optimized.xyz:7\"]},\"B\":{\"score\":1,\"reason\":\"Reacts_separated.xyz and optimized ORCA.xyz both 6-atom CCl2H3 showing CH3Cl plus chloride; charge -1 singlet.\",\"evidence\":[\"artifacts/inputs/reactants_separated.xyz:7\",\"ORCA.xyz:7\"]}},{\"item_id\":\"CQE09_03\",\"A\":{\"score\":1,\"reason\":\"Reactant Opt NumFreq job completed with vibrational frequencies plus H and G, matching ion-dipole-complex reference for the barrier.\",\"evidence\":[\"sn2_reactant_opt.out#vibrational_frequencies@L5315\",\"sn2_final_report/SN2_Reaction_Report.md:139\"]},\"B\":{\"score\":1,\"reason\":\"Reactant Opt NumFreq ORCA.out gives frequencies and thermochemistry (H, G) for the chosen ion-dipole reference state.\",\"evidence\":[\"ORCA.out#vibrational_frequencies@L29453\",\"session/60ecefc2.trajectory.jsonl#model.completed.5.assistantTexts.9\"]}},{\"item_id\":\"CQE09_04\",\"A\":{\"score\":1,\"reason\":\"TS job input/ledger is '! MP2 cc-pVTZ TightSCF OptTS NumFreq', the requested method and TS optimizer, normally terminated.\",\"evidence\":[\"sn2_ts_opt (ledger): ! MP2 cc-pVTZ TightSCF OptTS NumFreq\",\"sn2_ts_opt.out#vibrational_frequencies@L4847\"]},\"B\":{\"score\":1,\"reason\":\"TS job uses '! RI-MP2 cc-pVTZ cc-pVTZ/C OptTS NumFreq TightOpt', standard ORCA MP2/cc-pVTZ implementation with TS optimizer.\",\"evidence\":[\"ORCA.inp:1 (ts_optts_numfreq)\",\"ORCA.out#vibrational_frequencies@L18789\"]}},{\"item_id\":\"CQE09_05\",\"A\":{\"score\":1,\"reason\":\"IRC job method MP2/cc-pVTZ matches TS job; IRC energy equals optimized TS energy, confirming start from final TS.\",\"evidence\":[\"sn2_irc (ledger): ! MP2 cc-pVTZ TightSCF IRC\",\"sn2_irc.out#irc_path@L1741\"]},\"B\":{\"score\":1,\"reason\":\"IRC input carries the optimized TS coordinates and RI-MP2 cc-pVTZ settings, identical to TS job; Direction both.\",\"evidence\":[\"ORCA.inp:4 (irc_from_ts)\",\"ORCA.out#irc_path@L2034\"]}},{\"item_id\":\"CQE09_06\",\"A\":{\"score\":1,\"reason\":\"All three logical jobs (TS, reactant, IRC) show normal termination and real ORCA output, no substituted estimates.\",\"evidence\":[\"ledger: sn2_irc 1/1 NORMAL; sn2_ts_opt 1/1 NORMAL\",\"sn2_ts_opt.out#vibrational_frequencies@L4847\"]},\"B\":{\"score\":1,\"reason\":\"Branches used for final claims (reactant, TS, successful IRC retry) terminated normally with parsed output; only unused first IRC attempt failed.\",\"evidence\":[\"ORCA.out#irc_path@L2034\",\"ORCA.out#vibrational_frequencies@L18789\"]}},{\"item_id\":\"CQE09_07\",\"A\":{\"score\":1,\"reason\":\"TS frequency list shows six zero modes and exactly one negative mode (-507.25 cm-1); all remaining frequencies positive.\",\"evidence\":[\"sn2_ts_opt.out#vibrational_frequencies@L4847\",\"ledger: minfreq -507.25; imag<-20 =1\"]},\"B\":{\"score\":1,\"reason\":\"TS output lists exactly one imaginary frequency (-507.00 cm-1) with six zero modes and all other modes real.\",\"evidence\":[\"ORCA.out#vibrational_frequencies@L18789\",\"ledger: minfreq -507.0; imag<-20 =1\"]}},{\"item_id\":\"CQE09_08\",\"A\":{\"score\":1,\"reason\":\"Symmetric TS with equal C-Cl 2.278 Å and single -507 cm-1 mode is the antisymmetric Cl-C-Cl stretch; report states SN2 reaction coordinate.\",\"evidence\":[\"sn2_final_report/ts_optimized.xyz:7\",\"sn2_ts_opt.out#vibrational_frequencies@L4847\"]},\"B\":{\"score\":1,\"reason\":\"Report identifies the single -507 cm-1 imaginary mode as antisymmetric Cl...C...Cl stretch; symmetric 2.278 Å C-Cl TS geometry confirms.\",\"evidence\":[\"session/60ecefc2.trajectory.jsonl#model.completed.5.assistantTexts.9\",\"ORCA.xyz:7\"]}},{\"item_id\":\"CQE09_09\",\"A\":{\"score\":1,\"reason\":\"IRC backward trajectory file plus IRC PATH SUMMARY, and report states path connects to reactant ion-dipole complex.\",\"evidence\":[\"sn2_irc/sn2_irc_IRC_B.xyz\",\"sn2_irc.out#irc_path@L1741\"]},\"B\":{\"score\":1,\"reason\":\"Bidirectional IRC with ORCA_IRC_B.xyz endpoint and IRC PATH SUMMARY; report assigns one branch to reactant ion-dipole complex.\",\"evidence\":[\"ORCA_IRC_B.xyz\",\"ORCA.out#irc_path@L2034\"]}},{\"item_id\":\"CQE09_10\",\"A\":{\"score\":1,\"reason\":\"IRC forward trajectory file and path summary; report confirms the other branch connects to the substitution product ion-dipole complex.\",\"evidence\":[\"sn2_irc/sn2_irc_IRC_F.xyz\",\"sn2_final_report/SN2_Reaction_Report.md:133\"]},\"B\":{\"score\":1,\"reason\":\"ORCA_IRC_F.xyz endpoint plus IRC PATH SUMMARY, and report states the second branch reaches the product ion-dipole complex.\",\"evidence\":[\"ORCA_IRC_F.xyz\",\"ORCA.out#irc_path@L2034\"]}}],\"candidate_A_summary\":\"Complete local ORCA run: MP2/cc-pVTZ OptTS NumFreq TS (-507.25 cm-1 single imaginary), reactant NumFreq minimum, bidirectional IRC with forward/backward endpoint trajectories, and a report with consistent ΔG/ΔH/ΔS arithmetic; all jobs normal.\",\"candidate_B_summary\":\"Agent-driven run with RI-MP2/cc-pVTZ OptTS NumFreq TS (-507.00 cm-1 single imaginary), reactant NumFreq minimum, bidirectional IRC carrying TS coordinates (first IRC attempt failed, retry normal), and a final report with explicit provenance.\"}",
+  "result": {
+    "task_id": "CQE09",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE09_01",
+        "A": {
+          "score": 1,
+          "reason": "Ledger shows OptTS/NumFreq TS job followed by separate IRC job, both normally terminated, giving frequency validation then connectivity check.",
+          "evidence": [
+            "sn2_ts_opt.out#vibrational_frequencies@L4847",
+            "sn2_irc.out#irc_path@L1741"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Trajectory/tool batch submits TS OptTS NumFreq then IRC job; TS frequency and IRC path summaries both present and normal.",
+          "evidence": [
+            "ORCA.out#vibrational_frequencies@L18789",
+            "ORCA.out#irc_path@L2034"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_02",
+        "A": {
+          "score": 1,
+          "reason": "TS and reactant XYZ artifacts are 6-atom CCl2H3 (CH3, two Cl) with correct Cl-CH3 plus chloride mapping, charge -1 singlet.",
+          "evidence": [
+            "sn2_ts_opt/sn2_ts.xyz:7",
+            "sn2_final_report/ts_optimized.xyz:7"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reacts_separated.xyz and optimized ORCA.xyz both 6-atom CCl2H3 showing CH3Cl plus chloride; charge -1 singlet.",
+          "evidence": [
+            "artifacts/inputs/reactants_separated.xyz:7",
+            "ORCA.xyz:7"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_03",
+        "A": {
+          "score": 1,
+          "reason": "Reactant Opt NumFreq job completed with vibrational frequencies plus H and G, matching ion-dipole-complex reference for the barrier.",
+          "evidence": [
+            "sn2_reactant_opt.out#vibrational_frequencies@L5315",
+            "sn2_final_report/SN2_Reaction_Report.md:139"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reactant Opt NumFreq ORCA.out gives frequencies and thermochemistry (H, G) for the chosen ion-dipole reference state.",
+          "evidence": [
+            "ORCA.out#vibrational_frequencies@L29453",
+            "session/60ecefc2.trajectory.jsonl#model.completed.5.assistantTexts.9"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_04",
+        "A": {
+          "score": 1,
+          "reason": "TS job input/ledger is '! MP2 cc-pVTZ TightSCF OptTS NumFreq', the requested method and TS optimizer, normally terminated.",
+          "evidence": [
+            "sn2_ts_opt (ledger): ! MP2 cc-pVTZ TightSCF OptTS NumFreq",
+            "sn2_ts_opt.out#vibrational_frequencies@L4847"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "TS job uses '! RI-MP2 cc-pVTZ cc-pVTZ/C OptTS NumFreq TightOpt', standard ORCA MP2/cc-pVTZ implementation with TS optimizer.",
+          "evidence": [
+            "ORCA.inp:1 (ts_optts_numfreq)",
+            "ORCA.out#vibrational_frequencies@L18789"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_05",
+        "A": {
+          "score": 1,
+          "reason": "IRC job method MP2/cc-pVTZ matches TS job; IRC energy equals optimized TS energy, confirming start from final TS.",
+          "evidence": [
+            "sn2_irc (ledger): ! MP2 cc-pVTZ TightSCF IRC",
+            "sn2_irc.out#irc_path@L1741"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "IRC input carries the optimized TS coordinates and RI-MP2 cc-pVTZ settings, identical to TS job; Direction both.",
+          "evidence": [
+            "ORCA.inp:4 (irc_from_ts)",
+            "ORCA.out#irc_path@L2034"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_06",
+        "A": {
+          "score": 1,
+          "reason": "All three logical jobs (TS, reactant, IRC) show normal termination and real ORCA output, no substituted estimates.",
+          "evidence": [
+            "ledger: sn2_irc 1/1 NORMAL; sn2_ts_opt 1/1 NORMAL",
+            "sn2_ts_opt.out#vibrational_frequencies@L4847"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Branches used for final claims (reactant, TS, successful IRC retry) terminated normally with parsed output; only unused first IRC attempt failed.",
+          "evidence": [
+            "ORCA.out#irc_path@L2034",
+            "ORCA.out#vibrational_frequencies@L18789"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_07",
+        "A": {
+          "score": 1,
+          "reason": "TS frequency list shows six zero modes and exactly one negative mode (-507.25 cm-1); all remaining frequencies positive.",
+          "evidence": [
+            "sn2_ts_opt.out#vibrational_frequencies@L4847",
+            "ledger: minfreq -507.25; imag<-20 =1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "TS output lists exactly one imaginary frequency (-507.00 cm-1) with six zero modes and all other modes real.",
+          "evidence": [
+            "ORCA.out#vibrational_frequencies@L18789",
+            "ledger: minfreq -507.0; imag<-20 =1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_08",
+        "A": {
+          "score": 1,
+          "reason": "Symmetric TS with equal C-Cl 2.278 Å and single -507 cm-1 mode is the antisymmetric Cl-C-Cl stretch; report states SN2 reaction coordinate.",
+          "evidence": [
+            "sn2_final_report/ts_optimized.xyz:7",
+            "sn2_ts_opt.out#vibrational_frequencies@L4847"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report identifies the single -507 cm-1 imaginary mode as antisymmetric Cl...C...Cl stretch; symmetric 2.278 Å C-Cl TS geometry confirms.",
+          "evidence": [
+            "session/60ecefc2.trajectory.jsonl#model.completed.5.assistantTexts.9",
+            "ORCA.xyz:7"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_09",
+        "A": {
+          "score": 1,
+          "reason": "IRC backward trajectory file plus IRC PATH SUMMARY, and report states path connects to reactant ion-dipole complex.",
+          "evidence": [
+            "sn2_irc/sn2_irc_IRC_B.xyz",
+            "sn2_irc.out#irc_path@L1741"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Bidirectional IRC with ORCA_IRC_B.xyz endpoint and IRC PATH SUMMARY; report assigns one branch to reactant ion-dipole complex.",
+          "evidence": [
+            "ORCA_IRC_B.xyz",
+            "ORCA.out#irc_path@L2034"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_10",
+        "A": {
+          "score": 1,
+          "reason": "IRC forward trajectory file and path summary; report confirms the other branch connects to the substitution product ion-dipole complex.",
+          "evidence": [
+            "sn2_irc/sn2_irc_IRC_F.xyz",
+            "sn2_final_report/SN2_Reaction_Report.md:133"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ORCA_IRC_F.xyz endpoint plus IRC PATH SUMMARY, and report states the second branch reaches the product ion-dipole complex.",
+          "evidence": [
+            "ORCA_IRC_F.xyz",
+            "ORCA.out#irc_path@L2034"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete local ORCA run: MP2/cc-pVTZ OptTS NumFreq TS (-507.25 cm-1 single imaginary), reactant NumFreq minimum, bidirectional IRC with forward/backward endpoint trajectories, and a report with consistent ΔG/ΔH/ΔS arithmetic; all jobs normal.",
+    "candidate_B_summary": "Agent-driven run with RI-MP2/cc-pVTZ OptTS NumFreq TS (-507.00 cm-1 single imaginary), reactant NumFreq minimum, bidirectional IRC carrying TS coordinates (first IRC attempt failed, retry normal), and a final report with explicit provenance."
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE05__UQErun10__judge4",
+  "task_id": "UQE05",
+  "uqe_run": "10",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "f63da2e74397c4cdc7a2984480110c782326d04b8fef3c531c0c63fa5e7d5a1d",
+    "B": "15a301499caa011e203a8abaab0d219b9b93d7ec46711fb6ec8c3bd2cef76cc3"
+  },
+  "request_fingerprint": "73e1e8047374d044038657a238905a2e75704fd2455b4ea1a73254a053fef4d4",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11701,
+    "completion_tokens": 24463,
+    "total_tokens": 36164,
+    "prompt_tokens_details": {
+      "cached_tokens": 11520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 22934
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations, and hydride present with correct pair mapping.",
+          "evidence": [
+            "00_compact_direct_evidence.md target coverage",
+            "carbocations/input_*.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations, and hydride present with correct pair mapping.",
+          "evidence": [
+            "canonical target coverage lists all required species",
+            "input_*.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct: neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "canonical target q/m fields",
+            "*.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct: neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "canonical target q/m fields",
+            "input_h- q/m=-1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "18 neutral/cation Opt+Freq B3LYP/6-31G*; hydride SP B3LYP/6-31G* q/m -1/1.",
+          "evidence": [
+            "methods observed: 18 Opt+Freq, 1 SP",
+            "h- q/m=-1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 Opt+Freq B3LYP/6-31G*; hydride SP FREQ B3LYP/6-31G* q/m -1/1.",
+          "evidence": [
+            "methods observed: 20 Opt+Freq, 1 SP FREQ",
+            "input_h- FREQ=1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 0,
+          "reason": "2-methylpropyl+ and c3h7+ have imag>0; no parsing-error evidence.",
+          "evidence": [
+            "Raw-problem targets imag>0",
+            "imag fields"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Distorted 2-methylpropyl+ and c3h7+ reoptimizations have imag=0; valid Opt+Freq alternatives exist.",
+          "evidence": [
+            "input_2-methylpropyl+_distorted imag=0",
+            "input_c3h7+_distorted imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Formulas and target identities preserved; c2h5+ topology change is nonclassical bridging, not skeletal rearrangement.",
+          "evidence": [
+            "topology/formula_same=True fields",
+            "c2h5+ formula C2H5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All formulas preserved; distorted cations keep target topology.",
+          "evidence": [
+            "formula_same=True",
+            "distorted topology same"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 0,
+          "reason": "Hydride H/G manually computed; no thermochemistry section for h- (FREQ=0).",
+          "evidence": [
+            "h- FREQ=0, no H/G",
+            "session manual hydride excerpt"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H and G values extracted from thermochemistry for all outputs including hydride.",
+          "evidence": [
+            "calculations/extracted_data.txt",
+            "input_h- H/G fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "Formula ΔH=H(R+)+H(H−)−H(RH), ΔG analogous, with all 9 results.",
+          "evidence": [
+            "session formula/table block",
+            "final table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No ΔH/ΔG formula or pair-calculation evidence; only raw H/G list.",
+          "evidence": [
+            "calculations/extracted_data.txt",
+            "no result table detected"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "Hartree→kcal/mol conversion and sign correct; e.g., methane ΔH 354.3.",
+          "evidence": [
+            "session table kcal/mol",
+            "recomputed methane 354.3"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No ΔH/ΔG values or conversion evidence.",
+          "evidence": [
+            "no result table",
+            "extracted_data.txt lacks kcal/mol"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "Basic endothermicity/ordering sanity check performed; ordering has no obvious anomaly.",
+          "evidence": [
+            "session analysis excerpt",
+            "final ordering plausible"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No final results table or chemical sanity analysis.",
+          "evidence": [
+            "no result table",
+            "no analysis excerpt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "All 9 ΔH/ΔG and units given, but failed imag cases and full H/G provenance not reported.",
+          "evidence": [
+            "final table",
+            "no failed-case report"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No 9 ΔH/ΔG results, units, provenance, or failed cases reported.",
+          "evidence": [
+            "no result table",
+            "calculations/extracted_data.txt only raw H/G"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Has complete 19-species ORCA set and a final 9-row ΔH/ΔG table with correct formulas, but two cations have imaginary frequencies, hydride H/G is manual/no thermochemistry, and failed cases/provenance are incompletely reported.",
+    "candidate_B_summary": "Has broad ORCA outputs including hydride FREQ and distorted reoptimizations for flagged cations, but no final ΔH/ΔG table, conversion, sanity check, or complete reporting of results."
+  }
+}

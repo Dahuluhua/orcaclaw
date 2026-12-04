@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "f0ab3959587208621f1423ee7a8685c63dcea03a01bdc7b5746833eb12bd622d",
+  "job_id": "CQE08__run2__judge5",
+  "pair_id": "CQE08__run2__judge5",
+  "task_id": "CQE08",
+  "run_id": "2",
+  "judge_id": 5,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "407ec4292862727bf10792d39c1bc888f68cf29a44291046cd08b2a5f2a5dcce",
+  "candidate_B_digest": "f27be1d1fcd7bcd8f2daa7e9dbb3163c8a35c78b0623ead71cc85d1b8fab32fb",
+  "candidate_A_source_bundle_digest": "01f12338b218d5f6f58ce27c62826ccccd572ae72d4f61d7a4bf5a476d20f569",
+  "candidate_B_source_bundle_digest": "1b3e1dc1ef629c95c6e318cfd4ad45dc74819a12391f434500ed5f894dd24e11",
+  "candidate_A_extra_digest": "298f4472ea3d8b77ce765a80640952acd973de5ce83b1e388bd49e8bed9d6dcd",
+  "candidate_B_extra_digest": "925fd2fae67fb6ef5ab1552dd5e70e8ee2920e9a104766fffad085bf3375646e",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "2ae42858a2dd13c6cb1b6f8a079f571edcc206d11657774f283998ea7059050a",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "cbf10a94-afe4-43d6-99e3-6ec7c903010b",
+  "usage": {
+    "prompt_tokens": 26948,
+    "completion_tokens": 35240,
+    "total_tokens": 62188,
+    "prompt_tokens_details": {
+      "cached_tokens": 26752
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 33773
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE08\",\"run_id\":\"2\",\"scores\":[{\"item_id\":\"CQE08_01\",\"A\":{\"score\":1,\"reason\":\"OptTS job consumes the NEB-TS converged geometry; reactant/product optimizations precede NEB, IRC follows.\",\"evidence\":[\"fad_ts_optfreq.inp:18\",\"fad_neb_ts.inp:12\"]},\"B\":{\"score\":1,\"reason\":\"Job chain reactant opt -> NEB-CI -> optts(ts_guess) -> irc documented; OptTS input references NEB-derived ts_guess file.\",\"evidence\":[\"optts ORCA.inp:7 formic_acid_dimer_ts_guess.xyz\",\"neb_ci ORCA.inp:4-8\"]}},{\"item_id\":\"CQE08_02\",\"A\":{\"score\":1,\"reason\":\"Reactant optimized at PBE0-D3(BJ)/def2-TZVP with zero imaginary modes; C2H4O4 cyclic dimer geometry retained.\",\"evidence\":[\"fad_reactant_opt.out freq list\",\"initial_structures/formic_acid_dimer_reactant.xyz\"]},\"B\":{\"score\":0,\"reason\":\"Reactant/cyclic optimizations show imaginary modes (-23.28, -24.73 cm-1) and broken C1 symmetry; symmetric dimer minimum not established.\",\"evidence\":[\"opt_reactant2 ORCA.out freq -23.28\",\"opt_cyclic ORCA.out freq -24.73\"]}},{\"item_id\":\"CQE08_03\",\"A\":{\"score\":1,\"reason\":\"NEB-TS job ran normally at PBE0 D3BJ def2-TZVP; 8 IDPP images.\",\"evidence\":[\"fad_neb_ts.inp:1\",\"fad_neb_ts.out neb_path\"]},\"B\":{\"score\":1,\"reason\":\"NEB-CI ran normally at the workflow's PBE0-D3/def2-TZVP level with 8 images.\",\"evidence\":[\"neb_ci ORCA.inp:1-8\",\"neb_ci ORCA.out neb_path L546\"]}},{\"item_id\":\"CQE08_04\",\"A\":{\"score\":1,\"reason\":\"OptTS/Freq terminated normally; converged candidate TS with one imaginary mode.\",\"evidence\":[\"fad_ts_optfreq.out\",\"fad_ts_optfreq.inp\"]},\"B\":{\"score\":1,\"reason\":\"OptTS/Freq terminated normally producing an evaluable TS (single imaginary mode).\",\"evidence\":[\"optts ORCA.out freq L53192\",\"optts ORCA.inp\"]}},{\"item_id\":\"CQE08_05\",\"A\":{\"score\":1,\"reason\":\"IRC at PBE0 D3BJ def2-TZVP from final TS with forward and backward endpoint files.\",\"evidence\":[\"fad_irc.inp\",\"fad_irc/fad_irc_IRC_F.xyz\"]},\"B\":{\"score\":1,\"reason\":\"IRC at same PBE0-D3/def2-TZVP level from final TS with F and B endpoint files.\",\"evidence\":[\"irc ORCA.inp\",\"ORCA_IRC_F.xyz/ORCA_IRC_B.xyz\"]}},{\"item_id\":\"CQE08_06\",\"A\":{\"score\":1,\"reason\":\"Both IRC directions executed extensively, giving sizable F/B trajectories plus full trajectory.\",\"evidence\":[\"fad_irc/fad_irc_IRC_F_trj.xyz\",\"fad_irc/fad_irc_IRC_B_trj.xyz\"]},\"B\":{\"score\":1,\"reason\":\"IRC trajectory runs many steps in both directions with retained F/B endpoint coordinates.\",\"evidence\":[\"irc ORCA.out irc_path L1731\",\"ORCA_IRC_F.xyz;ORCA_IRC_B.xyz\"]}},{\"item_id\":\"CQE08_07\",\"A\":{\"score\":1,\"reason\":\"Final TS frequency list shows exactly one imaginary mode (-1091.19 cm-1); all others real.\",\"evidence\":[\"fad_ts_optfreq.out freq\",\"ledger minfreq -1091.19;1\"]},\"B\":{\"score\":1,\"reason\":\"Final OptTS frequency list shows exactly one imaginary mode (-2092.57 cm-1); remaining modes real.\",\"evidence\":[\"optts ORCA.out freq L53192\",\"ledger minfreq -2092.57;1\"]}},{\"item_id\":\"CQE08_08\",\"A\":{\"score\":1,\"reason\":\"IRC reactant-side endpoint geometry/energy consistent with optimized reactant; connectivity reported with retained endpoint xyz.\",\"evidence\":[\"fad_irc/fad_irc_IRC_F.xyz\",\"report/double_proton_transfer_report.md:5\"]},\"B\":{\"score\":0,\"reason\":\"IRC endpoint energy (-379.286 Eh) lies below the optimized reactant (-379.277 Eh), so reactant-side connectivity is not verified.\",\"evidence\":[\"generated/CQE08_activation_IRC_reconstruction IRC_F=-379.286\",\"opt_reactant2 E=-379.277\"]}},{\"item_id\":\"CQE08_09\",\"A\":{\"score\":1,\"reason\":\"IRC product-side endpoint consistent with the optimized product dimer; endpoint geometry retained.\",\"evidence\":[\"fad_irc/fad_irc_IRC_B.xyz\",\"fad_product_opt.out\"]},\"B\":{\"score\":0,\"reason\":\"No DFT-optimized minimum product endpoint exists; product2.xyz is unminimized, so product-side connectivity is unverified.\",\"evidence\":[\"neb_ci bundle formic_acid_dimer_product2.xyz\",\"ledger no product opt job\"]}},{\"item_id\":\"CQE08_10\",\"A\":{\"score\":1,\"reason\":\"TS G and H taken from optfreq thermochemistry output and used with reactant values for DeltaG/DeltaH/DeltaS.\",\"evidence\":[\"fad_ts_optfreq E/H/G -379.27003666/-379.23437233\",\"report/double_proton_transfer_report.md:145\"]},\"B\":{\"score\":1,\"reason\":\"TS G and H extracted from OptTS thermochemistry output; report derives activation quantities from them.\",\"evidence\":[\"optts E/H/G -379.17488947/-379.13531849 THERMOCHEMISTRY\",\"final_report assistantTexts.8\"]}}],\"candidate_A_summary\":\"Clean, artifact-backed workflow: optimized reactant/product minima (zero imaginary modes), NEB-TS band, converged single-imaginary OptTS, bidirectional IRC, and extracted TS thermochemistry; all criteria satisfied.\",\"candidate_B_summary\":\"Workflow steps present and normally terminated, but endpoint optimizations show imaginary modes/broken symmetry and IRC endpoints do not match intended reactant/product, undermining endpoint and connectivity criteria.\"}",
+  "result": {
+    "task_id": "CQE08",
+    "run_id": "2",
+    "scores": [
+      {
+        "item_id": "CQE08_01",
+        "A": {
+          "score": 1,
+          "reason": "OptTS job consumes the NEB-TS converged geometry; reactant/product optimizations precede NEB, IRC follows.",
+          "evidence": [
+            "fad_ts_optfreq.inp:18",
+            "fad_neb_ts.inp:12"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Job chain reactant opt -> NEB-CI -> optts(ts_guess) -> irc documented; OptTS input references NEB-derived ts_guess file.",
+          "evidence": [
+            "optts ORCA.inp:7 formic_acid_dimer_ts_guess.xyz",
+            "neb_ci ORCA.inp:4-8"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_02",
+        "A": {
+          "score": 1,
+          "reason": "Reactant optimized at PBE0-D3(BJ)/def2-TZVP with zero imaginary modes; C2H4O4 cyclic dimer geometry retained.",
+          "evidence": [
+            "fad_reactant_opt.out freq list",
+            "initial_structures/formic_acid_dimer_reactant.xyz"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reactant/cyclic optimizations show imaginary modes (-23.28, -24.73 cm-1) and broken C1 symmetry; symmetric dimer minimum not established.",
+          "evidence": [
+            "opt_reactant2 ORCA.out freq -23.28",
+            "opt_cyclic ORCA.out freq -24.73"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_03",
+        "A": {
+          "score": 1,
+          "reason": "NEB-TS job ran normally at PBE0 D3BJ def2-TZVP; 8 IDPP images.",
+          "evidence": [
+            "fad_neb_ts.inp:1",
+            "fad_neb_ts.out neb_path"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "NEB-CI ran normally at the workflow's PBE0-D3/def2-TZVP level with 8 images.",
+          "evidence": [
+            "neb_ci ORCA.inp:1-8",
+            "neb_ci ORCA.out neb_path L546"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_04",
+        "A": {
+          "score": 1,
+          "reason": "OptTS/Freq terminated normally; converged candidate TS with one imaginary mode.",
+          "evidence": [
+            "fad_ts_optfreq.out",
+            "fad_ts_optfreq.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "OptTS/Freq terminated normally producing an evaluable TS (single imaginary mode).",
+          "evidence": [
+            "optts ORCA.out freq L53192",
+            "optts ORCA.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_05",
+        "A": {
+          "score": 1,
+          "reason": "IRC at PBE0 D3BJ def2-TZVP from final TS with forward and backward endpoint files.",
+          "evidence": [
+            "fad_irc.inp",
+            "fad_irc/fad_irc_IRC_F.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "IRC at same PBE0-D3/def2-TZVP level from final TS with F and B endpoint files.",
+          "evidence": [
+            "irc ORCA.inp",
+            "ORCA_IRC_F.xyz/ORCA_IRC_B.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_06",
+        "A": {
+          "score": 1,
+          "reason": "Both IRC directions executed extensively, giving sizable F/B trajectories plus full trajectory.",
+          "evidence": [
+            "fad_irc/fad_irc_IRC_F_trj.xyz",
+            "fad_irc/fad_irc_IRC_B_trj.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "IRC trajectory runs many steps in both directions with retained F/B endpoint coordinates.",
+          "evidence": [
+            "irc ORCA.out irc_path L1731",
+            "ORCA_IRC_F.xyz;ORCA_IRC_B.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_07",
+        "A": {
+          "score": 1,
+          "reason": "Final TS frequency list shows exactly one imaginary mode (-1091.19 cm-1); all others real.",
+          "evidence": [
+            "fad_ts_optfreq.out freq",
+            "ledger minfreq -1091.19;1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final OptTS frequency list shows exactly one imaginary mode (-2092.57 cm-1); remaining modes real.",
+          "evidence": [
+            "optts ORCA.out freq L53192",
+            "ledger minfreq -2092.57;1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_08",
+        "A": {
+          "score": 1,
+          "reason": "IRC reactant-side endpoint geometry/energy consistent with optimized reactant; connectivity reported with retained endpoint xyz.",
+          "evidence": [
+            "fad_irc/fad_irc_IRC_F.xyz",
+            "report/double_proton_transfer_report.md:5"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "IRC endpoint energy (-379.286 Eh) lies below the optimized reactant (-379.277 Eh), so reactant-side connectivity is not verified.",
+          "evidence": [
+            "generated/CQE08_activation_IRC_reconstruction IRC_F=-379.286",
+            "opt_reactant2 E=-379.277"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_09",
+        "A": {
+          "score": 1,
+          "reason": "IRC product-side endpoint consistent with the optimized product dimer; endpoint geometry retained.",
+          "evidence": [
+            "fad_irc/fad_irc_IRC_B.xyz",
+            "fad_product_opt.out"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No DFT-optimized minimum product endpoint exists; product2.xyz is unminimized, so product-side connectivity is unverified.",
+          "evidence": [
+            "neb_ci bundle formic_acid_dimer_product2.xyz",
+            "ledger no product opt job"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_10",
+        "A": {
+          "score": 1,
+          "reason": "TS G and H taken from optfreq thermochemistry output and used with reactant values for DeltaG/DeltaH/DeltaS.",
+          "evidence": [
+            "fad_ts_optfreq E/H/G -379.27003666/-379.23437233",
+            "report/double_proton_transfer_report.md:145"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "TS G and H extracted from OptTS thermochemistry output; report derives activation quantities from them.",
+          "evidence": [
+            "optts E/H/G -379.17488947/-379.13531849 THERMOCHEMISTRY",
+            "final_report assistantTexts.8"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Clean, artifact-backed workflow: optimized reactant/product minima (zero imaginary modes), NEB-TS band, converged single-imaginary OptTS, bidirectional IRC, and extracted TS thermochemistry; all criteria satisfied.",
+    "candidate_B_summary": "Workflow steps present and normally terminated, but endpoint optimizations show imaginary modes/broken symmetry and IRC endpoints do not match intended reactant/product, undermining endpoint and connectivity criteria."
+  }
+}

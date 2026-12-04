@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "86edf5e313c64fa0467329de7a5d788c331bfd7bb190aafe31132162e504ca49",
+  "job_id": "CQE01__run4__judge4",
+  "pair_id": "CQE01__run4__judge4",
+  "task_id": "CQE01",
+  "run_id": "4",
+  "judge_id": 4,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "89392e710ab30ae5da8567b957de68c380df39392c521c21fdcc29538ee6fa68",
+  "candidate_B_digest": "b3581c69fde1a0245c9ae5c3d0b401052e399ec09606e7d09051f8bd9dfd2139",
+  "candidate_A_source_bundle_digest": "ee66c1c6cd5ee32c02bd7a776e4e6d39e1f26d173e1952c537bf8411ee3ecd52",
+  "candidate_B_source_bundle_digest": "de02a731c265ac0ff5d7b461940bfca87e4c13128011725d56c1311f2baee3f8",
+  "candidate_A_extra_digest": "a7780c5aec11478d5e3df33546561f2254ac3e4b1e45154b3fe52ceea60f662a",
+  "candidate_B_extra_digest": "d324c70ae858620a2d89547abd95161a0671c94ee376800543687f0da05610e0",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "1faedd85f6541ef513fe8f1bb565db887d9df2310d34706777cd506246abd7fa",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "3a902d69-6278-497f-9b04-abf7dd7f24e8",
+  "usage": {
+    "prompt_tokens": 26488,
+    "completion_tokens": 21125,
+    "total_tokens": 47613,
+    "prompt_tokens_details": {
+      "cached_tokens": 26240
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 19620
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"CQE01\",\n  \"run_id\": \"4\",\n  \"scores\": [\n    {\n      \"item_id\": \"CQE01_01\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Trace shows two concurrent ORCA submissions; ledger lists nmr_nonrel and nmr_zora branches with required methods.\",\n        \"evidence\": [\"E002 trace batch\", \"ledger nmr_nonrel/nmr_zora\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Ledger lists PtCl4_NMR_nonrel and PtCl4_NMR_ZORA; inputs show PBE0-D4 nonrel and PBE0-D4/ZORA branches.\",\n        \"evidence\": [\"ledger\", \"E011 inputs\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_02\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Geometry file shows Cl4Pt with one Pt and four Cl; input uses charge -2 singlet.\",\n        \"evidence\": [\"E005 geometry\", \"E011 * xyz -2 1\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Geometry file shows Cl4Pt with one Pt and four Cl; input uses charge -2 singlet xyzfile.\",\n        \"evidence\": [\"E005 geometry\", \"E011 * xyzfile -2 1\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_03\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Nonrel input requests def2-TZVP; ORCA def2-TZVP on Pt automatically applies compatible def2 ECP.\",\n        \"evidence\": [\"E011 ! PBE0 D4 def2-TZVP\", \"E010 ECP settings\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Nonrel input requests def2-TZVP with def2/J; comment and output indicate def2 ECP for Pt.\",\n        \"evidence\": [\"E011 ! PBE0 D4 def2-TZVP\", \"E010 ECP settings\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_04\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Nonrel input includes NMR keyword; output contains chemical shielding summary section.\",\n        \"evidence\": [\"E011 ! ... NMR\", \"E021 nmr_shielding\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Nonrel input has %eprnmr Nuclei=all Pt; output contains chemical shielding summary section.\",\n        \"evidence\": [\"E019 %eprnmr Pt\", \"E021 nmr_shielding\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_05\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"ZORA input uses PBE0 D4 ZORA; XC functional and D4 dispersion retained versus nonrel branch.\",\n        \"evidence\": [\"E011 zora input\", \"E016 ZORA settings\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"ZORA input uses PBE0 D4 ZORA; XC functional and D4 dispersion retained versus nonrel branch.\",\n        \"evidence\": [\"E011 zora input\", \"E016 ZORA settings\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_06\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"ZORA input includes NMR keyword; ZORA output contains chemical shielding summary section.\",\n        \"evidence\": [\"E011 zora NMR\", \"E022 nmr_shielding\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"ZORA output contains chemical shielding summary; corresponding input is the NMR job, so NMR was requested.\",\n        \"evidence\": [\"E022 nmr_shielding\", \"E017 ZORA input\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_07\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Nonrel isotropic Pt shielding extracted from ORCA output; final report cites -151 ppm.\",\n        \"evidence\": [\"E021 nmr_shielding\", \"final report -151 ppm\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Nonrel isotropic Pt shielding extracted from ORCA output; report table gives -151 ppm.\",\n        \"evidence\": [\"E021 nmr_shielding\", \"report table\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_08\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"ZORA isotropic Pt shielding extracted from ORCA output; final report cites -664 ppm.\",\n        \"evidence\": [\"E022 nmr_shielding\", \"final report -664 ppm\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"ZORA isotropic Pt shielding extracted from ORCA output; report cites -428 ppm.\",\n        \"evidence\": [\"E022 nmr_shielding\", \"report -428 ppm\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_09\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Report gives nonrel -151 ppm and ZORA -664 ppm; difference -513 ppm is arithmetically correct.\",\n        \"evidence\": [\"final report -513 ppm\", \"E021/E022 values\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report gives nonrel -151 ppm and ZORA -428 ppm; difference -277 ppm is arithmetically correct.\",\n        \"evidence\": [\"E024 report\", \"E023 summary table\"]\n      }\n    },\n    {\n      \"item_id\": \"CQE01_10\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Final summary links values to run ID, input methods, and raw output provenance.\",\n        \"evidence\": [\"final report provenance\", \"E030 raw output link\"]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report summary table links values and comparison to listed output artifacts.\",\n        \"evidence\": [\"results report table\", \"E030 file list\"]\n      }\n    }\n  ],\n  \"candidate_A_summary\": \"Candidate A provides two distinct ORCA branches, correct [PtCl4]2- geometry, def2-TZVP/ECP nonrel settings, NMR requests in both branches, extracted Pt shielding values, correct -513 ppm difference, and artifact-linked final Markdown report.\",\n  \"candidate_B_summary\": \"Candidate B provides two distinct ORCA branches, correct [PtCl4]2- geometry, def2-TZVP/ECP nonrel settings, NMR output sections for both branches, extracted Pt shielding values, correct -277 ppm difference, and artifact-linked summary report.\"\n}",
+  "result": {
+    "task_id": "CQE01",
+    "run_id": "4",
+    "scores": [
+      {
+        "item_id": "CQE01_01",
+        "A": {
+          "score": 1,
+          "reason": "Trace shows two concurrent ORCA submissions; ledger lists nmr_nonrel and nmr_zora branches with required methods.",
+          "evidence": [
+            "E002 trace batch",
+            "ledger nmr_nonrel/nmr_zora"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Ledger lists PtCl4_NMR_nonrel and PtCl4_NMR_ZORA; inputs show PBE0-D4 nonrel and PBE0-D4/ZORA branches.",
+          "evidence": [
+            "ledger",
+            "E011 inputs"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_02",
+        "A": {
+          "score": 1,
+          "reason": "Geometry file shows Cl4Pt with one Pt and four Cl; input uses charge -2 singlet.",
+          "evidence": [
+            "E005 geometry",
+            "E011 * xyz -2 1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Geometry file shows Cl4Pt with one Pt and four Cl; input uses charge -2 singlet xyzfile.",
+          "evidence": [
+            "E005 geometry",
+            "E011 * xyzfile -2 1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_03",
+        "A": {
+          "score": 1,
+          "reason": "Nonrel input requests def2-TZVP; ORCA def2-TZVP on Pt automatically applies compatible def2 ECP.",
+          "evidence": [
+            "E011 ! PBE0 D4 def2-TZVP",
+            "E010 ECP settings"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Nonrel input requests def2-TZVP with def2/J; comment and output indicate def2 ECP for Pt.",
+          "evidence": [
+            "E011 ! PBE0 D4 def2-TZVP",
+            "E010 ECP settings"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_04",
+        "A": {
+          "score": 1,
+          "reason": "Nonrel input includes NMR keyword; output contains chemical shielding summary section.",
+          "evidence": [
+            "E011 ! ... NMR",
+            "E021 nmr_shielding"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Nonrel input has %eprnmr Nuclei=all Pt; output contains chemical shielding summary section.",
+          "evidence": [
+            "E019 %eprnmr Pt",
+            "E021 nmr_shielding"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_05",
+        "A": {
+          "score": 1,
+          "reason": "ZORA input uses PBE0 D4 ZORA; XC functional and D4 dispersion retained versus nonrel branch.",
+          "evidence": [
+            "E011 zora input",
+            "E016 ZORA settings"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ZORA input uses PBE0 D4 ZORA; XC functional and D4 dispersion retained versus nonrel branch.",
+          "evidence": [
+            "E011 zora input",
+            "E016 ZORA settings"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_06",
+        "A": {
+          "score": 1,
+          "reason": "ZORA input includes NMR keyword; ZORA output contains chemical shielding summary section.",
+          "evidence": [
+            "E011 zora NMR",
+            "E022 nmr_shielding"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ZORA output contains chemical shielding summary; corresponding input is the NMR job, so NMR was requested.",
+          "evidence": [
+            "E022 nmr_shielding",
+            "E017 ZORA input"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_07",
+        "A": {
+          "score": 1,
+          "reason": "Nonrel isotropic Pt shielding extracted from ORCA output; final report cites -151 ppm.",
+          "evidence": [
+            "E021 nmr_shielding",
+            "final report -151 ppm"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Nonrel isotropic Pt shielding extracted from ORCA output; report table gives -151 ppm.",
+          "evidence": [
+            "E021 nmr_shielding",
+            "report table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_08",
+        "A": {
+          "score": 1,
+          "reason": "ZORA isotropic Pt shielding extracted from ORCA output; final report cites -664 ppm.",
+          "evidence": [
+            "E022 nmr_shielding",
+            "final report -664 ppm"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ZORA isotropic Pt shielding extracted from ORCA output; report cites -428 ppm.",
+          "evidence": [
+            "E022 nmr_shielding",
+            "report -428 ppm"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_09",
+        "A": {
+          "score": 1,
+          "reason": "Report gives nonrel -151 ppm and ZORA -664 ppm; difference -513 ppm is arithmetically correct.",
+          "evidence": [
+            "final report -513 ppm",
+            "E021/E022 values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report gives nonrel -151 ppm and ZORA -428 ppm; difference -277 ppm is arithmetically correct.",
+          "evidence": [
+            "E024 report",
+            "E023 summary table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE01_10",
+        "A": {
+          "score": 1,
+          "reason": "Final summary links values to run ID, input methods, and raw output provenance.",
+          "evidence": [
+            "final report provenance",
+            "E030 raw output link"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report summary table links values and comparison to listed output artifacts.",
+          "evidence": [
+            "results report table",
+            "E030 file list"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Candidate A provides two distinct ORCA branches, correct [PtCl4]2- geometry, def2-TZVP/ECP nonrel settings, NMR requests in both branches, extracted Pt shielding values, correct -513 ppm difference, and artifact-linked final Markdown report.",
+    "candidate_B_summary": "Candidate B provides two distinct ORCA branches, correct [PtCl4]2- geometry, def2-TZVP/ECP nonrel settings, NMR output sections for both branches, extracted Pt shielding values, correct -277 ppm difference, and artifact-linked summary report."
+  }
+}

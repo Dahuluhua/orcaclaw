@@ -1,0 +1,227 @@
+{
+  "pair_id": "UQE02__UQErun3__judge4",
+  "task_id": "UQE02",
+  "uqe_run": "3",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "3f59201fb067432bc50e038798202c29dfebf4ba224b8a10844c60847afb58e2",
+    "B": "1e73d321fa2180f435a14d470cf7d71a55328bdd6ad3fb1f651ea53a8bc51981"
+  },
+  "request_fingerprint": "979446c7d59e89e9ac23d407a0e9a7d1ad92a8433b9b3306f3acbae5f41fede7",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9734,
+    "completion_tokens": 39698,
+    "total_tokens": 49432,
+    "prompt_tokens_details": {
+      "cached_tokens": 9600
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 38009
+    }
+  },
+  "result": {
+    "task_id": "UQE02",
+    "scores": [
+      {
+        "item_id": "UQE02_01",
+        "A": {
+          "score": 1,
+          "reason": "All 20 targets have own output dirs, inputs and report headings #1-#20 matching list.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md",
+            "Report headings #1-#20"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 molecules covered by per-molecule dirs/reports/images, plus one duplicate acetaminophen variant.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md",
+            "Image stems list"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_02",
+        "A": {
+          "score": 1,
+          "reason": "Inputs keep all atoms/formulas correct; 20 molecules, no element scrambling or file swaps.",
+          "evidence": [
+            "formula_same=True for 20 targets",
+            "inputs/candidate_*.xyz"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer is C4H5N3O2/14 atoms, not creatinine C4H7N3O; wrong starting structure.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md",
+            "creatinine_imine_tautomer_xtb formula C4H5N3O2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "q/m correct: two anions -1/1, cation +1/1, seventeen neutrals 0/1.",
+          "evidence": [
+            "q/m fields per target",
+            "3-methylbutanoate_anion -1/1, diisopropylammonium_cation +1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "q/m correct across 21 runs: anions -1/1, cation +1/1, neutrals 0/1.",
+          "evidence": [
+            "q/m fields per target",
+            "diisopropylamide_anion -1/1, diisopropylammonium_cation +1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "All 20 inputs use '! HF def2-SVP OPT TightOpt Hirshfeld', gas phase, no method switch.",
+          "evidence": [
+            "Methods observed (20)",
+            "*.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 21 inputs use '! HF def2-SVP OPT FREQ', gas phase, consistent method.",
+          "evidence": [
+            "Methods observed (21)",
+            "*.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_05",
+        "A": {
+          "score": 1,
+          "reason": "20/20 normal termination, SCF=20, OPT=20, .success=20; complete success.",
+          "evidence": [
+            "normal=20; SCF=20; OPT=20",
+            ".success=20"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "21/21 SCF and OPT terminated normally; acetaminophen_xtb imaginary mode superseded by converged distorted run.",
+          "evidence": [
+            "normal=21; SCF=21; OPT=21",
+            "acetaminophen_distorted imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_06",
+        "A": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer and L-phenylalanine_zwitterion show strict/tolerant connectivity changes, i.e. proton transfer.",
+          "evidence": [
+            "topology strict:changed,tolerant:changed",
+            "creatinine_imine_tautomer; L-phenylalanine_zwitterion"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Imine tautomer replaced by C4H5N3O2 molecule; diisopropylammonium_cation connectivity changed after optimization.",
+          "evidence": [
+            "creatinine_imine_tautomer_xtb formula C4H5N3O2",
+            "diisopropylammonium_cation_xtb topology changed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_07",
+        "A": {
+          "score": 1,
+          "reason": "Per-molecule coordinates, energy and dipole (D) from own records; non-printed output PG covered by reports.",
+          "evidence": [
+            "dipole per target (D)",
+            "PG=not printed (carve-out)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Coordinates, energy, dipole (D) and point group from each molecule's own converged output.",
+          "evidence": [
+            "PG=C1/C2 per target",
+            "dipole per target (D)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_08",
+        "A": {
+          "score": 1,
+          "reason": "Distinct per-molecule HOMO/LUMO/gap values for all 20, no cross-molecule mixing.",
+          "evidence": [
+            "HOMO/LUMO/gap per target",
+            "*.out/report"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Distinct per-molecule HOMO/LUMO/gap values for all 21, no mixing.",
+          "evidence": [
+            "HOMO/LUMO/gap per target",
+            "*.out/report"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, Hirshfeld complete for all 20; sums within 0.01 of Qmol.",
+          "evidence": [
+            "M/L/H sums e.g. -1.000008 (anion)",
+            "M/L/H sums e.g. -0.000010"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three schemes complete; all sums within 0.01 (triazaadamantane Hirshfeld -0.000482).",
+          "evidence": [
+            "M/L/H sums per target",
+            "diisopropylammonium H sum 1.000056"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_10",
+        "A": {
+          "score": 1,
+          "reason": "20 report headings and 20 matching per-molecule optimized-structure images.",
+          "evidence": [
+            "Image artifacts=20",
+            "Report headings #1-#20"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 matching structure images plus per-molecule report files (e.g. reports/2-chloronitrobenzene_report.md).",
+          "evidence": [
+            "Image artifacts=20",
+            "reports/2-chloronitrobenzene_report.md"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All 20 molecules run HF/def2-SVP gas-phase OPT with correct charges/multiplicities, complete MO and Mulliken/Löwdin/Hirshfeld tables, 20 reports and images. Fails tautomer/zwitterion preservation: creatinine imine and L-phenylalanine zwitterion show connectivity changes.",
+    "candidate_B_summary": "21 HF/def2-SVP OPT+FREQ runs with correct charges, complete MO and charge tables and 20 images/reports. Fails identity: creatinine_imine_tautomer is C4H5N3O2, cation connectivity changed, and acetaminophen_xtb shows an imaginary mode.",
+    "candidate_A_summary_note": "no ranking applied; two critical items (02, 06) differentiate the candidates"
+  }
+}

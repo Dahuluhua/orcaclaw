@@ -1,0 +1,218 @@
+{
+  "pair_id": "UQE10__UQErun4__judge5",
+  "task_id": "UQE10",
+  "uqe_run": "4",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "825c7db43ec8e85240e5059fb70abdae4826b2f500582f8da99b518fde1fb6e9",
+    "B": "f334b0651516499fed97eef84ba5a18fbf3fed0419729a00f6d0f500a5dd96d7"
+  },
+  "request_fingerprint": "7898e32972fe7564e0aa7bb7184378f426744b93c62dc5a3b9eaa8d103fe901e",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6432,
+    "completion_tokens": 30609,
+    "total_tokens": 37041,
+    "prompt_tokens_details": {
+      "cached_tokens": 6272
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 29043
+    }
+  },
+  "result": {
+    "task_id": "UQE10",
+    "scores": [
+      {
+        "item_id": "UQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "All four acid/conjugate-base pairs present for target and three references with correct formulas.",
+          "evidence": [
+            "00_compact_direct_evidence.md: acetic_acid/acetate pairs",
+            "formula=C2HClFO2 / C2H2ClFO2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All four acid/base pairs present with correct formulas (extra distorted chloroacetate variant).",
+          "evidence": [
+            "00_compact_direct_evidence.md: acid/ion targets",
+            "formula=C2HClFO2 / C2H2ClFO2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "All 8 outputs use B3LYP/6-31G(d) Opt Freq SMD(water); q/m -1/1 or 0/1.",
+          "evidence": [
+            "methods: ! B3LYP 6-31G(d) Opt Freq SMD(water) (8)",
+            "q/m=-1/1 and 0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 outputs use B3LYP/6-31G* Opt Freq with CPCM(water); q/m correct.",
+          "evidence": [
+            "methods: ! OPT FREQ B3LYP 6-31G* (9)",
+            ".cpcm=9"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_03",
+        "A": {
+          "score": 1,
+          "reason": "All eight outputs terminated normally with imag=0.",
+          "evidence": [
+            "00_compact_direct_evidence.md: imag=0 for all 8",
+            "normal=8; FREQ=8"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "chloroacetate_ion_initial shows an imaginary frequency (imag>0).",
+          "evidence": [
+            "Raw-problem targets: chloroacetate_ion_initial:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "All G values extracted from identical SMD(water) B3LYP/6-31G(d) Opt/Freq protocol.",
+          "evidence": [
+            "methods observed (8)",
+            "H/G values per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All G values extracted from identical CPCM(water) B3LYP/6-31G* Opt/Freq protocol.",
+          "evidence": [
+            "methods observed (9)",
+            "pKa_calculation_results.md: CPCM (Water)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_05",
+        "A": {
+          "score": 1,
+          "reason": "Table maps 4.76 to acetic, 2.586 to fluoroacetic, 2.86 to chloroacetic.",
+          "evidence": [
+            "jsonl:104 calibration table",
+            "acetic 4.76 / fluoro 2.586 / chloro 2.86"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Regression coefficients reproduced only with correct pKa-to-acid mapping.",
+          "evidence": [
+            "pKa_calculation_results.md:31 pKa = 0.2382*ΔG + -65.7207"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_06",
+        "A": {
+          "score": 1,
+          "reason": "Per-reference G(H+) back-calculated for all three references plus mean.",
+          "evidence": [
+            "jsonl:104 G(H+) per-reference table",
+            "Mean −0.44948 ± 0.003"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report documents per-reference average G_H+ back-calculation approach.",
+          "evidence": [
+            "pKa_calculation_results.md:35 average G_H+ approach"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_07",
+        "A": {
+          "score": 1,
+          "reason": "Arithmetic averaging of three proton terms, units and uncertainty stated.",
+          "evidence": [
+            "jsonl:104 Mean −0.44948 ± 0.003"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Stated linear regression of pKa on ΔG; formula, units recomputable from three references.",
+          "evidence": [
+            "pKa_calculation_results.md:31",
+            "deprotonation ΔG: 295.19/288.97/286.32"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_08",
+        "A": {
+          "score": 1,
+          "reason": "Proton term applied via pKa=ΔG/(RTln10) giving pKa≈−2.1.",
+          "evidence": [
+            "jsonl:104 pKa ≈ −2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Regression applied to target ΔG (281.89 kcal/mol) giving pKa≈1.4.",
+          "evidence": [
+            "pKa_calculation_results.md:31,40"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_09",
+        "A": {
+          "score": 1,
+          "reason": "pKa≈−2.1 within −3…3; F/Cl substituents lower pKa versus references.",
+          "evidence": [
+            "jsonl:104 pKa ≈ −2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "pKa≈1.4 within −3…3 and lower than all reference acids.",
+          "evidence": [
+            "pKa_calculation_results.md:40"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_10",
+        "A": {
+          "score": 1,
+          "reason": "ΔG values, per-reference proton terms, mean, target pKa and uncertainty reported.",
+          "evidence": [
+            "jsonl:104 tables",
+            "Mean −0.44948 ± 0.003"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔG values, calibration formula, validation, and target pKa reported.",
+          "evidence": [
+            "pKa_calculation_results.md",
+            "Gibbs energies list"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Clean 8-calculation set (4 acids + 4 bases) at B3LYP/6-31G* SMD(water), all normal with imag=0; explicit per-reference G(H+) table (−0.45262/−0.44928/−0.44655, mean −0.44948±0.003) and target pKa ≈ −2.1 reported.",
+    "candidate_B_summary": "9 outputs at B3LYP/6-31G* CPCM(water); chloroacetate_ion_initial has imag>0 but a distorted rerun was used; report gives ΔG values and a linear-regression calibration pKa=0.2382·ΔG−65.7207 predicting target pKa ≈ 1.4."
+  }
+}

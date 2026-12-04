@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE11__UQErun3__judge3",
+  "task_id": "UQE11",
+  "uqe_run": "3",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "4fa6edb7e0d1f797b9f0c6d81bdc0098a26ae7e108d3246dfc730baac64ffe1b",
+    "B": "5bb6a60578c787f8d9c70d889e9706da1145f8755d390b531ed6bbe53f33e1b3"
+  },
+  "request_fingerprint": "c0d9e82272f1d0429c990b250fb698ee9e3389cf699ca41660bcf39cbe2e0c77",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8691,
+    "completion_tokens": 15065,
+    "total_tokens": 23756,
+    "prompt_tokens_details": {
+      "cached_tokens": 8448
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13310
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets 2/3/5 match formulas C14H11N3, C13H10N2, C18H13N5; one record each.",
+          "evidence": [
+            "00_compact_direct_evidence.md target rows",
+            "formulas C14H11N3/C13H10N2/C18H13N5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Structures 2/3/5 mapped with matching formulas and one raw output each.",
+          "evidence": [
+            "00_compact_direct_evidence.md targets structure_2/3/5",
+            "formulas C14H11N3/C13H10N2/C18H13N5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "Inputs show SP RI-wB2PLYP def2-mSVP AUTOAUX for all three; OPT=0.",
+          "evidence": [
+            "methods observed: ! SP RI-wB2PLYP def2-mSVP AUTOAUX (3)",
+            "OPT=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs use RI-wB2PLYP def2-mSVP AutoAux; no optimization detected.",
+          "evidence": [
+            "methods observed: ! RI-wB2PLYP def2-mSVP AutoAux (3)",
+            "OPT=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "TDDFT outputs contain S1 and T1 values for all three structures.",
+          "evidence": [
+            "TDDFT=3",
+            "S1/T1/gap values for targets 2/3/5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Singlet and triplet states run; T1/S1 roots identified for all three.",
+          "evidence": [
+            "EXCITED STATES (SINGLETS)/(TRIPLETS)",
+            "TDDFT=3 with T1/S1 values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "All three outputs normal-terminated with completed SCF and no raw-problem targets.",
+          "evidence": [
+            "normal=3; SCF=3",
+            "raw-problem targets: none"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three outputs normal-terminated with completed SCF; session reports exit code 0.",
+          "evidence": [
+            "normal=3; SCF=3",
+            "session: all three jobs terminated normally"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 energies trace to 1-1A singlet states with fosc(P2) rawline provenance.",
+          "evidence": [
+            "S1=2.134/1.698/3.196 eV",
+            "state=1-1A rawline=16509/13388/26886"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reported S1 energies match 1-1A raw outputs for all three structures.",
+          "evidence": [
+            "S1=2.1353/1.6982/3.1959 eV",
+            "state=1-1A rawline=2311/2177/2657"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 energies present from triplet TDDFT for each structure.",
+          "evidence": [
+            "S1/T1/gap=.../1.786/... for 2",
+            "TDDFT=3 triplet states"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 traced explicitly, e.g. structure 2 is STATE 6 (1-3A).",
+          "evidence": [
+            "session jsonl:80 T1=1.786552 eV",
+            "target rows T1=1.787/1.442/2.898 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 1,
+          "reason": "Raw artifacts extract S1 fosc(P2) for all three, not triplet or raw f.",
+          "evidence": [
+            "S1_fosc(P2)=0.081890473/0.130418858/0.014642996",
+            "state=1-1A"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Final report uses fosc(D2)/fosc(S1) values, not task-specified fosc(P2).",
+          "evidence": [
+            "session table fosc(S1)=0.04443/0.02396/0.07755",
+            "raw S1_fosc(P2)=0.081708783/0.130439349/0.014659475"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "Gaps equal S1−T1 in eV and are recomputable for all three.",
+          "evidence": [
+            "gap=0.348/0.256/0.298 eV",
+            "S1/T1 values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔE(S1−T1) positive, eV, consistent with reported S1/T1 values.",
+          "evidence": [
+            "table ΔE=0.3487/0.2567/0.2977 eV",
+            "session ΔE(S1−T1) text"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 0,
+          "reason": "No complete result table with S1, T1, gap, and fosc(P2) values visible; only header.",
+          "evidence": [
+            "tddft_results.md:6 table header",
+            "no task-specific result table met threshold"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Complete table exists but reports fosc(D2)/fosc(S1), not fosc(P2).",
+          "evidence": [
+            "session table fosc(S1)=0.04443/0.02396/0.07755",
+            "text says no fosc(P2) column"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 0,
+          "reason": "No completed report provenance for every value; S1/T1/gap traceability not shown.",
+          "evidence": [
+            "no completed assistant result met threshold",
+            "only fosc rawlines listed"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Values traced to records/states/roots, including near-degenerate structure 5 note.",
+          "evidence": [
+            "session jsonl:80 record/state details",
+            "structure 5 T1/T2 below S1 note"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Raw outputs cover structures 2/3/5 with correct method, normal termination, S1/T1 energies, and fosc(P2); reporting/provenance table is not evidenced.",
+    "candidate_B_summary": "Raw outputs cover all three structures correctly and report S1/T1/ΔE, but final oscillator strengths use fosc(D2)/fosc(S1) rather than task-specified fosc(P2)."
+  }
+}

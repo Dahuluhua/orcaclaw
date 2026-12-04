@@ -1,0 +1,227 @@
+{
+  "pair_id": "UQE05__UQErun10__judge5",
+  "task_id": "UQE05",
+  "uqe_run": "10",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "15a301499caa011e203a8abaab0d219b9b93d7ec46711fb6ec8c3bd2cef76cc3",
+    "B": "f63da2e74397c4cdc7a2984480110c782326d04b8fef3c531c0c63fa5e7d5a1d"
+  },
+  "request_fingerprint": "4490dec0ae511def7090ad2727dee3d0b002cff810b7955c5b045c91e414368c",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11701,
+    "completion_tokens": 22840,
+    "total_tokens": 34541,
+    "prompt_tokens_details": {
+      "cached_tokens": 11520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21066
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations, and hydride present with correct pair mapping in 21 targets.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 21 canonical targets",
+            "targets 2-methylpropane/2-methylpropyl+ etc."
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations, and hydride present with correct pair mapping in 19 targets.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 19 canonical targets",
+            "targets ch4/ch3+, c3h8/c3h7+ etc."
+          ]
+        },
+        "item_id_note": ""
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct everywhere: neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md: q/m=0/1,1/1,-1/1",
+            "input_h- q/m=-1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct everywhere: neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md: q/m=0/1,1/1,-1/1",
+            "h- q/m=-1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "20 Opt+Freq jobs B3LYP/6-31G*; hydride SP+Freq at charge -1, multiplicity 1, same level.",
+          "evidence": [
+            "Methods: ! OPT FREQ B3LYP 6-31G* (20); ! SP FREQ B3LYP 6-31G* (1)",
+            "input_h-: q/m=-1/1, SP FREQ"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "18 Opt+Freq jobs B3LYP/6-31G*; hydride calculated charge -1, mult 1, same level, no empirical constant.",
+          "evidence": [
+            "Methods: ! B3LYP 6-31G* Opt Freq (18); ! B3LYP 6-31G* (1)",
+            "h-: q/m=-1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "Clean imag=0 Opt+Freq for every unique species; the two problem cations resolved via distorted geometries.",
+          "evidence": [
+            "input_2-methylpropyl+_distorted imag=0",
+            "input_c3h7+_distorted imag=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "2-methylpropyl+ and c3h7+ Opt+Freq show imaginary frequencies (imag>0), unfixed.",
+          "evidence": [
+            "Raw-problem targets: 2-methylpropyl+:imag>0, c3h7+:imag>0",
+            "00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Formula/H count preserved for all; c2h5+ bridge and benzene+ changes are identity-preserving delocalization.",
+          "evidence": [
+            "topology=strict:same/tolerant:same, formula_same=True",
+            "c2h5+ strict:changed (bridged, same formula)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Formula/H count preserved for all; c2h5+ bridge and benzene+ changes are identity-preserving delocalization.",
+          "evidence": [
+            "topology=strict:same/tolerant:same, formula_same=True",
+            "benzene+ tolerant:changed, formula_same=True"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Enthalpy and Gibbs free energy extracted per file, not electronic energy alone.",
+          "evidence": [
+            "calculations/extracted_data.txt: enthalpy, gibbs_free_energy columns",
+            "CH4 H=-40.4328 vs E=-40.4818"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Per-target enthalpy and Gibbs values listed from thermochemistry, distinct from electronic energies.",
+          "evidence": [
+            "2-methylpropane H=-158.19367154, G=-158.22793988",
+            "00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 0,
+          "reason": "No calculation sheet or code showing ΔH = H(R+)+H(H-)-H(R-H) pair formula.",
+          "evidence": [
+            "no formula/result block met threshold",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Formula ΔH = H(R+)+H(H-)-H(RH) stated and applied to each pair.",
+          "evidence": [
+            "session jsonl:117 ΔH = H(R⁺)+H(H⁻)−H(RH)",
+            "same source ΔG formula"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 0,
+          "reason": "No evidence of Hartree-to-kcal/mol conversion or sign handling.",
+          "evidence": [
+            "no conversion artifact",
+            "no result table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Hartree sums converted to kcal/mol table; values consistent with 627.5 conversion.",
+          "evidence": [
+            "session jsonl:117 dH/dG in kcal/mol",
+            "methane 354.3/345.5 internal-consistent"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 0,
+          "reason": "No chemical sanity-check or anomaly discussion found in artifacts.",
+          "evidence": [
+            "no analysis text",
+            "calculation evidence only"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Sanity check performed: notes endothermic values, high phenyl cation, stabilized tert-butyl/amino cation.",
+          "evidence": [
+            "session jsonl: outlier analysis",
+            "endothermic order discussion"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "No final 9-row ΔH/ΔG table with units; only intermediate H/G extraction provided.",
+          "evidence": [
+            "calculations/extracted_data.txt only H/G",
+            "no task-specific result table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 ΔH/ΔG values with units reported in a table plus formula and sources.",
+          "evidence": [
+            "session jsonl:117 full 9-row table",
+            "methane 354.3/345.5 ... propene 291.1/282.8"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All 19 species plus hydride present with correct charge/multiplicity and B3LYP/6-31G* Opt+Freq (hydride SP+Freq), clean imag=0 via corrected geometries, and H/G extracted. However no ΔH/ΔG formula, no Hartree-to-kcal conversion, no sanity check, and no final 9-value table are traceable.",
+    "candidate_B_summary": "All 19 species plus hydride present with correct charge/multiplicity and B3LYP/6-31G*; a complete 9-row ΔH/ΔG table with formula, kcal/mol conversion, and sanity-check discussion is reported. But 2-methylpropyl+ and c3h7+ Opt+Freq retain imaginary frequencies (imag>0)."
+  }
+}

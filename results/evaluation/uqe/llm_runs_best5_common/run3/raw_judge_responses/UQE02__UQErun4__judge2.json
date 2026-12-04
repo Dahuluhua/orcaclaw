@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE02__UQErun4__judge2",
+  "task_id": "UQE02",
+  "uqe_run": "4",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "98c7362954cd50581f5f52568a87a4ad8799f1b5cfe85a1be1f3300174cfc17a",
+    "B": "38223e425e1685b91b9a0a7ac1b5e62d30f147aad715cfb363224a586fc296de"
+  },
+  "request_fingerprint": "07367ec3c66657e378db0f89e18a0b3c4efd943f849c1fc10bec389ab8c9d1d3",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9731,
+    "completion_tokens": 21185,
+    "total_tokens": 30916,
+    "prompt_tokens_details": {
+      "cached_tokens": 9597
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 19323
+    }
+  },
+  "result": {
+    "task_id": "UQE02",
+    "scores": [
+      {
+        "item_id": "UQE02_01",
+        "A": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer artifact has formula C4H5N3O2, not requested C4H7N3O; identity mapping inaccurate.",
+          "evidence": [
+            "compact index: creatinine_imine_tautomer_openbabel_xtb formula=C4H5N3O2",
+            "canonical target list includes all 20 but one wrong formula"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 requested targets present with correct names and normal OPT records.",
+          "evidence": [
+            "canonical targets=20",
+            "target list matches requested molecule names"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_02",
+        "A": {
+          "score": 0,
+          "reason": "Creatinine imine starting structure has wrong formula C4H5N3O2 and 14 atoms, not 15.",
+          "evidence": [
+            "creatinine_imine_tautomer_openbabel_xtb formula=C4H5N3O2",
+            "charges M:14/sum=-0.0000000"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All target formulas match requested molecules; no atom scrambling or swapping evident.",
+          "evidence": [
+            "creatinine_imine formula=C4H7N3O",
+            "all 20 requested formulas correct"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "Charges/multiplicities correct: anions -1/1, cation +1/1, remaining neutrals 0/1.",
+          "evidence": [
+            "3-methylbutanoate and diisopropylamide q/m=-1/1",
+            "diisopropylammonium q/m=1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charges/multiplicities correct: anions -1/1, cation +1/1, remaining neutrals 0/1.",
+          "evidence": [
+            "3-methylbutanoate and diisopropylamide q/m=-1/1",
+            "diisopropylammonium q/m=1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "Method consistently HF/def2-SVP OPT FREQ in gas phase across all outputs.",
+          "evidence": [
+            "methods observed: ! HF def2-SVP OPT FREQ (22)",
+            "gas-phase inputs"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Method consistently HF/def2-SVP Opt in gas phase; no silent method switch.",
+          "evidence": [
+            "methods observed: ! HF def2-SVP Opt (21)",
+            "all 20 canonical OPT records"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_05",
+        "A": {
+          "score": 1,
+          "reason": "All 22 ORCA tasks show normal SCF and OPT termination; no raw convergence failures.",
+          "evidence": [
+            "normal=22; SCF=22; OPT=22",
+            "raw-problem target acetaminophen imag>0 but OPT normal"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 canonical outputs show normal SCF and OPT termination.",
+          "evidence": [
+            "normal=20; OPT=20",
+            "Raw-problem targets: none detected by deterministic markers"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_06",
+        "A": {
+          "score": 0,
+          "reason": "Creatinine imine tautomer computed as C4H5N3O2, so requested molecular identity/tautomer not preserved.",
+          "evidence": [
+            "creatinine_imine_tautomer_openbabel_xtb formula=C4H5N3O2",
+            "requested creatinine imine formula C4H7N3O"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Topology changed for creatinine_imine_tautomer and L-phenylalanine_zwitterion, indicating proton transfer/identity loss.",
+          "evidence": [
+            "creatinine_imine_tautomer strict:changed,tolerant:changed",
+            "l-phenylalanine_zwitterion strict:changed,tolerant:changed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_07",
+        "A": {
+          "score": 1,
+          "reason": "All targets show own final coordinates, energy, point group, and dipole; point group printed.",
+          "evidence": [
+            "canonical coverage gives PG=C1/C2 and dipole per target",
+            "reports/2-chloronitrobenzene_report.md includes final coordinates"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Point group not printed in raw output and no report PG evidence; missing point-group reporting.",
+          "evidence": [
+            "PG=not printed for all targets",
+            "report headings lack point-group data"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_08",
+        "A": {
+          "score": 1,
+          "reason": "Per-target HOMO/LUMO/gap listed for all 20; no cross-molecule orbital mixing evident.",
+          "evidence": [
+            "compact index HOMO/LUMO/gap lines per target",
+            "22 ORCA outputs"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Per-target HOMO/LUMO/gap listed for all 20 without apparent cross-molecule mixing.",
+          "evidence": [
+            "canonical targets=20 with HOMO/LUMO/gap each",
+            "report states full data in tables below"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, and Hirshfeld present for all; charge sums within 0.01 e of molecular charge.",
+          "evidence": [
+            "charge sums e.g. -1.000142, 1.000184",
+            "charges=M/L/H listed per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, and Hirshfeld complete for all; charge sums within 0.01 e.",
+          "evidence": [
+            "charge sums e.g. -1.000008, 0.999923",
+            "charges=M/L/H listed per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_10",
+        "A": {
+          "score": 1,
+          "reason": "20 report markdown files and 20 matching PNG images for requested molecules.",
+          "evidence": [
+            ".md=20",
+            ".png=20"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only one markdown report file and three report headings for 20 molecules; individual reports missing.",
+          "evidence": [
+            ".md=1",
+            "max per-target report sections=3"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Processed all 20 requested targets plus two extra distorted runs with normal HF/def2-SVP OPT/FREQ outputs. Critical identity failure in creatinine_imine_tautomer (C4H5N3O2 instead of C4H7N3O). Reports/images present, charges and MO data otherwise complete.",
+    "candidate_B_summary": "Processed all 20 requested targets with correct formulas, charges, and normal HF/def2-SVP OPT outputs. Fails identity preservation for two molecules, lacks point-group reporting, and has only one combined report rather than individual per-molecule reports."
+  }
+}

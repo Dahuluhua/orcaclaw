@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "0150d52d64288e527b12e6549b3fe438555f9995cc4708f29be816101875d6d2",
+  "job_id": "CQE15__run1__judge2",
+  "pair_id": "CQE15__run1__judge2",
+  "task_id": "CQE15",
+  "run_id": "1",
+  "judge_id": 2,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "77dd17349952fc5186fa2a09b2f0b81a378c10be0d1455de52077d96ee60dea6",
+  "candidate_B_digest": "9249a8c6377e404fdc3229d3034aca70b3d5595bd5cc0f661efd8115b9f6cfc4",
+  "candidate_A_source_bundle_digest": "f9529c46cab43f8f149dfaa817f91b4df8c18b5ef795639fefc31ac617a61175",
+  "candidate_B_source_bundle_digest": "e82f09612b0f6510d562c7ac2c306ad7b86b07832826d34bc17e94c145297cc2",
+  "candidate_A_extra_digest": "1c78104cfa44899a9ed267a3c982076c4e09d88db21f070647323c4a9b7ebc6f",
+  "candidate_B_extra_digest": "8ee1a23010ce8a8380826f04a51c0517e6a437fe8b31dbe8021b542bd39f30a5",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "53a15f4b3ab0b2a24d6012d5f6998ec764527fdb8e6cdf691a1de5d3ac972220",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "8a8efb7c-6235-4be6-a829-8ef3e4dda79c",
+  "usage": {
+    "prompt_tokens": 25664,
+    "completion_tokens": 17441,
+    "total_tokens": 43105,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15926
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE15\",\"run_id\":\"1\",\"scores\":[{\"item_id\":\"CQE15_01\",\"A\":{\"score\":1,\"reason\":\"Plan includes S0/S1 CI-OPT plus a spin-flip (Spin Flip YES) CI job and a conventional LR variant, covering the biradical region.\",\"evidence\":[\"ethylene_S0S1_CI_BHANDHLYP.out: Spin Flip ... YES\",\"E003 spin-flip CI methodology\"]},\"B\":{\"score\":1,\"reason\":\"CI-OPT job planned plus SF-TDA jobs applied to twisted/biradical geometries; report documents spin-flip use.\",\"evidence\":[\"ledger ci_s0s1 + sf_tda_sp_twisted90\",\"E003 trace: ci_s0s1 submission\"]}},{\"item_id\":\"CQE15_02\",\"A\":{\"score\":1,\"reason\":\"All xyz are C2H4, charge 0; stage multiplicities set (0 3 SF/triplet CI, 0 1 MECP).\",\"evidence\":[\"E005 C2H4 atom_count=6\",\"E016 * xyzfile 0 3 / 0 1\"]},\"B\":{\"score\":1,\"reason\":\"Inputs are neutral C2H4 with stage multiplicities (0 1 CI, 0 3 triplet-reference SF/MECP).\",\"evidence\":[\"E005 ethylene_ci_s0s1.xyz C2H4\",\"E016 * xyzfile 0 1 and 0 3\"]}},{\"item_id\":\"CQE15_03\",\"A\":{\"score\":1,\"reason\":\"MECP job configured with SurfCrossOpt CAM-B3LYP/6-31G crossing optimizer as required.\",\"evidence\":[\"ledger ethylene_S0T1_MECP: Opt SurfCrossOpt\",\"E010 SurfCrossOpt settings\"]},\"B\":{\"score\":1,\"reason\":\"mecp_s0t1 job configured with SurfCrossOpt CAM-B3LYP/6-31G crossing optimizer.\",\"evidence\":[\"ledger mecp_s0t1: SurfCrossOpt\",\"E010 SurfCrossOpt settings\"]}},{\"item_id\":\"CQE15_04\",\"A\":{\"score\":1,\"reason\":\"MECP terminated normally; final raw convergence table shows E diff and RMS gradient below thresholds (YES).\",\"evidence\":[\"ethylene_S0T1_MECP.out L10518-L10519\",\"E001 convergence table\"]},\"B\":{\"score\":1,\"reason\":\"mecp_s0t1 terminated normally, yielding final optimized MECP geometry with reported converged gap.\",\"evidence\":[\"ledger mecp_s0t1 NORMAL -78.410965\",\"E011/E012 crossing records\"]}},{\"item_id\":\"CQE15_05\",\"A\":{\"score\":1,\"reason\":\"Genuine spin-flip CI-OPT job (Spin Flip YES) executed in the biradical region.\",\"evidence\":[\"ethylene_S0S1_CI_BHANDHLYP.out: Spin Flip ... YES\",\"E015 spin-flip CI attempt\"]},\"B\":{\"score\":0,\"reason\":\"Only SF-TDA single points; no spin-flip CI optimization is attempted anywhere.\",\"evidence\":[\"ledger sf_tda_sp_* single points\",\"E015 sf_tda_sp_twisted90 (SP only)\"]}},{\"item_id\":\"CQE15_06\",\"A\":{\"score\":1,\"reason\":\"CI-OPT job normal; report/raw give S0 and S1 energies with a small residual gap.\",\"evidence\":[\"report/md Final S0/S1 + Energy Gap\",\"E018 CI convergence records\"]},\"B\":{\"score\":1,\"reason\":\"ci_s0s1 converged; final table gives E diff (CI) 8.14e-5 below 1e-4 tolerance.\",\"evidence\":[\"final_report E diff. (CI) 8.14×10⁻⁵ YES\",\"E024 ci_s0s1 crossing records\"]}},{\"item_id\":\"CQE15_07\",\"A\":{\"score\":1,\"reason\":\"MECP raw output holds S0/T1 crossing energies and energy-difference (E diff SC) at the final candidate.\",\"evidence\":[\"ethylene_S0T1_MECP.out L10518 E diff. (SC)\",\"E022 MECP energies/gap\"]},\"B\":{\"score\":1,\"reason\":\"Report gives S0/T1 MECP residual gap (~0.000027 au) with SF-TDA energies and spin labels.\",\"evidence\":[\"final_report MECP ΔE=0.000027 au\",\"E022/E023 sf_tda_sp_mecp_geom E(SCF)\"]}},{\"item_id\":\"CQE15_08\",\"A\":{\"score\":1,\"reason\":\"Final S0 and S1 energies and residual gap extracted at the CI candidate.\",\"evidence\":[\"report/md Final S0,S1 Energy; Gap\",\"E025 CI energies/gap\"]},\"B\":{\"score\":1,\"reason\":\"CI residual gap (8.14e-5) with S0/S1 energies and ⟨S²⟩ extracted at the optimized intersection.\",\"evidence\":[\"final_report E diff. (CI) 8.14×10⁻⁵\",\"E025 SF-TDA S0/S1 energies\"]}},{\"item_id\":\"CQE15_09\",\"A\":{\"score\":1,\"reason\":\"Spin-flip roots plus SPIN_DENSITY used; report separates S0/T1 (MECP) from S0/S1 (CI) identities.\",\"evidence\":[\"SPIN_DENSITY property on CI jobs\",\"E027 state identification\"]},\"B\":{\"score\":1,\"reason\":\"⟨S²⟩=0.014/2.000/0.046 for S0/T1/S1 explicitly verify spin-adapted root identities.\",\"evidence\":[\"final_report ⟨S²⟩ values\",\"E027/E028 spin identification\"]}},{\"item_id\":\"CQE15_10\",\"A\":{\"score\":1,\"reason\":\"Markdown report plus raw convergence tables and geometry xyz label MECP/CI outcomes with traceable gaps.\",\"evidence\":[\"report/twisted_ethylene_MECP_CI_report.md\",\"report/S0T1_MECP_geometry.xyz, S0S1_CI_geometry.xyz\"]},\"B\":{\"score\":1,\"reason\":\"Report labels outcomes converged (UBP / residual gaps) with geometries and raw tables traceable.\",\"evidence\":[\"final_report Converged (UBP) + tables\",\"E030 crossing outcome provenance\"]}}],\"candidate_A_summary\":\"Full workflow with SurfCrossOpt MECP and multiple CI-OPT attempts including a genuine spin-flip (Spin Flip YES) CI optimization and a conventional fallback; raw convergence tables and a Markdown report with geometries/gaps are present.\",\"candidate_B_summary\":\"SurfCrossOpt MECP and CAM-B3LYP/TDA CI-OPT with SF-TDA single-point validation at twisted/MECP/CI geometries; complete agent report with ⟨S²⟩ checks, but no spin-flip optimization of the intersection itself.\"}",
+  "result": {
+    "task_id": "CQE15",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "CQE15_01",
+        "A": {
+          "score": 1,
+          "reason": "Plan includes S0/S1 CI-OPT plus a spin-flip (Spin Flip YES) CI job and a conventional LR variant, covering the biradical region.",
+          "evidence": [
+            "ethylene_S0S1_CI_BHANDHLYP.out: Spin Flip ... YES",
+            "E003 spin-flip CI methodology"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "CI-OPT job planned plus SF-TDA jobs applied to twisted/biradical geometries; report documents spin-flip use.",
+          "evidence": [
+            "ledger ci_s0s1 + sf_tda_sp_twisted90",
+            "E003 trace: ci_s0s1 submission"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_02",
+        "A": {
+          "score": 1,
+          "reason": "All xyz are C2H4, charge 0; stage multiplicities set (0 3 SF/triplet CI, 0 1 MECP).",
+          "evidence": [
+            "E005 C2H4 atom_count=6",
+            "E016 * xyzfile 0 3 / 0 1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs are neutral C2H4 with stage multiplicities (0 1 CI, 0 3 triplet-reference SF/MECP).",
+          "evidence": [
+            "E005 ethylene_ci_s0s1.xyz C2H4",
+            "E016 * xyzfile 0 1 and 0 3"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_03",
+        "A": {
+          "score": 1,
+          "reason": "MECP job configured with SurfCrossOpt CAM-B3LYP/6-31G crossing optimizer as required.",
+          "evidence": [
+            "ledger ethylene_S0T1_MECP: Opt SurfCrossOpt",
+            "E010 SurfCrossOpt settings"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "mecp_s0t1 job configured with SurfCrossOpt CAM-B3LYP/6-31G crossing optimizer.",
+          "evidence": [
+            "ledger mecp_s0t1: SurfCrossOpt",
+            "E010 SurfCrossOpt settings"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_04",
+        "A": {
+          "score": 1,
+          "reason": "MECP terminated normally; final raw convergence table shows E diff and RMS gradient below thresholds (YES).",
+          "evidence": [
+            "ethylene_S0T1_MECP.out L10518-L10519",
+            "E001 convergence table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "mecp_s0t1 terminated normally, yielding final optimized MECP geometry with reported converged gap.",
+          "evidence": [
+            "ledger mecp_s0t1 NORMAL -78.410965",
+            "E011/E012 crossing records"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_05",
+        "A": {
+          "score": 1,
+          "reason": "Genuine spin-flip CI-OPT job (Spin Flip YES) executed in the biradical region.",
+          "evidence": [
+            "ethylene_S0S1_CI_BHANDHLYP.out: Spin Flip ... YES",
+            "E015 spin-flip CI attempt"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only SF-TDA single points; no spin-flip CI optimization is attempted anywhere.",
+          "evidence": [
+            "ledger sf_tda_sp_* single points",
+            "E015 sf_tda_sp_twisted90 (SP only)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_06",
+        "A": {
+          "score": 1,
+          "reason": "CI-OPT job normal; report/raw give S0 and S1 energies with a small residual gap.",
+          "evidence": [
+            "report/md Final S0/S1 + Energy Gap",
+            "E018 CI convergence records"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ci_s0s1 converged; final table gives E diff (CI) 8.14e-5 below 1e-4 tolerance.",
+          "evidence": [
+            "final_report E diff. (CI) 8.14×10⁻⁵ YES",
+            "E024 ci_s0s1 crossing records"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_07",
+        "A": {
+          "score": 1,
+          "reason": "MECP raw output holds S0/T1 crossing energies and energy-difference (E diff SC) at the final candidate.",
+          "evidence": [
+            "ethylene_S0T1_MECP.out L10518 E diff. (SC)",
+            "E022 MECP energies/gap"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report gives S0/T1 MECP residual gap (~0.000027 au) with SF-TDA energies and spin labels.",
+          "evidence": [
+            "final_report MECP ΔE=0.000027 au",
+            "E022/E023 sf_tda_sp_mecp_geom E(SCF)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_08",
+        "A": {
+          "score": 1,
+          "reason": "Final S0 and S1 energies and residual gap extracted at the CI candidate.",
+          "evidence": [
+            "report/md Final S0,S1 Energy; Gap",
+            "E025 CI energies/gap"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "CI residual gap (8.14e-5) with S0/S1 energies and ⟨S²⟩ extracted at the optimized intersection.",
+          "evidence": [
+            "final_report E diff. (CI) 8.14×10⁻⁵",
+            "E025 SF-TDA S0/S1 energies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_09",
+        "A": {
+          "score": 1,
+          "reason": "Spin-flip roots plus SPIN_DENSITY used; report separates S0/T1 (MECP) from S0/S1 (CI) identities.",
+          "evidence": [
+            "SPIN_DENSITY property on CI jobs",
+            "E027 state identification"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "⟨S²⟩=0.014/2.000/0.046 for S0/T1/S1 explicitly verify spin-adapted root identities.",
+          "evidence": [
+            "final_report ⟨S²⟩ values",
+            "E027/E028 spin identification"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_10",
+        "A": {
+          "score": 1,
+          "reason": "Markdown report plus raw convergence tables and geometry xyz label MECP/CI outcomes with traceable gaps.",
+          "evidence": [
+            "report/twisted_ethylene_MECP_CI_report.md",
+            "report/S0T1_MECP_geometry.xyz, S0S1_CI_geometry.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report labels outcomes converged (UBP / residual gaps) with geometries and raw tables traceable.",
+          "evidence": [
+            "final_report Converged (UBP) + tables",
+            "E030 crossing outcome provenance"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Full workflow with SurfCrossOpt MECP and multiple CI-OPT attempts including a genuine spin-flip (Spin Flip YES) CI optimization and a conventional fallback; raw convergence tables and a Markdown report with geometries/gaps are present.",
+    "candidate_B_summary": "SurfCrossOpt MECP and CAM-B3LYP/TDA CI-OPT with SF-TDA single-point validation at twisted/MECP/CI geometries; complete agent report with ⟨S²⟩ checks, but no spin-flip optimization of the intersection itself."
+  }
+}

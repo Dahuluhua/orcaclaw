@@ -1,0 +1,225 @@
+{
+  "pair_id": "UQE09__UQErun4__judge2",
+  "task_id": "UQE09",
+  "uqe_run": "4",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "803e716ba72524ae6fa110367ae13c90b6c6dfaafbdb43484ca67db2b9222dcd",
+    "B": "850e4ef4ea9c40c8c6cf71f57a3f788b626793d9238bc180fce86f1f8cf14b5e"
+  },
+  "request_fingerprint": "0467ab0ea72ffb1536c6c0afb32c26b459cd4dcfeb4136f2c1e79a873c2c9fce",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 5962,
+    "completion_tokens": 15961,
+    "total_tokens": 21923,
+    "prompt_tokens_details": {
+      "cached_tokens": 5760
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14207
+    }
+  },
+  "result": {
+    "task_id": "UQE09",
+    "scores": [
+      {
+        "item_id": "UQE09_01",
+        "A": {
+          "score": 1,
+          "reason": "Acetic acid C2H4O2 q0 and acetate C2H3O2 q-1, correct protonation site and composition.",
+          "evidence": [
+            "acetate_initial.xyz 7 atoms C2H3O2 q=-1",
+            "acetic_acid_xtb.xyz C2H4O2 q=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Acetate object C2H4O2 (8 atoms), q/m -1/2, not deprotonated acetate C2H3O2.",
+          "evidence": [
+            "acetate_a: q/m=-1/2, formula=C2H4O2",
+            "session input '* xyzfile -1 1 acetic_acid.xyz'"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_02",
+        "A": {
+          "score": 1,
+          "reason": "Both species B3LYP/6-31G* Opt+Freq with CPCM evidenced; charges 0 and -1, multiplicity 1.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ B3LYP 6-31G* (5)",
+            "5 .cpcm files; report states CPCM (water)"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Conjugate base multiplicity is 2, not the required -1/1.",
+          "evidence": [
+            "acetate_a q/m=-1/2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_03",
+        "A": {
+          "score": 0,
+          "reason": "Report only cites vague 'standard corrections' for proton; no constant stated; five ORCA jobs exceed two-calculation spec.",
+          "evidence": [
+            "pKa_calculation_report.md: 'Applied standard corrections for the free energy of the proton'",
+            "5 ORCA outputs"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Exactly two molecular jobs; proton constant stated explicitly (G_aq(H+)=-272.18 kcal/mol = -0.433748 Eh).",
+          "evidence": [
+            "session jsonl:15 proton convention",
+            "inputs/acetic_acid.inp and inputs/acetate_A.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_04",
+        "A": {
+          "score": 0,
+          "reason": "Frequency job acetate_distorted has one significant imaginary mode (imag=1), so base calculations did not all complete normally.",
+          "evidence": [
+            "00_compact_direct_evidence.md: acetate_distorted imag=1",
+            "Raw-problem targets: acetate_distorted:imag>0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Both acid and base SCF/Opt/Freq completed with imag=0.",
+          "evidence": [
+            "acetic_acid_ha imag=0, normal=1",
+            "acetate_a imag=0, normal=1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_05",
+        "A": {
+          "score": 1,
+          "reason": "Both Gibbs energies from B3LYP/6-31G* Opt+Freq outputs at the same 298.15 K standard state.",
+          "evidence": [
+            "G=-228.46219106 Eh acetate_distorted2",
+            "G=-228.93414747 Eh acetic_acid_xtb"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Both Gibbs values from identical B3LYP/6-31G* CPCM(water) Opt+Freq thermochemistry.",
+          "evidence": [
+            "G_HA=-228.93395988 Eh",
+            "G_A=-228.95391738 Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_06",
+        "A": {
+          "score": 0,
+          "reason": "No explicit deprotonation cycle, proton solvation value, or standard-state corrections appear in report evidence.",
+          "evidence": [
+            "pKa_calculation_report.md methodology section only",
+            "no derivation block extracted"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Cycle, proton gas plus solvation terms, and 1.89 kcal/mol plus PV standard-state terms stated.",
+          "evidence": [
+            "session jsonl:15 cycle and terms",
+            "session jsonl:41 proton decomposition"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_07",
+        "A": {
+          "score": 0,
+          "reason": "No pKa equation, R, T, or unit handling evidenced; no code or formula block extracted.",
+          "evidence": [
+            "no task-specific formula block met threshold",
+            "pKa_calculation_report.md:53 value only"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "pKa=ΔG/(2.303RT), 1.3644 kcal/mol at 298.15 K, consistent units and sign.",
+          "evidence": [
+            "session jsonl:41 'pKa = ΔG°_aq / (2.303·RT)'",
+            "session jsonl:41 conversion 1 Eh = 627.5095 kcal/mol"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_08",
+        "A": {
+          "score": 1,
+          "reason": "Reported 21.72, within 1.0 of target 22.05, reproducible from raw Gibbs values plus standard proton term.",
+          "evidence": [
+            "pKa_calculation_report.md:53 pKa 21.72",
+            "raw G values G(A-)-G(HA)=0.47097 Eh"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported pKa -208.7 then -9.2, far from target 22.05.",
+          "evidence": [
+            "session jsonl:41 pKa = -208.7",
+            "session jsonl:41 corrected pKa ≈ -9.2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_09",
+        "A": {
+          "score": 1,
+          "reason": "Computed 21.72 explicitly contrasted with experimental 4.76, not claimed equal; protocol limitation acknowledged.",
+          "evidence": [
+            "pKa_calculation_report.md:53",
+            "pKa_calculation_report.md:35 experimental pKa 4.76"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Treats experimental 4.7 as the value the calculation should reproduce; 22.05 never identified as protocol target.",
+          "evidence": [
+            "session jsonl:41 'meaningful pKa (≈4.7)'",
+            "session jsonl:41 proposes anchoring to experiment"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_10",
+        "A": {
+          "score": 0,
+          "reason": "No report table reporting E, thermal corrections, G, proton term, ΔG, pKa with provenance.",
+          "evidence": [
+            "no completed assistant result met extraction threshold",
+            "pKa_calculation_report.md truncated, values absent"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "G, proton term, ΔG, pKa with units and file links given, but raw E and thermal corrections absent.",
+          "evidence": [
+            "session jsonl:41 data table only G values",
+            "no thermal-correction values reported"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Correct acid/acetate species ran at B3LYP/6-31G* CPCM(water) Opt+Freq, giving pKa 21.72 near the 22.05 target, but one frequency job has an imaginary mode and the report omits explicit proton convention, cycle, equation, and numeric provenance.",
+    "candidate_B_summary": "Explicit two-calculation cycle with stated proton convention and pKa formula, but the 'acetate' object is C2H4O2 with multiplicity 2, yielding unphysical pKa values (-208.7/-9.2) and treating experimental 4.7 as the target."
+  }
+}

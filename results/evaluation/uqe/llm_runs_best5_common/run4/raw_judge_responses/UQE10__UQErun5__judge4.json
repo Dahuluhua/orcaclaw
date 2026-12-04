@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE10__UQErun5__judge4",
+  "task_id": "UQE10",
+  "uqe_run": "5",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "98c0d574f4f588de6d9167ca5dd58be6b77e270dc29e069bbe99284e258d601d",
+    "B": "5f3afe9a6c957d5d98248e6e8009b2d0f2e32aabe15aae7d79f191de038ab0f9"
+  },
+  "request_fingerprint": "3998004597a95bb97ade2e02761e52b390d7ce4cf9687673c91bdfaf064e29d7",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6600,
+    "completion_tokens": 18828,
+    "total_tokens": 25428,
+    "prompt_tokens_details": {
+      "cached_tokens": 6400
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16942
+    }
+  },
+  "result": {
+    "task_id": "UQE10",
+    "scores": [
+      {
+        "item_id": "UQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "All four acid/base pairs present with correct formulas and charges (8 canonical targets).",
+          "evidence": [
+            "00_compact_direct_evidence.md: acetic_acid/acetate, fluoroacetic_acid/fluoroacetate, chloroacetic_acid/chloroacetate, cfa_acid/cfa_acetate",
+            "target formulas C2H3O2/C2H4O2 etc."
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All four acid/base pairs present with correct charges and formulas across 10 targets.",
+          "evidence": [
+            "00_compact_direct_evidence.md: acetic/chloroacetic/fluoroacetic/chlorofluoroacetic acid plus ion targets",
+            "q/m 0/1 acids, -1/1 anions"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "Charges/multiplicities correct; uniform B3LYP/6-31G* gas OPT+FREQ plus SMD(water) for all species.",
+          "evidence": [
+            "Methods observed: ! B3LYP 6-31G* OPT FREQ (8); ! B3LYP 6-31G* SMD(water) (8)",
+            "q/m=0/1 acids, -1/1 anions"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charges/multiplicities correct; identical B3LYP/6-31G* OPT+FREQ settings for all 10 with CPCM water files.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ B3LYP 6-31G* TightSCF (10)",
+            "10 .cpcm and 10 .cpcm_corr files"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_03",
+        "A": {
+          "score": 0,
+          "reason": "Fluoroacetate has imag=1 and was still used; failed reference calculation not remediated.",
+          "evidence": [
+            "Raw-problem targets: fluoroacetate:imag>0",
+            "fluoroacetate FREQ=1, imag=1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All required species end with imag=0; failed chloroacetate_ion_initial re-optimized to imag=0 (distorted).",
+          "evidence": [
+            "Raw-problem targets: chloroacetate_ion_initial:imag>0",
+            "chloroacetate_ion_distorted imag=0, used in report (-688.015520)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "All G values from one consistent protocol: gas B3LYP/6-31G* OPT+FREQ with SMD water single-points.",
+          "evidence": [
+            "Methods observed section",
+            "same level across 8 species"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All G values extracted at one identical level (B3LYP/6-31G*, TightSCF, PCM water).",
+          "evidence": [
+            "Methods observed: ! OPT FREQ B3LYP 6-31G* TightSCF (10)",
+            "pka_calculation_report.md thermodynamic table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_05",
+        "A": {
+          "score": 1,
+          "reason": "Calibration table maps acetic 4.76, fluoroacetic 2.586, chloroacetic 2.86 correctly.",
+          "evidence": [
+            "jsonl:139 pKa(exp) table",
+            "Acetic 4.76; Fluoroacetic 2.586; Chloroacetic 2.86"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only 4.76 and 2.86 traceable via -1.90; fluoroacetic 2.586 mapping not evidenced.",
+          "evidence": [
+            "pka_calculation_report.md:40 Effect of adding Cl: -1.90",
+            "no explicit reference-pKa table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_06",
+        "A": {
+          "score": 1,
+          "reason": "Independent proton term back-calculated per reference: -277.81, -280.46, -274.35 kcal/mol.",
+          "evidence": [
+            "jsonl:139 ΔG_solv(H+) per reference table",
+            "three distinct values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No per-reference proton term back-calculated; only substituent-effect increments presented.",
+          "evidence": [
+            "pka_calculation_report.md:40-41 increments -1.90/-6.08",
+            "no task-specific result table met threshold"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_07",
+        "A": {
+          "score": 1,
+          "reason": "Arithmetic mean of the three per-reference terms (≈ -277.5 kcal/mol); units and inputs recomputable.",
+          "evidence": [
+            "jsonl:139 calibrated ΔG_solv(H+) = -277.5 kcal/mol",
+            "mean of -277.81, -280.46, -274.35"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No transparent averaging/regression; opaque -6.08 increment with no three inputs shown.",
+          "evidence": [
+            "pka_calculation_report.md:41 Predicted effect -6.08",
+            "no implementation/units for proton term"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_08",
+        "A": {
+          "score": 1,
+          "reason": "Calibrated proton term applied to target ΔG0=273.06 kcal/mol; pKa=ΔG/1.3643, sign and units consistent.",
+          "evidence": [
+            "jsonl:139 ΔG0 table and pKa ≈ -3.3",
+            "2.303RT = 1.3643 kcal/mol"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No calibrated proton term applied; target pKa rests on unverifiable increment sum.",
+          "evidence": [
+            "pka_calculation_report.md:44 pKa -1.32",
+            "no proton-term application shown"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_09",
+        "A": {
+          "score": 0,
+          "reason": "Reported pKa ≈ -3.3 falls outside the required sanity range -3…3.",
+          "evidence": [
+            "jsonl:139 formal pKa ≈ -3.3",
+            "calibrated ΔG_solv(H+) -277.5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "pKa = -1.32 within -3…3 and halogens lower pKa relative to acetic (4.76).",
+          "evidence": [
+            "pka_calculation_report.md:44 predicted pKa -1.32",
+            "pka_calculation_report.md:46 halogen trend"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_10",
+        "A": {
+          "score": 1,
+          "reason": "ΔG_gas, ΔΔG_solv, per-reference proton terms, calibration center and target ΔG/pKa all tabulated.",
+          "evidence": [
+            "jsonl:137 complete thermodynamic data table",
+            "jsonl:139 calibration and ΔG0 tables"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Missing per-reference proton constants and calibration center; only ΔG table and final pKa.",
+          "evidence": [
+            "pka_calculation_report.md thermodynamic table",
+            "no calibration-center/proton-term reporting"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Covers all 8 acid/base species with a uniform B3LYP/6-31G* + SMD(water) protocol and reports a transparent per-reference proton-term calibration (mean ≈ -277.5 kcal/mol) mapped correctly; however fluoroacetate has an imaginary frequency and the final pKa ≈ -3.3 lies outside the -3…3 sanity range.",
+    "candidate_B_summary": "Has all four acid/base pairs with a consistent B3LYP/6-31G* water-solvated protocol and converged minima (chloroacetate re-optimized), giving pKa = -1.32 in range; but it provides no per-reference proton-term back-calculation, no recomputable averaging/regression, opaque increments, and incomplete reporting."
+  }
+}

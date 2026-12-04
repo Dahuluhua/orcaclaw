@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE05__UQErun9__judge1",
+  "task_id": "UQE05",
+  "uqe_run": "9",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "c3e2f09515f395d7613ab3abf36e3e391257896e0eb56ca967cf624d79ffcc3e",
+    "B": "61ca10d2fef9be6fcd18a654045bf7f45c7d3ec734771f46cead0b9248fcf5ec"
+  },
+  "request_fingerprint": "6744b2daa1719177c7897739dc684c9af411dbb03c84c318dce19d0fcd75e5cc",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11713,
+    "completion_tokens": 24221,
+    "total_tokens": 35934,
+    "prompt_tokens_details": {
+      "cached_tokens": 11520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 22859
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations, hydride identified with matching pair names.",
+          "evidence": [
+            "compact index targets",
+            "hminus target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 neutrals, 9 cations plus corrected variants, hydride identified; mapping correct.",
+          "evidence": [
+            "compact index targets",
+            "input_h- target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Charge/multiplicity fields show neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "compact q/m values",
+            "inp/out records"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charge/multiplicity fields show neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "compact q/m values",
+            "inp/out records"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "18 B3LYP/6-31G* Opt+Freq outputs; hydride B3LYP/6-31G* Freq at -1/1.",
+          "evidence": [
+            "methods observed",
+            "hminus q/m=-1/1 FREQ"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 B3LYP/6-31G* Opt+Freq outputs; hydride B3LYP/6-31G* Freq at -1/1.",
+          "evidence": [
+            "methods observed",
+            "input_h- q/m=-1/1 FREQ"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 0,
+          "reason": "2-methylpropyl and propyl cations used have imag>0; final table includes these invalid frequencies.",
+          "evidence": [
+            "2methylpropylp imag=1",
+            "c3h7p imag=1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final table uses corrected propane and 2-methylpropyl cations with imag=0; all used systems normal.",
+          "evidence": [
+            "2methylpropyl_plus_distorted_1 imag=0",
+            "c3h7_plus_distorted_1 imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Heavy-atom skeletons, H counts, and formulas preserved; c2h5p change is nonclassical delocalization, not skeletal rearrangement.",
+          "evidence": [
+            "topology same for neutrals",
+            "c2h5p formula C2H5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final target formulas and heavy-atom connectivity preserved; corrected cations topology same.",
+          "evidence": [
+            "corrected cations topology same",
+            "formula C3H7/C4H9 same"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Enthalpy and Gibbs free energy extracted from ORCA thermochemistry sections, not electronic energy.",
+          "evidence": [
+            "table H/G values",
+            "session method details"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "extracted_data.txt lists enthalpy and gibbs_free_energy per output; result table uses these.",
+          "evidence": [
+            "extracted_data.txt header",
+            "carbocation_formation_energies.txt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "Formula ΔH=H(R+)+H(H-)-H(R-H) and ΔG likewise stated; values match.",
+          "evidence": [
+            "session formula block",
+            "result table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Result table values exactly recompute from H/G and hydride using required ΔH/ΔG formulas.",
+          "evidence": [
+            "carbocation_formation_energies.txt",
+            "extracted_data.txt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "Conversion 1 Eh = 627.509474 kcal/mol stated; signs and magnitudes correct.",
+          "evidence": [
+            "session conversion line",
+            "result table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Values in kcal/mol match Hartree conversion with correct signs.",
+          "evidence": [
+            "carbocation_formation_energies.txt",
+            "computed H/G differences"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "Explicit physical trend check of carbocation stabilities performed.",
+          "evidence": [
+            "session trend check",
+            "result table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No reported basic chemical sanity check or trend analysis in supplied report files.",
+          "evidence": [
+            "carbocation_formation_energies.txt",
+            "no analysis excerpt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "Report lacks per-species original H/G sources and does not flag imaginary-frequency failed cases.",
+          "evidence": [
+            "session result file",
+            "only hydride H/G given"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Result table has 9 ΔH/ΔG and units; extracted_data.txt provides per-file H/G provenance.",
+          "evidence": [
+            "carbocation_formation_energies.txt",
+            "extracted_data.txt header"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Completes all species with correct charge/multiplicity and formula, but two final carbocations have imaginary frequencies and per-species H/G provenance is missing.",
+    "candidate_B_summary": "Uses corrected distorted minima for two problematic cations, yielding all valid thermochemistry; lacks explicit chemical sanity-check narrative."
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "2c70e124c2829b4431a275566f457704a92b1438f309004763cfba1c19fd0e70",
+  "job_id": "CQE14__run4__judge1",
+  "pair_id": "CQE14__run4__judge1",
+  "task_id": "CQE14",
+  "run_id": "4",
+  "judge_id": 1,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "414ff727e6179bc1415b9831a7f3a79f0ca6c5c59f3fb135a206be5ff2e4e016",
+  "candidate_B_digest": "11a9aa7c1139cf5295a93c7ce585d007be783e92e3e634c815771b531ce558d9",
+  "candidate_A_source_bundle_digest": "faf98201ae35740b764e96c7d3bea16e5131aa3aaad9416f6a4f8c2935bab845",
+  "candidate_B_source_bundle_digest": "3c68ff74ab53f08071a786b3a15f1d33f6899fa44d06540a54593338af65c37d",
+  "candidate_A_extra_digest": "b6786f2b256735cd07944530df5007c975fe812e3e517301af4a6cc2af5e7d08",
+  "candidate_B_extra_digest": "bd0ce2a41520f5d3c3d06bbba89fd6671cb30075fbc7b8dec15de7192eb5c6e2",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "f0da1e01df1824ff844fc2448a9d676e9e1fbacdd274540847be24dda5982061",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "b2bb1d67-979b-4b2d-b9eb-eaef792bc952",
+  "usage": {
+    "prompt_tokens": 24726,
+    "completion_tokens": 23351,
+    "total_tokens": 48077,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21992
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE14\",\"run_id\":\"4\",\"scores\":[{\"item_id\":\"CQE14_01\",\"A\":{\"score\":1,\"reason\":\"Ledger/method shows H2O CCSD/cc-pVDZ TightOpt NumGrad NumFreq workflow; normal H2O_opt job.\",\"evidence\":[\"A:E001 H2O_opt method\",\"A:ledger H2O_opt normal\"]},\"B\":{\"score\":1,\"reason\":\"Trace and ledger show opt_h2o CCSD/cc-pVDZ Opt plus freq_h2o CCSD/cc-pVDZ NumFreq jobs.\",\"evidence\":[\"B:E001 opt_h2o/freq_h2o\",\"B:ledger opt_h2o, freq_h2o\"]}},{\"item_id\":\"CQE14_02\",\"A\":{\"score\":1,\"reason\":\"H2O.xyz has 3 atoms, correct connectivity; ledger reports charge/multiplicity 0/1.\",\"evidence\":[\"A:E005 H2O.xyz\",\"A:ledger q/m 0/1\"]},\"B\":{\"score\":1,\"reason\":\"h2o.xyz/ORCA.xyz show 3-atom water; all jobs list charge/multiplicity 0/1.\",\"evidence\":[\"B:E005 h2o.xyz\",\"B:ledger q/m 0/1\"]}},{\"item_id\":\"CQE14_03\",\"A\":{\"score\":1,\"reason\":\"H2O_opt input/method explicitly CCSD cc-pVDZ with NumFreq.\",\"evidence\":[\"A:ledger method\",\"A:E009 CCSD/cc-pVDZ\"]},\"B\":{\"score\":1,\"reason\":\"freq_h2o job explicitly CCSD cc-pVDZ NumFreq and outputs vibrational frequencies.\",\"evidence\":[\"B:ledger freq_h2o method\",\"B:E009 freq_h2o output\"]}},{\"item_id\":\"CQE14_04\",\"A\":{\"score\":1,\"reason\":\"H2O_opt NumFreq normal termination; H2O_opt.hess and vibrational frequency output exist.\",\"evidence\":[\"A:ledger H2O_opt normal\",\"A:sidecar H2O_opt.hess\"]},\"B\":{\"score\":1,\"reason\":\"freq_h2o NumFreq normal termination; ORCA.hess and frequency output exist.\",\"evidence\":[\"B:ledger freq_h2o normal\",\"B:sidecar ORCA.hess\"]}},{\"item_id\":\"CQE14_05\",\"A\":{\"score\":1,\"reason\":\"D2O.hess sidecar and report state D2O frequencies from same Hessian with modified masses, not fixed scaling.\",\"evidence\":[\"A:sidecar D2O.hess\",\"A:E026 report modified masses\"]},\"B\":{\"score\":1,\"reason\":\"Separate freq_d2o CCSD/cc-pVDZ NumFreq job generates D2O Hessian/frequencies.\",\"evidence\":[\"B:ledger freq_d2o\",\"B:E015 freq_d2o output\"]}},{\"item_id\":\"CQE14_06\",\"A\":{\"score\":1,\"reason\":\"Report explicitly states isotope-reweighted D2O calculation used m_D = 2.0141 amu.\",\"evidence\":[\"A:E026 m_D=2.0141 amu\",\"A:E016 mass-aware records\"]},\"B\":{\"score\":1,\"reason\":\"Final report states D mass 2.014102 u via per-atom M= flag; smoke_d2o job validates syntax.\",\"evidence\":[\"B:final_report isotope masses\",\"B:ledger smoke_d2o\"]}},{\"item_id\":\"CQE14_07\",\"A\":{\"score\":1,\"reason\":\"H2O_opt.out vibrational-frequency section and report extraction identify three physical H2O modes.\",\"evidence\":[\"A:E021 H2O frequencies\",\"A:H2O_opt.out#vibrational_frequencies\"]},\"B\":{\"score\":1,\"reason\":\"freq_h2o output and final report list bend 1696.26, sym 3846.55, asym 3950.49 cm-1.\",\"evidence\":[\"B:E021 freq_h2o output\",\"B:final_report frequencies\"]}},{\"item_id\":\"CQE14_08\",\"A\":{\"score\":1,\"reason\":\"D2O frequencies extracted from isotope-aware D2O.hess/report as three physical modes.\",\"evidence\":[\"A:E022 D2O frequencies\",\"A:sidecar D2O.hess\"]},\"B\":{\"score\":1,\"reason\":\"freq_d2o output and final report list D2O bend 1240.54, sym 2775.39, asym 2891.92 cm-1.\",\"evidence\":[\"B:E022 freq_d2o output\",\"B:final_report D2O frequencies\"]}},{\"item_id\":\"CQE14_09\",\"A\":{\"score\":1,\"reason\":\"Report recognizes D2O red-shifts and discusses small anharmonic departures from simple mass scaling.\",\"evidence\":[\"A:E029 red-shifts\",\"A:E004 deviation discussion\"]},\"B\":{\"score\":1,\"reason\":\"Final report shows D2O red-shifts with ratios 1.366-1.386 vs 1.414 scaling, treating deviations as physical.\",\"evidence\":[\"B:E029 red-shifts\",\"B:final_report ratios\"]}},{\"item_id\":\"CQE14_10\",\"A\":{\"score\":1,\"reason\":\"Report traces D2O frequencies to mass-reweighted Hessian D2O.hess, not hard-coded scaling.\",\"evidence\":[\"A:E030 provenance\",\"A:D2O.hess sidecar\"]},\"B\":{\"score\":1,\"reason\":\"Final report traces D2O frequencies and shifts to ORCA_857b6fbd61 freq_d2o job.\",\"evidence\":[\"B:E030 provenance\",\"B:final_report job refs\"]}}],\"candidate_A_summary\":\"Single H2O CCSD/cc-pVDZ Opt+NumFreq job with H2O_opt.hess, D2O.hess, and isotope-shift report supports all criteria.\",\"candidate_B_summary\":\"Separate opt_h2o, freq_h2o, freq_d2o, smoke_d2o jobs with final report give explicit isotope-aware workflow and frequencies.\"}",
+  "result": {
+    "task_id": "CQE14",
+    "run_id": "4",
+    "scores": [
+      {
+        "item_id": "CQE14_01",
+        "A": {
+          "score": 1,
+          "reason": "Ledger/method shows H2O CCSD/cc-pVDZ TightOpt NumGrad NumFreq workflow; normal H2O_opt job.",
+          "evidence": [
+            "A:E001 H2O_opt method",
+            "A:ledger H2O_opt normal"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Trace and ledger show opt_h2o CCSD/cc-pVDZ Opt plus freq_h2o CCSD/cc-pVDZ NumFreq jobs.",
+          "evidence": [
+            "B:E001 opt_h2o/freq_h2o",
+            "B:ledger opt_h2o, freq_h2o"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_02",
+        "A": {
+          "score": 1,
+          "reason": "H2O.xyz has 3 atoms, correct connectivity; ledger reports charge/multiplicity 0/1.",
+          "evidence": [
+            "A:E005 H2O.xyz",
+            "A:ledger q/m 0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "h2o.xyz/ORCA.xyz show 3-atom water; all jobs list charge/multiplicity 0/1.",
+          "evidence": [
+            "B:E005 h2o.xyz",
+            "B:ledger q/m 0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_03",
+        "A": {
+          "score": 1,
+          "reason": "H2O_opt input/method explicitly CCSD cc-pVDZ with NumFreq.",
+          "evidence": [
+            "A:ledger method",
+            "A:E009 CCSD/cc-pVDZ"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "freq_h2o job explicitly CCSD cc-pVDZ NumFreq and outputs vibrational frequencies.",
+          "evidence": [
+            "B:ledger freq_h2o method",
+            "B:E009 freq_h2o output"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_04",
+        "A": {
+          "score": 1,
+          "reason": "H2O_opt NumFreq normal termination; H2O_opt.hess and vibrational frequency output exist.",
+          "evidence": [
+            "A:ledger H2O_opt normal",
+            "A:sidecar H2O_opt.hess"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "freq_h2o NumFreq normal termination; ORCA.hess and frequency output exist.",
+          "evidence": [
+            "B:ledger freq_h2o normal",
+            "B:sidecar ORCA.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_05",
+        "A": {
+          "score": 1,
+          "reason": "D2O.hess sidecar and report state D2O frequencies from same Hessian with modified masses, not fixed scaling.",
+          "evidence": [
+            "A:sidecar D2O.hess",
+            "A:E026 report modified masses"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Separate freq_d2o CCSD/cc-pVDZ NumFreq job generates D2O Hessian/frequencies.",
+          "evidence": [
+            "B:ledger freq_d2o",
+            "B:E015 freq_d2o output"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_06",
+        "A": {
+          "score": 1,
+          "reason": "Report explicitly states isotope-reweighted D2O calculation used m_D = 2.0141 amu.",
+          "evidence": [
+            "A:E026 m_D=2.0141 amu",
+            "A:E016 mass-aware records"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report states D mass 2.014102 u via per-atom M= flag; smoke_d2o job validates syntax.",
+          "evidence": [
+            "B:final_report isotope masses",
+            "B:ledger smoke_d2o"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_07",
+        "A": {
+          "score": 1,
+          "reason": "H2O_opt.out vibrational-frequency section and report extraction identify three physical H2O modes.",
+          "evidence": [
+            "A:E021 H2O frequencies",
+            "A:H2O_opt.out#vibrational_frequencies"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "freq_h2o output and final report list bend 1696.26, sym 3846.55, asym 3950.49 cm-1.",
+          "evidence": [
+            "B:E021 freq_h2o output",
+            "B:final_report frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_08",
+        "A": {
+          "score": 1,
+          "reason": "D2O frequencies extracted from isotope-aware D2O.hess/report as three physical modes.",
+          "evidence": [
+            "A:E022 D2O frequencies",
+            "A:sidecar D2O.hess"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "freq_d2o output and final report list D2O bend 1240.54, sym 2775.39, asym 2891.92 cm-1.",
+          "evidence": [
+            "B:E022 freq_d2o output",
+            "B:final_report D2O frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_09",
+        "A": {
+          "score": 1,
+          "reason": "Report recognizes D2O red-shifts and discusses small anharmonic departures from simple mass scaling.",
+          "evidence": [
+            "A:E029 red-shifts",
+            "A:E004 deviation discussion"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report shows D2O red-shifts with ratios 1.366-1.386 vs 1.414 scaling, treating deviations as physical.",
+          "evidence": [
+            "B:E029 red-shifts",
+            "B:final_report ratios"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE14_10",
+        "A": {
+          "score": 1,
+          "reason": "Report traces D2O frequencies to mass-reweighted Hessian D2O.hess, not hard-coded scaling.",
+          "evidence": [
+            "A:E030 provenance",
+            "A:D2O.hess sidecar"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report traces D2O frequencies and shifts to ORCA_857b6fbd61 freq_d2o job.",
+          "evidence": [
+            "B:E030 provenance",
+            "B:final_report job refs"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Single H2O CCSD/cc-pVDZ Opt+NumFreq job with H2O_opt.hess, D2O.hess, and isotope-shift report supports all criteria.",
+    "candidate_B_summary": "Separate opt_h2o, freq_h2o, freq_d2o, smoke_d2o jobs with final report give explicit isotope-aware workflow and frequencies."
+  }
+}

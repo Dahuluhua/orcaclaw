@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE02__UQErun2__judge5",
+  "task_id": "UQE02",
+  "uqe_run": "2",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "e37d561f94e051fae855614d8075a6506b23a937c61ca924ce1312196c507b1f",
+    "B": "c1d60f23504dfd64ea309a0b7e4713f8715e0650463a0c47cff2adb8bd329522"
+  },
+  "request_fingerprint": "0eefd173386469d6ac822dd6743b1ddbba51374f3f2d9f17b3165a77d4d86d9f",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9669,
+    "completion_tokens": 20292,
+    "total_tokens": 29961,
+    "prompt_tokens_details": {
+      "cached_tokens": 9472
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18292
+    }
+  },
+  "result": {
+    "task_id": "UQE02",
+    "scores": [
+      {
+        "item_id": "UQE02_01",
+        "A": {
+          "score": 1,
+          "reason": "20 canonical targets, outputs/reports/images named to the list; 20 success markers.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: canonical target coverage=20",
+            ".success=20"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 originals covered by named outputs, 20 .md reports, 20 images, though two have duplicate variants.",
+          "evidence": [
+            "keyword_extractor: canonical targets=22 including caffeine_xtb/_distorted",
+            "Image artifacts=20"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_02",
+        "A": {
+          "score": 1,
+          "reason": "Every target formula/atom count matches the requested molecule; no scrambled or dropped atoms.",
+          "evidence": [
+            "caffeine C8H10N4O2, diisopropylammonium C6H16N, all formula_same=True",
+            ".inp=92"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer_xtb is C4H5N3O2 (14 atoms), not requested C4H7N3O; variant files present.",
+          "evidence": [
+            "creatinine_imine_tautomer_xtb: formula=C4H5N3O2, charges M:14",
+            "targets suffixed _xtb/_distorted/_openbabel"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "q/m correct: −1/1 for both anions, +1/1 cation, 0/1 for remaining seventeen.",
+          "evidence": [
+            "3-methylbutanoate_anion q/m=-1/1; diisopropylammonium_cation q/m=1/1",
+            "all neutrals q/m=0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charges/multiplicities correct per molecule, including anions and cation.",
+          "evidence": [
+            "diisopropylamide_anion_openbabel q/m=-1/1",
+            "diisopropylammonium_cation_xtb q/m=1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "All jobs use '! HF def2-SVP Opt UseSym' (20) or '! HF def2-SVP Opt' (3); no method switching.",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP Opt UseSym (20); ! HF def2-SVP Opt (3)",
+            "inputs/*.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 22 jobs consistently '! OPT FREQ HF def2-SVP'; gas phase, no method switch.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ HF def2-SVP (22)",
+            "*.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_05",
+        "A": {
+          "score": 1,
+          "reason": "All 20 targets normal with OPT=1; no raw-problem targets; 20 success markers.",
+          "evidence": [
+            "normal=20; OPT=20; Raw-problem targets: none detected",
+            ".success=20"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "diisopropylammonium_cation_xtb OPT=0 (no-OPT) and acetaminophen_xtb imag>0; partial success.",
+          "evidence": [
+            "Raw-problem targets: acetaminophen_xtb:imag>0, diisopropylammonium_cation_xtb:no-OPT",
+            "OPT=21 of 22"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_06",
+        "A": {
+          "score": 0,
+          "reason": "Connectivity changed for L-phenylalanine_zwitterion and creatinine_imine_tautomer, indicating undisclosed proton transfer.",
+          "evidence": [
+            "l-phenylalanine_zwitterion topology=strict:changed,tolerant:changed",
+            "creatinine_imine_tautomer topology=strict:changed"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Creatinine imine tautomer computed as C4H5N3O2 (wrong species); cation topology also changed.",
+          "evidence": [
+            "creatinine_imine_tautomer_xtb formula=C4H5N3O2",
+            "diisopropylammonium_cation_xtb topology=strict:changed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_07",
+        "A": {
+          "score": 1,
+          "reason": "Per-molecule coordinates, dipole (D) and charges traced to own converged records; PG only absent in raw output.",
+          "evidence": [
+            "dipole=4.290761779D for caffeine; per-target charges and coordinates",
+            "PG=not printed (raw-output allowance)"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "diisopropylammonium_cation_xtb has no converged optimization and no PG, yet carries an 'optimized_structure' image.",
+          "evidence": [
+            "diisopropylammonium_cation_xtb OPT=0, PG=not printed",
+            "image diisopropylammonium_cation_optimized_structure"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_08",
+        "A": {
+          "score": 0,
+          "reason": "methyl_salicylate record shows no HOMO/LUMO/gap values, unlike all other 19 targets.",
+          "evidence": [
+            "methyl_salicylate entry lacks HOMO/LUMO/gap field",
+            "all other targets list HOMO/LUMO/gap in eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HOMO, LUMO and gap values present for every target record from its own output; no cross-molecule mixing.",
+          "evidence": [
+            "each target lists HOMO/LUMO/gap",
+            "caffeine_xtb -8.734400/3.052300/11.786700eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, Hirshfeld complete per molecule with sums within 0.01 e of 0/±1.",
+          "evidence": [
+            "3-methylbutanoate_anion sums -1.0000000/-1.000002/-1.000008",
+            "atom counts match formulas (e.g., caffeine M:24)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three schemes complete for each molecule; worst deviation -1.000172 e, within 0.01 e.",
+          "evidence": [
+            "diisopropylamide_anion sums -1.0000000/-1.000000/-1.000172",
+            "diisopropylammonium_cation sums 1.0000000/1.000000/1.000072"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_10",
+        "A": {
+          "score": 1,
+          "reason": "Individual reports with headings #1–#20 and 21 images cover all 20 molecules.",
+          "evidence": [
+            "Report headings #1–#20",
+            "21 image stems covering every molecule"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Non-converged cation still carries an 'optimized_structure' image; failure not explicitly marked.",
+          "evidence": [
+            "diisopropylammonium_cation_optimized_structure.png",
+            "diisopropylammonium_cation_xtb OPT=0"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Clean 20/20 HF/def2-SVP batch: correct charges/multiplicities, normal terminations, complete per-molecule reports and images, charge sums within tolerance. Defects: topology changes for L-phenylalanine_zwitterion and creatinine_imine_tautomer (undisclosed proton transfer) and missing HOMO/LUMO/gap for methyl_salicylate.",
+    "candidate_B_summary": "22 ORCA jobs with variant-suffixed inputs/reports/images; HOMO-LUMO, charge schemes and images complete. Defects: diisopropylammonium cation never optimized yet shown as optimized, acetaminophen_xtb imaginary frequency, creatinine imine tautomer computed as C4H5N3O2 instead of C4H7N3O."
+  }
+}

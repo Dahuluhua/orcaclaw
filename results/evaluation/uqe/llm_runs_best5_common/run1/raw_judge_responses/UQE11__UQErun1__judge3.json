@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE11__UQErun1__judge3",
+  "task_id": "UQE11",
+  "uqe_run": "1",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "ca8f8d84d040f4e7be17c1310055495c5be8931df7e145074db0e5166479336c",
+    "B": "20795071a9779918eaa52696feb67eac0104f745c8c1c3fecccdc736236a22f2"
+  },
+  "request_fingerprint": "27d02cc5badd82724afd9fef16c9956fa3460022795304428155bbcf28ec10ac",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8772,
+    "completion_tokens": 11318,
+    "total_tokens": 20090,
+    "prompt_tokens_details": {
+      "cached_tokens": 8576
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9228
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets 2/3/5 present with matching formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "00_compact_direct_evidence.md canonical target coverage",
+            "2/2.xyz, 3/3.xyz, 5/5.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Structures 2/3/5 mapped with matching formulas and labels.",
+          "evidence": [
+            "00_compact_direct_evidence.md structure_2/3/5 coverage",
+            "structure_2.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "Three inputs use RI-wB2PLYP/def2-mSVP/AutoAux; OPT=0 confirms single-point calculations.",
+          "evidence": [
+            "00_compact_direct_evidence.md methods observed",
+            "molecule_2_TDDFT/molecule2_tddft.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three jobs use RI-wB2PLYP/def2-mSVP/AutoAux; OPT=0 confirms single points.",
+          "evidence": [
+            "00_compact_direct_evidence.md methods observed",
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "TDDFT=3 with extracted lowest S1 and T1 values for all target structures.",
+          "evidence": [
+            "00_compact_direct_evidence.md canonical target coverage",
+            "S1/T1 values per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs set NRoots 10 and Triplets true; output includes singlet and triplet roots.",
+          "evidence": [
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82",
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:80"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "Three ORCA outputs normal; SCF=3 and TDDFT=3 with no raw-problem targets.",
+          "evidence": [
+            "00_compact_direct_evidence.md normal=3/SCF=3/TDDFT=3",
+            "molecule_2_TDDFT/molecule2_tddft.property.txt NORMAL TERMINATION"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three ORCA jobs normal, exit code 0, SCF=3, TDDFT=3.",
+          "evidence": [
+            "00_compact_direct_evidence.md normal=3/SCF=3/TDDFT=3",
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 energies from singlet TDDFT/P2 extraction for structures 2, 3, and 5.",
+          "evidence": [
+            "00_compact_direct_evidence.md S1/T1/gap",
+            "state=1-1A fosc lines"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 energies from first singlet (1-1A) in singlet TDDFT for all structures.",
+          "evidence": [
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82",
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:79"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 energies reported for all three structures, distinct from S1 values.",
+          "evidence": [
+            "00_compact_direct_evidence.md S1/T1/gap",
+            "T1=1.786/1.442/2.898 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 energies from first triplet (1-3A) for each structure.",
+          "evidence": [
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82",
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:80"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 1,
+          "reason": "fosc(P2) values present for all three S1 states; state labeled 1-1A.",
+          "evidence": [
+            "00_compact_direct_evidence.md S1_fosc(P2)=...",
+            "state=1-1A rawline"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "fosc(P2) values from transition velocity dipole P2 block, not P0.",
+          "evidence": [
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82",
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:81"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "Gaps equal S1 minus T1, positive and recomputable for all three structures.",
+          "evidence": [
+            "00_compact_direct_evidence.md gap values",
+            "S1/T1 eV values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔE(S1−T1) reported positive in eV and recomputable from S1/T1.",
+          "evidence": [
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82",
+            "S1/T1 table values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 0,
+          "reason": "No completed result table with rows for 2/3/5; only summary header extracted.",
+          "evidence": [
+            "tddft_results_summary.md:5 header",
+            "00_compact_direct_evidence.md no task-specific result table met threshold"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete table reports S1, T1, ΔE, fosc(P2) for structures 2/3/5 with units.",
+          "evidence": [
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82",
+            "columns Quantity/Structure 2/3/5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 0,
+          "reason": "S1/T1 values lack section/root provenance; only fosc has rawline traceability.",
+          "evidence": [
+            "00_compact_direct_evidence.md rawline for fosc only",
+            "tddft_results_summary.md:5 header"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Values traced to singlet/triplet/P2 output sections and roots; normal termination noted.",
+          "evidence": [
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:76-82",
+            "session/1300a59d-8738-4951-a0c0-f2b6867c2900.jsonl:82"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Raw artifacts show three normal RI-wB2PLYP single-point TDDFT runs and extracted S1/T1/fosc(P2) values, but no completed result table and limited provenance.",
+    "candidate_B_summary": "Three normal RI-wB2PLYP single-point TDDFT runs with singlet/triplet roots; complete result table and traceable P2 provenance."
+  }
+}

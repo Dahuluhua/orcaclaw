@@ -1,0 +1,145 @@
+"""Read archived output artifacts for page/index/extraction entities only."""
+import csv, hashlib, json
+from collections import defaultdict
+from pathlib import Path
+
+BASE=Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用\codex_tmp\knowledge_jobs_replans")
+OUT=BASE/"results"; PAPER=Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用")
+CALLS=PAPER/"统计明细"/"details"/"tool_calls.csv"; RUNS=PAPER/"时长与单题统计"/"v2_task_run_phase_time.csv"
+def sha(p):
+ h=hashlib.sha256();
+ with p.open("rb") as f:
+  for b in iter(lambda:f.read(1048576),b""):h.update(b)
+ return h.hexdigest()
+def w(path,rows):
+ fields=sorted({k for r in rows for k in r})
+ with path.open("w",newline="",encoding="utf-8-sig") as f:
+  x=csv.DictWriter(f,fieldnames=fields);x.writeheader();x.writerows(rows)
+def obj(p):
+ try:return json.loads(p.read_text(encoding="utf-8"))
+ except Exception:return None
+def text(c): return c if isinstance(c,str) else "\n".join(str(x.get("text","")) for x in c if isinstance(x,dict)) if isinstance(c,list) else ""
+
+sources={}; raw_paths=set()
+with CALLS.open(encoding="utf-8-sig") as f:
+ for r in csv.DictReader(f):
+  sources[(r["dataset"],r["session_id"],r["tool_call_id"])]=r;raw_paths.add(Path(r["source_file"]))
+roster=list(csv.DictReader(RUNS.open(encoding="utf-8-sig")))
+artifact_files=[]
+for raw in raw_paths:
+ out=raw.parent.parent/"output"
+ if out.exists():
+  for pattern in ("page_index.json","section_index.json","title_index.json","output_record.json","output_values_*.json","electronic_structure_facts.json"):
+   artifact_files.extend(out.rglob(pattern))
+inputs=[CALLS,RUNS,*sorted(raw_paths),*sorted(set(artifact_files))]
+before={str(p):sha(p) for p in inputs}
+
+metrics={}; records=[]; fields=[]
+for raw in sorted(raw_paths):
+ related=[r for r in sources.values() if Path(r["source_file"])==raw]
+ dataset,sid,run,task=related[0]["dataset"],related[0]["session_id"],related[0]["run"],related[0]["task"]
+ key=(dataset,run,task,sid); m=defaultdict(int); m["output_dir_exists"]=int((raw.parent.parent/"output").exists())
+ for metric in ("page_query_calls","page_query_successes","returned_page_catalog_delivery_count","returned_page_catalog_entry_count","returned_read_page_delivery_count","section_read_calls","section_read_successes","extract_calls","extract_successful_requests","retrieval_packet_calls","retrieval_packet_successes","generated_page_slice_count","indexed_output_record_count","page_index_file_count","section_index_file_count","title_index_file_count","indexed_section_count","found_extracted_field_count","unique_found_extracted_result_entity_count","successful_electronic_facts_record_count"): m[metric]+=0
+ page_catalog_keys=set(); read_page_keys=set(); page_catalog_deliveries=0; page_body_deliveries=0; read_section_keys=set(); evidence_hit_keys=set(); found_field_entity_keys=set()
+ calls={}
+ with raw.open(encoding="utf-8") as f:
+  for line_no,line in enumerate(f,1):
+   try:r=json.loads(line)
+   except:continue
+   msg=r.get("message") if r.get("type")=="message" else None
+   if not isinstance(msg,dict):continue
+   if msg.get("role")=="assistant":
+    for p in msg.get("content",[]) if isinstance(msg.get("content"),list) else []:
+     if isinstance(p,dict) and p.get("type")=="toolCall":calls[str(p.get("id"))]=(str(p.get("name") or ""),line_no)
+   elif msg.get("role")=="toolResult":
+    name,cl=calls.get(str(msg.get("toolCallId")),("",None)); data=None
+    try:data=json.loads(text(msg.get("content")))
+    except:pass
+    if name=="orca__read_orca_output_pages":
+     m["page_query_calls"]+=1
+     if isinstance(data,dict) and str(data.get("status")).lower()=="completed":
+      m["page_query_successes"]+=1; d=data.get("data",{}) if isinstance(data.get("data"),dict) else {}
+      parent_record=d.get("record_id") or d.get("source_record_id") or ""
+      catalog=d.get("catalog",[])
+      for item in catalog if isinstance(catalog,list) else []:
+       if isinstance(item,dict) and item.get("page_id"):
+        page_catalog_deliveries+=1
+        page_catalog_keys.add("|".join((str(item.get("record_id") or parent_record),str(item.get("page_id")))))
+      page=d.get("page")
+      if isinstance(page,dict) and page.get("page_id"):
+       page_body_deliveries+=1
+       read_page_keys.add("|".join((str(page.get("record_id") or parent_record),str(page.get("page_id")))))
+    elif name=="orca__read_orca_output_section":
+     m["section_read_calls"]+=1
+     if isinstance(data,dict) and str(data.get("status")).lower()=="completed":
+      m["section_read_successes"]+=1; sec=(data.get("data",{}) or {}).get("section",{}) if isinstance(data.get("data"),dict) else {}
+      if isinstance(sec,dict) and sec.get("section_id"): read_section_keys.add("|".join(str(sec.get(k) or "") for k in ("source_run_id","record_id","section_id")))
+    elif name=="orca__extract_orca_output_values":
+     m["extract_calls"]+=1
+     if isinstance(data,dict) and str(data.get("status")).lower()=="completed":m["extract_successful_requests"]+=1
+    elif name=="orca__retrieve_orca_output_evidence":
+     m["retrieval_packet_calls"]+=1
+     if isinstance(data,dict) and str(data.get("status")).lower()=="completed":
+      m["retrieval_packet_successes"]+=1; d=data.get("data",{}) if isinstance(data.get("data"),dict) else {}
+      def nodes(x):
+       if isinstance(x,dict):
+        yield x
+        for v in x.values(): yield from nodes(v)
+       elif isinstance(x,list):
+        for v in x: yield from nodes(v)
+      for node in nodes(d.get("groups",[])):
+       if node.get("record_id") and node.get("section_id"): evidence_hit_keys.add("|".join(str(node.get(k) or "") for k in ("source_run_id","record_id","section_id","page_ids")))
+ # Actual artifact entities, keyed by scientific-run/record/page instead of tool-call count.
+ out=raw.parent.parent/"output"
+ complete_records=set(); page_records=set(); section_records=set(); title_files=set()
+ if out.exists():
+  for p in out.rglob("page_index.json"):
+   x=obj(p)
+   if not isinstance(x,dict):continue
+   rec=p.parent.name; sci=p.parents[4].name if len(p.parents)>=5 else ""
+   rk=sci+"|"+rec; page_records.add(rk)
+   pages=x.get("pages",[]) if isinstance(x.get("pages"),list) else []
+   m["generated_page_slice_count"]+=len(pages)
+   records.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"entity_type":"output_record_page_index","scientific_run_id":sci,"record_id":rec,"entity_id":rec,"entity_count":len(pages),"source_file":str(p)})
+  for p in out.rglob("section_index.json"):
+   x=obj(p)
+   if not isinstance(x,dict):continue
+   rec=p.parent.name; sci=p.parents[4].name if len(p.parents)>=5 else ""; rk=sci+"|"+rec; section_records.add(rk)
+   secs=x.get("sections",[]) if isinstance(x.get("sections"),list) else []
+   m["indexed_section_count"]+=len(secs)
+   records.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"entity_type":"output_record_section_index","scientific_run_id":sci,"record_id":rec,"entity_id":rec,"entity_count":len(secs),"source_file":str(p)})
+  for p in out.rglob("title_index.json"):
+   x=obj(p); title_files.add(str(p))
+   titles=x.get("titles",[]) if isinstance(x,dict) and isinstance(x.get("titles"),list) else []
+   records.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"entity_type":"title_index","scientific_run_id":p.parents[4].name,"record_id":"","entity_id":p.name,"entity_count":len(titles),"source_file":str(p)})
+  for p in out.rglob("output_values_*.json"):
+   x=obj(p)
+   if not isinstance(x,dict):continue
+   data=x.get("data") if isinstance(x.get("data"),dict) else x
+   rec=str(data.get("record_id") or "")
+   for val in data.get("fields",[]) if isinstance(data.get("fields"),list) else []:
+    if isinstance(val,dict) and val.get("found") is True:
+     ident=json.dumps({k:val.get(k) for k in ("name","value","unit","source_span","section_id")},sort_keys=True,ensure_ascii=False)
+     entity_key=hashlib.sha256(ident.encode()).hexdigest()[:20]
+     found_field_entity_keys.add((sid,rec,entity_key))
+     fields.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"entity_type":"found_extracted_field","record_id":rec,"entity_key":entity_key,"field_name":val.get("name",""),"source_file":str(p)})
+     m["found_extracted_field_count"]+=1
+  for p in out.rglob("electronic_structure_facts.json"):
+   x=obj(p)
+   if isinstance(x,dict) and isinstance(x.get("job_blocks"),list) and x["job_blocks"]:
+    fields.append({"dataset":dataset,"run":run,"task":task,"session_id":sid,"entity_type":"successful_electronic_facts_record","record_id":str(x.get("record_id") or p.parent.name),"entity_key":str(x.get("record_id") or p.parent.name),"field_name":"","source_file":str(p)})
+    m["successful_electronic_facts_record_count"]+=1
+ complete_records=page_records&section_records
+ m["returned_page_catalog_delivery_count"]=page_catalog_deliveries;m["returned_page_catalog_entry_count"]=len(page_catalog_keys);m["returned_read_page_delivery_count"]=page_body_deliveries;m["returned_read_page_entity_count"]=len(read_page_keys);m["returned_read_section_entity_count"]=len(read_section_keys);m["returned_evidence_hit_count"]=len(evidence_hit_keys);m["unique_found_extracted_result_entity_count"]=len(found_field_entity_keys)
+ m["indexed_output_record_count"]=len(complete_records);m["page_index_file_count"]=len(page_records);m["section_index_file_count"]=len(section_records);m["title_index_file_count"]=len(title_files)
+ metrics[key]=m
+rows=[]
+for r in roster:
+ k=(r["dataset"],r["run"],r["task"],r["session_id"]);m=metrics.get(k)
+ out={z:r.get(z,"") for z in ("dataset","run","task","session_id")}
+ if m is None:out.update({"output_metrics_status":"NA_no_observed_session"})
+ else:out.update(m);out["output_metrics_status"]="observed_output_dir" if m["output_dir_exists"] else "NA_output_dir_missing";out["index_build_call_count"]="" # no explicit index-build tool exists in the archived tool map
+ rows.append(out)
+w(OUT/"output_artifact_entities.csv",records);w(OUT/"output_extracted_result_entities.csv",fields);w(OUT/"task_run_output_artifact_metrics.csv",rows)
+after={str(p):sha(p) for p in inputs};w(OUT/"output_source_hashes_before_after.csv",[{"path":p,"sha256_before":before[p],"sha256_after":after[p],"unchanged":before[p]==after[p]} for p in before])
+assert all(before[p]==after[p] for p in before)

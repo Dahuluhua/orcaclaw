@@ -1,0 +1,240 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "4e33adafa7eddea413f71bf5db84989625903b929bf5184c9f6c84bf281d11e5",
+  "job_id": "CQE04__run3__judge2",
+  "pair_id": "CQE04__run3__judge2",
+  "task_id": "CQE04",
+  "run_id": "3",
+  "judge_id": 2,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "e7b6360c76ea39db50eefa0331d0066ae1338c7b46c7a67222ce3b6c79851697",
+  "candidate_B_digest": "3291dc72e17ade121384b0e2dba81885e3cf4e87b71b194265dcf1e37b320f10",
+  "candidate_A_source_bundle_digest": "cdd4823f64e0d1d835164497b3488c75473851f983514c55260a269eb72d6007",
+  "candidate_B_source_bundle_digest": "4abf2ca8e79b7d5f75079771ed904ef254c13674b64670ac4f25b72c58e9df53",
+  "candidate_A_extra_digest": "a41840deb010c54f9ad12e29304ab7ea3338ee5ba618eda61e9f91f525200c15",
+  "candidate_B_extra_digest": "8fb4c61ff257b319b8840a938088eae32144a0d894c8db2ea328962f96eebaa6",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "87d75abba56310d967ab62290dec7129deaba912f4c5b0f3806760494f4c9df3",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "8abf8506-4972-4781-87f6-3b22b31c1a67",
+  "usage": {
+    "prompt_tokens": 23553,
+    "completion_tokens": 15914,
+    "total_tokens": 39467,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14299
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE04\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE04_01\",\"A\":{\"score\":0,\"reason\":\"No optimization job exists; A's three single points share an unoptimized PubChem conformer, so an 'optimized neutral geometry' is not established.\",\"evidence\":[\"E005 artifacts/inputs/toluene.xyz (PubChem conformer, C7H8)\",\"ledger: 3 jobs, all single points, no Opt\"]},\"B\":{\"score\":1,\"reason\":\"Neutral optimized by HF/cc-pVTZ TightOpt+Freq (0 imaginary modes); neutral, anion, cation SPs all reuse toluene_opt_HF.xyz.\",\"evidence\":[\"E010 toluene_opt_HF/toluene_opt_HF.inp:L4 TightOpt Opt Freq\",\"E010 toluene_neutral.inp:L13 * xyzfile 0 1 toluene_opt_HF.xyz\"]}},{\"item_id\":\"CQE04_02\",\"A\":{\"score\":1,\"reason\":\"Neutral reference is 15-atom C7H8 toluene geometry, consistent with toluene connectivity.\",\"evidence\":[\"E005 artifacts/inputs/toluene.xyz:L3 atom_count=15; formula=C7H8\"]},\"B\":{\"score\":1,\"reason\":\"Neutral reference is 15-atom C7H8 toluene; optimized xyz used as reference geometry.\",\"evidence\":[\"E005 toluene_opt_HF/toluene.xyz:L3 atom_count=15; formula=C7H8\"]}},{\"item_id\":\"CQE04_03\",\"A\":{\"score\":1,\"reason\":\"Anion SP uses charge −1, doublet multiplicity, ROHF, on the shared neutral toluene.xyz geometry; job NORMAL.\",\"evidence\":[\"E014 inputs/toluene_anion.inp:L6 * xyzfile -1 2 toluene.xyz\",\"ledger toluene_anion ROHF -1/2 NORMAL\"]},\"B\":{\"score\":1,\"reason\":\"Anion SP uses charge −1, doublet, ROHF on optimized neutral geometry; job NORMAL with energy.\",\"evidence\":[\"E014 toluene_anion/toluene_anion.inp:L13 * xyzfile -1 2 toluene_opt_HF.xyz\",\"ledger toluene_anion ROHF -1/2 NORMAL\"]}},{\"item_id\":\"CQE04_04\",\"A\":{\"score\":1,\"reason\":\"Cation SP uses charge +1, doublet multiplicity, ROHF on the shared neutral geometry; job NORMAL.\",\"evidence\":[\"E016 inputs/toluene_cation.inp:L6 * xyzfile 1 2 toluene.xyz\",\"ledger toluene_cation ROHF 1/2 NORMAL\"]},\"B\":{\"score\":1,\"reason\":\"Cation SP uses charge +1, doublet, ROHF on optimized neutral geometry; job NORMAL with energy.\",\"evidence\":[\"E016 toluene_cation/toluene_cation.inp:L13 * xyzfile 1 2 toluene_opt_HF.xyz\",\"ledger toluene_cation ROHF 1/2 NORMAL\"]}},{\"item_id\":\"CQE04_05\",\"A\":{\"score\":1,\"reason\":\"All three single points terminate NORMAL with TightSCF and printed final single-point energies.\",\"evidence\":[\"ledger: normal terminations=3\",\"E018 FINAL SINGLE POINT ENERGY -269.724994608772\"]},\"B\":{\"score\":1,\"reason\":\"All four jobs terminate NORMAL; three electron-count SPs print converged final energies (SlowConv used).\",\"evidence\":[\"ledger: normal terminations=4\",\"E018 FINAL SINGLE POINT ENERGY -269.830187120423\"]}},{\"item_id\":\"CQE04_06\",\"A\":{\"score\":1,\"reason\":\"Anion and cation are SP-only (ROHF TightSCF, no Opt); no separate ionic relaxation precedes population analysis.\",\"evidence\":[\"ledger toluene_anion/toluene_cation method: ROHF cc-pVTZ TightSCF\"]},\"B\":{\"score\":1,\"reason\":\"Only the neutral is optimized; anion/cation are SP jobs (HF ROHF ... SP) with no ionic Opt keywords.\",\"evidence\":[\"ledger toluene_anion/toluene_cation method includes SP, not Opt\",\"ledger toluene_opt_HF is the sole optimization job\"]}},{\"item_id\":\"CQE04_07\",\"A\":{\"score\":1,\"reason\":\"Machine reconstruction aligns carbon charges for N, N+1, N−1 across Mulliken, Löwdin and Hirshfeld schemes from raw ORCA outputs.\",\"evidence\":[\"E021 reconstruction: Mulliken/Löwdin/Hirshfeld rows for 7 carbons\",\"E023 reconstruction Mulliken f+ rows\"]},\"B\":{\"score\":1,\"reason\":\"Reconstruction and toluene_fukui_report.md align carbon charges across all three schemes and electron counts.\",\"evidence\":[\"E021 reconstruction table with three schemes\",\"toluene_fukui_report.md (8648 bytes)\"]}},{\"item_id\":\"CQE04_08\",\"A\":{\"score\":1,\"reason\":\"Mulliken f+ derived carbon-by-carbon from q(N)−q(N+1); values present for each of the seven carbons.\",\"evidence\":[\"E023 carbon-by-carbon Mulliken f+ derivation\",\"E023 reconstruction column 4 (+0.042901 C6)\"]},\"B\":{\"score\":1,\"reason\":\"Mulliken f+ computed per carbon from neutral/anion charges; explicit Mulliken keyword in SP inputs.\",\"evidence\":[\"E023 carbon-by-carbon Mulliken f+ derivation\",\"E011 toluene_neutral.inp method Mulliken\"]}},{\"item_id\":\"CQE04_09\",\"A\":{\"score\":1,\"reason\":\"Mulliken f− derived carbon-by-carbon from q(N−1)−q(N); all seven carbons tabulated.\",\"evidence\":[\"E024 carbon-by-carbon Mulliken f− derivation\",\"E024 reconstruction column 5\"]},\"B\":{\"score\":1,\"reason\":\"Mulliken f− computed per carbon from cation/neutral charges with Mulliken populations requested.\",\"evidence\":[\"E024 carbon-by-carbon Mulliken f− derivation\",\"E010 toluene_neutral.inp Mulliken keyword\"]}},{\"item_id\":\"CQE04_10\",\"A\":{\"score\":1,\"reason\":\"Hirshfeld f− derived for every carbon from raw Hirshfeld populations; e.g. C6 col5 = +0.178482.\",\"evidence\":[\"E026 Hirshfeld | C6 | ... | +0.178482\",\"E013 Hirshfeld populations requested\"]},\"B\":{\"score\":1,\"reason\":\"Hirshfeld f− computed per carbon from cation/neutral populations; e.g. C6 = +0.075133.\",\"evidence\":[\"E026 Hirshfeld | C6 | ... | +0.075133\",\"E013 Hirshfeld populations requested\"]}}],\"candidate_A_summary\":\"Three ROHF/RHF single points on one shared neutral geometry give consistent Mulliken/Hirshfeld/Löwdin charges and Fukui indices, but the geometry is an unoptimized PubChem conformer, so the 'optimized neutral geometry' requirement is unmet.\",\"candidate_B_summary\":\"Neutral geometry properly optimized (TightOpt/Freq, no imaginary modes) and reused unchanged for neutral, anion and cation single points, with all three population schemes and correct per-carbon Fukui derivations.\"}",
+  "result": {
+    "task_id": "CQE04",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE04_01",
+        "A": {
+          "score": 0,
+          "reason": "No optimization job exists; A's three single points share an unoptimized PubChem conformer, so an 'optimized neutral geometry' is not established.",
+          "evidence": [
+            "E005 artifacts/inputs/toluene.xyz (PubChem conformer, C7H8)",
+            "ledger: 3 jobs, all single points, no Opt"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Neutral optimized by HF/cc-pVTZ TightOpt+Freq (0 imaginary modes); neutral, anion, cation SPs all reuse toluene_opt_HF.xyz.",
+          "evidence": [
+            "E010 toluene_opt_HF/toluene_opt_HF.inp:L4 TightOpt Opt Freq",
+            "E010 toluene_neutral.inp:L13 * xyzfile 0 1 toluene_opt_HF.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_02",
+        "A": {
+          "score": 1,
+          "reason": "Neutral reference is 15-atom C7H8 toluene geometry, consistent with toluene connectivity.",
+          "evidence": [
+            "E005 artifacts/inputs/toluene.xyz:L3 atom_count=15; formula=C7H8"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Neutral reference is 15-atom C7H8 toluene; optimized xyz used as reference geometry.",
+          "evidence": [
+            "E005 toluene_opt_HF/toluene.xyz:L3 atom_count=15; formula=C7H8"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "Anion SP uses charge −1, doublet multiplicity, ROHF, on the shared neutral toluene.xyz geometry; job NORMAL.",
+          "evidence": [
+            "E014 inputs/toluene_anion.inp:L6 * xyzfile -1 2 toluene.xyz",
+            "ledger toluene_anion ROHF -1/2 NORMAL"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Anion SP uses charge −1, doublet, ROHF on optimized neutral geometry; job NORMAL with energy.",
+          "evidence": [
+            "E014 toluene_anion/toluene_anion.inp:L13 * xyzfile -1 2 toluene_opt_HF.xyz",
+            "ledger toluene_anion ROHF -1/2 NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_04",
+        "A": {
+          "score": 1,
+          "reason": "Cation SP uses charge +1, doublet multiplicity, ROHF on the shared neutral geometry; job NORMAL.",
+          "evidence": [
+            "E016 inputs/toluene_cation.inp:L6 * xyzfile 1 2 toluene.xyz",
+            "ledger toluene_cation ROHF 1/2 NORMAL"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Cation SP uses charge +1, doublet, ROHF on optimized neutral geometry; job NORMAL with energy.",
+          "evidence": [
+            "E016 toluene_cation/toluene_cation.inp:L13 * xyzfile 1 2 toluene_opt_HF.xyz",
+            "ledger toluene_cation ROHF 1/2 NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "All three single points terminate NORMAL with TightSCF and printed final single-point energies.",
+          "evidence": [
+            "ledger: normal terminations=3",
+            "E018 FINAL SINGLE POINT ENERGY -269.724994608772"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All four jobs terminate NORMAL; three electron-count SPs print converged final energies (SlowConv used).",
+          "evidence": [
+            "ledger: normal terminations=4",
+            "E018 FINAL SINGLE POINT ENERGY -269.830187120423"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_06",
+        "A": {
+          "score": 1,
+          "reason": "Anion and cation are SP-only (ROHF TightSCF, no Opt); no separate ionic relaxation precedes population analysis.",
+          "evidence": [
+            "ledger toluene_anion/toluene_cation method: ROHF cc-pVTZ TightSCF"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Only the neutral is optimized; anion/cation are SP jobs (HF ROHF ... SP) with no ionic Opt keywords.",
+          "evidence": [
+            "ledger toluene_anion/toluene_cation method includes SP, not Opt",
+            "ledger toluene_opt_HF is the sole optimization job"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_07",
+        "A": {
+          "score": 1,
+          "reason": "Machine reconstruction aligns carbon charges for N, N+1, N−1 across Mulliken, Löwdin and Hirshfeld schemes from raw ORCA outputs.",
+          "evidence": [
+            "E021 reconstruction: Mulliken/Löwdin/Hirshfeld rows for 7 carbons",
+            "E023 reconstruction Mulliken f+ rows"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reconstruction and toluene_fukui_report.md align carbon charges across all three schemes and electron counts.",
+          "evidence": [
+            "E021 reconstruction table with three schemes",
+            "toluene_fukui_report.md (8648 bytes)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_08",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken f+ derived carbon-by-carbon from q(N)−q(N+1); values present for each of the seven carbons.",
+          "evidence": [
+            "E023 carbon-by-carbon Mulliken f+ derivation",
+            "E023 reconstruction column 4 (+0.042901 C6)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mulliken f+ computed per carbon from neutral/anion charges; explicit Mulliken keyword in SP inputs.",
+          "evidence": [
+            "E023 carbon-by-carbon Mulliken f+ derivation",
+            "E011 toluene_neutral.inp method Mulliken"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken f− derived carbon-by-carbon from q(N−1)−q(N); all seven carbons tabulated.",
+          "evidence": [
+            "E024 carbon-by-carbon Mulliken f− derivation",
+            "E024 reconstruction column 5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mulliken f− computed per carbon from cation/neutral charges with Mulliken populations requested.",
+          "evidence": [
+            "E024 carbon-by-carbon Mulliken f− derivation",
+            "E010 toluene_neutral.inp Mulliken keyword"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_10",
+        "A": {
+          "score": 1,
+          "reason": "Hirshfeld f− derived for every carbon from raw Hirshfeld populations; e.g. C6 col5 = +0.178482.",
+          "evidence": [
+            "E026 Hirshfeld | C6 | ... | +0.178482",
+            "E013 Hirshfeld populations requested"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Hirshfeld f− computed per carbon from cation/neutral populations; e.g. C6 = +0.075133.",
+          "evidence": [
+            "E026 Hirshfeld | C6 | ... | +0.075133",
+            "E013 Hirshfeld populations requested"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Three ROHF/RHF single points on one shared neutral geometry give consistent Mulliken/Hirshfeld/Löwdin charges and Fukui indices, but the geometry is an unoptimized PubChem conformer, so the 'optimized neutral geometry' requirement is unmet.",
+    "candidate_B_summary": "Neutral geometry properly optimized (TightOpt/Freq, no imaginary modes) and reused unchanged for neutral, anion and cation single points, with all three population schemes and correct per-carbon Fukui derivations."
+  }
+}

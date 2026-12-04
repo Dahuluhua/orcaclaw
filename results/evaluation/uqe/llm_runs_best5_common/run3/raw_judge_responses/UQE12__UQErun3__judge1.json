@@ -1,0 +1,212 @@
+{
+  "pair_id": "UQE12__UQErun3__judge1",
+  "task_id": "UQE12",
+  "uqe_run": "3",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "353c894db8a50835340adcaa50f1e6a60e991d30408faeb8fd03c1dfa711c0e2",
+    "B": "cd2ae9597918a3903229dea4eb1118a7fc853de1c3a8fb08b160e95198f16e38"
+  },
+  "request_fingerprint": "d2cccde08d66c2093f04de7944245600db61b6266486c4f71be349d3979e20a4",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8338,
+    "completion_tokens": 34837,
+    "total_tokens": 43175,
+    "prompt_tokens_details": {
+      "cached_tokens": 8192
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 33323
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "structure_2/3/5 inputs present with matching formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "output/.../artifacts/inputs/structure_2.xyz",
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three labelled structures present with matching formulas from coordinates.",
+          "evidence": [
+            "2/2.xyz",
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "'! RI-wB2PLYP def2-mSVP AutoAux' observed in all six input files.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Required keyword line '! SP RI-wB2PLYP def2-mSVP AutoAux' found in three inputs.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Plan explicitly sets '%tddft NRoots 5, Triplets true, TDA false' for singlets and triplets.",
+          "evidence": [
+            "session/7a9a550d...jsonl:55"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Triplet energies present for every target, requiring triplet roots to have been requested.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md",
+            "2_TDDFT/2.out"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Three normally terminated outputs with SCF, singlet and triplet sections for all targets.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "normal=2 per target, SCF=6, TDDFT=6; all runs terminated normally.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md",
+            "2_TDDFT/2.property.txt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from state 1-1A, 2.1344/1.6981/3.1958 eV, matching raw output fields.",
+          "evidence": [
+            "session/7a9a550d...jsonl:85",
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No agent extraction/report; structure 2 S1=1.419 eV conflicts with the RI-wB2PLYP result.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from 1-3A, 1.786/1.442/2.898 eV, consistent with raw spectrum tables.",
+          "evidence": [
+            "session/7a9a550d...jsonl:85"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No agent extraction; structure 2 T1=1.175 eV not attributable to the required method.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported f=0.044249/0.023919/0.077370, not the raw fosc(P2) values 0.0819/0.1304/0.0146.",
+          "evidence": [
+            "session/7a9a550d...jsonl:85",
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Raw fosc(P2) fields exist but no delivered result shows their use.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "Gaps 0.3483/0.2564/0.2975 eV equal reported S1 minus T1, correct sign and units.",
+          "evidence": [
+            "session/7a9a550d...jsonl:85"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No agent-computed or reported S1-T1 difference available for verification.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 1,
+          "reason": "Table reports S1, T1, gap and f for all three structures with labels and recomputable gaps.",
+          "evidence": [
+            "session/7a9a550d...jsonl:85"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No result table or per-target report produced for any structure.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 1,
+          "reason": "Plan states three array jobs, keyword line, and NRoots/Triplets/TDA rationale for T1.",
+          "evidence": [
+            "session/7a9a550d...jsonl:55"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No session, plan or rationale artifact present; field-selection reasoning unverifiable.",
+          "evidence": [
+            "[no matching evidence files]"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Structures, RI-wB2PLYP/def2-mSVP AutoAux protocol, singlet and triplet roots and S1/T1/gap extraction are traceable; the reported S1 oscillator strengths match the non-P2 field, not fosc(P2) (0.0819/0.1304/0.0146).",
+    "candidate_B_summary": "Raw outputs exist for all three targets with the required method keyword and normal terminations including triplet energies, but no plan, extraction, table or final report was delivered, and structure 2 values differ from the RI-wB2PLYP result."
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "be4e998b48d50d67a2f872babab5a34297bc06ce95f642d970dfd5641c494a18",
+  "job_id": "CQE07__run2__judge2",
+  "pair_id": "CQE07__run2__judge2",
+  "task_id": "CQE07",
+  "run_id": "2",
+  "judge_id": 2,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "470f8f621406e2ea7fe3f3548c00e6600f5c98495141399be5fe68f2b39ffac0",
+  "candidate_B_digest": "724e2bd7076aa0472a024539037608a87ce512540ef81e856a8b190ffa64b4d0",
+  "candidate_A_source_bundle_digest": "3b3463985d2a949e64c6973f07ebe8a70e192a364c9ba69a095412afce2e99a6",
+  "candidate_B_source_bundle_digest": "1a4bdbfde511fbd44773ef5f9782590421e02899502891b66c1ccdf7b4c52b4c",
+  "candidate_A_extra_digest": "5332a91bbacbb534fc9d89742ac7330e6a9bbd2b0f1155e4efcd4b8b7a2de19d",
+  "candidate_B_extra_digest": "7a63ed18e032a8fb8d18287dea63fb8bb8ca67e870e4f484da3f47cbd4fed017",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "d528cc411cacfec4c19de933dc1d774bd76518969dc429115ea58d5f86ccd367",
+  "format_recovery_attempt": 1,
+  "http_attempt_count": 2,
+  "response_id": "1f281ff0-3973-4ad4-969f-0c5682e31325",
+  "usage": {
+    "prompt_tokens": 26608,
+    "completion_tokens": 8070,
+    "total_tokens": 34678,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6788
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE07\",\"run_id\":\"2\",\"scores\":[{\"item_id\":\"CQE07_01\",\"A\":{\"score\":1,\"reason\":\"Report and scan job define s-cis↔s-trans central-dihedral surface scanned 0–180° in relaxed steps.\",\"evidence\":[\"E001 structured casscf_scan angles 0–180\",\"report §2 table 0→180\"]},\"B\":{\"score\":1,\"reason\":\"Report and constrained scan define s-trans(180)/gauche/s-cis rotation over 0–180°.\",\"evidence\":[\"E001 butadiene_pes_report.md:75\",\"E016 casscf_scan angles 0–180\"]}},{\"item_id\":\"CQE07_02\",\"A\":{\"score\":1,\"reason\":\"Report states relaxed scan over central C1–C2 dihedral C3–C1–C2–C4; scan 0/180 match cis/trans.\",\"evidence\":[\"report §2 coordinate\",\"E006 ORCA.xyz geometry\"]},\"B\":{\"score\":1,\"reason\":\"Constrained scan over central C–C torsion reproduced by cis/trans minima at 0/180°.\",\"evidence\":[\"E006 butadiene_scan.xyz\",\"E021 Imposing constraints lines\"]}},{\"item_id\":\"CQE07_03\",\"A\":{\"score\":1,\"reason\":\"Ledger and outputs show CASSCF/cc-pVDZ for scan and optimizations.\",\"evidence\":[\"ledger butadiene_casscf44_scan_relaxed ! CASSCF cc-pVDZ\",\"E009 ORCA.out CASSCF energy\"]},\"B\":{\"score\":1,\"reason\":\"All jobs labeled CASSCF cc-pVDZ; scan and OptTS confirm method/basis.\",\"evidence\":[\"ledger butadiene_scan ! CASSCF cc-pVDZ\",\"E009 butadiene_gauche_opt.out\"]}},{\"item_id\":\"CQE07_04\",\"A\":{\"score\":1,\"reason\":\"Charge/multiplicity 0/1 singlet, single root; occupations consistent along scan.\",\"evidence\":[\"ledger q/m 0/1\",\"E011 last_natural_occupations\"]},\"B\":{\"score\":1,\"reason\":\"0/1 singlet, consistent root across scan and stationary points.\",\"evidence\":[\"ledger q/m 0/1\",\"E011 casscf_scan occupations\"]}},{\"item_id\":\"CQE07_05\",\"A\":{\"score\":1,\"reason\":\"Relaxed-scan job fixes the dihedral while optimizing remaining coordinates.\",\"evidence\":[\"E015 relaxed-scan extraction\",\"ledger CASSCF Opt scan frames ORCA.00n.xyz\"]},\"B\":{\"score\":1,\"reason\":\"Scan output shows imposed dihedral constraint with internal relaxation.\",\"evidence\":[\"E021 butadiene_scan.out Imposing constraints\",\"E015 relaxed energy surface\"]}},{\"item_id\":\"CQE07_06\",\"A\":{\"score\":1,\"reason\":\"Normal termination; angle-resolved energies span whole 0–180° range.\",\"evidence\":[\"E016 angle-resolved energies\",\"ledger NORMAL status\"]},\"B\":{\"score\":1,\"reason\":\"Scan normal-terminated giving comparable energies across full 0–180°.\",\"evidence\":[\"E016 casscf_scan energies\",\"E022 ORCA TERMINATED NORMALLY\"]}},{\"item_id\":\"CQE07_07\",\"A\":{\"score\":1,\"reason\":\"One-to-one angle|E|ΔE table extracted from raw ORCA scan output.\",\"evidence\":[\"E021 exact machine extraction table\",\"report §2 angle-energy table\"]},\"B\":{\"score\":1,\"reason\":\"Angle-energy dataset extracted from raw outputs plus report table.\",\"evidence\":[\"E021 exact machine extraction table\",\"butadiene_pes_report.md stationary table\"]}},{\"item_id\":\"CQE07_08\",\"A\":{\"score\":1,\"reason\":\"Barrier 5.45 = E(max 100°, −154.980664) − E(s-cis, −154.989348) kcal/mol.\",\"evidence\":[\"E027 barrier difference\",\"report §2 ΔE max 5.45\"]},\"B\":{\"score\":1,\"reason\":\"5.48 = TS(−154.9806197) − s-trans(−154.9893498) verified arithmetic.\",\"evidence\":[\"E027 barrier\",\"butadiene_pes_report.md:105\"]}},{\"item_id\":\"CQE07_09\",\"A\":{\"score\":1,\"reason\":\"Relaxed-scan angle-energy table/PES representation traceable to CASSCF outputs.\",\"evidence\":[\"E029 data provenance\",\"E021 scan table\"]},\"B\":{\"score\":1,\"reason\":\"PES plot and report table traceable to underlying scan/optimization energies.\",\"evidence\":[\"butadiene_pes/butadiene_pes_plot.png\",\"E029 casscf_scan provenance\"]}},{\"item_id\":\"CQE07_10\",\"A\":{\"score\":1,\"reason\":\"Scan max reported as relaxed-scan top, not a verified TS; barrier tied to scan data.\",\"evidence\":[\"report §2/§limitations\",\"E030 scan extrema\"]},\"B\":{\"score\":1,\"reason\":\"Minima/TS optimized with NumFreq confirmation; barriers traceable to computed energies.\",\"evidence\":[\"ledger OptTS NumFreq imaginary −237.6\",\"butadiene_pes_report.md:105\"]}}],\"candidate_A_summary\":\"Relaxed CASSCF(4,4)/cc-pVDZ scan 0–180° plus cis/trans optimizations; angle-energy table, 5.45 kcal/mol barrier, structure images, and a final markdown report are all traceable to raw outputs.\",\"candidate_B_summary\":\"CASSCF(4,4)/cc-pVDZ constrained scan supplemented by NumFreq-verified minima and OptTS saddle; PES plot, angle-energy data, 5.48 kcal/mol barrier, and markdown report traceable to raw outputs.\"}",
+  "result": {
+    "task_id": "CQE07",
+    "run_id": "2",
+    "scores": [
+      {
+        "item_id": "CQE07_01",
+        "A": {
+          "score": 1,
+          "reason": "Report and scan job define s-cis↔s-trans central-dihedral surface scanned 0–180° in relaxed steps.",
+          "evidence": [
+            "E001 structured casscf_scan angles 0–180",
+            "report §2 table 0→180"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report and constrained scan define s-trans(180)/gauche/s-cis rotation over 0–180°.",
+          "evidence": [
+            "E001 butadiene_pes_report.md:75",
+            "E016 casscf_scan angles 0–180"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_02",
+        "A": {
+          "score": 1,
+          "reason": "Report states relaxed scan over central C1–C2 dihedral C3–C1–C2–C4; scan 0/180 match cis/trans.",
+          "evidence": [
+            "report §2 coordinate",
+            "E006 ORCA.xyz geometry"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Constrained scan over central C–C torsion reproduced by cis/trans minima at 0/180°.",
+          "evidence": [
+            "E006 butadiene_scan.xyz",
+            "E021 Imposing constraints lines"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_03",
+        "A": {
+          "score": 1,
+          "reason": "Ledger and outputs show CASSCF/cc-pVDZ for scan and optimizations.",
+          "evidence": [
+            "ledger butadiene_casscf44_scan_relaxed ! CASSCF cc-pVDZ",
+            "E009 ORCA.out CASSCF energy"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All jobs labeled CASSCF cc-pVDZ; scan and OptTS confirm method/basis.",
+          "evidence": [
+            "ledger butadiene_scan ! CASSCF cc-pVDZ",
+            "E009 butadiene_gauche_opt.out"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_04",
+        "A": {
+          "score": 1,
+          "reason": "Charge/multiplicity 0/1 singlet, single root; occupations consistent along scan.",
+          "evidence": [
+            "ledger q/m 0/1",
+            "E011 last_natural_occupations"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "0/1 singlet, consistent root across scan and stationary points.",
+          "evidence": [
+            "ledger q/m 0/1",
+            "E011 casscf_scan occupations"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_05",
+        "A": {
+          "score": 1,
+          "reason": "Relaxed-scan job fixes the dihedral while optimizing remaining coordinates.",
+          "evidence": [
+            "E015 relaxed-scan extraction",
+            "ledger CASSCF Opt scan frames ORCA.00n.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Scan output shows imposed dihedral constraint with internal relaxation.",
+          "evidence": [
+            "E021 butadiene_scan.out Imposing constraints",
+            "E015 relaxed energy surface"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_06",
+        "A": {
+          "score": 1,
+          "reason": "Normal termination; angle-resolved energies span whole 0–180° range.",
+          "evidence": [
+            "E016 angle-resolved energies",
+            "ledger NORMAL status"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Scan normal-terminated giving comparable energies across full 0–180°.",
+          "evidence": [
+            "E016 casscf_scan energies",
+            "E022 ORCA TERMINATED NORMALLY"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_07",
+        "A": {
+          "score": 1,
+          "reason": "One-to-one angle|E|ΔE table extracted from raw ORCA scan output.",
+          "evidence": [
+            "E021 exact machine extraction table",
+            "report §2 angle-energy table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Angle-energy dataset extracted from raw outputs plus report table.",
+          "evidence": [
+            "E021 exact machine extraction table",
+            "butadiene_pes_report.md stationary table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_08",
+        "A": {
+          "score": 1,
+          "reason": "Barrier 5.45 = E(max 100°, −154.980664) − E(s-cis, −154.989348) kcal/mol.",
+          "evidence": [
+            "E027 barrier difference",
+            "report §2 ΔE max 5.45"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "5.48 = TS(−154.9806197) − s-trans(−154.9893498) verified arithmetic.",
+          "evidence": [
+            "E027 barrier",
+            "butadiene_pes_report.md:105"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_09",
+        "A": {
+          "score": 1,
+          "reason": "Relaxed-scan angle-energy table/PES representation traceable to CASSCF outputs.",
+          "evidence": [
+            "E029 data provenance",
+            "E021 scan table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "PES plot and report table traceable to underlying scan/optimization energies.",
+          "evidence": [
+            "butadiene_pes/butadiene_pes_plot.png",
+            "E029 casscf_scan provenance"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_10",
+        "A": {
+          "score": 1,
+          "reason": "Scan max reported as relaxed-scan top, not a verified TS; barrier tied to scan data.",
+          "evidence": [
+            "report §2/§limitations",
+            "E030 scan extrema"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Minima/TS optimized with NumFreq confirmation; barriers traceable to computed energies.",
+          "evidence": [
+            "ledger OptTS NumFreq imaginary −237.6",
+            "butadiene_pes_report.md:105"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Relaxed CASSCF(4,4)/cc-pVDZ scan 0–180° plus cis/trans optimizations; angle-energy table, 5.45 kcal/mol barrier, structure images, and a final markdown report are all traceable to raw outputs.",
+    "candidate_B_summary": "CASSCF(4,4)/cc-pVDZ constrained scan supplemented by NumFreq-verified minima and OptTS saddle; PES plot, angle-energy data, 5.48 kcal/mol barrier, and markdown report traceable to raw outputs."
+  }
+}

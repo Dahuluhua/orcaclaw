@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "ffbcaa890d68957fcfdbf45ed36046ff8216a9954a2e09d5058b1336dd9b9ef7",
+  "job_id": "CQE08__run3__judge2",
+  "pair_id": "CQE08__run3__judge2",
+  "task_id": "CQE08",
+  "run_id": "3",
+  "judge_id": 2,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "a02a9ecab8955a069b900a6c4ec4c95eaff2e25bea3888ff1caed02bb4190a20",
+  "candidate_B_digest": "cac226a04dd987eff6508a5b3d7218bd373d6df22680afef28830717b8298e14",
+  "candidate_A_source_bundle_digest": "aa1411b8ddeee43f728727676c1997c4d0812e263b5a2c180576ae211d28bd96",
+  "candidate_B_source_bundle_digest": "e7b55bf5f6ac60fba4ab107b4b58d3993420a7194e103c9fd1557ed213de3531",
+  "candidate_A_extra_digest": "f413d0128d995c004e73a29fa4869f66ce89c5d53d58fe99a5b5db2019b542ac",
+  "candidate_B_extra_digest": "9e8e16d3b7756c8ae5706b64a9cd62ec49111ff0fd8b93d4d05c473ba1977214",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "99d2a5f6bff36ee9a543ef55dcab111a905c80d66781402d7710b07b3b9b9ca8",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "ac7b8b20-5117-45e4-b8bb-69c25f27b71a",
+  "usage": {
+    "prompt_tokens": 27865,
+    "completion_tokens": 14408,
+    "total_tokens": 42273,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12794
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE08\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE08_01\",\"A\":{\"score\":1,\"reason\":\"Ledger/trace order: endpoint Opt+Freq jobs, then NEB-CI neb_v2, then OptTS input fad_ts_neb.xyz; all four stages present in order.\",\"evidence\":[\"E001 trace tool batch\",\"optts ORCA.inp:7 * xyzfile 0 1 fad_ts_neb.xyz\"]},\"B\":{\"score\":1,\"reason\":\"Reconstruction inventory states optimized endpoints -> retained NEB -> OptTS/frequency TS -> IRC; job ledger matches and TS guess file is retained.\",\"evidence\":[\"activation_irc_reconstruction L3\",\"FAD_TS_opt/FAD_TS_guess.xyz\"]}},{\"item_id\":\"CQE08_02\",\"A\":{\"score\":1,\"reason\":\"freq_reactant minimum (-379.313050, 10-atom C2H4O4, 0 imaginary) matches opt_reactant3 fad_cyc_v2.xyz; report describes symmetric cyclic dimer.\",\"evidence\":[\"ledger freq_reactant / opt_reactant3\",\"E005 fad_dimer_final.xyz\"]},\"B\":{\"score\":1,\"reason\":\"FAD_reactant_opt Freq minimum -379.313048, zero imaginary modes, 10-atom C2H4O4 built from initial_geometries/FAD_reactant.xyz.\",\"evidence\":[\"ledger FAD_reactant_opt\",\"initial_geometries/FAD_reactant.xyz\"]}},{\"item_id\":\"CQE08_03\",\"A\":{\"score\":1,\"reason\":\"neb_v2 NEB-CI terminated normally with PBE0 D3BJ def2-TZVP NEB-CI; earlier exit=11 attempt superseded by converged run.\",\"evidence\":[\"ledger neb_v2\",\"ORCA.out#neb_path L457\"]},\"B\":{\"score\":1,\"reason\":\"FAD_NEB normal termination with PBE0 D3BJ def2-TZVP TightSCF NEB-CI, NImages 8, IDPP interpolation.\",\"evidence\":[\"ledger FAD_NEB\",\"FAD_NEB/FAD_NEB.inp:7-12\"]}},{\"item_id\":\"CQE08_04\",\"A\":{\"score\":0,\"reason\":\"OptTS job normal but shows zero imaginary modes and anomalous E=-379.211 Eh; report adopts NEB-CI image instead, so no evaluable OptTS candidate.\",\"evidence\":[\"ledger optts row\",\"final report section 6\"]},\"B\":{\"score\":1,\"reason\":\"FAD_TS_opt OptTS Freq normal, E=-379.305820, single imaginary mode -1091.13 cm-1 with thermochemistry present.\",\"evidence\":[\"ledger FAD_TS_opt\",\"FAD_TS_opt/FAD_TS_opt.out\"]}},{\"item_id\":\"CQE08_05\",\"A\":{\"score\":1,\"reason\":\"irc job PBE0 D3BJ def2-TZVP IRC TightSCF from the same fad_ts_neb.xyz TS, with forward and backward trajectory sidecars.\",\"evidence\":[\"ledger irc\",\"ORCA_IRC_F.xyz;ORCA_IRC_B.xyz\"]},\"B\":{\"score\":1,\"reason\":\"FAD_IRC bidirectional IRC at PBE0 D3BJ def2-TZVP TightSCF IRC starting from FAD_TS.xyz from the OptTS.\",\"evidence\":[\"FAD_IRC/FAD_IRC.inp:27\",\"ledger FAD_IRC\"]}},{\"item_id\":\"CQE08_06\",\"A\":{\"score\":1,\"reason\":\"IRC normal termination; forward/backward endpoint xyz retained and reconstruction lists IRC_F endpoint -379.31274 Eh, enough for connectivity.\",\"evidence\":[\"E020 activation_irc_reconstruction\",\"ORCA_IRC_B.xyz\"]},\"B\":{\"score\":1,\"reason\":\"IRC_F_trj and IRC_B_trj each ~18 kB plus 36 kB full trajectory show many steps executed in both directions.\",\"evidence\":[\"FAD_IRC/FAD_IRC_IRC_F_trj.xyz\",\"FAD_IRC/FAD_IRC_IRC_B_trj.xyz\"]}},{\"item_id\":\"CQE08_07\",\"A\":{\"score\":1,\"reason\":\"freq_ts frequencies: six near-zero modes plus exactly one imaginary -1072.02 cm-1 assigned to concerted proton transfer.\",\"evidence\":[\"ledger freq_ts imag=1\",\"ORCA.out#vibrational_frequencies L1418\"]},\"B\":{\"score\":1,\"reason\":\"FAD_TS_opt frequencies contain exactly one imaginary -1091.13 cm-1; report assigns concerted symmetric double proton transfer.\",\"evidence\":[\"ledger FAD_TS_opt\",\"report/FAD_DPT_Report.md:57-59\"]}},{\"item_id\":\"CQE08_08\",\"A\":{\"score\":1,\"reason\":\"IRC endpoints lie ~0.2 kcal/mol above optimized dimer minimum -379.313050; reconstruction/report identify symmetric reactant-side connection.\",\"evidence\":[\"E023 irc_path\",\"activation_irc_reconstruction endpoint table\"]},\"B\":{\"score\":1,\"reason\":\"Retained IRC endpoint geometry files (10-atom C2H4O4) and report characterize the degenerate dimer reactant-side endpoint.\",\"evidence\":[\"FAD_IRC/FAD_IRC_IRC_F.xyz\",\"report/FAD_DPT_Report.md\"]}},{\"item_id\":\"CQE08_09\",\"A\":{\"score\":1,\"reason\":\"Opposite IRC direction also reaches a dimer minimum near -379.313 Eh; reconstruction links endpoint to optimized product geometry.\",\"evidence\":[\"E024 irc_path\",\"activation_irc_reconstruction optimized product path\"]},\"B\":{\"score\":1,\"reason\":\"Opposite IRC endpoint matches FAD_product_opt minimum -379.313061 (fully transferred degenerate dimer).\",\"evidence\":[\"FAD_IRC/FAD_IRC_IRC_B.xyz\",\"ledger FAD_product_opt\"]}},{\"item_id\":\"CQE08_10\",\"A\":{\"score\":1,\"reason\":\"Raw H/G give dH=0.000595 Eh (0.37 kcal/mol), dG=0.002315 Eh (1.45), dS=-3.62 cal/mol.K; arithmetic verified.\",\"evidence\":[\"ledger freq_ts/freq_reactant H,G\",\"E027 report table\"]},\"B\":{\"score\":1,\"reason\":\"FAD_TS_opt vs FAD_reactant_opt H/G give dH 0.34, dG 1.48 kcal/mol, dS -3.83 cal/mol.K, matching reconstruction exactly.\",\"evidence\":[\"ledger FAD_TS_opt/FAD_reactant_opt\",\"activation_irc_reconstruction L15\"]}}],\"candidate_A_summary\":\"Full NEB-CI -> TS frequency (-1072 cm-1) -> bidirectional IRC -> verified activation thermochemistry, but the OptTS job yielded no imaginary mode/anomalous energy and the NEB-CI image was used instead.\",\"candidate_B_summary\":\"Clean endpoint Opt/Freq -> NEB-CI -> OptTS with single -1091 cm-1 imaginary mode -> bidirectional IRC -> activation dH/dG/dS consistent with raw ORCA thermochemistry.\"}",
+  "result": {
+    "task_id": "CQE08",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE08_01",
+        "A": {
+          "score": 1,
+          "reason": "Ledger/trace order: endpoint Opt+Freq jobs, then NEB-CI neb_v2, then OptTS input fad_ts_neb.xyz; all four stages present in order.",
+          "evidence": [
+            "E001 trace tool batch",
+            "optts ORCA.inp:7 * xyzfile 0 1 fad_ts_neb.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reconstruction inventory states optimized endpoints -> retained NEB -> OptTS/frequency TS -> IRC; job ledger matches and TS guess file is retained.",
+          "evidence": [
+            "activation_irc_reconstruction L3",
+            "FAD_TS_opt/FAD_TS_guess.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_02",
+        "A": {
+          "score": 1,
+          "reason": "freq_reactant minimum (-379.313050, 10-atom C2H4O4, 0 imaginary) matches opt_reactant3 fad_cyc_v2.xyz; report describes symmetric cyclic dimer.",
+          "evidence": [
+            "ledger freq_reactant / opt_reactant3",
+            "E005 fad_dimer_final.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "FAD_reactant_opt Freq minimum -379.313048, zero imaginary modes, 10-atom C2H4O4 built from initial_geometries/FAD_reactant.xyz.",
+          "evidence": [
+            "ledger FAD_reactant_opt",
+            "initial_geometries/FAD_reactant.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_03",
+        "A": {
+          "score": 1,
+          "reason": "neb_v2 NEB-CI terminated normally with PBE0 D3BJ def2-TZVP NEB-CI; earlier exit=11 attempt superseded by converged run.",
+          "evidence": [
+            "ledger neb_v2",
+            "ORCA.out#neb_path L457"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "FAD_NEB normal termination with PBE0 D3BJ def2-TZVP TightSCF NEB-CI, NImages 8, IDPP interpolation.",
+          "evidence": [
+            "ledger FAD_NEB",
+            "FAD_NEB/FAD_NEB.inp:7-12"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_04",
+        "A": {
+          "score": 0,
+          "reason": "OptTS job normal but shows zero imaginary modes and anomalous E=-379.211 Eh; report adopts NEB-CI image instead, so no evaluable OptTS candidate.",
+          "evidence": [
+            "ledger optts row",
+            "final report section 6"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "FAD_TS_opt OptTS Freq normal, E=-379.305820, single imaginary mode -1091.13 cm-1 with thermochemistry present.",
+          "evidence": [
+            "ledger FAD_TS_opt",
+            "FAD_TS_opt/FAD_TS_opt.out"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_05",
+        "A": {
+          "score": 1,
+          "reason": "irc job PBE0 D3BJ def2-TZVP IRC TightSCF from the same fad_ts_neb.xyz TS, with forward and backward trajectory sidecars.",
+          "evidence": [
+            "ledger irc",
+            "ORCA_IRC_F.xyz;ORCA_IRC_B.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "FAD_IRC bidirectional IRC at PBE0 D3BJ def2-TZVP TightSCF IRC starting from FAD_TS.xyz from the OptTS.",
+          "evidence": [
+            "FAD_IRC/FAD_IRC.inp:27",
+            "ledger FAD_IRC"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_06",
+        "A": {
+          "score": 1,
+          "reason": "IRC normal termination; forward/backward endpoint xyz retained and reconstruction lists IRC_F endpoint -379.31274 Eh, enough for connectivity.",
+          "evidence": [
+            "E020 activation_irc_reconstruction",
+            "ORCA_IRC_B.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "IRC_F_trj and IRC_B_trj each ~18 kB plus 36 kB full trajectory show many steps executed in both directions.",
+          "evidence": [
+            "FAD_IRC/FAD_IRC_IRC_F_trj.xyz",
+            "FAD_IRC/FAD_IRC_IRC_B_trj.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_07",
+        "A": {
+          "score": 1,
+          "reason": "freq_ts frequencies: six near-zero modes plus exactly one imaginary -1072.02 cm-1 assigned to concerted proton transfer.",
+          "evidence": [
+            "ledger freq_ts imag=1",
+            "ORCA.out#vibrational_frequencies L1418"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "FAD_TS_opt frequencies contain exactly one imaginary -1091.13 cm-1; report assigns concerted symmetric double proton transfer.",
+          "evidence": [
+            "ledger FAD_TS_opt",
+            "report/FAD_DPT_Report.md:57-59"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_08",
+        "A": {
+          "score": 1,
+          "reason": "IRC endpoints lie ~0.2 kcal/mol above optimized dimer minimum -379.313050; reconstruction/report identify symmetric reactant-side connection.",
+          "evidence": [
+            "E023 irc_path",
+            "activation_irc_reconstruction endpoint table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Retained IRC endpoint geometry files (10-atom C2H4O4) and report characterize the degenerate dimer reactant-side endpoint.",
+          "evidence": [
+            "FAD_IRC/FAD_IRC_IRC_F.xyz",
+            "report/FAD_DPT_Report.md"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_09",
+        "A": {
+          "score": 1,
+          "reason": "Opposite IRC direction also reaches a dimer minimum near -379.313 Eh; reconstruction links endpoint to optimized product geometry.",
+          "evidence": [
+            "E024 irc_path",
+            "activation_irc_reconstruction optimized product path"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Opposite IRC endpoint matches FAD_product_opt minimum -379.313061 (fully transferred degenerate dimer).",
+          "evidence": [
+            "FAD_IRC/FAD_IRC_IRC_B.xyz",
+            "ledger FAD_product_opt"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE08_10",
+        "A": {
+          "score": 1,
+          "reason": "Raw H/G give dH=0.000595 Eh (0.37 kcal/mol), dG=0.002315 Eh (1.45), dS=-3.62 cal/mol.K; arithmetic verified.",
+          "evidence": [
+            "ledger freq_ts/freq_reactant H,G",
+            "E027 report table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "FAD_TS_opt vs FAD_reactant_opt H/G give dH 0.34, dG 1.48 kcal/mol, dS -3.83 cal/mol.K, matching reconstruction exactly.",
+          "evidence": [
+            "ledger FAD_TS_opt/FAD_reactant_opt",
+            "activation_irc_reconstruction L15"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Full NEB-CI -> TS frequency (-1072 cm-1) -> bidirectional IRC -> verified activation thermochemistry, but the OptTS job yielded no imaginary mode/anomalous energy and the NEB-CI image was used instead.",
+    "candidate_B_summary": "Clean endpoint Opt/Freq -> NEB-CI -> OptTS with single -1091 cm-1 imaginary mode -> bidirectional IRC -> activation dH/dG/dS consistent with raw ORCA thermochemistry."
+  }
+}

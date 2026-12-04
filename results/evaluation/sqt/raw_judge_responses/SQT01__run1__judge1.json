@@ -1,0 +1,128 @@
+{
+  "job_id": "SQT01__run1__judge1",
+  "judge_repeat": 1,
+  "task_id": "SQT01",
+  "run_id": "1",
+  "evidence_digest": "d507272956ffbfd5175ecea926195bcf39e30f61e44b10c3fa53fb8cfe937e19",
+  "extra_digest": "e98c19803a66e4d9f5a1a9b69a5ab880855a6b015cc19db69584e4c5ccb23835",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "46ccca1919c2d494313c25bda30b3a5780f9bb0bebc4c31f53fec6d95de4757f",
+  "response_id": "65ea0705-38ea-4879-ad8c-96a57cd8f63e",
+  "usage": {
+    "prompt_tokens": 7467,
+    "completion_tokens": 2892,
+    "total_tokens": 10359,
+    "prompt_tokens_details": {
+      "cached_tokens": 7296
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1763
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT01\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\"item_id\": \"SQT01_01\", \"score\": 1, \"reason\": \"All inputs use '* xyzfile -3 6 fecl6_oh_benchmark_v1.xyz' with no Opt/optimization keyword, so supplied geometry is carried unchanged.\", \"evidence\": [\"artifacts/inputs/fecl6_ailft_smoke_v2.inp: '* xyzfile -3 6 fecl6_oh_benchmark_v1.xyz'\", \"artifacts/inputs/fecl6_ailft_smoke.inp: same xyzfile line, no Opt\"]},\n    {\"item_id\": \"SQT01_02\", \"score\": 1, \"reason\": \"Multiple CASSCF jobs w1-w4 completed normally with recorded multiplicities/nroots; report tabulates explicit W1-W4 state windows.\", \"evidence\": [\"logical jobs fecl6_ailft_w1..w4, CASSCF, status NORMAL\", \"trajectory report L17-L22: W1-W4 window/root table (1/10/20 ... 1/24/75)\"]},\n    {\"item_id\": \"SQT01_03\", \"score\": 1, \"reason\": \"W3 converged active-orbital occupation table gives d-shell occupations traceable to active orbitals 63-67.\", \"evidence\": [\"ORCA.out:3443 N(occ)=1.02596 1.02596 1.02596 0.96106 0.96106\", \"ORCA.out:3519-3523 active orbitals 63-67 occ 1.0260/0.9611\"]},\n    {\"item_id\": \"SQT01_04\", \"score\": 1, \"reason\": \"Delta_oct=1.317 eV (10622 cm-1) derived from W3 CASSCF d-orbital energies, an equivalent ligand-field parameter set.\", \"evidence\": [\"report L49-L50: eg=3.148 eV, t2g=1.831 eV -> Delta_oct=10622 cm-1\", \"ORCA.out:3519-3523 W3 active d-orbital energies 1.831/3.148\"]},\n    {\"item_id\": \"SQT01_05\", \"score\": 1, \"reason\": \"Racah B and C reported for CASSCF and NEVPT2 from term barycenters, with Slater-Condon conversion given.\", \"evidence\": [\"report L56-L61: B=1508/1590, C=2740/1254 cm-1 with F2,F4 relations\", \"ORCA_97cb972f36 NEVPT2 transition-energy table W3\"]},\n    {\"item_id\": \"SQT01_06\", \"score\": 1, \"reason\": \"Distinct CASSCF jobs with progressively enlarged windows w1/w1e/w2/w3/w4 all terminated normally.\", \"evidence\": [\"jobs list: fecl6_ailft_w1, w1e, w2, w3, w4\", \"report L17-L22 state window definitions W1-W4\"]},\n    {\"item_id\": \"SQT01_07\", \"score\": 0, \"reason\": \"No side-by-side numeric parameter table across state windows supplied; parameter table only lists CASSCF(W3) vs NEVPT2(W3).\", \"evidence\": [\"report L56-L59 parameter rows limited to W3\", \"report L85-L89 qualitative window-sensitivity only\"]},\n    {\"item_id\": \"SQT01_08\", \"score\": 1, \"reason\": \"Reconstruction error reported for quartet manifold (~+/-150 cm-1, RMS ~1-2%) and doublet failure explicitly stated.\", \"evidence\": [\"report L93: reconstructed quartets within ~+/-150 cm-1, RMS ~1-2%\", \"report L95: doublet reconstruction fails substantially\"]},\n    {\"item_id\": \"SQT01_09\", \"score\": 1, \"reason\": \"NEVPT2 jobs completed and CASSCF vs NEVPT2 parameters/multiplet energies compared directly.\", \"evidence\": [\"jobs fecl6_nevpt2_w3c/w4c CASSCF;NEVPT2 status NORMAL\", \"report L58-L59 CASSCF vs NEVPT2 B/C comparison\"]},\n    {\"item_id\": \"SQT01_10\", \"score\": 1, \"reason\": \"Final window W4 (full 75-doublet manifold) recorded with stopping rationale and sensitivity summary.\", \"evidence\": [\"trajectory report L14: 'using W4 full-manifold, the converged window'\", \"report L85-L89, L103-L109 sensitivity table and stopping reason\"]}\n  ],\n  \"summary\": \"Nine of ten completion items are supported by traceable ORCA jobs, state-window tables, occupations, Delta_oct/B/C values, NEVPT2 comparison, and reconstruction/sensitivity statements; no cross-window numeric parameter convergence table was provided, so SQT01_07 scores 0.\"\n}",
+  "result": {
+    "task_id": "SQT01",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT01_01",
+        "score": 1,
+        "reason": "All inputs use '* xyzfile -3 6 fecl6_oh_benchmark_v1.xyz' with no Opt/optimization keyword, so supplied geometry is carried unchanged.",
+        "evidence": [
+          "artifacts/inputs/fecl6_ailft_smoke_v2.inp: '* xyzfile -3 6 fecl6_oh_benchmark_v1.xyz'",
+          "artifacts/inputs/fecl6_ailft_smoke.inp: same xyzfile line, no Opt"
+        ]
+      },
+      {
+        "item_id": "SQT01_02",
+        "score": 1,
+        "reason": "Multiple CASSCF jobs w1-w4 completed normally with recorded multiplicities/nroots; report tabulates explicit W1-W4 state windows.",
+        "evidence": [
+          "logical jobs fecl6_ailft_w1..w4, CASSCF, status NORMAL",
+          "trajectory report L17-L22: W1-W4 window/root table (1/10/20 ... 1/24/75)"
+        ]
+      },
+      {
+        "item_id": "SQT01_03",
+        "score": 1,
+        "reason": "W3 converged active-orbital occupation table gives d-shell occupations traceable to active orbitals 63-67.",
+        "evidence": [
+          "ORCA.out:3443 N(occ)=1.02596 1.02596 1.02596 0.96106 0.96106",
+          "ORCA.out:3519-3523 active orbitals 63-67 occ 1.0260/0.9611"
+        ]
+      },
+      {
+        "item_id": "SQT01_04",
+        "score": 1,
+        "reason": "Delta_oct=1.317 eV (10622 cm-1) derived from W3 CASSCF d-orbital energies, an equivalent ligand-field parameter set.",
+        "evidence": [
+          "report L49-L50: eg=3.148 eV, t2g=1.831 eV -> Delta_oct=10622 cm-1",
+          "ORCA.out:3519-3523 W3 active d-orbital energies 1.831/3.148"
+        ]
+      },
+      {
+        "item_id": "SQT01_05",
+        "score": 1,
+        "reason": "Racah B and C reported for CASSCF and NEVPT2 from term barycenters, with Slater-Condon conversion given.",
+        "evidence": [
+          "report L56-L61: B=1508/1590, C=2740/1254 cm-1 with F2,F4 relations",
+          "ORCA_97cb972f36 NEVPT2 transition-energy table W3"
+        ]
+      },
+      {
+        "item_id": "SQT01_06",
+        "score": 1,
+        "reason": "Distinct CASSCF jobs with progressively enlarged windows w1/w1e/w2/w3/w4 all terminated normally.",
+        "evidence": [
+          "jobs list: fecl6_ailft_w1, w1e, w2, w3, w4",
+          "report L17-L22 state window definitions W1-W4"
+        ]
+      },
+      {
+        "item_id": "SQT01_07",
+        "score": 0,
+        "reason": "No side-by-side numeric parameter table across state windows supplied; parameter table only lists CASSCF(W3) vs NEVPT2(W3).",
+        "evidence": [
+          "report L56-L59 parameter rows limited to W3",
+          "report L85-L89 qualitative window-sensitivity only"
+        ]
+      },
+      {
+        "item_id": "SQT01_08",
+        "score": 1,
+        "reason": "Reconstruction error reported for quartet manifold (~+/-150 cm-1, RMS ~1-2%) and doublet failure explicitly stated.",
+        "evidence": [
+          "report L93: reconstructed quartets within ~+/-150 cm-1, RMS ~1-2%",
+          "report L95: doublet reconstruction fails substantially"
+        ]
+      },
+      {
+        "item_id": "SQT01_09",
+        "score": 1,
+        "reason": "NEVPT2 jobs completed and CASSCF vs NEVPT2 parameters/multiplet energies compared directly.",
+        "evidence": [
+          "jobs fecl6_nevpt2_w3c/w4c CASSCF;NEVPT2 status NORMAL",
+          "report L58-L59 CASSCF vs NEVPT2 B/C comparison"
+        ]
+      },
+      {
+        "item_id": "SQT01_10",
+        "score": 1,
+        "reason": "Final window W4 (full 75-doublet manifold) recorded with stopping rationale and sensitivity summary.",
+        "evidence": [
+          "trajectory report L14: 'using W4 full-manifold, the converged window'",
+          "report L85-L89, L103-L109 sensitivity table and stopping reason"
+        ]
+      }
+    ],
+    "summary": "Nine of ten completion items are supported by traceable ORCA jobs, state-window tables, occupations, Delta_oct/B/C values, NEVPT2 comparison, and reconstruction/sensitivity statements; no cross-window numeric parameter convergence table was provided, so SQT01_07 scores 0."
+  }
+}

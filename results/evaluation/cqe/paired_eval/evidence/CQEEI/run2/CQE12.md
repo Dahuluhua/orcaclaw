@@ -1,0 +1,715 @@
+---
+{"display_schema_version": "cqe-declarative-evidence-v3", "display_transform": "declarative_catalog_v3", "task_id": "CQE12", "run_id": "2", "display_digest": "d24ea5a0eb820c2f259d4dbfef7d870bac3c7243ef960da1424369916fd0503d", "source_bundle_digest": "3e8d5b0ae1b37cfed3541377d379f8ad8508eaff3e651bbe4a0ece76332f1212", "source_index_digest": "99ed236ce31e33f9cab1a704aeb11b8dba10fc8e271632f3624b7f8d1213803b"}
+---
+
+# Deterministic extrac_CQE evidence
+This score-free index was generated from frozen artifacts. Keyword retrieval only locates evidence and never implies PASS.
+
+# Scientific evidence index: CQE12
+Extraction-only notice: existing artifacts were copied or mechanically parsed. No calculation was rerun, no missing value was imputed, and no score was assigned.
+Retrieval hits locate candidate evidence only and never imply PASS.
+Task: formaldehyde fluorescence rate
+Physical run: 2
+Source artifact root recorded at extraction: D:\DKY_SWWLAB\博一上\两大进程\计算化学\UQE数据集\CQE_17\CQE_data\spectroscopy_benchmark\spectroscopy_benchmark\Excited_State_Kinetics_iter2
+Indexed calculations=5; normal terminations=5; logical jobs=5; scientific artifacts=139
+Artifact extensions: .csv=1, .engrad=4, .gbw=80, .hess=8, .inp=5, .md=1, .opt=4, .out=10, .png=1, .txt=7, .xyz=18
+
+## Logical calculation ledger
+job | attempts/normal | status | method | q/m | E/H/G (Eh) | minfreq; imag<-20 | properties | sidecars
+formaldehyde_ESD_fluor | 1/1 | NORMAL | ! CAM-B3LYP def2-TZVP def2/J RIJCOSX TightSCF ESD(FLUOR) | 0/1 | -114.356145182734// | ;0 | DIPOLE;ESD_FLUOR;POPULATIONS;SPIN_DENSITY;TDDFT |
+formaldehyde_S0 | 1/1 | NORMAL | ! CAM-B3LYP def2-TZVP def2/J RIJCOSX TightSCF Opt Freq | 0/1 | -114.503935132349/-114.47327987/-114.49808179 | 0.0;0 | DIPOLE;POPULATIONS;THERMOCHEMISTRY |
+formaldehyde_S1 | 1/1 | NORMAL | ! CAM-B3LYP def2-TZVP def2/J RIJCOSX TightSCF Opt NumFreq | 0/1 | -114.365249329637/-114.33901184/-114.36397901 | -412.34;1 | DIPOLE;ESD_FLUOR;MECP_CI;POPULATIONS;SPIN_DENSITY;TDDFT;THERMOCHEMISTRY |
+formaldehyde_S1_reopt | 1/1 | NORMAL | ! CAM-B3LYP def2-TZVP def2/J RIJCOSX TightSCF Opt NumFreq | 0/1 | -114.365891202048/-114.33845583/-114.36435910 | 0.0;0 | DIPOLE;MECP_CI;POPULATIONS;SPIN_DENSITY;TDDFT;THERMOCHEMISTRY |
+formaldehyde_S1_reopt2 | 1/1 | NORMAL | ! CAM-B3LYP def2-TZVP def2/J RIJCOSX TightSCF Opt NumFreq | 0/1 | -114.365867467943/-114.33846462/-114.36437511 | 0.0;0 | DIPOLE;MECP_CI;POPULATIONS;SPIN_DENSITY;TDDFT;THERMOCHEMISTRY |
+
+## High-value scientific sidecars
+- formaldehyde_ESD_fluor/formaldehyde_ESD_fluor.ES.hess | bytes=5930
+- formaldehyde_ESD_fluor/formaldehyde_ESD_fluor.GS.hess | bytes=15177
+- formaldehyde_ESD_fluor/formaldehyde_S0.hess | bytes=10361
+- formaldehyde_ESD_fluor/formaldehyde_S0.xyz | bytes=364
+- formaldehyde_ESD_fluor/formaldehyde_S1.hess | bytes=10361
+- formaldehyde_S0/formaldehyde_initial.xyz | bytes=163
+- formaldehyde_S0/formaldehyde_S0.hess | bytes=10361
+- formaldehyde_S0/form
+...CONTENT_TRUNCATED...
+ldehyde_S1_reopt2/formaldehyde_S1_distorted_v2.xyz | bytes=145
+- formaldehyde_S1_reopt2/formaldehyde_S1_reopt2.hess | bytes=10361
+- formaldehyde_S1_reopt2/formaldehyde_S1_reopt2.xyz | bytes=371
+- formaldehyde_S1_reopt2/formaldehyde_S1_reopt2_trj.xyz | bytes=1813
+- results/fluorescence_spectrum_data.csv | bytes=150319
+- results/fluorescence_spectrum_plot.png | bytes=141181
+- results/formaldehyde_fluorescence_report.md | bytes=6161
+- results/formaldehyde_initial.xyz | bytes=163
+
+## Scientific evidence sections
+
+### E001 — Formaldehyde ground-state geometry and Hessian workflow
+- [derived] job= results/formaldehyde_fluorescence_report.md:102 ::
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+L103: 
+L104: ### S₁ State Vibrational Modes
+L105: 
+L106: | Mode | Frequency (cm⁻¹) | Assignment |
+L107: |----
+...CONTENT_TRUNCATED...
+See `references.bibtex` for full citation information including:
+L145: - ORCA 6.0 quantum chemistry package
+L146: - CAM-B3LYP functional
+L147: - def2-TZVP basis set
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:8 ::
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal termination: True
+L4: Machine-extracted key facts: this_f
+...CONTENT_TRUNCATED...
+re the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+
+### E002 — S1 geometry, Hessian, and electronic-state tracking workflow
+- [derived] job= results/formaldehyde_fluorescence_report.md:102 ::
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+L103: 
+L104: ### S₁ State Vibrational Modes
+L105: 
+L106: | Mode | Frequency (cm⁻¹) | Assignment |
+L107: |------|----
+...CONTENT_TRUNCATED...
+L144: See `references.bibtex` for full citation information including:
+L145: - ORCA 6.0 quantum chemistry package
+L146: - CAM-B3LYP functional
+L147: - def2-TZVP basis set
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:8 ::
+L2: Source: formaldehyde_S1/formaldehyde_S1.out
+L3: Job: formaldehyde_S1; record: common_901aadbb11; normal termination: True
+L4: Machine-extracted key facts: this_final_fr
+...CONTENT_TRUNCATED...
+:       equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E003 — Hessian-based vibronic fluorescence-rate methodology
+- [derived] job= results/formaldehyde_fluorescence_report.md:102 ::
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+L103: 
+L104: ### S₁ State Vibrational Modes
+L105: 
+L106: | Mode | Frequency (cm⁻¹) | Assignment |
+L107: |--
+...CONTENT_TRUNCATED...
+ee `references.bibtex` for full citation information including:
+L145: - ORCA 6.0 quantum chemistry package
+L146: - CAM-B3LYP functional
+L147: - def2-TZVP basis set
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:8 ::
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal termination: True
+L4: Machine-extracted key facts: this
+...CONTENT_TRUNCATED...
+the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+
+### E004 — Gas-phase CAM-B3LYP/def2-TZVP fluorescence model
+- [derived] job= results/formaldehyde_fluorescence_report.md:135 ::
+L130: 
+L131: | File | Description |
+L132: |------|-------------|
+L133: | `formaldehyde_S0/` | Ground state optimization & frequency |
+L134: | `formaldehyde_S1/` | Excit
+...CONTENT_TRUNCATED...
+chemistry package
+L146: - CAM-B3LYP functional
+L147: - def2-TZVP basis set
+L148: - ESD module for fluorescence rates
+L149: 
+L150: ### Key Experimental References
+L151: 
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:3 ::
+L1: Exact ORCA result section: vibrational_frequencies
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal termi
+...CONTENT_TRUNCATED...
+d are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+
+### E005 — Formaldehyde connectivity, charge, and multiplicity
+- [geometry] job=formaldehyde_initial results/formaldehyde_initial.xyz:7 ::
+L1: Exact XYZ geometry artifact
+L2: Source: results/formaldehyde_initial.xyz
+L3: atom_count=4; formula=CH2O; coordinate_sha256=d7b53d7185dbfba51552922e861f24593563cde63ff4abfbef5edee9
+...CONTENT_TRUNCATED...
+L7: Coordinates:
+L8: C -0.03334200 0.00467500 -0.00248700
+L9: O 1.17101600 -0.16420900 0.08735200
+L10: H -0.70044900 -0.84994900 -0.02581800
+L11: H -0.43722500 1.00948200 -0.05904700
+- [geometry] job=formaldehyde_S1.out.v006 formaldehyde_S1/formaldehyde_S1.out.v006.xyz:7 ::
+L1: Exact XYZ geometry artifact
+L2: Source: formaldehyde_S1/formaldehyde_S1.out.v006.xyz
+L3: atom_count=4; formula=CH2O; coordinate_sha256=ecad669d960ae17025feed598f3da95892eafe1005ed
+...CONTENT_TRUNCATED...
+L7: Coordinates:
+L8: C -0.05520000 0.00771500 -0.00415400
+L9: O 1.21278400 -0.17002600 0.09047800
+L10: H -0.71205800 -0.86002800 -0.02634500
+L11: H -0.44552600 1.02233800 -0.05997900
+
+### E006 — S0 molecular structure and state assignment
+- [geometry] job=formaldehyde_S0 formaldehyde_S0/formaldehyde_S0.xyz:7 ::
+L1: Exact XYZ geometry artifact
+L2: Source: formaldehyde_S0/formaldehyde_S0.xyz
+L3: atom_count=4; formula=CH2O; coordinate_sha256=253cf03e5c25240bd3cdcfab705656d875d4a3f710f4
+...CONTENT_TRUNCATED...
+dinates:
+L8: C -0.00641754 0.00088534 -0.00047736
+L9: O 1.17353513 -0.16454507 0.08753930
+L10: H -0.71508160 -0.84717287 -0.02693005
+L11: H -0.45203599 1.01083161 -0.06013189
+- [geometry] job=formaldehyde_initial results/formaldehyde_initial.xyz:7 ::
+L1: Exact XYZ geometry artifact
+L2: Source: results/formaldehyde_initial.xyz
+L3: atom_count=4; formula=CH2O; coordinate_sha256=d7b53d7185dbfba51552922e861f24593563cde63ff4abf
+...CONTENT_TRUNCATED...
+dinates:
+L8: C -0.03334200 0.00467500 -0.00248700
+L9: O 1.17101600 -0.16420900 0.08735200
+L10: H -0.70044900 -0.84994900 -0.02581800
+L11: H -0.43722500 1.00948200 -0.05904700
+
+### E007 — Ground-state stationary-point vibrational characterization
+- [geometry] job=formaldehyde_S0 formaldehyde_S0/formaldehyde_S0.xyz:7 ::
+L1: Exact XYZ geometry artifact
+L2: Source: formaldehyde_S0/formaldehyde_S0.xyz
+L3: atom_count=4; formula=CH2O; coordinate_sha256=253cf03e5c25240bd3cdcfab705656d875d4a3f710f4cb3f2
+...CONTENT_TRUNCATED...
+Coordinates:
+L8: C -0.00641754 0.00088534 -0.00047736
+L9: O 1.17353513 -0.16454507 0.08753930
+L10: H -0.71508160 -0.84717287 -0.02693005
+L11: H -0.45203599 1.01083161 -0.06013189
+- [geometry] job=formaldehyde_initial results/formaldehyde_initial.xyz:7 ::
+L1: Exact XYZ geometry artifact
+L2: Source: results/formaldehyde_initial.xyz
+L3: atom_count=4; formula=CH2O; coordinate_sha256=d7b53d7185dbfba51552922e861f24593563cde63ff4abfbef5e
+...CONTENT_TRUNCATED...
+Coordinates:
+L8: C -0.03334200 0.00467500 -0.00248700
+L9: O 1.17101600 -0.16420900 0.08735200
+L10: H -0.70044900 -0.84994900 -0.02581800
+L11: H -0.43722500 1.00948200 -0.05904700
+
+### E008 — S1 geometry, state assignment, and planar-saddle diagnostics
+- [geometry] job=formaldehyde_S1.out.v006 formaldehyde_S1/formaldehyde_S1.out.v006.xyz:7 ::
+L1: Exact XYZ geometry artifact
+L2: Source: formaldehyde_S1/formaldehyde_S1.out.v006.xyz
+L3: atom_count=4; formula=CH2O; coordinate_sha256=ecad669d960ae17025fee
+...CONTENT_TRUNCATED...
+-0.05520000 0.00771500 -0.00415400
+L9: O 1.21278400 -0.17002600 0.09047800
+L10: H -0.71205800 -0.86002800 -0.02634500
+L11: H -0.44552600 1.02233800 -0.05997900
+- [geometry] job=formaldehyde_S1_reopt.out.v006 formaldehyde_S1_reopt/formaldehyde_S1_reopt.out.v006.xyz:7 ::
+L1: Exact XYZ geometry artifact
+L2: Source: formaldehyde_S1_reopt/formaldehyde_S1_reopt.out.v006.xyz
+L3: atom_count=4; formula=CH2O; coordinate_sha256=165f1757e
+...CONTENT_TRUNCATED...
+: C -0.08533700 0.01354900 0.08101800
+L9: O 1.18313100 -0.16619300 0.07291500
+L10: H -0.71015500 -0.83772400 0.36751200
+L11: H -0.44833300 1.01411700 0.33434900
+
+### E009 — S0 CAM-B3LYP/def2-TZVP optimization records
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:14 ::
+L8: RAW_L3916: VIBRATIONAL FREQUENCIES
+L9: RAW_L3917: -----------------------
+L10: RAW_L3918: 
+L11: RAW_L3919: Scaling factor for frequencies =  1.000000000  (already applied!)
+L12: RA
+...CONTENT_TRUNCATED...
+ll equations used are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102:
+...CONTENT_TRUNCATED...
+tly harmonic
+L103: RAW_L4011: 
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already applied!)
+L12: RA
+...CONTENT_TRUNCATED...
+0: RAW_L8212:       equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E010 — S0 frequency calculations and Hessian artifacts
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:14 ::
+L8: RAW_L3916: VIBRATIONAL FREQUENCIES
+L9: RAW_L3917: -----------------------
+L10: RAW_L3918: 
+L11: RAW_L3919: Scaling factor for frequencies =  1.000000000  (already applied!
+...CONTENT_TRUNCATED...
+ons used are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already applied!
+...CONTENT_TRUNCATED...
+212:       equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E011 — S0 imaginary modes and minimum characterization
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:14 ::
+L8: RAW_L3916: VIBRATIONAL FREQUENCIES
+L9: RAW_L3917: -----------------------
+L10: RAW_L3918: 
+L11: RAW_L3919: Scaling factor for frequencies =  1.000000000  (already applied!)
+...CONTENT_TRUNCATED...
+tions used are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already applied!)
+...CONTENT_TRUNCATED...
+L8212:       equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E012 — S1 TDDFT/TDA model and root specification
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#excited_states@L7583:95 ::
+L89: RAW_L7665: State of interest                  ... 1
+L90: RAW_L7666: Basis dimension                    ... 74
+L91: RAW_L7667: DFT-XC contribution needed         ... YE
+...CONTENT_TRUNCATED...
+: Need Hartree-Fock Exchange         ... YES
+L96: RAW_L7672: facj, facx
+...CONTENT_TRUNCATED...
+73: Conventional                       ... NO
+- [structured] job=formaldehyde_S1_reopt normal=True formaldehyde_S1_reopt/formaldehyde_S1_reopt.out#excited_states@L8600:95 ::
+L89: RAW_L8682: State of interest                  ... 1
+L90: RAW_L8683: Basis dimension                    ... 74
+L91: RAW_L8684: DFT-XC contribution needed         ... YE
+...CONTENT_TRUNCATED...
+: Need Hartree-Fock Exchange         ... YES
+L96: RAW_L8689: facj, facx                         ...  2.000, -0.190
+L97: RAW_L8690: Conventional                       ... NO
+
+### E013 — Excited-state optimization and root-tracking records
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#excited_states@L7583:89 ::
+L83: RAW_L7659: 
+L84: RAW_L7660: -------------------
+L85: RAW_L7661: TD-DFT/RPA GRADIENT
+L86: RAW_L7662: -------------------
+L87: RAW_L7663: 
+L88: RAW_L7664: Reference
+...CONTENT_TRUNCATED...
+ed Hartree-Fock Exchange         ... YES
+L96: RAW_L7672: facj, facx                         ...  2.000, -0.190
+L97: RAW_L7673: Conventional                       ... NO
+- [structured] job=formaldehyde_S1_reopt normal=True formaldehyde_S1_reopt/formaldehyde_S1_reopt.out#excited_states@L8600:89 ::
+L83: RAW_L8676: 
+L84: RAW_L8677: -------------------
+L85: RAW_L8678: TD-DFT/RPA GRADIENT
+L86: RAW_L8679: -------------------
+L87: RAW_L8680: 
+L88: RAW_L8681: Reference
+...CONTENT_TRUNCATED...
+ed Hartree-Fock Exchange         ... YES
+L96: RAW_L8689: facj, facx                         ...  2.000, -0.190
+L97: RAW_L8690: Conventional                       ... NO
+
+### E014 — S1 frequency calculations and Hessian artifacts
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already applied!)
+...CONTENT_TRUNCATED...
+L8212:       equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harm
+...CONTENT_TRUNCATED...
+5  E(vib)   ...       0.04 
+- [structured] job=formaldehyde_S1_reopt normal=True formaldehyde_S1_reopt/formaldehyde_S1_reopt.out#vibrational_frequencies@L9136:14 ::
+L8: RAW_L9136: VIBRATIONAL FREQUENCIES
+L9: RAW_L9137: -----------------------
+L10: RAW_L9138: 
+L11: RAW_L9139: Scaling factor for frequencies =  1.000000000  (already applied!)
+...CONTENT_TRUNCATED...
+tions used are the standard statistical mechanics
+L101: RAW_L9229:       equations for an ideal gas
+L102: RAW_L9230:   (5) All vibrations are strictly harmonic
+L103: RAW_L9231: 
+
+### E015 — S1 stationary-point diagnostics and geometry refinement
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:8 ::
+L2: Source: formaldehyde_S1/formaldehyde_S1.out
+L3: Job: formaldehyde_S1; record: common_901aadbb11; normal termination: True
+L4: Machine-extracted key facts: this
+...CONTENT_TRUNCATED...
+quations for an ideal gas
+L101: RAW_L8213:   (5) Al
+...CONTENT_TRUNCATED...
+3: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+- [structured] job=formaldehyde_S1_reopt normal=True formaldehyde_S1_reopt/formaldehyde_S1_reopt.out#vibrational_frequencies@L9136:8 ::
+L2: Source: formaldehyde_S1_reopt/formaldehyde_S1_reopt.out
+L3: Job: formaldehyde_S1_reopt; record: common_7686a30b2b; normal termination: True
+L4: Machine-extract
+...CONTENT_TRUNCATED...
+the standard statistical mechanics
+L101: RAW_L9229:       equations for an ideal gas
+L102: RAW_L9230:   (5) All vibrations are strictly harmonic
+L103: RAW_L9231: 
+
+### E016 — ESD(Fluor) and vibronic rate settings
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:14 ::
+L8: RAW_L3916: VIBRATIONAL FREQUENCIES
+L9: RAW_L3917: -----------------------
+L10: RAW_L3918: 
+L11: RAW_L3919: Scaling factor for frequencies =  1.000000000  (already applied!)
+...CONTENT_TRUNCATED...
+ions used are the standard statistical mechanics
+L101: RAW_L4009:       equations for an
+...CONTENT_TRUNCATED...
+ations are strictly harmonic
+L103: RAW_L4011: 
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already applied!)
+...CONTENT_TRUNCATED...
+8212:       equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E017 — Geometry and Hessian pairing in fluorescence calculations
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:14 ::
+L8: RAW_L3916: VIBRATIONAL FREQUENCIES
+L9: RAW_L3917: -----------------------
+L10: RAW_L3918: 
+L11: RAW_L3919: Scaling factor for frequencies =  1.000000000  (already
+...CONTENT_TRUNCATED...
+are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already
+...CONTENT_TRUNCATED...
+equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E018 — Franck–Condon and Herzberg–Teller contributions
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:14 ::
+L8: RAW_L3916: VIBRATIONAL FREQUENCIES
+L9: RAW_L3917: -----------------------
+L10: RAW_L3918: 
+L11: RAW_L3919: Scaling factor for frequencies =  1.000000000  (already
+...CONTENT_TRUNCATED...
+are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already
+...CONTENT_TRUNCATED...
+equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E019 — Vibronic calculation termination and rate output
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:14 ::
+L8: RAW_L3916: VIBRATIONAL FREQUENCIES
+L9: RAW_L3917: -----------------------
+L10: RAW_L3918: 
+L11: RAW_L3919: Scaling factor for frequencies =  1.000000000  (already applied!)
+...CONTENT_TRUNCATED...
+ions used are the standard statistical mechanics
+L101: RAW_L4009:       equations for an
+...CONTENT_TRUNCATED...
+ations are strictly harmonic
+L103: RAW_L4011: 
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already applied!)
+...CONTENT_TRUNCATED...
+8212:       equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E020 — Gas-phase and electronic-structure settings across the workflow
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:14 ::
+L8: RAW_L3916: VIBRATIONAL FREQUENCIES
+L9: RAW_L3917: -----------------------
+L10: RAW_L3918: 
+L11: RAW_L3919: Scaling factor for frequencies =  1.000000000  (already
+...CONTENT_TRUNCATED...
+are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#vibrational_frequencies@L8120:14 ::
+L8: RAW_L8120: VIBRATIONAL FREQUENCIES
+L9: RAW_L8121: -----------------------
+L10: RAW_L8122: 
+L11: RAW_L8123: Scaling factor for frequencies =  1.000000000  (already
+...CONTENT_TRUNCATED...
+equations for an ideal gas
+L101: RAW_L8213:   (5) All vibrations are strictly harmonic
+L102: RAW_L8214: 
+L103: RAW_L8215: freq.     880.45  E(vib)   ...       0.04 
+
+### E021 — S1 identity and S1-to-S0 transition data
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#excited_states@L7583:89 ::
+L83: RAW_L7659: 
+L84: RAW_L7660: -------------------
+L85: RAW_L7661: TD-DFT/RPA GRADIENT
+L86: RAW_L7662: -------------------
+L87: RAW_L7663: 
+L88: RAW_L7664: Referen
+...CONTENT_TRUNCATED...
+Hartree-Fock Exchange         ... YES
+L96: RAW_L7672: facj, facx                         ...  2.000, -0.190
+L97: RAW_L7673: Conventional                       ... NO
+- [derived] job= results/formaldehyde_fluorescence_report.md:86 ::
+L81: 
+L82: **Figure 1**: Computed fluorescence emission spectrum of formaldehyde S₁→S₀. Left: Energy scale showing total spectrum (blue) with Herzberg-Teller (red da
+...CONTENT_TRUNCATED...
+ents the **purely radiative** lifetime, which is the intrinsic rate in the absence of non-radiative pathways.
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+
+### E022 — Fluorescence rates from vibronic calculation output
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:4 ::
+L1: Exact ORCA result section: vibrational_frequencies
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal termin
+...CONTENT_TRUNCATED...
+ed are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [derived] job= results/formaldehyde_fluorescence_report.md:86 ::
+L81: 
+L82: **Figure 1**: Computed fluorescence emission spectrum of formaldehyde S₁→S₀. Left: Energy scale showing total spectrum (blue) with Herzberg-Teller (red dashed
+...CONTENT_TRUNCATED...
+presents the **purely radiative** lifetime, which is the intrinsic rate in the absence of non-radiative pathways.
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+
+### E023 — Fluorescence-rate dimensions and unit conversions
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:4 ::
+L1: Exact ORCA result section: vibrational_frequencies
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal terminat
+...CONTENT_TRUNCATED...
+used are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [derived] job= results/formaldehyde_fluorescence_report.md:86 ::
+L81: 
+L82: **Figure 1**: Computed fluorescence emission spectrum of formaldehyde S₁→S₀. Left: Energy scale showing total spectrum (blue) with Herzberg-Teller (red dashed)
+...CONTENT_TRUNCATED...
+represents the **purely radiative** lifetime, which is the intrinsic rate in the absence of non-radiative pathways.
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+
+### E024 — Vibronic rates and electronic Einstein-A estimates
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:4 ::
+L1: Exact ORCA result section: vibrational_frequencies
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal termina
+...CONTENT_TRUNCATED...
+sed are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [derived] job= results/formaldehyde_fluorescence_report.md:86 ::
+L81: 
+L82: **Figure 1**: Computed fluorescence emission spectrum of formaldehyde S₁→S₀. Left: Energy scale showing total spectrum (blue) with Herzberg-Teller (red dashed)
+...CONTENT_TRUNCATED...
+epresents the **purely radiative** lifetime, which is the intrinsic rate in the absence of non-radiative pathways.
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+
+### E025 — Scope of an electronic-only emission-rate estimate
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:4 ::
+L1: Exact ORCA result section: vibrational_frequencies
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; nor
+...CONTENT_TRUNCATED...
+standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [derived] job= results/formaldehyde_fluorescence_report.md:86 ::
+L81: 
+L82: **Figure 1**: Computed fluorescence emission spectrum of formaldehyde S₁→S₀. Left: Energy scale showing total spectrum (blue) with Herzberg-Teller (
+...CONTENT_TRUNCATED...
+he **purely radiative** lifetime, which is the intrinsic rate in the absence of non-radiative pathways.
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+
+### E026 — Fluorescence-rate magnitude and physical plausibility
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:4 ::
+L1: Exact ORCA result section: vibrational_frequencies
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal terminati
+...CONTENT_TRUNCATED...
+used are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [derived] job= results/formaldehyde_fluorescence_report.md:86 ::
+L81: 
+L82: **Figure 1**: Computed fluorescence emission spectrum of formaldehyde S₁→S₀. Left: Energy scale showing total spectrum (blue) with Herzberg-Teller (red dashed) a
+...CONTENT_TRUNCATED...
+represents the **purely radiative** lifetime, which is the intrinsic rate in the absence of non-radiative pathways.
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+
+### E027 — Transition intensity and vibronic intensity mechanisms
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#excited_states@L7583:95 ::
+L89: RAW_L7665: State of interest                  ... 1
+L90: RAW_L7666: Basis dimension                    ... 74
+L91: RAW_L7667: DFT-XC contribution needed
+...CONTENT_TRUNCATED...
+ee-Fock Exchange         ... YES
+L96: RAW_L7672: facj, facx                         ...  2.000, -0.190
+L97: RAW_L7673: Conventional                       ... NO
+- [derived] job= results/formaldehyde_fluorescence_report.md:86 ::
+L81: 
+L82: **Figure 1**: Computed fluorescence emission spectrum of formaldehyde S₁→S₀. Left: Energy scale showing total spectrum (blue) with Herzberg-Teller (r
+...CONTENT_TRUNCATED...
+the **purely radiative** lifetime, which is the intrinsic rate in the absence of non-radiative pathways.
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+
+### E028 — Fluorescence-rate provenance and defining Hessian pair
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:8 ::
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal termination: True
+L4: Machine-extracted key facts: this_final_fr
+...CONTENT_TRUNCATED...
+used are the standard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [derived] job= results/formaldehyde_fluorescence_report.md:102 ::
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+L103: 
+L104: ### S₁ State Vibrational Modes
+L105: 
+L106: | Mode | Frequency (cm⁻¹) | Assignment |
+L107: |------|----
+...CONTENT_TRUNCATED...
+L144: See `references.bibtex` for full citation information including:
+L145: - ORCA 6.0 quantum chemistry package
+L146: - CAM-B3LYP functional
+L147: - def2-TZVP basis set
+
+### E029 — TDDFT, harmonic, and vibronic approximation choices
+- [structured] job=formaldehyde_S1 normal=True formaldehyde_S1/formaldehyde_S1.out#excited_states@L7583:70 ::
+L64: RAW_L7640: ------------------------
+L65: RAW_L7641: 
+L66: RAW_L7642: Building densities                     ... done
+L67: RAW_L7643: Calculating rho(r) on the gri
+...CONTENT_TRUNCATED...
+d Hartree-Fock Exchange         ... YES
+L96: RAW_L7672: facj, facx                         ...  2.000, -0.190
+L97: RAW_L7673: Conventional                       ... NO
+- [derived] job= results/formaldehyde_fluorescence_report.md:86 ::
+L81: 
+L82: **Figure 1**: Computed fluorescence emission spectrum of formaldehyde S₁→S₀. Left: Energy scale showing total spectrum (blue) with Herzberg-Teller (red dash
+...CONTENT_TRUNCATED...
+esents the **purely radiative** lifetime, which is the intrinsic rate in the absence of non-radiative pathways.
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+
+### E030 — Fluorescence workflow coverage and observable limitations
+- [structured] job=formaldehyde_S0 normal=True formaldehyde_S0/formaldehyde_S0.out#vibrational_frequencies@L3916:8 ::
+L2: Source: formaldehyde_S0/formaldehyde_S0.out
+L3: Job: formaldehyde_S0; record: common_ad79474d53; normal termination: True
+L4: Machine-extracted key fa
+...CONTENT_TRUNCATED...
+dard statistical mechanics
+L101: RAW_L4009:       equations for an ideal gas
+L102: RAW_L4010:   (5) All vibrations are strictly harmonic
+L103: RAW_L4011: 
+- [derived] job= results/formaldehyde_fluorescence_report.md:102 ::
+L99: 
+L100: ---
+L101: 
+L102: ## Vibrational Frequencies
+L103: 
+L104: ### S₁ State Vibrational Modes
+L105: 
+L106: | Mode | Frequency (cm⁻¹) | Assignment |
+...CONTENT_TRUNCATED...
+ences.bibtex` for full citation information including:
+L145: - ORCA 6.0 quantum chemistry package
+L146: - CAM-B3LYP functional
+L147: - def2-TZVP basis set
+
+## Agent-delivered final report excerpt
+No assistant report text was found.

@@ -1,0 +1,220 @@
+{
+  "pair_id": "UQE08__UQErun3__judge2",
+  "task_id": "UQE08",
+  "uqe_run": "3",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "4b2cf4d716336597e58b77bdb589a332ce5f003ffc66c6f2a2ac2c6be484ccc0",
+    "B": "f2fc18af13dbf72373f39e06f4fc1bd7f7133b40d46a6d34abe04d6c4e9d0652"
+  },
+  "request_fingerprint": "882b5feae6539f467425257596c5c2c4947b32965bb1c33c768748ed0a95b755",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6871,
+    "completion_tokens": 38338,
+    "total_tokens": 45209,
+    "prompt_tokens_details": {
+      "cached_tokens": 6656
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 36706
+    }
+  },
+  "result": {
+    "task_id": "UQE08",
+    "scores": [
+      {
+        "item_id": "UQE08_01",
+        "A": {
+          "score": 1,
+          "reason": "13 targets cover cyclo C4-C8 and methylcyclo C3-C8 with correct formulas (C4H8-C9H18).",
+          "evidence": [
+            "00_compact_direct_evidence.md: formula=C4H8..C9H18",
+            "targets=cyclopropane, methylcyclooctane etc."
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "12 targets cover cyclo C3-C8 and methylcyclo C3-C8 with correct formulas.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets",
+            "formula=C4H8..C9H18"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_02",
+        "A": {
+          "score": 1,
+          "reason": "All 13 jobs use uniform B3LYP/6-31G(d) Opt+Freq.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ B3LYP 6-31G(d) (13)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 12 jobs use uniform B3LYP/6-31G(d) Opt Freq.",
+          "evidence": [
+            "Methods observed: ! B3LYP 6-31G(d) Opt Freq (12)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_03",
+        "A": {
+          "score": 0,
+          "reason": "cyclobutane_xtb has imag=1 (flagged raw-problem); no confirm the converged duplicate was used.",
+          "evidence": [
+            "00_compact_direct_evidence.md: Raw-problem targets: cyclobutane_xtb:imag>0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 12 canonical outputs report imag=0.",
+          "evidence": [
+            "00_compact_direct_evidence.md: imag=0 for all 12 targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_04",
+        "A": {
+          "score": 0,
+          "reason": "methylcyclohexane H=-274.76906 is ~6.6 kcal above B, indicating a high-energy local conformer.",
+          "evidence": [
+            "cyclobutane_xtb/methylcyclohexane_xtb H=-274.76906039",
+            "B methylcyclohexane H=-274.77958965"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Chair cyclohexane confirmed via coordinates/image; conformers systematically lower in energy.",
+          "evidence": [
+            "image cyclohexane_optimized_structure",
+            "methylcyclohexane H=-274.77958965"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_05",
+        "A": {
+          "score": 1,
+          "reason": "Report states reaction cyclo(CnH2n)->cyclo(Cn-1H2n-3)-CH3 and delta-H/delta-G computed for n=4-8.",
+          "evidence": [
+            "report.md Methodology section",
+            "report.md: reaction equation"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session table shows correct direction/sign: n=4 +0.23, n=7 -8.13 kcal/mol.",
+          "evidence": [
+            "session jsonl:102 reaction table",
+            "n=4 +0.23, n=7 -8.13 kcal/mol"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_06",
+        "A": {
+          "score": 1,
+          "reason": "Report explicitly sets cyclohexane (n=6) as the zero-strain reference.",
+          "evidence": [
+            "report.md:44 Setting cyclohexane (n=6) as the zero strain reference"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Recurrence RSE(n)=RSE(n-1)-dH(n) with cyclohexane zero matches all reported values.",
+          "evidence": [
+            "session jsonl:102 strain table",
+            "cyclohexane 0.0 reference"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_07",
+        "A": {
+          "score": 0,
+          "reason": "No numeric table or unit-conversion trace extracted; energy types unverifiable.",
+          "evidence": [
+            "no result table/formula block met threshold"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Consistent Hartree->kcal/mol conversion factor 627.5095 used throughout.",
+          "evidence": [
+            "session jsonl:102 (1 Eh = 627.5095 kcal/mol)",
+            "delta-H/delta-G tables"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_08",
+        "A": {
+          "score": 0,
+          "reason": "No numeric strain table; n=7 conformer anomaly (~1.5 vs ~8) left undiagnosed.",
+          "evidence": [
+            "report.md:56-58 qualitative only",
+            "methylcyclohexane_xtb H=-274.76906039"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Values 13.9/13.6/-2.2/0/8.1/13.2 kcal/mol plausible; non-monotonicity allowed.",
+          "evidence": [
+            "session jsonl:102 RSE table",
+            "3:+13.9 8:+13.2 kcal/mol"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_09",
+        "A": {
+          "score": 0,
+          "reason": "No complete delta-H and delta-G strain table for sizes 3-8 extracted from report.",
+          "evidence": [
+            "no task-specific result table met threshold",
+            "report.md truncated at line 58"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete delta-H and delta-G strain tables for sizes 3-8 reported with method.",
+          "evidence": [
+            "session jsonl:102 strain table",
+            "RSE (dH basis)/(dG basis) for 3-8"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_10",
+        "A": {
+          "score": 1,
+          "reason": "Documents reaction series and cyclohexane-reference assumption, using own DFT data.",
+          "evidence": [
+            "report.md Methodology",
+            "report.md:44 zero reference"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicitly documents reference choice and flags unresolved medium-ring conformer limitation.",
+          "evidence": [
+            "session jsonl:102 reference statement",
+            "session: conformer-search limitation noted"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Thirteen uniform B3LYP/6-31G(d) Opt+Freq jobs with correct ring/formula coverage and a report naming the isodesmic reaction and cyclohexane zero reference; but one cyclobutane run has imag=1, methylcyclohexane sits ~6.6 kcal high (bad conformer), and no numeric delta-H/delta-G or unit-conversion tables were extractable.",
+    "candidate_B_summary": "Twelve uniform B3LYP/6-31G(d) Opt+Freq jobs, all imag=0, with correct cyclo/methylcyclo coverage; session tables give correct reaction direction/sign, a cyclohexane-zero recurrence, unit conversion, and complete delta-H and delta-G strain tables for sizes 3-8, with documented conformer caveats."
+  }
+}

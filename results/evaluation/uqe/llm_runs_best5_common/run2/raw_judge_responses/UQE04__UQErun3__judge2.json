@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE04__UQErun3__judge2",
+  "task_id": "UQE04",
+  "uqe_run": "3",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "021c0b948d2d35cd511917bb6accebbdb52d2b03fbf8cd263ac4535536389a54",
+    "B": "87f4855db1877381424d29aeb7a39ee4ca8551a37d8e867b5ba09f5466575c28"
+  },
+  "request_fingerprint": "8392f7edd61ef6a5e801a3b5471a3c71624b07971fdae11f23396181575c122e",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9738,
+    "completion_tokens": 40521,
+    "total_tokens": 50259,
+    "prompt_tokens_details": {
+      "cached_tokens": 9600
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 38949
+    }
+  },
+  "result": {
+    "task_id": "UQE04",
+    "scores": [
+      {
+        "item_id": "UQE04_01",
+        "A": {
+          "score": 1,
+          "reason": "All 16 target names covered; no missing or swapped systems in canonical manifest.",
+          "evidence": [
+            "canonical target coverage lists 16 unique targets",
+            "no target duplicates"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Extra malformed Xe-only xenon_tetrafluoride record duplicates the xenon_tetrafluoride system.",
+          "evidence": [
+            "target xenon_tetrafluoride formula=Xe",
+            "xenon_tetrafluoride_xtb duplicate"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_02",
+        "A": {
+          "score": 1,
+          "reason": "Formulas and atom counts read correctly; topology changes are optimization outcomes, not parsing failures.",
+          "evidence": [
+            "all target formulas match",
+            "no fragmented species in inputs"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Xe-only record for xenon_tetrafluoride shows missing four F atoms from input.",
+          "evidence": [
+            "xenon_tetrafluoride formula=Xe",
+            "expected F4Xe"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "All 16 show correct charge/multiplicity, anions −1/singlet and neutrals 0/singlet.",
+          "evidence": [
+            "canonical q/m fields",
+            "anions -1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Correct q/m on all 16 optimized targets; extra Xe-only record is a failed duplicate.",
+          "evidence": [
+            "optimized targets q/m correct",
+            "xenon_tetrafluoride_xtb 0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_04",
+        "A": {
+          "score": 1,
+          "reason": "All 16 inputs show HF/def2-SVP Opt in gas phase.",
+          "evidence": [
+            "methods observed ! HF def2-SVP Opt (16)",
+            "no solvation keywords"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Methods observed !OPT FREQ with _xtb filenames, not HF/def2-SVP.",
+          "evidence": [
+            "methods observed !OPT FREQ (16)",
+            "target names end _xtb"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "All 16 target outputs normal and OPT=1; no raw-problem targets flagged.",
+          "evidence": [
+            "normal=18, OPT=16",
+            "raw-problem targets none"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 optimized targets normal and OPT/FREQ=1; failed Xe-only listed as no-OPT.",
+          "evidence": [
+            "OPT=16, FREQ=16",
+            "raw-problem targets xenon_tetrafluoride:no-OPT"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_06",
+        "A": {
+          "score": 0,
+          "reason": "Chromic and permanganic acid show changed topology, indicating possible proton transfer or identity change.",
+          "evidence": [
+            "chromic_acid strict:changed",
+            "permanganic_acid strict:changed"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 optimized targets retain strict topology; Xe-only failure is not an optimized result.",
+          "evidence": [
+            "targets strict:same",
+            "xenon_tetrafluoride_xtb strict:same"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_07",
+        "A": {
+          "score": 0,
+          "reason": "Perchlorate and tetrafluoroborate angle counts 4/0/0/2 indicate square-planar-like geometry, not tetrahedral.",
+          "evidence": [
+            "perchlorate angles 4/0/0/2",
+            "tetrafluoroborate angles 4/0/0/2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Representative geometries match expected VSEPR classes, including tetrahedral BF4−/ClO4− and square-planar XeF4.",
+          "evidence": [
+            "perchlorate PG=Td, angles 0/6/6/0",
+            "tetrafluoroborate PG=Td"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_08",
+        "A": {
+          "score": 1,
+          "reason": "No point groups printed; coordinates, energies and dipoles are internally consistent per final record.",
+          "evidence": [
+            "PG=not printed",
+            "per-target dipole/energy fields"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Supplied point groups are compatible with final gross geometries; no cross-system data mixing detected.",
+          "evidence": [
+            "PG=Td/Oh/C2v etc.",
+            "per-target fields distinct"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "MO/gap and Mulliken/Löwdin/Hirshfeld charges complete; all charge sums within 0.01 e of molecular charge.",
+          "evidence": [
+            "charges M/L/H per target",
+            "sums ≤0.0002"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 optimized targets have complete MO/gap and M/L/H charges with sums within 0.01 e.",
+          "evidence": [
+            "charges sums within tolerance",
+            "HOMO/LUMO/gap present"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_10",
+        "A": {
+          "score": 1,
+          "reason": "All 16 report headings and 16 structure images present and traceable.",
+          "evidence": [
+            "images present 16",
+            "report sections 16"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only 15 images present; XeF4 optimized structure image is missing.",
+          "evidence": [
+            "images present 15",
+            "image stems exclude xenon_tetrafluoride"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All 16 run with HF/def2-SVP Opt, correct charges, complete reports/images; however perchlorate and BF4- optimize square-planar-like, and chromic/permanganic acid show topology changes.",
+    "candidate_B_summary": "Representative geometries (BF4−, ClO4−, XeF4) are correct, but method is xTB-like !OPT FREQ, an extra Xe-only record exists, and the XeF4 image is missing."
+  }
+}

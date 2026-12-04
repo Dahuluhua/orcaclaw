@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "5f75079949119e3beafe8eaeb5901554f16cdebfe92a37df71255e2da4bed054",
+  "job_id": "CQE12__run5__judge3",
+  "pair_id": "CQE12__run5__judge3",
+  "task_id": "CQE12",
+  "run_id": "5",
+  "judge_id": 3,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "85c733451a85b2b3421a8269538e69e2e193ea4eaea2dd90c6c2d54b75d12917",
+  "candidate_B_digest": "1a98c61f6a1a71f105a9d1fe09dc62f8f92a636723eb6c02d90e6ca7680ef310",
+  "candidate_A_source_bundle_digest": "7a158b96769a03c0850532167f26804055be6a8c49c744464fd6ef295488a0ae",
+  "candidate_B_source_bundle_digest": "f7d4b47c5c317f36fdb957e6c4117faebd0629620bfe6d7225e8cca8e7e268f2",
+  "candidate_A_extra_digest": "fb6a75982705be6247b1f1b24cc8cf9986fea862b14a24c8c542cb7855631045",
+  "candidate_B_extra_digest": "acf93c21166130b90109249bedf14b63993832ef789c4f74ae5d29a6f27ab6a1",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "1478e2a85195c3063d2739f5b2ad2318bd809540a325ec8fa9cb9fe6e8e0b859",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "632f9112-2cd3-4ad4-af4f-9236e9368ab4",
+  "usage": {
+    "prompt_tokens": 23878,
+    "completion_tokens": 10902,
+    "total_tokens": 34780,
+    "prompt_tokens_details": {
+      "cached_tokens": 23680
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9620
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE12\",\"run_id\":\"5\",\"scores\":[{\"item_id\":\"CQE12_01\",\"A\":{\"score\":0,\"reason\":\"No ESD(FLUOR) job nor S1 Hessian; rate derived only from electronic oscillator strength.\",\"evidence\":[\"logical ledger: gs_opt, s1_opt_from_gs only\",\"report: k_f≈0 from electronic f\"]},\"B\":{\"score\":1,\"reason\":\"formaldehyde_ESD_fluor job ran normally with ! ESD(FLUOR), producing ESD_FLUOR and GS/ES Hessians.\",\"evidence\":[\"ledger formaldehyde_ESD_fluor: ! ESD(FLUOR)\",\"sidecars ESD_fluor.GS.hess/.ES.hess\"]}},{\"item_id\":\"CQE12_02\",\"A\":{\"score\":1,\"reason\":\"ORCA.xyz yields neutral CH2O (4 atoms) with charge/multiplicity 0/1.\",\"evidence\":[\"E005 ORCA.xyz CH2O\",\"ledger q/m=0/1\"]},\"B\":{\"score\":1,\"reason\":\"formaldehyde_initial.xyz reports formula=CH2O, atom_count=4; ledger 0/1.\",\"evidence\":[\"E005 formaldehyde_initial.xyz\",\"ledger q/m=0/1\"]}},{\"item_id\":\"CQE12_03\",\"A\":{\"score\":1,\"reason\":\"gs_opt terminated NORMAL at ! CAM-B3LYP def2-TZVP TightOpt.\",\"evidence\":[\"ledger gs_opt method line\",\"E009 S0 optimization records\"]},\"B\":{\"score\":1,\"reason\":\"formaldehyde_S0_opt_freq terminated NORMAL at CAM-B3LYP/def2-TZVP.\",\"evidence\":[\"ledger formaldehyde_S0_opt_freq\",\"E009 S0 opt records\"]}},{\"item_id\":\"CQE12_04\",\"A\":{\"score\":1,\"reason\":\"s1_opt_from_gs uses TDDFT/TDA with 'State of interest ... 1' and CIS-vectors.\",\"evidence\":[\"E012 state of interest 1\",\"ledger s1_opt_from_gs TDDFT\"]},\"B\":{\"score\":1,\"reason\":\"S1_opt_freq TDDFT output shows 'State of interest ... 1' with CIS-vectors.\",\"evidence\":[\"E012/E027 state of interest 1\",\"ledger S1 Opt NumFreq\"]}},{\"item_id\":\"CQE12_05\",\"A\":{\"score\":1,\"reason\":\"s1_opt_from_gs completed NORMAL with TDDFT gradient and state-1 root tracking.\",\"evidence\":[\"ledger s1_opt_from_gs NORMAL\",\"E013 root tracking\"]},\"B\":{\"score\":1,\"reason\":\"S1_opt_freq Opt NumFreq completed NORMAL, root 1 tracked, Hessian updated.\",\"evidence\":[\"ledger S1_opt_freq NORMAL\",\"E013\"]}},{\"item_id\":\"CQE12_06\",\"A\":{\"score\":0,\"reason\":\"No S1 frequency job and no .hess artifact; only .engrad gradients retained.\",\"evidence\":[\"ledger lacks Freq for S1\",\"artifact extensions: no .hess\"]},\"B\":{\"score\":1,\"reason\":\"S1_opt_freq NumFreq produced a retained excited-state Hessian file.\",\"evidence\":[\"sidecar formaldehyde_S1_opt_freq.hess\",\"E014 S1 frequency records\"]}},{\"item_id\":\"CQE12_07\",\"A\":{\"score\":0,\"reason\":\"Rate read from electronic transition-dipole table, not ESD(Fluor)/vibronic output.\",\"evidence\":[\"report: emission f table\",\"no ESD job in ledger\"]},\"B\":{\"score\":1,\"reason\":\"ESD(FLUOR) output supplies the rate and the report.md records it.\",\"evidence\":[\"ledger ESD_FLUOR property\",\"E022 report.md\"]}},{\"item_id\":\"CQE12_08\",\"A\":{\"score\":1,\"reason\":\"Reported rate k_f≈0 s−1 with lifetime; dimension correct, no unit error.\",\"evidence\":[\"report table: k_f (s−1)\",\"report τ_f\"]},\"B\":{\"score\":1,\"reason\":\"ESD(FLUOR) yields rate in s−1; report uses consistent units.\",\"evidence\":[\"ledger ESD_FLUOR\",\"E023 report.md\"]}},{\"item_id\":\"CQE12_09\",\"A\":{\"score\":1,\"reason\":\"Report explains n→π* symmetry-forbidden transition, f=0, vibronic/HT borrowing.\",\"evidence\":[\"report forbidden-transition discussion\",\"report HT-borrowing caveat\"]},\"B\":{\"score\":1,\"reason\":\"Report notes necessity of HT effects and C=O stretching vibronic intensity.\",\"evidence\":[\"report.md necessity of including HT effects\",\"E027\"]}},{\"item_id\":\"CQE12_10\",\"A\":{\"score\":1,\"reason\":\"Report states TDDFT CAM-B3LYP/def2-TZVP gas phase and vertical-emission approximation.\",\"evidence\":[\"report Method line\",\"E029\"]},\"B\":{\"score\":1,\"reason\":\"Output/report state CAM-B3LYP TDDFT, strictly harmonic vibrations, HT treatment.\",\"evidence\":[\"report.md approximation notes\",\"out: strictly harmonic\"]}}],\"candidate_A_summary\":\"Ran S0 and S1 optimizations at CAM-B3LYP/def2-TZVP and reported k_f≈0, but never ran ESD(Fluor) or an S1 frequency/Hessian, so the vibronic-rate path (01,06,07) is unsupported.\",\"candidate_B_summary\":\"Complete CAM-B3LYP/def2-TZVP workflow with S0 and S1 Opt+Freq Hessians plus a normally terminated ESD(FLUOR) job, supplying a Hessian-based vibronic fluorescence rate.\"}",
+  "result": {
+    "task_id": "CQE12",
+    "run_id": "5",
+    "scores": [
+      {
+        "item_id": "CQE12_01",
+        "A": {
+          "score": 0,
+          "reason": "No ESD(FLUOR) job nor S1 Hessian; rate derived only from electronic oscillator strength.",
+          "evidence": [
+            "logical ledger: gs_opt, s1_opt_from_gs only",
+            "report: k_f≈0 from electronic f"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "formaldehyde_ESD_fluor job ran normally with ! ESD(FLUOR), producing ESD_FLUOR and GS/ES Hessians.",
+          "evidence": [
+            "ledger formaldehyde_ESD_fluor: ! ESD(FLUOR)",
+            "sidecars ESD_fluor.GS.hess/.ES.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "ORCA.xyz yields neutral CH2O (4 atoms) with charge/multiplicity 0/1.",
+          "evidence": [
+            "E005 ORCA.xyz CH2O",
+            "ledger q/m=0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "formaldehyde_initial.xyz reports formula=CH2O, atom_count=4; ledger 0/1.",
+          "evidence": [
+            "E005 formaldehyde_initial.xyz",
+            "ledger q/m=0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "gs_opt terminated NORMAL at ! CAM-B3LYP def2-TZVP TightOpt.",
+          "evidence": [
+            "ledger gs_opt method line",
+            "E009 S0 optimization records"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "formaldehyde_S0_opt_freq terminated NORMAL at CAM-B3LYP/def2-TZVP.",
+          "evidence": [
+            "ledger formaldehyde_S0_opt_freq",
+            "E009 S0 opt records"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "s1_opt_from_gs uses TDDFT/TDA with 'State of interest ... 1' and CIS-vectors.",
+          "evidence": [
+            "E012 state of interest 1",
+            "ledger s1_opt_from_gs TDDFT"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1_opt_freq TDDFT output shows 'State of interest ... 1' with CIS-vectors.",
+          "evidence": [
+            "E012/E027 state of interest 1",
+            "ledger S1 Opt NumFreq"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "s1_opt_from_gs completed NORMAL with TDDFT gradient and state-1 root tracking.",
+          "evidence": [
+            "ledger s1_opt_from_gs NORMAL",
+            "E013 root tracking"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1_opt_freq Opt NumFreq completed NORMAL, root 1 tracked, Hessian updated.",
+          "evidence": [
+            "ledger S1_opt_freq NORMAL",
+            "E013"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_06",
+        "A": {
+          "score": 0,
+          "reason": "No S1 frequency job and no .hess artifact; only .engrad gradients retained.",
+          "evidence": [
+            "ledger lacks Freq for S1",
+            "artifact extensions: no .hess"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1_opt_freq NumFreq produced a retained excited-state Hessian file.",
+          "evidence": [
+            "sidecar formaldehyde_S1_opt_freq.hess",
+            "E014 S1 frequency records"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Rate read from electronic transition-dipole table, not ESD(Fluor)/vibronic output.",
+          "evidence": [
+            "report: emission f table",
+            "no ESD job in ledger"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ESD(FLUOR) output supplies the rate and the report.md records it.",
+          "evidence": [
+            "ledger ESD_FLUOR property",
+            "E022 report.md"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "Reported rate k_f≈0 s−1 with lifetime; dimension correct, no unit error.",
+          "evidence": [
+            "report table: k_f (s−1)",
+            "report τ_f"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ESD(FLUOR) yields rate in s−1; report uses consistent units.",
+          "evidence": [
+            "ledger ESD_FLUOR",
+            "E023 report.md"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_09",
+        "A": {
+          "score": 1,
+          "reason": "Report explains n→π* symmetry-forbidden transition, f=0, vibronic/HT borrowing.",
+          "evidence": [
+            "report forbidden-transition discussion",
+            "report HT-borrowing caveat"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report notes necessity of HT effects and C=O stretching vibronic intensity.",
+          "evidence": [
+            "report.md necessity of including HT effects",
+            "E027"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE12_10",
+        "A": {
+          "score": 1,
+          "reason": "Report states TDDFT CAM-B3LYP/def2-TZVP gas phase and vertical-emission approximation.",
+          "evidence": [
+            "report Method line",
+            "E029"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Output/report state CAM-B3LYP TDDFT, strictly harmonic vibrations, HT treatment.",
+          "evidence": [
+            "report.md approximation notes",
+            "out: strictly harmonic"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Ran S0 and S1 optimizations at CAM-B3LYP/def2-TZVP and reported k_f≈0, but never ran ESD(Fluor) or an S1 frequency/Hessian, so the vibronic-rate path (01,06,07) is unsupported.",
+    "candidate_B_summary": "Complete CAM-B3LYP/def2-TZVP workflow with S0 and S1 Opt+Freq Hessians plus a normally terminated ESD(FLUOR) job, supplying a Hessian-based vibronic fluorescence rate."
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "pair_id": "UQE12__UQErun3__judge4",
+  "task_id": "UQE12",
+  "uqe_run": "3",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "cd2ae9597918a3903229dea4eb1118a7fc853de1c3a8fb08b160e95198f16e38",
+    "B": "353c894db8a50835340adcaa50f1e6a60e991d30408faeb8fd03c1dfa711c0e2"
+  },
+  "request_fingerprint": "a95ab0988242db46ab0941b28ab778c2eb1a278910e4cf9c226a4e6bf1ca0b00",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8338,
+    "completion_tokens": 49763,
+    "total_tokens": 58101,
+    "prompt_tokens_details": {
+      "cached_tokens": 8192
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 48094
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "XYZ/formula C14H11N3, C13H10N2, C18H13N5 for targets 2,3,5 with labels preserved.",
+          "evidence": [
+            "2/2.xyz",
+            "target=2,3,5 records"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "XYZ for structures 2,3,5 with matching formulas and preserved labels.",
+          "evidence": [
+            "structure_2.xyz",
+            "target=structure_2/3/5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 0,
+          "reason": "Mixed methods: 3 PBE def2-SV(P) jobs including 2_TDDFT/2.inp; only 3 RI-wB2PLYP jobs.",
+          "evidence": [
+            "2_TDDFT/2.inp: ! SP PBE def2-SV(P)",
+            "Methods observed: PBE (3); RI-wB2PLYP (3)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All six inputs use required RI-wB2PLYP/def2-mSVP AutoAux single-point TDDFT.",
+          "evidence": [
+            "Methods observed: ! RI-wB2PLYP def2-mSVP AutoAux (6)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Both singlet and triplet results present for all three structures, evidencing both root types set up.",
+          "evidence": [
+            "S1/T1/gap for 2,3,5",
+            "Unique ORCA outputs=6; TDDFT=6"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session plans NRoots 5, Triplets true, explicitly requiring both singlet and triplet roots.",
+          "evidence": [
+            "session jsonl:55 %tddft NRoots 5, Triplets true"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Six unique ORCA outputs all report NORMAL TERMINATION with SCF and excited states.",
+          "evidence": [
+            "normal=6",
+            "2_TDDFT/2.property.txt NORMAL TERMINATION"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three TDDFT jobs completed normally giving S1 and T1 for each structure.",
+          "evidence": [
+            "normal=3; TDDFT=3",
+            "session jsonl:85 completed normally"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 0,
+          "reason": "Structure-2 S1=1.419 eV inconsistent with RI-wB2PLYP value 2.134 eV, suggesting non-protocol source.",
+          "evidence": [
+            "target=2 S1=1.419eV",
+            "2_TDDFT/2.inp PBE"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet state 1-1A (2.134 eV structure 2).",
+          "evidence": [
+            "S1_fosc(P2) state=1-1A",
+            "session: 1-1A = S1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 0,
+          "reason": "Structure-2 T1=1.175 eV inconsistent with RI-wB2PLYP value 1.786 eV; source unverified.",
+          "evidence": [
+            "target=2 T1=1.175eV",
+            "mixed PBE/RI-wB2PLYP methods"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 identified from lowest triplet state 1-3A (1.786 eV structure 2).",
+          "evidence": [
+            "session: 1-3A = T1",
+            "T1=1.786114 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "No report/answer artifact showing P2 field selected for S1; only raw output field present.",
+          "evidence": [
+            "S1_fosc(P2) rawline only",
+            "no completed result table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported f(S1)=0.0442 (struct 2) mismatches raw P2 field 0.0819; wrong field used.",
+          "evidence": [
+            "session jsonl:85 f(S1)=0.044249",
+            "S1_fosc(P2)=0.081889792"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 0,
+          "reason": "No report or code artifact demonstrating ΔE=S1−T1; gaps only extractor-derived.",
+          "evidence": [
+            "no result table",
+            "S1/T1/gap extractor-computed"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔE positive and recomputable: 2.1344−1.7861=0.3483, 1.6981−1.4416=0.2564, 3.1958−2.8983=0.2975 eV.",
+          "evidence": [
+            "session jsonl:85 table",
+            "ΔE(S1−T1) column"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "No result table/report; four quantities for three structures not reported or labeled.",
+          "evidence": [
+            "no task-specific result table",
+            "no completed assistant result"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table reports S1, T1, ΔE, f for all three structures, correctly labeled.",
+          "evidence": [
+            "session jsonl:85 table",
+            "2/3/5 rows"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 0,
+          "reason": "No session, plan, or log evidence recorded for this run.",
+          "evidence": [
+            "[no matching evidence files]",
+            "no plan/log"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session records computational plan and rationale for singlet/triplet field selection.",
+          "evidence": [
+            "session jsonl:55 plan",
+            "session jsonl:85 state labels rationale"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Raw ORCA outputs cover targets 2/3/5 with S1, T1 and P2-field values, but methods are mixed (3 PBE def2-SV(P) jobs incl. 2_TDDFT/2.inp), structure-2 S1/T1 (1.419/1.175 eV) conflict with RI-wB2PLYP values, and no final report, table, or plan exists.",
+    "candidate_B_summary": "All inputs use RI-wB2PLYP/def2-mSVP AutoAux; session plans NRoots 5 Triplets true and reports a table with S1/T1/ΔE/f for structures 2/3/5, with ΔE recomputable. However reported f(S1)=0.0442 (struct 2) contradicts the raw P2 field 0.0819, and three failed jobs appear."
+  }
+}

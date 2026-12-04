@@ -1,0 +1,127 @@
+{
+  "id": "orca-workflow-context",
+  "name": "ORCA Session Boundary and Background Wake",
+  "version": "0.7.12",
+  "description": "Enforces one ORCA run per Session and delivers background completions plus bounded remote-pending advisories.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "projectRoot": {
+        "type": "string",
+        "description": "ORCA OpenClaw project root."
+      },
+      "python": {
+        "type": "string",
+        "description": "Python executable used to run ORCA hook bridge modules.",
+        "default": "python"
+      },
+      "timeoutMs": {
+        "type": "number",
+        "minimum": 100,
+        "maximum": 120000,
+        "default": 15000,
+        "description": "Timeout for foreground Python hook bridge calls in milliseconds."
+      },
+      "sessionGuardCacheTtlMs": {
+        "type": "number",
+        "minimum": 1000,
+        "maximum": 86400000,
+        "default": 3600000,
+        "description": "In-memory TTL for immutable session-to-run guard decisions. Gateway restart or before_reset clears the cache."
+      },
+      "debugHookRuntime": {
+        "type": "boolean",
+        "default": false,
+        "description": "Write optional hook runtime diagnostics to the process temporary directory. Session artifacts are never written outside a run."
+      },
+      "backgroundWake": {
+        "type": "object",
+        "additionalProperties": false,
+        "default": {
+          "enabled": true,
+          "pollIntervalMs": 15000,
+          "startOnRegister": true,
+          "stopWhenIdle": true,
+          "connectTimeoutMs": 10000,
+          "requestTimeoutMs": 30000,
+          "openclawConfigPath": "",
+          "gatewayUrl": "",
+          "debug": false,
+          "scanTimeoutMs": 60000,
+          "stateUpdateTimeoutMs": 15000,
+          "deferWhenSessionBusy": true
+        },
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "pollIntervalMs": {
+            "type": "number",
+            "minimum": 10000,
+            "maximum": 600000,
+            "default": 15000
+          },
+          "startOnRegister": {
+            "type": "boolean",
+            "default": true
+          },
+          "stopWhenIdle": {
+            "type": "boolean",
+            "default": true
+          },
+          "scanTimeoutMs": {
+            "type": "number",
+            "minimum": 5000,
+            "maximum": 300000,
+            "default": 60000
+          },
+          "stateUpdateTimeoutMs": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 120000,
+            "default": 15000
+          },
+          "connectTimeoutMs": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 60000,
+            "default": 10000
+          },
+          "requestTimeoutMs": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 120000,
+            "default": 30000
+          },
+          "gatewayUrl": {
+            "type": "string",
+            "default": "",
+            "description": "Optional Gateway WebSocket URL override. Empty derives ws://127.0.0.1:<gateway.port> from OpenClaw config."
+          },
+          "openclawConfigPath": {
+            "type": "string",
+            "default": "",
+            "description": "Optional fallback path to openclaw.json if the plugin API does not expose gateway token/port."
+          },
+          "debug": {
+            "type": "boolean",
+            "default": false
+          },
+          "deferWhenSessionBusy": {
+            "type": "boolean",
+            "default": true,
+            "description": "Defer completion injection while the bound OpenClaw session already has active work, preventing queued wake storms."
+          }
+        }
+      }
+    }
+  },
+  "activation": {
+    "onStartup": true,
+    "onCapabilities": [
+      "hook"
+    ]
+  }
+}

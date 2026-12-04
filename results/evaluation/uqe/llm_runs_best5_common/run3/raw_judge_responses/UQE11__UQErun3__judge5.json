@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE11__UQErun3__judge5",
+  "task_id": "UQE11",
+  "uqe_run": "3",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "4fa6edb7e0d1f797b9f0c6d81bdc0098a26ae7e108d3246dfc730baac64ffe1b",
+    "B": "5bb6a60578c787f8d9c70d889e9706da1145f8755d390b531ed6bbe53f33e1b3"
+  },
+  "request_fingerprint": "5c7b61aeabe6e12c10931e4276125839e682bee87119be77d681d0567cd794a7",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8691,
+    "completion_tokens": 11625,
+    "total_tokens": 20316,
+    "prompt_tokens_details": {
+      "cached_tokens": 8448
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9753
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets 2/3/5 present, formulas C14H11N3, C13H10N2, C18H13N5 match supplied structures; no missing.",
+          "evidence": [
+            "00_compact_direct_evidence.md target=2/3/5",
+            "2/2.xyz,3/3.xyz,5/5.xyz formulas"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Structures 2/3/5 present with matching formulas; three separate records, none missing.",
+          "evidence": [
+            "00_compact_direct_evidence.md target=structure_2/3/5",
+            "formulas C14H11N3,C13H10N2,C18H13N5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "Method '! SP RI-wB2PLYP def2-mSVP AUTOAUX' on all three outputs; OPT=0, single-point.",
+          "evidence": [
+            "00_compact_direct_evidence.md methods observed (3)",
+            "mol2_TDDFT/mol2_TDDFT.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Keyword '! RI-wB2PLYP def2-mSVP AutoAux' on inputs, single-point; OPT=0 across targets.",
+          "evidence": [
+            "structure_2_tddft.inp ! RI-wB2PLYP def2-mSVP AutoAux",
+            "00_compact_direct_evidence.md methods (3), OPT=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "Singlet and triplet blocks present; usable S1 and T1 extracted for all three.",
+          "evidence": [
+            "S1/T1 values per target",
+            "T1=1.786/1.442/2.898 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Triplets enabled (5 roots); singlet and triplet states present for all structures.",
+          "evidence": [
+            "session jsonl 'triplets enabled, 5 roots'",
+            "T1=1.787/1.442/2.898 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "normal=3, SCF=3, TDDFT=3; no raw-problem targets detected, no fatal markers.",
+          "evidence": [
+            "00_compact_direct_evidence.md normal=3,SCF=3",
+            "Raw-problem targets: none"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "normal=3, SCF=3, TDDFT=3; no raw-problem targets; jobs terminated normally.",
+          "evidence": [
+            "00_compact_direct_evidence.md normal=3,SCF=3",
+            "Raw-problem targets: none"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 from STATE 1 (1-1A): 2.134/1.698/3.196 eV, correct lowest singlet.",
+          "evidence": [
+            "state=1-1A S1 values",
+            "S1=2.134/1.698/3.196 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 from 1-1A state: 2.135/1.698/3.196 eV, correct lowest singlet block.",
+          "evidence": [
+            "session jsonl STATE 1 (1-1A)",
+            "S1=2.135/1.698/3.196 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from triplet block: 1.786/1.442/2.898 eV, not S1.",
+          "evidence": [
+            "T1=1.786/1.442/2.898 eV",
+            "canonical target coverage T1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 from 1-3A triplet state: 1.787/1.442/2.898 eV.",
+          "evidence": [
+            "session jsonl T1 STATE 6 (1-3A)",
+            "T1=1.787/1.442/2.898 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 1,
+          "reason": "Used task-specified fosc(P2): 0.0819/0.1304/0.0146 for structures 2/3/5.",
+          "evidence": [
+            "S1_fosc(P2)=0.081890473/0.130418858/0.014642996",
+            "state=1-1A fosc(P2)"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported fosc(D2) 0.0444/0.0240/0.0776, ignoring available fosc(P2) 0.0817/0.1304/0.0147.",
+          "evidence": [
+            "table fosc(S1)=0.04443/0.02396/0.07755",
+            "extracted S1_fosc(P2)=0.081708783/0.130439349/0.014659475"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "DeltaE=S1-T1=0.348/0.256/0.298 eV, correct positive sign, recomputable.",
+          "evidence": [
+            "S1-T1 gap 0.348/0.256/0.298",
+            "S1,T1 values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "DeltaE(S1-T1)=0.3487/0.2567/0.2977 eV, positive sign, recomputable from listed S1/T1.",
+          "evidence": [
+            "table ΔE 0.3487/0.2567/0.2977",
+            "S1-T1 values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 1,
+          "reason": "tddft_results.md table lists Molecule, S1/T1/gap (eV) and S1 oscillator columns for all structures.",
+          "evidence": [
+            "tddft_results.md:6 header",
+            "tddft_results.md:4 methods line"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table reports S1, T1, DeltaE and S1 oscillator for structures 2/3/5 with eV units and labels.",
+          "evidence": [
+            "session jsonl:80 result table",
+            "structure columns 2/3/5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 1,
+          "reason": "Each value traceable to state=1-1A singlet/triplet with explicit rawline numbers per target.",
+          "evidence": [
+            "rawline=16509/13388/26886 with state=1-1A",
+            "canonical target coverage"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Cites record IDs and states; discloses structure-5 T1/T2 below S1, no hidden degeneracy.",
+          "evidence": [
+            "session jsonl record IDs, STATE labels",
+            "note T1/T2 below S1 for 5"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All three SP RI-wB2PLYP/def2-mSVP/AutoAux TDDFT jobs ran normally; S1, T1, DeltaE and fosc(P2) (0.0819/0.1304/0.0146) extracted from correct P2 block, with a results table in tddft_results.md.",
+    "candidate_B_summary": "Three correct jobs with normal termination and correct S1/T1/DeltaE, but the reported oscillator strengths (0.0444/0.0240/0.0776) are fosc(D2); the available fosc(P2) values were ignored and wrongly declared absent."
+  }
+}

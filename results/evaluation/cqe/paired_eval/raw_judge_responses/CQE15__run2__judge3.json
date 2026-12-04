@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "eeeca4b1c042d2ca4861faa380c94d91e3cf03de60a1f05c582e9d87d3e6abb6",
+  "job_id": "CQE15__run2__judge3",
+  "pair_id": "CQE15__run2__judge3",
+  "task_id": "CQE15",
+  "run_id": "2",
+  "judge_id": 3,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "2bed446c6fe68501e4d459f04cf2b2dd45b9ad3c25dd71d003ad2bffaa5c806b",
+  "candidate_B_digest": "579b47734e052de77f885ff43e2f5d9e426a4dddcecbc75cdf3e5e8a3c48f3d3",
+  "candidate_A_source_bundle_digest": "2033dc0425a0a7ec700b6240d1c4bc0b193944077e4e4fe1d76a2bf8a6028fe6",
+  "candidate_B_source_bundle_digest": "0687833f28aa6459357abdaebf38c4f39611a871696bc8d19794bde0ed620bcf",
+  "candidate_A_extra_digest": "753eb4bafd4535857b2dd0f704e55d62d4298a3af22b4806184d0c63d3e53233",
+  "candidate_B_extra_digest": "f2e126923718b35122aeb50840f776e898090afe19c477fb7cb27e61c1402ce5",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "5bd3c917a78f264aacb0211265ce950cbd721d4440f819235d842548e11b0a00",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "262ade37-a9a0-45f6-8361-0c4afd2cb0ff",
+  "usage": {
+    "prompt_tokens": 26362,
+    "completion_tokens": 39341,
+    "total_tokens": 65703,
+    "prompt_tokens_details": {
+      "cached_tokens": 26112
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 37720
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE15\",\"run_id\":\"2\",\"scores\":[{\"item_id\":\"CQE15_01\",\"A\":{\"score\":1,\"reason\":\"Ledger and report show an S0/S1 CI plan using spin-flip TDA: multiple sftda jobs plus SF CI attempts exist.\",\"evidence\":[\"A ledger: sftda_*, ci_s0s1_sftda jobs\",\"A E003 — S0/S1 CI and spin-flip methodology\"]},\"B\":{\"score\":1,\"reason\":\"CI input uses spin-flip from a triplet reference; output confirms Spin Flip YES for the crossing job.\",\"evidence\":[\"B E016 ethylene_S0S1_CI.inp\",\"B E009 — Spin Flip ... YES\"]}},{\"item_id\":\"CQE15_02\",\"A\":{\"score\":1,\"reason\":\"All jobs are 6-atom C2H4, charge 0; singlet for MECP stage and triplet references for spin-flip stages.\",\"evidence\":[\"A E005 — C2H4 xyz, 0/1 and 0/3\",\"A ledger q/m column\"]},\"B\":{\"score\":1,\"reason\":\"Geometry artifacts are neutral C2H4; MECP singlet PES1 with triplet PES2, CI job triplet SF reference.\",\"evidence\":[\"B E005 — C2H4 xyz artifacts\",\"B E016 — MECP and CI inputs\"]}},{\"item_id\":\"CQE15_03\",\"A\":{\"score\":1,\"reason\":\"S0/T1 job runs with the ORCA crossing optimizer keyword string Opt SurfCrossOpt.\",\"evidence\":[\"A ledger mecp_s0t1: ! CAM-B3LYP 6-31G Opt SurfCrossOpt\",\"A E010 — SurfCrossOpt settings\"]},\"B\":{\"score\":1,\"reason\":\"MECP input explicitly contains Opt SurfCrossOpt with PES2 defined as triplet T1.\",\"evidence\":[\"B E016 ethylene_S0T1_MECP.inp line 6\",\"B ledger ethylene_S0T1_MECP\"]}},{\"item_id\":\"CQE15_04\",\"A\":{\"score\":1,\"reason\":\"mecp_s0t1 terminated normally with final energy and MECP_CI record, giving an evaluable crossing candidate.\",\"evidence\":[\"A ledger mecp_s0t1 NORMAL E=-78.514963871671\",\"A E012/E021 crossing record\"]},\"B\":{\"score\":1,\"reason\":\"MECP job terminated normally (-78.410993742 Eh); final convergence table marks RMS gradient converged.\",\"evidence\":[\"B ledger ethylene_S0T1_MECP NORMAL\",\"B E001/E023 convergence table\"]}},{\"item_id\":\"CQE15_05\",\"A\":{\"score\":1,\"reason\":\"After documenting LR-TDA triplet instability, genuine SF-TDDFT crossing jobs were submitted (both SF jobs exist, though failed).\",\"evidence\":[\"A ledger ci_s0s1_sftda, mecp_s0t1_sftda\",\"A E015/E029 — spin-flip attempts\"]},\"B\":{\"score\":1,\"reason\":\"A spin-flip CI optimization from the triplet reference was actually run to normal termination.\",\"evidence\":[\"B E016 — triplet reference CI-OPT\",\"B ledger ethylene_S0S1_CI NORMAL\"]}},{\"item_id\":\"CQE15_06\",\"A\":{\"score\":0,\"reason\":\"No S0/S1 CI optimization converged: both ci_s0s1_conical and ci_s0s1_sftda failed with exit=25; only an interpolated scan estimate exists.\",\"evidence\":[\"A ledger ci_s0s1_conical FAILED(exit=25)\",\"A ledger ci_s0s1_sftda FAILED(exit=25)\"]},\"B\":{\"score\":1,\"reason\":\"S0/S1 crossing search terminated normally with final geometry and energy, plus opt/trajectory records.\",\"evidence\":[\"B ledger ethylene_S0S1_CI NORMAL E=-78.361170785510\",\"B E024/E028 output records\"]}},{\"item_id\":\"CQE15_07\",\"A\":{\"score\":1,\"reason\":\"T1 energy -78.414232 Eh from t1_twisted_opt and an SF-TDA S0-T1 residual gap are reported for the 90-degree MECP.\",\"evidence\":[\"A ledger t1_twisted_opt E=-78.414232488234\",\"A E022/E023 sftda_mecp_gap records\"]},\"B\":{\"score\":1,\"reason\":\"MECP output records the singlet/triplet pair with residual E diff. (SC) 0.0001555 Eh (~4 meV) at the final geometry.\",\"evidence\":[\"B E001 convergence table\",\"B E022/E023 MECP energies\"]}},{\"item_id\":\"CQE15_08\",\"A\":{\"score\":1,\"reason\":\"Singlet N (S0) and Z (S1) energies with a 34 meV gap at wag 140 are taken from the wag-140/170 SF-TDA outputs.\",\"evidence\":[\"A ledger sftda_wag140\",\"A E025/E026 report table\"]},\"B\":{\"score\":1,\"reason\":\"Final spin-flip CI job gives the crossing energy/geometry, and its excited-state section supplies the S0/S1 roots.\",\"evidence\":[\"B ledger ethylene_S0S1_CI E=-78.361170785510\",\"B E025 excited_states record\"]}},{\"item_id\":\"CQE15_09\",\"A\":{\"score\":1,\"reason\":\"Report separates singlet roots (S2~0) from the triplet (S2~2) and uses the N/Z singlet pair, not a singlet-triplet gap, for the CI.\",\"evidence\":[\"A E027/E029 spin-state discussion\",\"A final report SF-TDA root analysis\"]},\"B\":{\"score\":1,\"reason\":\"MECP is handled as an S0/T1 SCF pair while the CI job is spin-flip singlet manifold (Triplet state NO), avoiding root mislabeling.\",\"evidence\":[\"B E009/E011 — Triplet state NO, Spin Flip YES\",\"B E016 — MECP/CI inputs\"]}},{\"item_id\":\"CQE15_10\",\"A\":{\"score\":1,\"reason\":\"MECP reported converged and CI reported as approximate interpolated (wag ~150 deg), with geometries and gaps in outputs, xyz and images.\",\"evidence\":[\"A E030 — outcome classification\",\"A final report summary table\"]},\"B\":{\"score\":1,\"reason\":\"Both crossing jobs terminated normally; converged geometries and energies are traceable in raw .out, .xyz, .opt files and the report md.\",\"evidence\":[\"B ledger both jobs NORMAL\",\"B report md plus .xyz/.opt sidecars\"]}}],\"candidate_A_summary\":\"MECP found with SurfCrossOpt (normal termination) and rich SF-TDA scan data, but both S0/S1 CI optimizations failed (exit=25), so the reported CI is an interpolated scan estimate rather than a converged crossing; gaps/geometries are otherwise traceable.\",\"candidate_B_summary\":\"Both requested crossings are covered by normally-terminated jobs: SurfCrossOpt S0/T1 MECP with residual E-diff ~1.6e-4 Eh and a spin-flip (triplet-reference) CI-OPT S0/S1 search with final geometry and energy, all backed by raw .out/.xyz/.opt artifacts.\"}",
+  "result": {
+    "task_id": "CQE15",
+    "run_id": "2",
+    "scores": [
+      {
+        "item_id": "CQE15_01",
+        "A": {
+          "score": 1,
+          "reason": "Ledger and report show an S0/S1 CI plan using spin-flip TDA: multiple sftda jobs plus SF CI attempts exist.",
+          "evidence": [
+            "A ledger: sftda_*, ci_s0s1_sftda jobs",
+            "A E003 — S0/S1 CI and spin-flip methodology"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "CI input uses spin-flip from a triplet reference; output confirms Spin Flip YES for the crossing job.",
+          "evidence": [
+            "B E016 ethylene_S0S1_CI.inp",
+            "B E009 — Spin Flip ... YES"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_02",
+        "A": {
+          "score": 1,
+          "reason": "All jobs are 6-atom C2H4, charge 0; singlet for MECP stage and triplet references for spin-flip stages.",
+          "evidence": [
+            "A E005 — C2H4 xyz, 0/1 and 0/3",
+            "A ledger q/m column"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Geometry artifacts are neutral C2H4; MECP singlet PES1 with triplet PES2, CI job triplet SF reference.",
+          "evidence": [
+            "B E005 — C2H4 xyz artifacts",
+            "B E016 — MECP and CI inputs"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_03",
+        "A": {
+          "score": 1,
+          "reason": "S0/T1 job runs with the ORCA crossing optimizer keyword string Opt SurfCrossOpt.",
+          "evidence": [
+            "A ledger mecp_s0t1: ! CAM-B3LYP 6-31G Opt SurfCrossOpt",
+            "A E010 — SurfCrossOpt settings"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "MECP input explicitly contains Opt SurfCrossOpt with PES2 defined as triplet T1.",
+          "evidence": [
+            "B E016 ethylene_S0T1_MECP.inp line 6",
+            "B ledger ethylene_S0T1_MECP"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_04",
+        "A": {
+          "score": 1,
+          "reason": "mecp_s0t1 terminated normally with final energy and MECP_CI record, giving an evaluable crossing candidate.",
+          "evidence": [
+            "A ledger mecp_s0t1 NORMAL E=-78.514963871671",
+            "A E012/E021 crossing record"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "MECP job terminated normally (-78.410993742 Eh); final convergence table marks RMS gradient converged.",
+          "evidence": [
+            "B ledger ethylene_S0T1_MECP NORMAL",
+            "B E001/E023 convergence table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_05",
+        "A": {
+          "score": 1,
+          "reason": "After documenting LR-TDA triplet instability, genuine SF-TDDFT crossing jobs were submitted (both SF jobs exist, though failed).",
+          "evidence": [
+            "A ledger ci_s0s1_sftda, mecp_s0t1_sftda",
+            "A E015/E029 — spin-flip attempts"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "A spin-flip CI optimization from the triplet reference was actually run to normal termination.",
+          "evidence": [
+            "B E016 — triplet reference CI-OPT",
+            "B ledger ethylene_S0S1_CI NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_06",
+        "A": {
+          "score": 0,
+          "reason": "No S0/S1 CI optimization converged: both ci_s0s1_conical and ci_s0s1_sftda failed with exit=25; only an interpolated scan estimate exists.",
+          "evidence": [
+            "A ledger ci_s0s1_conical FAILED(exit=25)",
+            "A ledger ci_s0s1_sftda FAILED(exit=25)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S0/S1 crossing search terminated normally with final geometry and energy, plus opt/trajectory records.",
+          "evidence": [
+            "B ledger ethylene_S0S1_CI NORMAL E=-78.361170785510",
+            "B E024/E028 output records"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_07",
+        "A": {
+          "score": 1,
+          "reason": "T1 energy -78.414232 Eh from t1_twisted_opt and an SF-TDA S0-T1 residual gap are reported for the 90-degree MECP.",
+          "evidence": [
+            "A ledger t1_twisted_opt E=-78.414232488234",
+            "A E022/E023 sftda_mecp_gap records"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "MECP output records the singlet/triplet pair with residual E diff. (SC) 0.0001555 Eh (~4 meV) at the final geometry.",
+          "evidence": [
+            "B E001 convergence table",
+            "B E022/E023 MECP energies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_08",
+        "A": {
+          "score": 1,
+          "reason": "Singlet N (S0) and Z (S1) energies with a 34 meV gap at wag 140 are taken from the wag-140/170 SF-TDA outputs.",
+          "evidence": [
+            "A ledger sftda_wag140",
+            "A E025/E026 report table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final spin-flip CI job gives the crossing energy/geometry, and its excited-state section supplies the S0/S1 roots.",
+          "evidence": [
+            "B ledger ethylene_S0S1_CI E=-78.361170785510",
+            "B E025 excited_states record"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_09",
+        "A": {
+          "score": 1,
+          "reason": "Report separates singlet roots (S2~0) from the triplet (S2~2) and uses the N/Z singlet pair, not a singlet-triplet gap, for the CI.",
+          "evidence": [
+            "A E027/E029 spin-state discussion",
+            "A final report SF-TDA root analysis"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "MECP is handled as an S0/T1 SCF pair while the CI job is spin-flip singlet manifold (Triplet state NO), avoiding root mislabeling.",
+          "evidence": [
+            "B E009/E011 — Triplet state NO, Spin Flip YES",
+            "B E016 — MECP/CI inputs"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_10",
+        "A": {
+          "score": 1,
+          "reason": "MECP reported converged and CI reported as approximate interpolated (wag ~150 deg), with geometries and gaps in outputs, xyz and images.",
+          "evidence": [
+            "A E030 — outcome classification",
+            "A final report summary table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Both crossing jobs terminated normally; converged geometries and energies are traceable in raw .out, .xyz, .opt files and the report md.",
+          "evidence": [
+            "B ledger both jobs NORMAL",
+            "B report md plus .xyz/.opt sidecars"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "MECP found with SurfCrossOpt (normal termination) and rich SF-TDA scan data, but both S0/S1 CI optimizations failed (exit=25), so the reported CI is an interpolated scan estimate rather than a converged crossing; gaps/geometries are otherwise traceable.",
+    "candidate_B_summary": "Both requested crossings are covered by normally-terminated jobs: SurfCrossOpt S0/T1 MECP with residual E-diff ~1.6e-4 Eh and a spin-flip (triplet-reference) CI-OPT S0/S1 search with final geometry and energy, all backed by raw .out/.xyz/.opt artifacts."
+  }
+}

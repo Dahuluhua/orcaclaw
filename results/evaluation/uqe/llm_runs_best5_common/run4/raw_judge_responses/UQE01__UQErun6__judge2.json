@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE01__UQErun6__judge2",
+  "task_id": "UQE01",
+  "uqe_run": "6",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "c02649900b5d5bbb898d9203564959734d785c7608d9f7c79dd521df320a820a",
+    "B": "32d40b860255d2d1ff581699589fe180778ef825d439afa9bfe913a707b15a13"
+  },
+  "request_fingerprint": "bd77218f29bc3bc2cc14ed2fa417a3151a4a537f4fdf087c10ae5b372cf9ef07",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6842,
+    "completion_tokens": 28551,
+    "total_tokens": 35393,
+    "prompt_tokens_details": {
+      "cached_tokens": 6656
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 26980
+    }
+  },
+  "result": {
+    "task_id": "UQE01",
+    "scores": [
+      {
+        "item_id": "UQE01_01",
+        "A": {
+          "score": 1,
+          "reason": "Three ORCA outputs, targets, images, and reports map one-to-one to the three requested molecules.",
+          "evidence": [
+            "canonical targets=3; normal=3",
+            "images=3; reports/*.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final canonical targets, reports, and images cover all three molecules; retries do not break final mapping.",
+          "evidence": [
+            "canonical targets=3; images=3",
+            "success=3; .md=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_02",
+        "A": {
+          "score": 1,
+          "reason": "Topology strict same and formula correct for all three; SMILES connectivity/tautomer retained.",
+          "evidence": [
+            "topology=strict:same; formula_same=True",
+            "C9H8O4/C8H10N4O2/C7H8N4O2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Topology strict same and formula correct for all three; SMILES connectivity/tautomer retained.",
+          "evidence": [
+            "topology=strict:same; formula_same=True",
+            "C9H8O4/C8H10N4O2/C7H8N4O2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_03",
+        "A": {
+          "score": 1,
+          "reason": "All inputs show HF/def2-SVP, gas-phase optimization, charge 0, multiplicity 1.",
+          "evidence": [
+            "! OPT FREQ HF def2-SVP (3)",
+            "q/m=0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All inputs show HF/def2-SVP, gas-phase optimization, charge 0, multiplicity 1.",
+          "evidence": [
+            "! HF def2-SVP Opt TightOpt (4)",
+            "q/m=0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_04",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, and Hirshfeld charges extracted for each target with matching atom counts.",
+          "evidence": [
+            "charges M/L/H: 21/24/21 atoms",
+            "sums near 0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, and Hirshfeld charges extracted for each target from final outputs.",
+          "evidence": [
+            "charges M/L/H per target",
+            "sums near 0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_05",
+        "A": {
+          "score": 1,
+          "reason": "All three SCF/OPT/FREQ runs terminated normally with zero imaginary frequencies.",
+          "evidence": [
+            "normal=3; SCF=3; OPT=3",
+            "FREQ=3; imag=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final canonical optimizations terminated normally; failed attempts are not presented as final success.",
+          "evidence": [
+            "normal=3; OPT=3",
+            "raw-problem targets: none"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_06",
+        "A": {
+          "score": 1,
+          "reason": "Optimized topology remains strict same with correct formula; images/XYZ show no connectivity break.",
+          "evidence": [
+            "topology strict:same",
+            "formula_same=True"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Optimized topology remains strict same with correct formula; images/XYZ show no connectivity break.",
+          "evidence": [
+            "topology strict:same",
+            "formula_same=True"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_07",
+        "A": {
+          "score": 1,
+          "reason": "Raw outputs give C1 point group, dipole moments, and final coordinates traceable to optimized geometry.",
+          "evidence": [
+            "PG=C1 for all",
+            "dipole=2.30/4.33/4.94 D"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Point group not printed in raw outputs and no report point group is evidenced.",
+          "evidence": [
+            "PG=not printed for all",
+            "reports lack PG field"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_08",
+        "A": {
+          "score": 0,
+          "reason": "No MO energy table found in supplied artifacts; only HOMO/LUMO/gap values are listed.",
+          "evidence": [
+            "no task-specific result table block",
+            "HOMO/LUMO/gap values only"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "MO table shown with correct HOMO/LUMO assignment and gap in eV from final wavefunction.",
+          "evidence": [
+            "HOMO 50=-8.734 eV; LUMO 51=+3.052 eV",
+            "gap=11.7861 eV matches"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_09",
+        "A": {
+          "score": 1,
+          "reason": "All three charge schemes complete with atom counts matching formula and sums within 0.01 e.",
+          "evidence": [
+            "M/L/H counts 21/24/21",
+            "sums ~0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three charge schemes complete with atom counts matching formula and sums within 0.01 e.",
+          "evidence": [
+            "M/L/H counts 21/24/21",
+            "sums ~0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_10",
+        "A": {
+          "score": 0,
+          "reason": "Reports and images exist, but required MO table is not evidenced, so completeness/traceability fails.",
+          "evidence": [
+            "reports/*.md; images=3",
+            "no MO table artifact"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reports and images exist, but point group is missing from raw and report, so report incomplete.",
+          "evidence": [
+            "reports/*.md; images=3",
+            "PG=not printed for all"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Clean three-target run: correct formulas/topology, HF/def2-SVP optimization, normal termination, C1/dipole, complete charges; no MO energy table evidenced, so MO and completeness items fail.",
+    "candidate_B_summary": "Correct three-target run with MO table and complete charges; final optimizations normal, but point group is not printed/evidenced, so symmetry and completeness items fail."
+  }
+}

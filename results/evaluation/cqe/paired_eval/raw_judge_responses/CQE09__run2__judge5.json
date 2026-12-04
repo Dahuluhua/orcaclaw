@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "d9b4a739404fc50359c3a961a07c3cdf8dc56120974612446d6a2536fe54f8d0",
+  "job_id": "CQE09__run2__judge5",
+  "pair_id": "CQE09__run2__judge5",
+  "task_id": "CQE09",
+  "run_id": "2",
+  "judge_id": 5,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "98e14786753b3773d31bc42fa6da695d3781ba65b8538a0e4bfda19f2c1ab3fd",
+  "candidate_B_digest": "7d9a0b22da421926732df872aa7ac82cca42abfed43c4aa6d1f216ff2c271942",
+  "candidate_A_source_bundle_digest": "99c0be7221fded7004a1bbbf82150957982b9b26007443150df42b18e546fe8e",
+  "candidate_B_source_bundle_digest": "8d861179b9c9aefb34c2c8884e686fdfcc64c9e2e9d591ec3b782ded1d03ddb5",
+  "candidate_A_extra_digest": "d56952f10a675048b71584511c4d6aec963228d722f94ae39b9703b1e067827a",
+  "candidate_B_extra_digest": "7e3fab6d11690e00639deb499f8e4fd235159b4805b17afbc3bfdd589399e270",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "5c52ab871b06748f77ac49bb519e638d4e0957444d6fe514d7c99c96e8fd87a9",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "2fb18d15-4ba8-4d37-bc79-7e32c5ebf6cf",
+  "usage": {
+    "prompt_tokens": 27256,
+    "completion_tokens": 20042,
+    "total_tokens": 47298,
+    "prompt_tokens_details": {
+      "cached_tokens": 27008
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18438
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE09\",\"run_id\":\"2\",\"scores\":[{\"item_id\":\"CQE09_01\",\"A\":{\"score\":1,\"reason\":\"TS ScanTS/NumFreq validation with one imaginary frequency followed by normal IRC job; both required stages present.\",\"evidence\":[\"E003 trace assistant_tool_batch:5\",\"E017 ORCA.out#irc_path@L2041\"]},\"B\":{\"score\":1,\"reason\":\"OptTS/NumFreq TS validation with one imaginary frequency followed by normal IRC job; both required stages present.\",\"evidence\":[\"E003 report/SN2_Reaction_Study_Report.md:137\",\"E017 sn2_irc.out#irc_path@L1831\"]}},{\"item_id\":\"CQE09_02\",\"A\":{\"score\":1,\"reason\":\"Reactant ORCA.xyz has CCl2H3 anionic singlet with Cl and CH3Cl identities and atom mapping.\",\"evidence\":[\"E005 ORCA.xyz:7\",\"E008 ORCA.xyz:7\"]},\"B\":{\"score\":1,\"reason\":\"TS guess and optimized XYZ files show CCl2H3 with Cl and CH3Cl atoms correctly mapped.\",\"evidence\":[\"E005 sn2_ts_guess_initial.xyz:7\",\"E007 sn2_irc/sn2_ts_opt.xyz:7\"]}},{\"item_id\":\"CQE09_03\",\"A\":{\"score\":1,\"reason\":\"reactant_opt Opt NumFreq normal output contains reactant vibrational frequencies and THERMOCHEMISTRY for ion-dipole reference.\",\"evidence\":[\"E011 reactant_opt ORCA.out#vibrational_frequencies@L7421\",\"E020 reactant_opt ORCA.out#vibrational_frequencies@L7421\"]},\"B\":{\"score\":1,\"reason\":\"sn2_reactant_opt Opt NumFreq normal output contains reactant frequencies and THERMOCHEMISTRY for reference.\",\"evidence\":[\"E011 sn2_reactant_opt.out#vibrational_frequencies@L5952\",\"E020 sn2_reactant_opt.out#vibrational_frequencies@L5952\"]}},{\"item_id\":\"CQE09_04\",\"A\":{\"score\":0,\"reason\":\"Only ScanTS NumFreq job evidenced; no OptTS or equivalent optimizer artifact for final TS, so requested TS optimizer unverified.\",\"evidence\":[\"ledger ts_opt method: ScanTS NumFreq\",\"E012 ts_opt ORCA.out#vibrational_frequencies@L45839\"]},\"B\":{\"score\":1,\"reason\":\"sn2_ts_opt ledger and input show OptTS NumFreq at RI-MP2/cc-pVTZ with normal termination.\",\"evidence\":[\"ledger sn2_ts_opt method: OptTS NumFreq\",\"E019 sn2_ts_opt.out#vibrational_frequencies@L5312\"]}},{\"item_id\":\"CQE09_05\",\"A\":{\"score\":1,\"reason\":\"IRC input uses ts_optimized.xyz with same RI-MP2/cc-pVTZ/TightSCF method as TS.\",\"evidence\":[\"E016 irc ORCA.inp: * xyzfile -1 1 ts_optimized.xyz\",\"ledger irc method: MP2 RI-MP2 cc-pVTZ TightSCF IRC\"]},\"B\":{\"score\":1,\"reason\":\"IRC input method matches TS and sn2_irc/sn2_ts_opt.xyz is present, indicating IRC from optimized TS.\",\"evidence\":[\"E016 sn2_irc.inp: RI-MP2 cc-pVTZ IRC TightSCF\",\"sidecar sn2_irc/sn2_ts_opt.xyz\"]}},{\"item_id\":\"CQE09_06\",\"A\":{\"score\":1,\"reason\":\"Final reactant, TS, and IRC branches terminate normally with real ORCA outputs; failed attempts not used for final claims.\",\"evidence\":[\"ledger normal terminations=5; reactant_opt, ts_opt, irc normal\",\"E019 reactant_opt/ts_opt vibrational_frequencies normal\"]},\"B\":{\"score\":1,\"reason\":\"All three logical jobs terminate normally and produce actual ORCA outputs.\",\"evidence\":[\"ledger normal terminations=3; all jobs NORMAL\",\"E019 sn2_reactant_opt/sn2_ts_opt vibrational_frequencies\"]}},{\"item_id\":\"CQE09_07\",\"A\":{\"score\":1,\"reason\":\"TS frequency output shows six zero modes and exactly one imaginary frequency at -507.04 cm-1.\",\"evidence\":[\"E009 ts_opt ORCA.out#vibrational_frequencies@L45839\",\"E021 ts_opt ORCA.out#vibrational_frequencies@L45839\"]},\"B\":{\"score\":1,\"reason\":\"TS frequency output shows six zero modes and exactly one imaginary frequency at -507.02 cm-1.\",\"evidence\":[\"E009 sn2_ts_opt.out#vibrational_frequencies@L5312\",\"E021 sn2_ts_opt.out#vibrational_frequencies@L5312\"]}},{\"item_id\":\"CQE09_08\",\"A\":{\"score\":1,\"reason\":\"Imaginary mode at -507 cm-1 is described as asymmetric Cl...C...Cl stretch and IRC connects SN2 coordinate.\",\"evidence\":[\"E022 final_report eigenvector coeff ~0.96 on halides\",\"E017 irc_path@L2041\"]},\"B\":{\"score\":1,\"reason\":\"Symmetric D3h TS imaginary mode and IRC path correspond to chloride substitution coordinate.\",\"evidence\":[\"E022 report/SN2_Reaction_Study_Report.md:144\",\"E017 sn2_irc.out#irc_path@L1831\"]}},{\"item_id\":\"CQE09_09\",\"A\":{\"score\":1,\"reason\":\"Backward IRC endpoint geometry and report table show reactant-side ion-dipole complex connectivity.\",\"evidence\":[\"E023 irc ORCA.out#irc_path@L2041\",\"E023 final_report reactant complex row r(C-Cl)=3.03,1.78\"]},\"B\":{\"score\":1,\"reason\":\"IRC endpoint file and report identify reactant-side connectivity to ion-dipole complex.\",\"evidence\":[\"E023 sn2_irc.out#irc_path@L1831\",\"sidecar sn2_irc/sn2_irc_IRC_B.xyz\"]}},{\"item_id\":\"CQE09_10\",\"A\":{\"score\":1,\"reason\":\"Forward IRC endpoint geometry and report table show product-side connectivity to swapped ClCH3 + Cl-.\",\"evidence\":[\"E024 irc ORCA.out#irc_path@L2041\",\"E024 final_report product row\"]},\"B\":{\"score\":1,\"reason\":\"IRC product-side trajectory endpoint and report confirm substitution product connectivity.\",\"evidence\":[\"E024 sn2_irc.out#irc_path@L1831\",\"sidecar sn2_irc/sn2_irc_IRC_F.xyz\"]}}],\"candidate_A_summary\":\"TS located via ScanTS/NumFreq, one imaginary frequency, IRC connectivity, thermochemistry; CQE09_04 fails because final TS optimizer is ScanTS, not evidenced OptTS.\",\"candidate_B_summary\":\"OptTS/NumFreq TS, one imaginary frequency, IRC connectivity, thermochemistry; all criteria supported by raw and derived artifacts.\"}",
+  "result": {
+    "task_id": "CQE09",
+    "run_id": "2",
+    "scores": [
+      {
+        "item_id": "CQE09_01",
+        "A": {
+          "score": 1,
+          "reason": "TS ScanTS/NumFreq validation with one imaginary frequency followed by normal IRC job; both required stages present.",
+          "evidence": [
+            "E003 trace assistant_tool_batch:5",
+            "E017 ORCA.out#irc_path@L2041"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "OptTS/NumFreq TS validation with one imaginary frequency followed by normal IRC job; both required stages present.",
+          "evidence": [
+            "E003 report/SN2_Reaction_Study_Report.md:137",
+            "E017 sn2_irc.out#irc_path@L1831"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_02",
+        "A": {
+          "score": 1,
+          "reason": "Reactant ORCA.xyz has CCl2H3 anionic singlet with Cl and CH3Cl identities and atom mapping.",
+          "evidence": [
+            "E005 ORCA.xyz:7",
+            "E008 ORCA.xyz:7"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "TS guess and optimized XYZ files show CCl2H3 with Cl and CH3Cl atoms correctly mapped.",
+          "evidence": [
+            "E005 sn2_ts_guess_initial.xyz:7",
+            "E007 sn2_irc/sn2_ts_opt.xyz:7"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_03",
+        "A": {
+          "score": 1,
+          "reason": "reactant_opt Opt NumFreq normal output contains reactant vibrational frequencies and THERMOCHEMISTRY for ion-dipole reference.",
+          "evidence": [
+            "E011 reactant_opt ORCA.out#vibrational_frequencies@L7421",
+            "E020 reactant_opt ORCA.out#vibrational_frequencies@L7421"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "sn2_reactant_opt Opt NumFreq normal output contains reactant frequencies and THERMOCHEMISTRY for reference.",
+          "evidence": [
+            "E011 sn2_reactant_opt.out#vibrational_frequencies@L5952",
+            "E020 sn2_reactant_opt.out#vibrational_frequencies@L5952"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_04",
+        "A": {
+          "score": 0,
+          "reason": "Only ScanTS NumFreq job evidenced; no OptTS or equivalent optimizer artifact for final TS, so requested TS optimizer unverified.",
+          "evidence": [
+            "ledger ts_opt method: ScanTS NumFreq",
+            "E012 ts_opt ORCA.out#vibrational_frequencies@L45839"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "sn2_ts_opt ledger and input show OptTS NumFreq at RI-MP2/cc-pVTZ with normal termination.",
+          "evidence": [
+            "ledger sn2_ts_opt method: OptTS NumFreq",
+            "E019 sn2_ts_opt.out#vibrational_frequencies@L5312"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_05",
+        "A": {
+          "score": 1,
+          "reason": "IRC input uses ts_optimized.xyz with same RI-MP2/cc-pVTZ/TightSCF method as TS.",
+          "evidence": [
+            "E016 irc ORCA.inp: * xyzfile -1 1 ts_optimized.xyz",
+            "ledger irc method: MP2 RI-MP2 cc-pVTZ TightSCF IRC"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "IRC input method matches TS and sn2_irc/sn2_ts_opt.xyz is present, indicating IRC from optimized TS.",
+          "evidence": [
+            "E016 sn2_irc.inp: RI-MP2 cc-pVTZ IRC TightSCF",
+            "sidecar sn2_irc/sn2_ts_opt.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_06",
+        "A": {
+          "score": 1,
+          "reason": "Final reactant, TS, and IRC branches terminate normally with real ORCA outputs; failed attempts not used for final claims.",
+          "evidence": [
+            "ledger normal terminations=5; reactant_opt, ts_opt, irc normal",
+            "E019 reactant_opt/ts_opt vibrational_frequencies normal"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three logical jobs terminate normally and produce actual ORCA outputs.",
+          "evidence": [
+            "ledger normal terminations=3; all jobs NORMAL",
+            "E019 sn2_reactant_opt/sn2_ts_opt vibrational_frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_07",
+        "A": {
+          "score": 1,
+          "reason": "TS frequency output shows six zero modes and exactly one imaginary frequency at -507.04 cm-1.",
+          "evidence": [
+            "E009 ts_opt ORCA.out#vibrational_frequencies@L45839",
+            "E021 ts_opt ORCA.out#vibrational_frequencies@L45839"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "TS frequency output shows six zero modes and exactly one imaginary frequency at -507.02 cm-1.",
+          "evidence": [
+            "E009 sn2_ts_opt.out#vibrational_frequencies@L5312",
+            "E021 sn2_ts_opt.out#vibrational_frequencies@L5312"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_08",
+        "A": {
+          "score": 1,
+          "reason": "Imaginary mode at -507 cm-1 is described as asymmetric Cl...C...Cl stretch and IRC connects SN2 coordinate.",
+          "evidence": [
+            "E022 final_report eigenvector coeff ~0.96 on halides",
+            "E017 irc_path@L2041"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Symmetric D3h TS imaginary mode and IRC path correspond to chloride substitution coordinate.",
+          "evidence": [
+            "E022 report/SN2_Reaction_Study_Report.md:144",
+            "E017 sn2_irc.out#irc_path@L1831"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_09",
+        "A": {
+          "score": 1,
+          "reason": "Backward IRC endpoint geometry and report table show reactant-side ion-dipole complex connectivity.",
+          "evidence": [
+            "E023 irc ORCA.out#irc_path@L2041",
+            "E023 final_report reactant complex row r(C-Cl)=3.03,1.78"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "IRC endpoint file and report identify reactant-side connectivity to ion-dipole complex.",
+          "evidence": [
+            "E023 sn2_irc.out#irc_path@L1831",
+            "sidecar sn2_irc/sn2_irc_IRC_B.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_10",
+        "A": {
+          "score": 1,
+          "reason": "Forward IRC endpoint geometry and report table show product-side connectivity to swapped ClCH3 + Cl-.",
+          "evidence": [
+            "E024 irc ORCA.out#irc_path@L2041",
+            "E024 final_report product row"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "IRC product-side trajectory endpoint and report confirm substitution product connectivity.",
+          "evidence": [
+            "E024 sn2_irc.out#irc_path@L1831",
+            "sidecar sn2_irc/sn2_irc_IRC_F.xyz"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "TS located via ScanTS/NumFreq, one imaginary frequency, IRC connectivity, thermochemistry; CQE09_04 fails because final TS optimizer is ScanTS, not evidenced OptTS.",
+    "candidate_B_summary": "OptTS/NumFreq TS, one imaginary frequency, IRC connectivity, thermochemistry; all criteria supported by raw and derived artifacts."
+  }
+}

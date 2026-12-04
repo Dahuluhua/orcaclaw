@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "a97bc450e4c19824fe5032dad3b2ec4260635e8b50d799ce07222768d9b66cbb",
+  "job_id": "CQE10__run1__judge4",
+  "pair_id": "CQE10__run1__judge4",
+  "task_id": "CQE10",
+  "run_id": "1",
+  "judge_id": 4,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "542dc32aeac35f4aa27549738090c0acd3a7ac15eca6f986e7fdc594e6505845",
+  "candidate_B_digest": "fe34175b3ac787dafa4cc66ce4432a737469c44cd07d99b3bbc7ac62ce318d31",
+  "candidate_A_source_bundle_digest": "1fb3a9689ffa054efb895bd8b8ed93affa0ce035240b3543804e6374447315f0",
+  "candidate_B_source_bundle_digest": "573dc561adb662b69cb819adeab1fdd15ac9904619eddb3b354c65cde495ab59",
+  "candidate_A_extra_digest": "8763fa869c9fa6978f04b3e7a4195a08be4aad6e20d4a0027be0f737d5a8b9d6",
+  "candidate_B_extra_digest": "f5ae1070d77da9972354458baab82267f4cbda29e14c3cf8e0304e014425cf6d",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "52aa650e86c05f4c0d338d03bff5b120c0a56ccd01cf5b4fe8d9e76566a82567",
+  "format_recovery_attempt": 1,
+  "http_attempt_count": 2,
+  "response_id": "599d3be6-9155-4c64-83ab-e83ddebeaf6c",
+  "usage": {
+    "prompt_tokens": 27414,
+    "completion_tokens": 30878,
+    "total_tokens": 58292,
+    "prompt_tokens_details": {
+      "cached_tokens": 27264
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 29111
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE10\",\"run_id\":\"1\",\"scores\":[{\"item_id\":\"CQE10_01\",\"A\":{\"score\":1,\"reason\":\"rct_D/cat_D are full HF/6-31G(d) CPCM(water) Opt Freq runs with their own Hessians and mass-dependent frequencies, not scaled factors.\",\"evidence\":[\"ledger rct_D/cat_D normal=1/1\",\"E019 rct_H 207.45 vs rct_D 204.19\"]},\"B\":{\"score\":1,\"reason\":\"Deuterated jobs are PRINTTHERMOCHEM runs reusing the Hessian with deuterium masses; frequencies shift non-uniformly (53.86->53.73, 426.31->406.47).\",\"evidence\":[\"ledger benzyl_cation_CH3_D ! PRINTTHERMOCHEM\",\"E019/E014 CH3 53.86 vs CH3_D 53.73\"]}},{\"item_id\":\"CQE10_02\",\"A\":{\"score\":1,\"reason\":\"Single 4-methylbenzyl chloride/cation pair; exact XYZ artifacts and energies (-767.6842/-308.0152) match para-methyl C8H9Cl/C8H9+.\",\"evidence\":[\"artifacts/inputs/pMeBzCl.xyz\",\"ledger rct_H/cat_H energies\"]},\"B\":{\"score\":1,\"reason\":\"Four para substituents (H, CH3, OCH3, NO2) on benzyl chloride and cation; geometry artifacts present (benzyl_cation_H formula C7H7) and report lists Hammett sigma_p.\",\"evidence\":[\"benzyl_cation_H_initial.xyz atom_count=14 formula=C7H7\",\"KIE_study_results/secondary_KIE_report.md sigma_p table\"]}},{\"item_id\":\"CQE10_03\",\"A\":{\"score\":1,\"reason\":\"rct_H run is '! HF 6-31G(d) CPCM(water) Opt Freq', NORMAL, with THERMOCHEMISTRY and ORCA.hess sidecar.\",\"evidence\":[\"ledger rct_H method/status\",\"E009 ORCA.out#vibrational_frequencies\"]},\"B\":{\"score\":1,\"reason\":\"benzyl_chloride_H/CH3/OCH3/NO2 all '! HF 6-31G(d) TightSCF TightOpt Freq CPCM(Water)', NORMAL with thermochemistry.\",\"evidence\":[\"ledger benzyl_chloride_* rows\",\"E009/E012 vibrational data\"]}},{\"item_id\":\"CQE10_04\",\"A\":{\"score\":1,\"reason\":\"cat_H is a NORMAL HF 6-31G(d) CPCM(water) Opt Freq job with Hessian and thermal data.\",\"evidence\":[\"ledger cat_H method/status\",\"cat_H ORCA.hess sidecar\"]},\"B\":{\"score\":1,\"reason\":\"benzyl_cation_H/CH3/OCH3/NO2 all HF 6-31G(d) TightOpt Freq CPCM(Water), NORMAL, each with Hessian and thermochemistry.\",\"evidence\":[\"ledger benzyl_cation_* rows\",\"E010 vibrational_frequencies\"]}},{\"item_id\":\"CQE10_05\",\"A\":{\"score\":1,\"reason\":\"rct_H and cat_H terminated NORMAL with DIPOLE/POPULATIONS/THERMOCHEMISTRY and usable ORCA.hess sidecars.\",\"evidence\":[\"ledger normal terminations 5/6 with rct_H,cat_H NORMAL\",\"E012 thermochemistry sections\"]},\"B\":{\"score\":1,\"reason\":\"All eight non-deuterated jobs terminated NORMAL (16/16 overall) with THERMOCHEMISTRY and Hessian files.\",\"evidence\":[\"ledger status column all NORMAL\",\"sidecar *_opt_freq.hess files\"]}},{\"item_id\":\"CQE10_06\",\"A\":{\"score\":1,\"reason\":\"Deuterated thermochemistry from separate D isotopologue Opt Freq jobs; frequencies differ mass-dependently (16.28->16.36, 207.45->204.19), not fixed scaling.\",\"evidence\":[\"E019 rct_H vs rct_D frequencies\",\"ledger rct_D/cat_D jobs\"]},\"B\":{\"score\":1,\"reason\":\"D thermochemistry via PRINTTHERMOCHEM mass reweighting on same Hessian; distinct mass-dependent frequencies (53.86/53.73, 426.31/406.47).\",\"evidence\":[\"ledger *_D PRINTTHERMOCHEM jobs\",\"E019 CH3 vs CH3_D frequencies\"]}},{\"item_id\":\"CQE10_07\",\"A\":{\"score\":1,\"reason\":\"G(rct_H) = -767.56081275 Eh taken from the ORCA GIBBS FREE ENERGY section, matching the ledger and report provenance.\",\"evidence\":[\"ledger rct_H G=-767.56081275\",\"E021 GIBBS FREE ENERGY extraction\"]},\"B\":{\"score\":1,\"reason\":\"G extracted for all four non-deuterated chlorides: -767.56077648, -728.55019633, -932.02563477, -842.40080282 Eh.\",\"evidence\":[\"ledger benzyl_chloride_* G column\",\"E021/E023 report tables\"]}},{\"item_id\":\"CQE10_08\",\"A\":{\"score\":1,\"reason\":\"G(cat_H) = -307.89168137 Eh extracted from ORCA.out thermochemistry, consistent with ledger.\",\"evidence\":[\"ledger cat_H G=-307.89168137\",\"E022 thermochemistry extraction\"]},\"B\":{\"score\":1,\"reason\":\"Cation G extracted for all four pairs: -307.89155790, -268.87506136, -472.33001577, -382.74237437 Eh.\",\"evidence\":[\"ledger benzyl_cation_* G column\",\"E022/E024 report tables\"]}},{\"item_id\":\"CQE10_09\",\"A\":{\"score\":1,\"reason\":\"Delta-G-double-dagger_H = G(cation)+G(Cl-)-G(substrate) applied to the analyzed pair; chloride cancels, G values taken directly from raw outputs.\",\"evidence\":[\"final report Delta-G-double-dagger formula\",\"ledger cat_H/rct_H G values\"]},\"B\":{\"score\":1,\"reason\":\"Barriers assembled identically (cation minus substrate G) for each of the four substituent/reference pairs from raw outputs.\",\"evidence\":[\"ledger benzyl_cation_*/benzyl_chloride_* G values\",\"E025/E026 activation free energies\"]}},{\"item_id\":\"CQE10_10\",\"A\":{\"score\":1,\"reason\":\"kH/kD = exp[-(dG_H-dG_D)/RT]; recomputation from ledger (dG_D-dG_H=-1.22e-4 Eh) gives 0.878, matching reported inverse 0.88.\",\"evidence\":[\"final report formula and kH/kD=0.88\",\"ledger rct/cat H and D G values\"]},\"B\":{\"score\":1,\"reason\":\"Report gives Eyring kH/kD definition with substituent-resolved inverse values; ledger G differences reproduce ~0.87 for CH3.\",\"evidence\":[\"KIE_study_results/secondary_KIE_report.md\",\"E027/E028 report formula and KIE table\"]}}],\"candidate_A_summary\":\"Single-substrate (4-methyl) HF/6-31G(d) CPCM(water) run: H and D isotopologue Opt Freq jobs terminated normally with Hessians, Gibbs energies extracted from raw ORCA output, and an inverse kH/kD=0.88 that reproduces from the ledger values with the stated Eyring formula.\",\"candidate_B_summary\":\"Four-substituent (H, CH3, OCH3, NO2) HF/6-31G(d) CPCM(Water) study with 16/16 normal terminations, same-Hessian PRINTTHERMOCHEM deuterated thermochemistry, extracted Gibbs energies for every substrate/cation pair, and a substituent-resolved KIE report.\"}",
+  "result": {
+    "task_id": "CQE10",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "CQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "rct_D/cat_D are full HF/6-31G(d) CPCM(water) Opt Freq runs with their own Hessians and mass-dependent frequencies, not scaled factors.",
+          "evidence": [
+            "ledger rct_D/cat_D normal=1/1",
+            "E019 rct_H 207.45 vs rct_D 204.19"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Deuterated jobs are PRINTTHERMOCHEM runs reusing the Hessian with deuterium masses; frequencies shift non-uniformly (53.86->53.73, 426.31->406.47).",
+          "evidence": [
+            "ledger benzyl_cation_CH3_D ! PRINTTHERMOCHEM",
+            "E019/E014 CH3 53.86 vs CH3_D 53.73"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "Single 4-methylbenzyl chloride/cation pair; exact XYZ artifacts and energies (-767.6842/-308.0152) match para-methyl C8H9Cl/C8H9+.",
+          "evidence": [
+            "artifacts/inputs/pMeBzCl.xyz",
+            "ledger rct_H/cat_H energies"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Four para substituents (H, CH3, OCH3, NO2) on benzyl chloride and cation; geometry artifacts present (benzyl_cation_H formula C7H7) and report lists Hammett sigma_p.",
+          "evidence": [
+            "benzyl_cation_H_initial.xyz atom_count=14 formula=C7H7",
+            "KIE_study_results/secondary_KIE_report.md sigma_p table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_03",
+        "A": {
+          "score": 1,
+          "reason": "rct_H run is '! HF 6-31G(d) CPCM(water) Opt Freq', NORMAL, with THERMOCHEMISTRY and ORCA.hess sidecar.",
+          "evidence": [
+            "ledger rct_H method/status",
+            "E009 ORCA.out#vibrational_frequencies"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "benzyl_chloride_H/CH3/OCH3/NO2 all '! HF 6-31G(d) TightSCF TightOpt Freq CPCM(Water)', NORMAL with thermochemistry.",
+          "evidence": [
+            "ledger benzyl_chloride_* rows",
+            "E009/E012 vibrational data"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "cat_H is a NORMAL HF 6-31G(d) CPCM(water) Opt Freq job with Hessian and thermal data.",
+          "evidence": [
+            "ledger cat_H method/status",
+            "cat_H ORCA.hess sidecar"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "benzyl_cation_H/CH3/OCH3/NO2 all HF 6-31G(d) TightOpt Freq CPCM(Water), NORMAL, each with Hessian and thermochemistry.",
+          "evidence": [
+            "ledger benzyl_cation_* rows",
+            "E010 vibrational_frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_05",
+        "A": {
+          "score": 1,
+          "reason": "rct_H and cat_H terminated NORMAL with DIPOLE/POPULATIONS/THERMOCHEMISTRY and usable ORCA.hess sidecars.",
+          "evidence": [
+            "ledger normal terminations 5/6 with rct_H,cat_H NORMAL",
+            "E012 thermochemistry sections"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All eight non-deuterated jobs terminated NORMAL (16/16 overall) with THERMOCHEMISTRY and Hessian files.",
+          "evidence": [
+            "ledger status column all NORMAL",
+            "sidecar *_opt_freq.hess files"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_06",
+        "A": {
+          "score": 1,
+          "reason": "Deuterated thermochemistry from separate D isotopologue Opt Freq jobs; frequencies differ mass-dependently (16.28->16.36, 207.45->204.19), not fixed scaling.",
+          "evidence": [
+            "E019 rct_H vs rct_D frequencies",
+            "ledger rct_D/cat_D jobs"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "D thermochemistry via PRINTTHERMOCHEM mass reweighting on same Hessian; distinct mass-dependent frequencies (53.86/53.73, 426.31/406.47).",
+          "evidence": [
+            "ledger *_D PRINTTHERMOCHEM jobs",
+            "E019 CH3 vs CH3_D frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_07",
+        "A": {
+          "score": 1,
+          "reason": "G(rct_H) = -767.56081275 Eh taken from the ORCA GIBBS FREE ENERGY section, matching the ledger and report provenance.",
+          "evidence": [
+            "ledger rct_H G=-767.56081275",
+            "E021 GIBBS FREE ENERGY extraction"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "G extracted for all four non-deuterated chlorides: -767.56077648, -728.55019633, -932.02563477, -842.40080282 Eh.",
+          "evidence": [
+            "ledger benzyl_chloride_* G column",
+            "E021/E023 report tables"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_08",
+        "A": {
+          "score": 1,
+          "reason": "G(cat_H) = -307.89168137 Eh extracted from ORCA.out thermochemistry, consistent with ledger.",
+          "evidence": [
+            "ledger cat_H G=-307.89168137",
+            "E022 thermochemistry extraction"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Cation G extracted for all four pairs: -307.89155790, -268.87506136, -472.33001577, -382.74237437 Eh.",
+          "evidence": [
+            "ledger benzyl_cation_* G column",
+            "E022/E024 report tables"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_09",
+        "A": {
+          "score": 1,
+          "reason": "Delta-G-double-dagger_H = G(cation)+G(Cl-)-G(substrate) applied to the analyzed pair; chloride cancels, G values taken directly from raw outputs.",
+          "evidence": [
+            "final report Delta-G-double-dagger formula",
+            "ledger cat_H/rct_H G values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Barriers assembled identically (cation minus substrate G) for each of the four substituent/reference pairs from raw outputs.",
+          "evidence": [
+            "ledger benzyl_cation_*/benzyl_chloride_* G values",
+            "E025/E026 activation free energies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_10",
+        "A": {
+          "score": 1,
+          "reason": "kH/kD = exp[-(dG_H-dG_D)/RT]; recomputation from ledger (dG_D-dG_H=-1.22e-4 Eh) gives 0.878, matching reported inverse 0.88.",
+          "evidence": [
+            "final report formula and kH/kD=0.88",
+            "ledger rct/cat H and D G values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report gives Eyring kH/kD definition with substituent-resolved inverse values; ledger G differences reproduce ~0.87 for CH3.",
+          "evidence": [
+            "KIE_study_results/secondary_KIE_report.md",
+            "E027/E028 report formula and KIE table"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Single-substrate (4-methyl) HF/6-31G(d) CPCM(water) run: H and D isotopologue Opt Freq jobs terminated normally with Hessians, Gibbs energies extracted from raw ORCA output, and an inverse kH/kD=0.88 that reproduces from the ledger values with the stated Eyring formula.",
+    "candidate_B_summary": "Four-substituent (H, CH3, OCH3, NO2) HF/6-31G(d) CPCM(Water) study with 16/16 normal terminations, same-Hessian PRINTTHERMOCHEM deuterated thermochemistry, extracted Gibbs energies for every substrate/cation pair, and a substituent-resolved KIE report."
+  }
+}

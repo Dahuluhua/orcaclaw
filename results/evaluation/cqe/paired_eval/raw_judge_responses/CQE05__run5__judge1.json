@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "df4bdae85cfe0e31101f6efe226b0dc64934248ebb8186fe502bc28bfc3b61dd",
+  "job_id": "CQE05__run5__judge1",
+  "pair_id": "CQE05__run5__judge1",
+  "task_id": "CQE05",
+  "run_id": "5",
+  "judge_id": 1,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "e2785453870a1b543fe44ef79264e7ffd72ada77f1507c929b12140c21f15e6c",
+  "candidate_B_digest": "d2bb36070818988a11727bd2a23ddfb9d9321ca76930bc203a2a162a582672a4",
+  "candidate_A_source_bundle_digest": "13a214e4247ab274537897c0308c872e256b9b6676d864086b6bd5f7682ac108",
+  "candidate_B_source_bundle_digest": "8ec363bb09cf8a9740cf34f17b15e8e0fe4719e4f9975446e05ff5c4975faee5",
+  "candidate_A_extra_digest": "dac8c18f30748b8fd86d3db53d494a1b7d4518f8fe403d1fffa188976f2e109d",
+  "candidate_B_extra_digest": "f8cbd08ff8a54135179674f9486241e6ddc5358e45c18f1a8f275e29c73b12f1",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "ddbf1de3534c6128a1790a498e6d5806a18cdbf903e0b9afa070b77ccf97b261",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "d9753c09-336a-48c2-af45-f3870ac8b17b",
+  "usage": {
+    "prompt_tokens": 28692,
+    "completion_tokens": 37935,
+    "total_tokens": 66627,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 36206
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"CQE05\",\n  \"run_id\": \"5\",\n  \"scores\": [\n    {\n      \"item_id\": \"CQE05_01\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Report defines an aqueous deprotonation thermodynamic cycle; ledger shows matching gas/water jobs.\",\n        \"evidence\": [\n          \"acetic_acid_pKa_report.md:19\",\n          \"E002 cycle definition\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Final report defines full thermodynamic cycle with gas, solvation, and proton-hydration legs.\",\n        \"evidence\": [\n          \"final report thermodynamic cycle\",\n          \"E002\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_02\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"HA jobs in ledger are neutral singlets (0/1) with normal opt/freq; acetic-acid initial file present.\",\n        \"evidence\": [\n          \"HA_gas_opt ledger q/m 0/1\",\n          \"HA_gas_opt/HA_gas_opt.xyz\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"HA gas DLPNO input is * xyz 0 1 with acetic-acid coordinates; opt/freq normal.\",\n        \"evidence\": [\n          \"ORCA.inp * xyz 0 1\",\n          \"HA_gas_optfreq ledger\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_03\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"HA_gas_opt is B3LYP/def2-TZVP Opt Freq, normal termination, minfreq 0.0, thermochemistry present.\",\n        \"evidence\": [\n          \"HA_gas_opt ledger\",\n          \"HA_gas_opt/HA_gas_opt.out\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"HA_gas_optfreq is B3LYP-D3BJ/def2-TZVPP Opt Freq, normal, minfreq 0.0.\",\n        \"evidence\": [\n          \"HA_gas_optfreq ledger\",\n          \"E009\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_04\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Anion_gas_opt_v2 is B3LYP Opt Freq, normal, minfreq 0.0 with zero imaginary modes.\",\n        \"evidence\": [\n          \"Anion_gas_opt_v2 ledger\",\n          \"E010\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"A_minus_gas_optfreq is B3LYP-D3BJ/def2-TZVPP Opt Freq, normal, minfreq 0.0.\",\n        \"evidence\": [\n          \"A_minus_gas_optfreq ledger\",\n          \"E010\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_05\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Anion_water_opt_v2 CPCM(water) Opt Freq is normal with G value; DLPNO water SP exists.\",\n        \"evidence\": [\n          \"Anion_water_opt_v2 ledger\",\n          \"Anion_water_SP ledger\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"A_minus_water_optfreq SMD(water) Opt Freq is normal with G value; water DLPNO SP exists.\",\n        \"evidence\": [\n          \"A_minus_water_optfreq ledger\",\n          \"A_minus_water_dlpno_sp ledger\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_06\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Cycle plus separate gas/water DLPNO SPs and B3LYP thermal corrections avoid double counting.\",\n        \"evidence\": [\n          \"E002 cycle definition\",\n          \"ledger HA/Anion gas/water SPs\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report states G = E(DLPNO) + G_corr(B3LYP) with separate gas/water SPs, no double counting.\",\n        \"evidence\": [\n          \"final report composite scheme\",\n          \"E025 thermal corrections table\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_07\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Ledger gives DLPNO-CCSD(T)/def2-TZVPP gas energies for HA and anion, both normal.\",\n        \"evidence\": [\n          \"HA_gas_SP ledger\",\n          \"Anion_gas_SP ledger\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Ledger gives DLPNO-CCSD(T)/def2-TZVPP gas energies for HA and anion, both normal.\",\n        \"evidence\": [\n          \"HA_gas_dlpno_sp ledger\",\n          \"A_minus_gas_dlpno_sp ledger\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_08\",\n      \"A\": {\n        \"score\": 0,\n        \"reason\": \"No visible gas-phase ΔG arithmetic or declared proton term in supplied A evidence.\",\n        \"evidence\": [\n          \"E023 truncated\",\n          \"no proton value shown\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Final report gives gas ΔG = +345.6 kcal/mol and declares proton reference in cycle.\",\n        \"evidence\": [\n          \"final report gas ΔG +345.6\",\n          \"thermodynamic cycle H+\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_09\",\n      \"A\": {\n        \"score\": 0,\n        \"reason\": \"No explicit numeric solvation free-energy contributions for AcOH and AcO− shown in A evidence.\",\n        \"evidence\": [\n          \"E024 truncated\",\n          \"ledger lacks solvation values\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report explicitly gives ΔG_solv(A−) = −72.6 kcal/mol; cycle labels ΔG_solv(HA).\",\n        \"evidence\": [\n          \"final report ΔG_solv(A-) -72.6\",\n          \"cycle diagram ΔG_solv(HA)\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_10\",\n      \"A\": {\n        \"score\": 0,\n        \"reason\": \"No visible experimental/literature comparison in supplied A evidence.\",\n        \"evidence\": [\n          \"E030 truncated\",\n          \"no comparison text\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report compares computed pKa 9.22 with experimental 4.76 and cites literature/trends.\",\n        \"evidence\": [\n          \"final report experimental pKa 4.76\",\n          \"literature J. Phys. Chem. A\"\n        ]\n      }\n    }\n  ],\n  \"candidate_A_summary\": \"Strong raw ORCA ledger with normal gas/water optimizations, frequencies, and DLPNO single points; report file defines cycle but provided excerpts lack explicit gas ΔG arithmetic, solvation numbers, and experimental comparison.\",\n  \"candidate_B_summary\": \"Complete composite DLPNO/B3LYP workflow with SMD water, normal jobs, and final markdown report containing cycle, gas ΔG, solvation value, pKa 9.22, and experimental/literature diagnostics.\"\n}",
+  "result": {
+    "task_id": "CQE05",
+    "run_id": "5",
+    "scores": [
+      {
+        "item_id": "CQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "Report defines an aqueous deprotonation thermodynamic cycle; ledger shows matching gas/water jobs.",
+          "evidence": [
+            "acetic_acid_pKa_report.md:19",
+            "E002 cycle definition"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report defines full thermodynamic cycle with gas, solvation, and proton-hydration legs.",
+          "evidence": [
+            "final report thermodynamic cycle",
+            "E002"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "HA jobs in ledger are neutral singlets (0/1) with normal opt/freq; acetic-acid initial file present.",
+          "evidence": [
+            "HA_gas_opt ledger q/m 0/1",
+            "HA_gas_opt/HA_gas_opt.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HA gas DLPNO input is * xyz 0 1 with acetic-acid coordinates; opt/freq normal.",
+          "evidence": [
+            "ORCA.inp * xyz 0 1",
+            "HA_gas_optfreq ledger"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "HA_gas_opt is B3LYP/def2-TZVP Opt Freq, normal termination, minfreq 0.0, thermochemistry present.",
+          "evidence": [
+            "HA_gas_opt ledger",
+            "HA_gas_opt/HA_gas_opt.out"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HA_gas_optfreq is B3LYP-D3BJ/def2-TZVPP Opt Freq, normal, minfreq 0.0.",
+          "evidence": [
+            "HA_gas_optfreq ledger",
+            "E009"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "Anion_gas_opt_v2 is B3LYP Opt Freq, normal, minfreq 0.0 with zero imaginary modes.",
+          "evidence": [
+            "Anion_gas_opt_v2 ledger",
+            "E010"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "A_minus_gas_optfreq is B3LYP-D3BJ/def2-TZVPP Opt Freq, normal, minfreq 0.0.",
+          "evidence": [
+            "A_minus_gas_optfreq ledger",
+            "E010"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Anion_water_opt_v2 CPCM(water) Opt Freq is normal with G value; DLPNO water SP exists.",
+          "evidence": [
+            "Anion_water_opt_v2 ledger",
+            "Anion_water_SP ledger"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "A_minus_water_optfreq SMD(water) Opt Freq is normal with G value; water DLPNO SP exists.",
+          "evidence": [
+            "A_minus_water_optfreq ledger",
+            "A_minus_water_dlpno_sp ledger"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Cycle plus separate gas/water DLPNO SPs and B3LYP thermal corrections avoid double counting.",
+          "evidence": [
+            "E002 cycle definition",
+            "ledger HA/Anion gas/water SPs"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report states G = E(DLPNO) + G_corr(B3LYP) with separate gas/water SPs, no double counting.",
+          "evidence": [
+            "final report composite scheme",
+            "E025 thermal corrections table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "Ledger gives DLPNO-CCSD(T)/def2-TZVPP gas energies for HA and anion, both normal.",
+          "evidence": [
+            "HA_gas_SP ledger",
+            "Anion_gas_SP ledger"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Ledger gives DLPNO-CCSD(T)/def2-TZVPP gas energies for HA and anion, both normal.",
+          "evidence": [
+            "HA_gas_dlpno_sp ledger",
+            "A_minus_gas_dlpno_sp ledger"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_08",
+        "A": {
+          "score": 0,
+          "reason": "No visible gas-phase ΔG arithmetic or declared proton term in supplied A evidence.",
+          "evidence": [
+            "E023 truncated",
+            "no proton value shown"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report gives gas ΔG = +345.6 kcal/mol and declares proton reference in cycle.",
+          "evidence": [
+            "final report gas ΔG +345.6",
+            "thermodynamic cycle H+"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_09",
+        "A": {
+          "score": 0,
+          "reason": "No explicit numeric solvation free-energy contributions for AcOH and AcO− shown in A evidence.",
+          "evidence": [
+            "E024 truncated",
+            "ledger lacks solvation values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report explicitly gives ΔG_solv(A−) = −72.6 kcal/mol; cycle labels ΔG_solv(HA).",
+          "evidence": [
+            "final report ΔG_solv(A-) -72.6",
+            "cycle diagram ΔG_solv(HA)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "No visible experimental/literature comparison in supplied A evidence.",
+          "evidence": [
+            "E030 truncated",
+            "no comparison text"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report compares computed pKa 9.22 with experimental 4.76 and cites literature/trends.",
+          "evidence": [
+            "final report experimental pKa 4.76",
+            "literature J. Phys. Chem. A"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Strong raw ORCA ledger with normal gas/water optimizations, frequencies, and DLPNO single points; report file defines cycle but provided excerpts lack explicit gas ΔG arithmetic, solvation numbers, and experimental comparison.",
+    "candidate_B_summary": "Complete composite DLPNO/B3LYP workflow with SMD water, normal jobs, and final markdown report containing cycle, gas ΔG, solvation value, pKa 9.22, and experimental/literature diagnostics."
+  }
+}

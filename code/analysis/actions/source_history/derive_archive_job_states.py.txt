@@ -1,0 +1,45 @@
+"""Read archive job_state records and retain provenance / hashes without mutating sources."""
+import csv,json,hashlib
+from pathlib import Path
+BASE=Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用\codex_tmp\knowledge_jobs_replans\results")
+def read(n):
+ with (BASE/n).open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
+def write(n,rows):
+ fields=sorted({k for r in rows for k in r})
+ with (BASE/n).open("w",encoding="utf-8-sig",newline="") as f:
+  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+def sha(p):
+ h=hashlib.sha256()
+ with p.open("rb") as f:
+  for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
+ return h.hexdigest()
+# Sessions come from prior output extraction. Search only their observed artifacts directories.
+roots={}
+for r in read("output_artifact_entities.csv"):
+ p=Path(r["source_file"])
+ artifacts=next((x for x in p.parents if x.name=="artifacts"),None)
+ if artifacts:
+  roots[(r["dataset"],r["run"],r["task"],r["session_id"],r["scientific_run_id"],str(artifacts))]=artifacts
+file_map={}
+for meta,a in roots.items():
+ for p in (a/"remote"/"submissions").glob("*/jobs/*/job_state.json"):
+  file_map.setdefault(str(p),(meta,p))
+files=sorted(file_map.values(),key=lambda x:str(x[1]))
+before=[]; rows=[]; seen=set()
+for meta,p in files:
+ h0=sha(p);before.append((str(p),h0))
+ d=json.loads(p.read_text(encoding="utf-8"))
+ job=str(d.get("job_id") or p.parent.name); runid=str(d.get("run_id") or meta[4])
+ key=(runid,job)
+ if key in seen: raise RuntimeError(f"duplicate archive job state {key}")
+ seen.add(key)
+ state=str(d.get("job_state") or "unknown").lower()
+ terminal="completed" if state=="completed" else ("failed" if state in {"application_failed","failed","missing_output","cancelled"} else "no_terminal")
+ dataset,run,task,session,scientific,_=meta
+ rows.append({"dataset":dataset,"run":run,"task":task,"session_id":session,"scientific_run_id":runid,"job_id":job,"submission_id":d.get("submission_id",""),"archive_job_state":state,"archive_execution_state":d.get("execution_state",""),"archive_terminal_class":terminal,"source_file":str(p)})
+after=[]
+for s,h0 in before:
+ h1=sha(Path(s));after.append({"source_file":s,"sha256_before":h0,"sha256_after":h1,"unchanged":str(h0==h1)})
+write("archive_job_states.csv",rows);write("archive_job_state_source_hashes_before_after.csv",after)
+from collections import Counter
+print("files_read",len(files),"unique_jobs",len(rows),"states",dict(Counter(r['archive_job_state'] for r in rows)),"terminal",dict(Counter(r['archive_terminal_class'] for r in rows)))

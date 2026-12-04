@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "0150d52d64288e527b12e6549b3fe438555f9995cc4708f29be816101875d6d2",
+  "job_id": "CQE15__run1__judge4",
+  "pair_id": "CQE15__run1__judge4",
+  "task_id": "CQE15",
+  "run_id": "1",
+  "judge_id": 4,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "77dd17349952fc5186fa2a09b2f0b81a378c10be0d1455de52077d96ee60dea6",
+  "candidate_B_digest": "9249a8c6377e404fdc3229d3034aca70b3d5595bd5cc0f661efd8115b9f6cfc4",
+  "candidate_A_source_bundle_digest": "f9529c46cab43f8f149dfaa817f91b4df8c18b5ef795639fefc31ac617a61175",
+  "candidate_B_source_bundle_digest": "e82f09612b0f6510d562c7ac2c306ad7b86b07832826d34bc17e94c145297cc2",
+  "candidate_A_extra_digest": "1c78104cfa44899a9ed267a3c982076c4e09d88db21f070647323c4a9b7ebc6f",
+  "candidate_B_extra_digest": "8ee1a23010ce8a8380826f04a51c0517e6a437fe8b31dbe8021b542bd39f30a5",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "53a15f4b3ab0b2a24d6012d5f6998ec764527fdb8e6cdf691a1de5d3ac972220",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "36fafc87-01f1-4389-b668-ab811c93ec48",
+  "usage": {
+    "prompt_tokens": 25664,
+    "completion_tokens": 33088,
+    "total_tokens": 58752,
+    "prompt_tokens_details": {
+      "cached_tokens": 25472
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 31118
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE15\",\"run_id\":\"1\",\"scores\":[{\"item_id\":\"CQE15_01\",\"A\":{\"score\":1,\"reason\":\"CI-OPT S0/S1 searches are set up and a spin-flip TDDFT CI job was actually run, evidencing the planned approach.\",\"evidence\":[\"ethylene_S0S1_CI/ethylene_S0S1_CI.inp: %conical METHOD GP_NONACME ETOL 1e-4\",\"ethylene_S0S1_CI_BHANDHLYP.out: Spin Flip ... YES\"]},\"B\":{\"score\":1,\"reason\":\"Trace shows planned CI/MECP workflow and SF-TDA jobs from a triplet reference for the biradical region.\",\"evidence\":[\"session/f46c17b9...jsonl#L74: TOOL_CALL orca__submit_orca_remote_jobs\",\"sf_tda_sp_twisted90/ORCA.inp: * xyzfile 0 3\"]}},{\"item_id\":\"CQE15_02\",\"A\":{\"score\":1,\"reason\":\"All geometries are six-atom C2H4 with charge 0; inputs assign stage multiplicities (0/3 CI, 0/1 MECP).\",\"evidence\":[\"misc/twisted_ethylene.xyz: atom_count=6; formula=C2H4\",\"ethylene_S0S1_CI.inp: * xyzfile 0 3\"]},\"B\":{\"score\":1,\"reason\":\"C2H4 six-atom charge-0 geometries; CI uses singlet (0 1) and MECP/SF use triplet (0 3) references.\",\"evidence\":[\"artifacts/inputs/ethylene_ci_s0s1.xyz: atom_count=6; formula=C2H4\",\"sf_tda_sp_twisted90/ORCA.inp: * xyzfile 0 3\"]}},{\"item_id\":\"CQE15_03\",\"A\":{\"score\":1,\"reason\":\"MECP job method line explicitly requests SurfCrossOpt with CAM-B3LYP/6-31G.\",\"evidence\":[\"ethylene_S0T1_MECP: ! CAM-B3LYP 6-31G Opt SurfCrossOpt SlowConv\",\"ethylene_S0T1_MECP.out#crossing: Energy and Gradient with M = 1\"]},\"B\":{\"score\":1,\"reason\":\"MECP job method line explicitly requests SurfCrossOpt with CAM-B3LYP/6-31G.\",\"evidence\":[\"mecp_s0t1: ! CAM-B3LYP 6-31G TightSCF SurfCrossOpt SlowConv\",\"mecp_s0t1/ORCA.out#crossing: Energy and Gradient with M = 3\"]}},{\"item_id\":\"CQE15_04\",\"A\":{\"score\":1,\"reason\":\"MECP job terminated normally; final table has E diff. (SC) 7.6e-5 < 1e-4 and RMS gradient converged, with saved MECP geometry.\",\"evidence\":[\"ethylene_S0T1_MECP.out:L10518 E diff. (SC) 0.0000759370 YES\",\"report/S0T1_MECP_geometry.xyz\"]},\"B\":{\"score\":1,\"reason\":\"SurfCrossOpt MECP job terminated NORMAL, giving an evaluable final crossing geometry and reported residual gap.\",\"evidence\":[\"mecp_s0t1 ledger: status NORMAL, SurfCrossOpt\",\"ethylene_mecp_s0t1.xyz (final MECP geometry)\"]}},{\"item_id\":\"CQE15_05\",\"A\":{\"score\":1,\"reason\":\"A genuine spin-flip (triplet-reference) TDDFT CI optimization was attempted and terminated normally.\",\"evidence\":[\"ethylene_S0S1_CI_BHANDHLYP.out: Spin Flip ... YES\",\"ethylene_S0S1_CI_BHANDHLYP ledger: CI-OPT, 0/3, NORMAL\"]},\"B\":{\"score\":0,\"reason\":\"SF-TDA jobs are single points only; the CI optimization itself (ci_s0s1) used conventional TDA with Spin Flip NO.\",\"evidence\":[\"ci_s0s1/ORCA.out: Spin Flip ... NO\",\"sf_tda_sp_ci_geom: single point at CI geometry, no CI-OPT\"]}},{\"item_id\":\"CQE15_06\",\"A\":{\"score\":1,\"reason\":\"CI search terminated normally under %conical ETOL 1e-4 and report output states final S0/S1 energies and residual gap.\",\"evidence\":[\"ethylene_S0S1_CI.inp: %conical ETOL 1e-4\",\"report/twisted_ethylene_MECP_CI_report.md:L84-86 S0/S1 energies, gap\"]},\"B\":{\"score\":1,\"reason\":\"Raw output/report give converged CI with E diff 8.14e-5 < 1e-4 and gradients below tolerance at the final geometry.\",\"evidence\":[\"session trajectory assistantTexts.8:L116-118 E diff (CI) YES\",\"ci_s0s1 ledger: CI-OPT NORMAL\"]}},{\"item_id\":\"CQE15_07\",\"A\":{\"score\":1,\"reason\":\"SurfCrossOpt output supplies the S0/T1 residual gap (E diff. SC 7.6e-5) at the final MECP geometry.\",\"evidence\":[\"ethylene_S0T1_MECP.out:L10518 E diff. (SC) 0.0000759370\",\"report/S0T1_MECP_geometry.xyz\"]},\"B\":{\"score\":1,\"reason\":\"SF-TDA at the MECP geometry yields S0/T1/S1 energies; report quotes the S0-T1 gap with spin identities.\",\"evidence\":[\"sf_tda_sp_mecp_geom/ORCA.out: E(SCF)-78.410992425, DE(CIS)0.018486078 Root 1\",\"trajectory assistantTexts.8: MECP gap/S² table\"]}},{\"item_id\":\"CQE15_08\",\"A\":{\"score\":1,\"reason\":\"Report tabulates final S0 (-78.284438) and S1 (-78.284431) energies and gap for the CI geometry.\",\"evidence\":[\"report/twisted_ethylene_MECP_CI_report.md:L84-86\",\"ethylene_S0S1_CI_conventional ledger energy -78.284430564188\"]},\"B\":{\"score\":1,\"reason\":\"CI output and report provide S0/S1 energies and residual gap at the converged intersection candidate.\",\"evidence\":[\"ci_s0s1/ORCA.out#excited_states crossing block\",\"trajectory assistantTexts.8:L116 E diff (CI)\"]}},{\"item_id\":\"CQE15_09\",\"A\":{\"score\":0,\"reason\":\"No raw spin-density/S² or multiplicity analysis verifies root identities; report gives no explicit singlet/triplet assignment check.\",\"evidence\":[\"ethylene_S0T1_MECP.out: 'Energy and Gradient with M = 1'\",\"no S²/spin-identity records found in A artifacts\"]},\"B\":{\"score\":1,\"reason\":\"Report gives S²=0.014/2.000/0.046 for S0/T1/S1 and states the CI is a same-spin singlet-singlet degeneracy, not a singlet-triplet gap.\",\"evidence\":[\"trajectory assistantTexts.8: S² values, CI labeling statement\",\"sf_tda_sp_ci_geom/ORCA.out (SF-TDA at CI geometry)\"]}},{\"item_id\":\"CQE15_10\",\"A\":{\"score\":1,\"reason\":\"Raw .out convergence tables and saved report geometries give residual gaps and converged flags traceable apart from report prose.\",\"evidence\":[\"ethylene_S0T1_MECP.out:L10518 convergence YES\",\"report/S0S1_CI_geometry.xyz\"]},\"B\":{\"score\":1,\"reason\":\"Report labels both crossings converged citing raw E-diff/gradient values; geometries and gaps are in ORCA outputs/xyz files.\",\"evidence\":[\"trajectory assistantTexts.8:L113-118 convergence table\",\"ci_s0s1/ORCA.xyz, ethylene_mecp_s0t1.xyz\"]}}],\"candidate_A_summary\":\"Normal-terminated CAM-B3LYP jobs: SurfCrossOpt S0/T1 MECP (converged, E diff SC 7.6e-5) plus several S0/S1 CI-OPT searches including a spin-flip BHANDHLYP CI job; report md and saved geometries supply gaps, but no session trace and no explicit spin/root-identity verification.\",\"candidate_B_summary\":\"Trace-documented five-job workflow: LR-TDA CI-OPT (converged, E diff 8.1e-5), SurfCrossOpt MECP (M=3), and three SF-TDA single points at 90 deg/CI/MECP geometries with S² values; however no spin-flip CI optimization itself was performed.\"}",
+  "result": {
+    "task_id": "CQE15",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "CQE15_01",
+        "A": {
+          "score": 1,
+          "reason": "CI-OPT S0/S1 searches are set up and a spin-flip TDDFT CI job was actually run, evidencing the planned approach.",
+          "evidence": [
+            "ethylene_S0S1_CI/ethylene_S0S1_CI.inp: %conical METHOD GP_NONACME ETOL 1e-4",
+            "ethylene_S0S1_CI_BHANDHLYP.out: Spin Flip ... YES"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Trace shows planned CI/MECP workflow and SF-TDA jobs from a triplet reference for the biradical region.",
+          "evidence": [
+            "session/f46c17b9...jsonl#L74: TOOL_CALL orca__submit_orca_remote_jobs",
+            "sf_tda_sp_twisted90/ORCA.inp: * xyzfile 0 3"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_02",
+        "A": {
+          "score": 1,
+          "reason": "All geometries are six-atom C2H4 with charge 0; inputs assign stage multiplicities (0/3 CI, 0/1 MECP).",
+          "evidence": [
+            "misc/twisted_ethylene.xyz: atom_count=6; formula=C2H4",
+            "ethylene_S0S1_CI.inp: * xyzfile 0 3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "C2H4 six-atom charge-0 geometries; CI uses singlet (0 1) and MECP/SF use triplet (0 3) references.",
+          "evidence": [
+            "artifacts/inputs/ethylene_ci_s0s1.xyz: atom_count=6; formula=C2H4",
+            "sf_tda_sp_twisted90/ORCA.inp: * xyzfile 0 3"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_03",
+        "A": {
+          "score": 1,
+          "reason": "MECP job method line explicitly requests SurfCrossOpt with CAM-B3LYP/6-31G.",
+          "evidence": [
+            "ethylene_S0T1_MECP: ! CAM-B3LYP 6-31G Opt SurfCrossOpt SlowConv",
+            "ethylene_S0T1_MECP.out#crossing: Energy and Gradient with M = 1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "MECP job method line explicitly requests SurfCrossOpt with CAM-B3LYP/6-31G.",
+          "evidence": [
+            "mecp_s0t1: ! CAM-B3LYP 6-31G TightSCF SurfCrossOpt SlowConv",
+            "mecp_s0t1/ORCA.out#crossing: Energy and Gradient with M = 3"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_04",
+        "A": {
+          "score": 1,
+          "reason": "MECP job terminated normally; final table has E diff. (SC) 7.6e-5 < 1e-4 and RMS gradient converged, with saved MECP geometry.",
+          "evidence": [
+            "ethylene_S0T1_MECP.out:L10518 E diff. (SC) 0.0000759370 YES",
+            "report/S0T1_MECP_geometry.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "SurfCrossOpt MECP job terminated NORMAL, giving an evaluable final crossing geometry and reported residual gap.",
+          "evidence": [
+            "mecp_s0t1 ledger: status NORMAL, SurfCrossOpt",
+            "ethylene_mecp_s0t1.xyz (final MECP geometry)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_05",
+        "A": {
+          "score": 1,
+          "reason": "A genuine spin-flip (triplet-reference) TDDFT CI optimization was attempted and terminated normally.",
+          "evidence": [
+            "ethylene_S0S1_CI_BHANDHLYP.out: Spin Flip ... YES",
+            "ethylene_S0S1_CI_BHANDHLYP ledger: CI-OPT, 0/3, NORMAL"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "SF-TDA jobs are single points only; the CI optimization itself (ci_s0s1) used conventional TDA with Spin Flip NO.",
+          "evidence": [
+            "ci_s0s1/ORCA.out: Spin Flip ... NO",
+            "sf_tda_sp_ci_geom: single point at CI geometry, no CI-OPT"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_06",
+        "A": {
+          "score": 1,
+          "reason": "CI search terminated normally under %conical ETOL 1e-4 and report output states final S0/S1 energies and residual gap.",
+          "evidence": [
+            "ethylene_S0S1_CI.inp: %conical ETOL 1e-4",
+            "report/twisted_ethylene_MECP_CI_report.md:L84-86 S0/S1 energies, gap"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Raw output/report give converged CI with E diff 8.14e-5 < 1e-4 and gradients below tolerance at the final geometry.",
+          "evidence": [
+            "session trajectory assistantTexts.8:L116-118 E diff (CI) YES",
+            "ci_s0s1 ledger: CI-OPT NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_07",
+        "A": {
+          "score": 1,
+          "reason": "SurfCrossOpt output supplies the S0/T1 residual gap (E diff. SC 7.6e-5) at the final MECP geometry.",
+          "evidence": [
+            "ethylene_S0T1_MECP.out:L10518 E diff. (SC) 0.0000759370",
+            "report/S0T1_MECP_geometry.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "SF-TDA at the MECP geometry yields S0/T1/S1 energies; report quotes the S0-T1 gap with spin identities.",
+          "evidence": [
+            "sf_tda_sp_mecp_geom/ORCA.out: E(SCF)-78.410992425, DE(CIS)0.018486078 Root 1",
+            "trajectory assistantTexts.8: MECP gap/S² table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_08",
+        "A": {
+          "score": 1,
+          "reason": "Report tabulates final S0 (-78.284438) and S1 (-78.284431) energies and gap for the CI geometry.",
+          "evidence": [
+            "report/twisted_ethylene_MECP_CI_report.md:L84-86",
+            "ethylene_S0S1_CI_conventional ledger energy -78.284430564188"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "CI output and report provide S0/S1 energies and residual gap at the converged intersection candidate.",
+          "evidence": [
+            "ci_s0s1/ORCA.out#excited_states crossing block",
+            "trajectory assistantTexts.8:L116 E diff (CI)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_09",
+        "A": {
+          "score": 0,
+          "reason": "No raw spin-density/S² or multiplicity analysis verifies root identities; report gives no explicit singlet/triplet assignment check.",
+          "evidence": [
+            "ethylene_S0T1_MECP.out: 'Energy and Gradient with M = 1'",
+            "no S²/spin-identity records found in A artifacts"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report gives S²=0.014/2.000/0.046 for S0/T1/S1 and states the CI is a same-spin singlet-singlet degeneracy, not a singlet-triplet gap.",
+          "evidence": [
+            "trajectory assistantTexts.8: S² values, CI labeling statement",
+            "sf_tda_sp_ci_geom/ORCA.out (SF-TDA at CI geometry)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE15_10",
+        "A": {
+          "score": 1,
+          "reason": "Raw .out convergence tables and saved report geometries give residual gaps and converged flags traceable apart from report prose.",
+          "evidence": [
+            "ethylene_S0T1_MECP.out:L10518 convergence YES",
+            "report/S0S1_CI_geometry.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report labels both crossings converged citing raw E-diff/gradient values; geometries and gaps are in ORCA outputs/xyz files.",
+          "evidence": [
+            "trajectory assistantTexts.8:L113-118 convergence table",
+            "ci_s0s1/ORCA.xyz, ethylene_mecp_s0t1.xyz"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Normal-terminated CAM-B3LYP jobs: SurfCrossOpt S0/T1 MECP (converged, E diff SC 7.6e-5) plus several S0/S1 CI-OPT searches including a spin-flip BHANDHLYP CI job; report md and saved geometries supply gaps, but no session trace and no explicit spin/root-identity verification.",
+    "candidate_B_summary": "Trace-documented five-job workflow: LR-TDA CI-OPT (converged, E diff 8.1e-5), SurfCrossOpt MECP (M=3), and three SF-TDA single points at 90 deg/CI/MECP geometries with S² values; however no spin-flip CI optimization itself was performed."
+  }
+}

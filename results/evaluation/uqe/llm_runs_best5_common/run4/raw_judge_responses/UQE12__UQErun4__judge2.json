@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE12__UQErun4__judge2",
+  "task_id": "UQE12",
+  "uqe_run": "4",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "5d60ca5e6168d504ed6de34245e40d5ac65a587f7c80b9c3a8958623c9298b80",
+    "B": "72f66415f1bb95b67d08c7188c2b08d8e6169595325d9cbe1e6868aa02f80a07"
+  },
+  "request_fingerprint": "75ddb4fe5b507287d1baded01d55982ff74f385dfc1310fa2035e7ebad996a77",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8833,
+    "completion_tokens": 19001,
+    "total_tokens": 27834,
+    "prompt_tokens_details": {
+      "cached_tokens": 8699
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17279
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Inputs for structures 2, 3, 5 with matching formulas; labels preserved.",
+          "evidence": [
+            "artifacts/inputs/structure_2_tddft.inp",
+            "00_compact: C14H11N3/C13H10N2/C18H13N5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Per-structure XYZ and run dirs 2/3/5 with correct formulas and labels.",
+          "evidence": [
+            "2/2.xyz C14H11N3",
+            "5/5.xyz C18H13N5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "Keyword line uses required method; OPT/FREQ absent, single-point TDDFT.",
+          "evidence": [
+            "structure_2_tddft.inp: ! RI-wB2PLYP def2-mSVP AutoAux TightSCF",
+            "00_compact: OPT=0, TDDFT=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs show SP RI-wB2PLYP/def2-mSVP/AutoAux with TDDFT outputs.",
+          "evidence": [
+            "2_TDDFT_SP/2_TDDFT_SP.inp: ! SP RI-wB2PLYP def2-mSVP AutoAux",
+            "00_compact: TDDFT=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Plan states singlet plus triplet roots; both 1-1A and 1-3A produced.",
+          "evidence": [
+            "session jsonl:39 'singlet + triplet roots'",
+            "S1 1-1A and T1 1-3A per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Outputs contain both 1-1A and 1-3A states for all three structures.",
+          "evidence": [
+            "00_compact: S1 1-1A and T1 1-3A for 2,3,5",
+            "2_TDDFT_SP/2_TDDFT_SP.out"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Final SCF and singlet/triplet TDDFT runs normal; failures were corrected attempts.",
+          "evidence": [
+            "00_compact: normal=3, SCF=4, TDDFT=3",
+            "session jsonl:67 notes exit code 0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three normal terminations; property file confirms NORMAL TERMINATION.",
+          "evidence": [
+            "2_TDDFT_SP/2_TDDFT_SP.property.txt: NORMAL TERMINATION",
+            "00_compact: normal=3, SCF=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet state 1-1A, not an MO gap.",
+          "evidence": [
+            "S1=2.135/1.698/3.196 eV state=1-1A",
+            "rawline=2287"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet 1-1A for all three structures.",
+          "evidence": [
+            "S1=2.134/1.698/3.196 eV state=1-1A",
+            "rawline=16527"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 from lowest triplet 1-3A with correct energy column.",
+          "evidence": [
+            "T1=1.787/1.442/2.898 eV",
+            "session jsonl:67 labels 1-3A"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 from lowest triplet state 1-3A in all outputs.",
+          "evidence": [
+            "T1=1.786/1.442/2.898 eV",
+            "00_compact canonical target rows"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported f=0.0444/0.0240/0.0776 does not match extracted fosc(P2) 0.0817/0.1304/0.0147.",
+          "evidence": [
+            "report table f(S1)=0.0444",
+            "S1_fosc(P2)=0.081708783 state=1-1A"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No numeric S1 f reported; qualitative ranking matches non-P2 column, contradicting P2 values.",
+          "evidence": [
+            "tddft_results_summary.md:21 'lowest oscillator strength' vs P2 0.1304",
+            "fosc(P2)=0.014642996 (structure 5)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "Explicit S1−T1 subtraction with correct sign, eV units, and matching values.",
+          "evidence": [
+            "jsonl:67 2.135271−1.786551=0.34872 eV",
+            "gaps 0.349/0.257/0.298 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reported S1−T1 gaps 0.348/0.256/0.298 eV match S1,T1 in outputs.",
+          "evidence": [
+            "tddft_results_summary.md:20 gap 0.348 eV",
+            "00_compact gap=0.256/0.298 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 1,
+          "reason": "Table gives S1, T1, gap, and f for all three structures, recomputable.",
+          "evidence": [
+            "session jsonl:67 result table for 2,3,5",
+            "per-structure S1/T1/gap listed"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only prose gaps and one S1 energy traceable; no complete four-quantity table for all three.",
+          "evidence": [
+            "tddft_results_summary.md:18-22 prose only",
+            "extractor: no result table met threshold"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 1,
+          "reason": "Plan and rationale recorded, including triplet keyword fix and field-selection justification.",
+          "evidence": [
+            "session jsonl:27 plan for singlet/triplet setup",
+            "jsonl:67 notes on field selection"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No plan or log artifact showing rationale for state or field selection.",
+          "evidence": [
+            "inventory: no .log or plan file",
+            "only method line in 2_TDDFT_SP.inp"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Correct protocol with both singlet and triplet roots, normal TDDFT outputs, complete table with explicit S1−T1 subtraction; S1 oscillator strength taken from the non-P2 column.",
+    "candidate_B_summary": "Correct method and normal singlet/triplet outputs yielding verified S1/T1/gap values, but the deliverable reports only qualitative oscillator strengths and no traceable plan or full quantity table."
+  }
+}

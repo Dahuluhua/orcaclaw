@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE05__UQErun3__judge2",
+  "task_id": "UQE05",
+  "uqe_run": "3",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "be198b1eca0961d292ebe997f2d786909ef3c4bff163027a73653082a8e8c788",
+    "B": "8b57176f63fc2edeb574b6e27a5bc12f0ad6b929e0e94e8a7e80721cdde35460"
+  },
+  "request_fingerprint": "bbfb41af5ee2db2fe7954d015f675dc0c4a298f7ba765cdb55513962541812f3",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11969,
+    "completion_tokens": 24115,
+    "total_tokens": 36084,
+    "prompt_tokens_details": {
+      "cached_tokens": 11776
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 22151
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All nine neutral/cation pairs and hydride are identified with correct matching names.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 19 canonical targets",
+            "targets include ch4/ch3+, c2h6/c2h5+, ..., h-"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All nine R-H, nine R+, and hydride targets are present with clear pair mapping.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 21 canonical targets",
+            "input_h- q/m=-1/1 and paired xtb neutral/cation names"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Extracted charge/multiplicity fields show neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md: q/m=0/1, 1/1, -1/1",
+            "input files for neutrals, cations, and h-"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Extracted charge/multiplicity fields show neutrals 0/1, cations 1/1, hydride -1/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md: q/m=0/1, 1/1, -1/1",
+            "input_h- q/m=-1/1; cations q/m=1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 0,
+          "reason": "Hydride is single-point B3LYP/6-31G(d) without Freq/thermochemistry, not a consistent H/G convention.",
+          "evidence": [
+            "00_compact_direct_evidence.md: ! B3LYP 6-31G(d) (1); h- FREQ=0",
+            "H⁻ listed only as E = -0.45528924 single point"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Neutral/cation Opt+Freq at B3LYP/6-31G*; hydride SP FREQ q/m -1/1 at same level.",
+          "evidence": [
+            "methods: B3LYP 6-31G* OPT FREQ (20); SP FREQ (1)",
+            "input_h- H=-0.45292876 G=-0.46528911"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 0,
+          "reason": "Two thermochemistry cations, 2-methylpropyl+ and c3h7+, have imag>0, so Opt+Freq did not complete normally.",
+          "evidence": [
+            "00_compact_direct_evidence.md raw-problem: 2-methylpropyl+:imag>0",
+            "00_compact_direct_evidence.md raw-problem: c3h7+:imag>0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Corrected distorted 2-methylpropyl+ and propyl+ runs have imag=0; hydride SP FREQ is normal.",
+          "evidence": [
+            "2_methylpropyl_cation_distorted: imag=0",
+            "propyl_cation_distorted: imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Topology and formulas preserved; c2h5+/benzene+ changes reflect normal carbocation delocalization, not skeletal rearrangement.",
+          "evidence": [
+            "00_compact_direct_evidence.md: formula_same=True for all targets",
+            "topology strict/tolerant same for most; c2h5+ formula C2H5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All target formulas and topologies preserved, including corrected distorted cations.",
+          "evidence": [
+            "00_compact_direct_evidence.md: corrected distortions topology same",
+            "formula_same=True across neutral/cation targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 0,
+          "reason": "Hydride uses only electronic energy E, not Total enthalpy or Final Gibbs from thermochemistry.",
+          "evidence": [
+            "H⁻ | E = -0.45528924 | (single point)",
+            "values table: H⁻ E_el(SP) only"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H and G are extracted for neutrals, cations, and hydride thermochemistry outputs.",
+          "evidence": [
+            "input_h- H=-0.45292876 G=-0.46528911",
+            "calculations/extracted_data.txt enthalpy/GF columns"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 0,
+          "reason": "Pair formula uses E(H−) instead of H(H−)/G(H−), so required ΔH/ΔG expressions are not met.",
+          "evidence": [
+            "report: ΔH = H(CH3+) + E(H⁻)",
+            "H⁻ available only as single point"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No calculation sheet or code shows the required independent ΔH/ΔG formula; only raw H/G extraction is present.",
+          "evidence": [
+            "no task-specific formula block met threshold",
+            "calculations/extracted_data.txt contains H/G only"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "Correct Hartree-to-kcal factor and sign used; methane ΔH recalculates to 352.78 kcal/mol.",
+          "evidence": [
+            "conversion factor 627.509474063 kcal/mol",
+            "results table methane ΔH 352.78"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No kcal/mol conversion or computed ΔH/ΔG evidence; only Hartree values appear.",
+          "evidence": [
+            "calculations/extracted_data.txt Hartree values",
+            "no task-specific result table met threshold"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 0,
+          "reason": "Final results use two imaginary-frequency cations; no evidence of frequency or structure recheck.",
+          "evidence": [
+            "raw-problem 2-methylpropyl+:imag>0",
+            "raw-problem c3h7+:imag>0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Imaginary-frequency anomaly was addressed with corrected distorted reruns showing imag=0.",
+          "evidence": [
+            "2_methylpropyl_cation_distorted imag=0",
+            "propyl_cation_distorted imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "Nine ΔH/ΔG and sources shown, but hydride H/G is missing and failed imaginary cases are unreported.",
+          "evidence": [
+            "results table all 9 ΔH/ΔG",
+            "H⁻ single point; imag>0 failures not reported"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No nine ΔH/ΔG results, units, or failed-case report; only raw extracted H/G exists.",
+          "evidence": [
+            "no task-specific result table met threshold",
+            "calculations/extracted_data.txt H/G only"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Produces a full nine-value ΔH/ΔG table with B3LYP/6-31G(d), but hydride is single-point only, two cations retain imaginary frequencies, and failed-case/H-G provenance is incomplete.",
+    "candidate_B_summary": "Runs all species and corrects two imaginary-frequency cations, with hydride H/G at the same level; however no final ΔH/ΔG table, formula, conversion, or complete reporting is present."
+  }
+}

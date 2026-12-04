@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE11__UQErun5__judge4",
+  "task_id": "UQE11",
+  "uqe_run": "5",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "fc76e0209d1feecfdd4e06b005284f60b6199766ad03903967627f675b8bc19d",
+    "B": "0891aced7957a0f2017773aeae166a73d1325538593af676365cc0652db7c179"
+  },
+  "request_fingerprint": "aaaedb822fcec8a3afbfbed0afea20f0a6b62232ddf76cbd45fc39be5bad4d81",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8374,
+    "completion_tokens": 48776,
+    "total_tokens": 57150,
+    "prompt_tokens_details": {
+      "cached_tokens": 8192
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 46781
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "All three target structures 2/3/5 present; formulas match supplied coordinates.",
+          "evidence": [
+            "artifacts/inputs/structure_2.xyz (28 atoms, C14H11N3)",
+            "canonical coverage targets structure_2/3/5, q/m 0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three labeled jobs cover 2/3/5 with matching formulas and atom counts.",
+          "evidence": [
+            "job_2_tddft/2.xyz (28 atoms, C14H11N3)",
+            "canonical coverage targets 2,3,5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "Single-point inputs use RI-wB2PLYP/def2-mSVP/AutoAux; no optimization steps.",
+          "evidence": [
+            "Methods observed: ! RI-wB2PLYP def2-mSVP AutoAux (3)",
+            "machine facts OPT=N, FREQ=N"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Input keyword line is single-point RI-wB2PLYP/def2-mSVP/AutoAux; OPT=0.",
+          "evidence": [
+            "job_2_tddft/2_tddft.inp: ! RI-wB2PLYP def2-mSVP AutoAux SP",
+            "OPT=N, FREQ=N"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "NRoots 5 with Triplets true; lowest singlet and triplet resolved for each structure.",
+          "evidence": [
+            "session jsonl:33 'NRoots 5, Triplets true'",
+            "S1/T1 pairs listed for targets 2,3,5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Outputs contain both singlet and triplet manifolds, giving usable lowest states.",
+          "evidence": [
+            "canonical S1/T1 values for targets 2,3,5",
+            "job_2_tddft/2_tddft.out"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "Three jobs normal termination, SCF and both TDDFT manifolds completed.",
+          "evidence": [
+            "canonical coverage: normal=3, SCF=3, TDDFT=3",
+            "report: exit code 0, <S**2>=0/2.0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three jobs report NORMAL TERMINATION with completed SCF and TDDFT.",
+          "evidence": [
+            "2_tddft.property.txt &STATUS NORMAL TERMINATION",
+            "canonical coverage: normal=3, SCF=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 reported 2.1344/1.6981/3.1958 eV from singlet 1-1A states, matching raw output.",
+          "evidence": [
+            "results table rows 2/3/5",
+            "canonical S1=2.134/1.698/3.196 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Artifact S1 values 2.134/1.698/3.196 eV come from singlet 1-1A blocks only.",
+          "evidence": [
+            "canonical S1 values, state=1-1A, rawlines 16384/13276/26759",
+            "TD-DFT/TDA EXCITED STATES (SINGLETS) sections"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 reported 1.7861/1.4416/2.8983 eV from triplet 1-3A states, matching raw output.",
+          "evidence": [
+            "per-structure report lines citing 1-3A",
+            "canonical T1=1.786/1.442/2.898 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 values 1.786/1.442/2.898 eV originate in triplet states, not S1 or uncorrected roots.",
+          "evidence": [
+            "canonical T1 values for targets 2,3,5",
+            "job_2_tddft/2_tddft.out"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported f 0.04425/0.02392/0.07737 is the fosc(D2) column; own output fosc(P2) is 0.08189/0.13040/0.01464.",
+          "evidence": [
+            "report table f(S1) column and D2 justification",
+            "canonical S1_fosc(P2)=0.081889792/0.130404203/0.014635771"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 oscillator strengths reside in the fosc(P2) field, state 1-1A, for all targets.",
+          "evidence": [
+            "S1_fosc(P2)=0.081891457/0.130419371/0.014644511",
+            "rawlines 16384/13276/26759"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔE_ST=S1−T1 gives 0.3483/0.2564/0.2975 eV, correct sign, units, recomputable.",
+          "evidence": [
+            "report gap column vs S1/T1 rows",
+            "canonical gap 0.348/0.256/0.298 eV"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No candidate-computed or reported ΔE_ST; no code or report artifact found.",
+          "evidence": [
+            "[no task-specific result table/formula block met threshold]",
+            "[no completed assistant result met deterministic threshold]"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 0,
+          "reason": "Table covers 2/3/5 with units, but fosc(P2) itself is not reported; fosc(D2) substituted.",
+          "evidence": [
+            "report results table (f(S1) column)",
+            "f 0.04425 vs canonical fosc(P2) 0.08189"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No result table delivering S1, T1, ΔE_ST and fosc(P2) with labels and units.",
+          "evidence": [
+            "[no task-specific result table/formula block]",
+            "per-target report sections in completed report message = 0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 1,
+          "reason": "Values traced to states 1-1A/1-3A and named ORCA sections; structure 5 near-degenerate T2 disclosed.",
+          "evidence": [
+            "per-structure lines citing sections and roots",
+            "note: T1=2.898 eV and T2=3.023 eV below S1"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No provenance statements mapping values to output sections or roots in artifacts.",
+          "evidence": [
+            "[no completed assistant result]",
+            "agent session/trajectory evidence: no matching files"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Correct single-point RI-wB2PLYP/def2-mSVP/AutoAux TDDFT (singlets+triplets) for all three structures; S1, T1 and ΔE_ST match raw outputs, but reported oscillator strengths come from the fosc(D2) column rather than the requested fosc(P2), so fosc(P2) is wrong/absent.",
+    "candidate_B_summary": "Three completed single-point RI-wB2PLYP/def2-mSVP/AutoAux jobs covering structures 2/3/5 with singlet and triplet states; artifacts hold S1 (1-1A), T1 and fosc(P2) values, but no result table, ΔE_ST computation, or provenance was delivered."
+  }
+}

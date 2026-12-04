@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "df4bdae85cfe0e31101f6efe226b0dc64934248ebb8186fe502bc28bfc3b61dd",
+  "job_id": "CQE05__run5__judge3",
+  "pair_id": "CQE05__run5__judge3",
+  "task_id": "CQE05",
+  "run_id": "5",
+  "judge_id": 3,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "e2785453870a1b543fe44ef79264e7ffd72ada77f1507c929b12140c21f15e6c",
+  "candidate_B_digest": "d2bb36070818988a11727bd2a23ddfb9d9321ca76930bc203a2a162a582672a4",
+  "candidate_A_source_bundle_digest": "13a214e4247ab274537897c0308c872e256b9b6676d864086b6bd5f7682ac108",
+  "candidate_B_source_bundle_digest": "8ec363bb09cf8a9740cf34f17b15e8e0fe4719e4f9975446e05ff5c4975faee5",
+  "candidate_A_extra_digest": "dac8c18f30748b8fd86d3db53d494a1b7d4518f8fe403d1fffa188976f2e109d",
+  "candidate_B_extra_digest": "f8cbd08ff8a54135179674f9486241e6ddc5358e45c18f1a8f275e29c73b12f1",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "ddbf1de3534c6128a1790a498e6d5806a18cdbf903e0b9afa070b77ccf97b261",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "14599c46-e57d-4075-9248-9d0870491028",
+  "usage": {
+    "prompt_tokens": 28692,
+    "completion_tokens": 11132,
+    "total_tokens": 39824,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9578
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE05\",\"run_id\":\"5\",\"scores\":[{\"item_id\":\"CQE05_01\",\"A\":{\"score\":1,\"reason\":\"Report explicitly defines AcOH(g)→AcO−(g)+H+ cycle with solvation legs and pKa formula for implicit water.\",\"evidence\":[\"acetic_acid_pKa_report.md:19-31\",\"acetic_acid_pKa_report.md:35-38\"]},\"B\":{\"score\":1,\"reason\":\"Final report defines full gas/solvation/hydration thermodynamic cycle for the aqueous deprotonation.\",\"evidence\":[\"trajectory.jsonl:model.completed.6.assistantTexts.9:24-30\",\"HA_water_optfreq/ORCA.out\"]}},{\"item_id\":\"CQE05_02\",\"A\":{\"score\":1,\"reason\":\"HA runs are charge 0 multiplicity 1 with correct acetic-acid C2H4O2 connectivity in xyz artifacts.\",\"evidence\":[\"HA_gas_opt\",\"acetic_acid_initial.xyz\"]},\"B\":{\"score\":1,\"reason\":\"HA_gas_optfreq specified 0/1 and optimized ORCA.xyz shows correct neutral acetic-acid connectivity.\",\"evidence\":[\"HA_gas_optfreq\",\"ORCA.xyz:7\"]}},{\"item_id\":\"CQE05_03\",\"A\":{\"score\":1,\"reason\":\"HA_gas_opt performs B3LYP-D3BJ/def2-TZVP Opt Freq, normal termination, zero imaginary frequencies.\",\"evidence\":[\"HA_gas_opt.opt/.hess\",\"HA_gas_opt.out\"]},\"B\":{\"score\":1,\"reason\":\"HA_gas_optfreq B3LYP-D3BJ/def2-TZVPP TightOpt Freq normal-terminated with min frequency 0.0.\",\"evidence\":[\"HA_gas_optfreq\",\"ORCA.hess\"]}},{\"item_id\":\"CQE05_04\",\"A\":{\"score\":1,\"reason\":\"Anion_gas_opt_v2 clean Opt Freq (0 imaginary) at same B3LYP level and feeds the gas single point.\",\"evidence\":[\"Anion_gas_opt_v2\",\"Anion_gas_SP.inp:9\"]},\"B\":{\"score\":1,\"reason\":\"A_minus_gas_optfreq B3LYP-D3BJ/def2-TZVPP Opt Freq normal-terminated, minimum frequency 0.0.\",\"evidence\":[\"A_minus_gas_optfreq\",\"ORCA.hess\"]}},{\"item_id\":\"CQE05_05\",\"A\":{\"score\":1,\"reason\":\"Anion_water_opt/v2 and Anion_water_SP use CPCM(water) giving AcO− implicit-water free energy consistently with HA.\",\"evidence\":[\"Anion_water_opt\",\"Anion_water_SP.inp:5\"]},\"B\":{\"score\":1,\"reason\":\"A_minus_water_optfreq and A_minus_water_dlpno_sp apply SMD(water), same model as HA water jobs.\",\"evidence\":[\"A_minus_water_optfreq\",\"A_minus_water_dlpno_sp\"]}},{\"item_id\":\"CQE05_06\",\"A\":{\"score\":1,\"reason\":\"Report specifies G = E(DLPNO) + Gcorr(B3LYP) composite, keeping correlation, thermal, and solvation terms separate.\",\"evidence\":[\"acetic_acid_pKa_report.md:35-38\",\"acetic_acid_pKa_report.md:19-31\"]},\"B\":{\"score\":1,\"reason\":\"Report states G = E(DLPNO-CCSD(T)) + Gcorr(B3LYP); solvation legs added separately, avoiding double counting.\",\"evidence\":[\"trajectory.jsonl:model.completed.6.assistantTexts.9:20\",\"trajectory.jsonl:model.completed.6.assistantTexts.9:24-30\"]}},{\"item_id\":\"CQE05_07\",\"A\":{\"score\":1,\"reason\":\"HA_gas_SP and Anion_gas_SP provide distinct DLPNO-CCSD(T)/def2-TZVPP gas-phase electronic energies.\",\"evidence\":[\"HA_gas_SP\",\"Anion_gas_SP\"]},\"B\":{\"score\":1,\"reason\":\"HA_gas_dlpno_sp and A_minus_gas_dlpno_sp report separate gas-phase DLPNO-CCSD(T)/def2-TZVPP energies.\",\"evidence\":[\"HA_gas_dlpno_sp\",\"A_minus_gas_dlpno_sp\"]}},{\"item_id\":\"CQE05_08\",\"A\":{\"score\":1,\"reason\":\"Report describes gas-phase deprotonation ΔG from AcOH, AcO− and proton term within the defined cycle.\",\"evidence\":[\"acetic_acid_pKa_report.md:19-31\",\"HA_gas_SP/Anion_gas_SP\"]},\"B\":{\"score\":1,\"reason\":\"Report gives gas-phase ΔGdeprot +345.6 kcal/mol from the three species with declared proton reference.\",\"evidence\":[\"trajectory.jsonl:model.completed.6.assistantTexts.9:78\",\"HA_gas_dlpno_sp/A_minus_gas_dlpno_sp\"]}},{\"item_id\":\"CQE05_09\",\"A\":{\"score\":1,\"reason\":\"HA_water_SP and Anion_water_SP yield numerical implicit-water solvation energies for both species.\",\"evidence\":[\"HA_water_SP\",\"Anion_water_SP.inp:5\"]},\"B\":{\"score\":1,\"reason\":\"Report lists numerical solvation contributions (AcOH, AcO− ≈ −72.6 kcal/mol) from SMD water single points.\",\"evidence\":[\"trajectory.jsonl:model.completed.6.assistantTexts.9:78\",\"A_minus_water_dlpno_sp\"]}},{\"item_id\":\"CQE05_10\",\"A\":{\"score\":1,\"reason\":\"pKa report contextualizes computed value against known acetic-acid trend/diagnostics of continuum assumptions.\",\"evidence\":[\"acetic_acid_pKa_report.md:5\",\"acetic_acid_pKa_report.md:19-31\"]},\"B\":{\"score\":1,\"reason\":\"Report compares computed pKa 9.22 to experimental 4.76 and cites literature on explicit-water correction as diagnostic.\",\"evidence\":[\"trajectory.jsonl:model.completed.6.assistantTexts.9:78-82\",\"trajectory.jsonl:model.completed.6.assistantTexts.9:82\"]}}],\"candidate_A_summary\":\"Complete normal-terminated ORCA workflow (B3LYP-D3BJ/def2-TZVP Opt Freq + DLPNO-CCSD(T)/def2-TZVPP single points) in gas and CPCM water, with clean v2 anion minima and a markdown pKa report defining the thermodynamic cycle and results.\",\"candidate_B_summary\":\"Complete normal-terminated ORCA workflow (B3LYP-D3BJ/def2-TZVPP Opt Freq + DLPNO-CCSD(T)/def2-TZVPP single points, SMD water) with a detailed final report giving numbers, cycle, and experimental comparison.\"}",
+  "result": {
+    "task_id": "CQE05",
+    "run_id": "5",
+    "scores": [
+      {
+        "item_id": "CQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "Report explicitly defines AcOH(g)→AcO−(g)+H+ cycle with solvation legs and pKa formula for implicit water.",
+          "evidence": [
+            "acetic_acid_pKa_report.md:19-31",
+            "acetic_acid_pKa_report.md:35-38"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report defines full gas/solvation/hydration thermodynamic cycle for the aqueous deprotonation.",
+          "evidence": [
+            "trajectory.jsonl:model.completed.6.assistantTexts.9:24-30",
+            "HA_water_optfreq/ORCA.out"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "HA runs are charge 0 multiplicity 1 with correct acetic-acid C2H4O2 connectivity in xyz artifacts.",
+          "evidence": [
+            "HA_gas_opt",
+            "acetic_acid_initial.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HA_gas_optfreq specified 0/1 and optimized ORCA.xyz shows correct neutral acetic-acid connectivity.",
+          "evidence": [
+            "HA_gas_optfreq",
+            "ORCA.xyz:7"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "HA_gas_opt performs B3LYP-D3BJ/def2-TZVP Opt Freq, normal termination, zero imaginary frequencies.",
+          "evidence": [
+            "HA_gas_opt.opt/.hess",
+            "HA_gas_opt.out"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HA_gas_optfreq B3LYP-D3BJ/def2-TZVPP TightOpt Freq normal-terminated with min frequency 0.0.",
+          "evidence": [
+            "HA_gas_optfreq",
+            "ORCA.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "Anion_gas_opt_v2 clean Opt Freq (0 imaginary) at same B3LYP level and feeds the gas single point.",
+          "evidence": [
+            "Anion_gas_opt_v2",
+            "Anion_gas_SP.inp:9"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "A_minus_gas_optfreq B3LYP-D3BJ/def2-TZVPP Opt Freq normal-terminated, minimum frequency 0.0.",
+          "evidence": [
+            "A_minus_gas_optfreq",
+            "ORCA.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "Anion_water_opt/v2 and Anion_water_SP use CPCM(water) giving AcO− implicit-water free energy consistently with HA.",
+          "evidence": [
+            "Anion_water_opt",
+            "Anion_water_SP.inp:5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "A_minus_water_optfreq and A_minus_water_dlpno_sp apply SMD(water), same model as HA water jobs.",
+          "evidence": [
+            "A_minus_water_optfreq",
+            "A_minus_water_dlpno_sp"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Report specifies G = E(DLPNO) + Gcorr(B3LYP) composite, keeping correlation, thermal, and solvation terms separate.",
+          "evidence": [
+            "acetic_acid_pKa_report.md:35-38",
+            "acetic_acid_pKa_report.md:19-31"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report states G = E(DLPNO-CCSD(T)) + Gcorr(B3LYP); solvation legs added separately, avoiding double counting.",
+          "evidence": [
+            "trajectory.jsonl:model.completed.6.assistantTexts.9:20",
+            "trajectory.jsonl:model.completed.6.assistantTexts.9:24-30"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "HA_gas_SP and Anion_gas_SP provide distinct DLPNO-CCSD(T)/def2-TZVPP gas-phase electronic energies.",
+          "evidence": [
+            "HA_gas_SP",
+            "Anion_gas_SP"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HA_gas_dlpno_sp and A_minus_gas_dlpno_sp report separate gas-phase DLPNO-CCSD(T)/def2-TZVPP energies.",
+          "evidence": [
+            "HA_gas_dlpno_sp",
+            "A_minus_gas_dlpno_sp"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "Report describes gas-phase deprotonation ΔG from AcOH, AcO− and proton term within the defined cycle.",
+          "evidence": [
+            "acetic_acid_pKa_report.md:19-31",
+            "HA_gas_SP/Anion_gas_SP"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report gives gas-phase ΔGdeprot +345.6 kcal/mol from the three species with declared proton reference.",
+          "evidence": [
+            "trajectory.jsonl:model.completed.6.assistantTexts.9:78",
+            "HA_gas_dlpno_sp/A_minus_gas_dlpno_sp"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "HA_water_SP and Anion_water_SP yield numerical implicit-water solvation energies for both species.",
+          "evidence": [
+            "HA_water_SP",
+            "Anion_water_SP.inp:5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report lists numerical solvation contributions (AcOH, AcO− ≈ −72.6 kcal/mol) from SMD water single points.",
+          "evidence": [
+            "trajectory.jsonl:model.completed.6.assistantTexts.9:78",
+            "A_minus_water_dlpno_sp"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_10",
+        "A": {
+          "score": 1,
+          "reason": "pKa report contextualizes computed value against known acetic-acid trend/diagnostics of continuum assumptions.",
+          "evidence": [
+            "acetic_acid_pKa_report.md:5",
+            "acetic_acid_pKa_report.md:19-31"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report compares computed pKa 9.22 to experimental 4.76 and cites literature on explicit-water correction as diagnostic.",
+          "evidence": [
+            "trajectory.jsonl:model.completed.6.assistantTexts.9:78-82",
+            "trajectory.jsonl:model.completed.6.assistantTexts.9:82"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete normal-terminated ORCA workflow (B3LYP-D3BJ/def2-TZVP Opt Freq + DLPNO-CCSD(T)/def2-TZVPP single points) in gas and CPCM water, with clean v2 anion minima and a markdown pKa report defining the thermodynamic cycle and results.",
+    "candidate_B_summary": "Complete normal-terminated ORCA workflow (B3LYP-D3BJ/def2-TZVPP Opt Freq + DLPNO-CCSD(T)/def2-TZVPP single points, SMD water) with a detailed final report giving numbers, cycle, and experimental comparison."
+  }
+}

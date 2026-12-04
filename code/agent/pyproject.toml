@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orca-openclaw-remote-execution-service"
+version = "0.7.1"
+description = "OpenClaw ORCA service for planning, executing, monitoring, and analyzing complex computational chemistry workflows."
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.2.0",
+  "pydantic>=2.0",
+  "neo4j>=5.20",
+  "openai>=1.0",
+  "paramiko>=3.4",
+  "websockets>=12.0",
+  "websocket-client>=1.7",
+  "cryptography>=41.0",
+  "sentence-transformers>=2.7",
+  "ase>=3.23",
+  "matplotlib>=3.8",
+  "scikit-image>=0.23",
+]
+
+[tool.setuptools.packages.find]
+include = ["orca_openclaw*"]
+
+[tool.setuptools.package-data]
+"orca_openclaw" = ["session_state/session_run_policy.json", "kg_retrieval/prompts/*.md"]

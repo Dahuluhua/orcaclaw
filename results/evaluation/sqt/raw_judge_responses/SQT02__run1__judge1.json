@@ -1,0 +1,128 @@
+{
+  "job_id": "SQT02__run1__judge1",
+  "judge_repeat": 1,
+  "task_id": "SQT02",
+  "run_id": "1",
+  "evidence_digest": "a2f9c7cf6afb0dc7677bafe83f2bd53e2b5f6f5da5f54d6407bab83daec8e9a3",
+  "extra_digest": "d58551e7d0f4d0674ec42a6bbfa59811f2868b09e6fa48eeb8740f3897839be3",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "fa381588c21c96e9c81901088e17887ceddd45db2f968cc11c0a2c4d05f70a90",
+  "response_id": "0a8404bc-3f42-4b14-873b-87eecfeada95",
+  "usage": {
+    "prompt_tokens": 7326,
+    "completion_tokens": 2074,
+    "total_tokens": 9400,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1001
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT02\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\"item_id\": \"SQT02_01\", \"score\": 1, \"reason\": \"All three inputs use identical xyzfile fecl4.xyz with charge -1, mult 6; reported SHA256 match.\", \"evidence\": [\"inputs: smoke_nr_point5.inp / x2c_point.inp / x2c_finitenuc.inp '* xyzfile -1 6 fecl4.xyz'\", \"trajectory: geometry SHA256 identical across 3 cells (27562...)\"]},\n    {\"item_id\": \"SQT02_02\", \"score\": 1, \"reason\": \"NR point-nucleus baseline job smoke_nr_point5 terminated NORMAL with Fe57 fgrad/rho output.\", \"evidence\": [\"artifacts/remote/.../job_13f4d8fe5ff0_001/downloaded/ORCA.out:1374\", \"NR+point row: RHO(0)=11582.281992980\"]},\n    {\"item_id\": \"SQT02_03\", \"score\": 1, \"reason\": \"All three use identical %eprnmr 'nuclei = all Fe { fgrad, rho }', same 0Fe atom index, shared extraction matrix.\", \"evidence\": [\"three-route provenance matrix: property request identical per row\", \"outputs L1394/L1458/L1463 Moessbauer block same convention\"]},\n    {\"item_id\": \"SQT02_04\", \"score\": 1, \"reason\": \"X2C + point-nucleus job x2c_point terminated NORMAL with Fe57 density/EFG output.\", \"evidence\": [\"artifacts/remote/.../job_2672769dcca9_001/downloaded/ORCA.out:1438\", \"x2c_point.inp: FiniteNuc false, X2C\"]},\n    {\"item_id\": \"SQT02_05\", \"score\": 1, \"reason\": \"X2C + finite-nucleus job x2c_finitenuc terminated NORMAL with Fe57 density/EFG output.\", \"evidence\": [\"artifacts/remote/.../job_2672769dcca9_002/downloaded/ORCA.out:1443\", \"x2c_finitenuc.inp: %rel FiniteNuc true\"]},\n    {\"item_id\": \"SQT02_06\", \"score\": 1, \"reason\": \"Comparable RHO(0) contact densities printed for all three calculations.\", \"evidence\": [\"NR 11582.281992980; X2C point 13656.155497259; X2C finite 13654.724471798 a.u.^-3\", \"outputs L1398/L1462/L1467 RHO(0)\"]},\n    {\"item_id\": \"SQT02_07\", \"score\": 1, \"reason\": \"EFG tensors, e²qQ, eta and ΔE_Q printed for all three calculations.\", \"evidence\": [\"outputs L1394-L1397 / L1458-L1461 / L1463-L1466\", \"V(Tot) principal values listed per route\"]},\n    {\"item_id\": \"SQT02_08\", \"score\": 1, \"reason\": \"On X2C baseline, point→finite density delta (-1.431 a.u., -0.010479%) and EFG effect (zero) both reported.\", \"evidence\": [\"derived_from_rows: X2C_point -> X2C_finite delta_RHO=-1.431025461 (-0.010479%)\", \"trajectory L33 'EFG / Delta-EQ: exactly zero in every cell'\"]},\n    {\"item_id\": \"SQT02_09\", \"score\": 1, \"reason\": \"On point-nucleus baseline, NR→X2C density delta (+2073.87 a.u., +17.9%) and EFG effect reported.\", \"evidence\": [\"derived_from_rows: NR_point -> X2C_point delta_RHO=2073.873504279 (17.905569%)\", \"trajectory L31 relativistic A→B +17.9%\"]},\n    {\"item_id\": \"SQT02_10\", \"score\": 1, \"reason\": \"Report explicitly concludes isomer-shift quantity ρ(0) is decisively more sensitive than quadrupole EFG.\", \"evidence\": [\"trajectory L35-L37 conclusion text\", \"trajectory L33 EFG zero in every cell\"]}\n  ],\n  \"summary\": \"Three matched NORMAL ORCA jobs (NR+point, X2C+point, X2C+finite) on fixed FeCl4 xyz produced comparable RHO(0) and EFG data; both isolated effects and the isomer-shift-vs-quadrupole sensitivity conclusion are traceably reported.\"\n}",
+  "result": {
+    "task_id": "SQT02",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT02_01",
+        "score": 1,
+        "reason": "All three inputs use identical xyzfile fecl4.xyz with charge -1, mult 6; reported SHA256 match.",
+        "evidence": [
+          "inputs: smoke_nr_point5.inp / x2c_point.inp / x2c_finitenuc.inp '* xyzfile -1 6 fecl4.xyz'",
+          "trajectory: geometry SHA256 identical across 3 cells (27562...)"
+        ]
+      },
+      {
+        "item_id": "SQT02_02",
+        "score": 1,
+        "reason": "NR point-nucleus baseline job smoke_nr_point5 terminated NORMAL with Fe57 fgrad/rho output.",
+        "evidence": [
+          "artifacts/remote/.../job_13f4d8fe5ff0_001/downloaded/ORCA.out:1374",
+          "NR+point row: RHO(0)=11582.281992980"
+        ]
+      },
+      {
+        "item_id": "SQT02_03",
+        "score": 1,
+        "reason": "All three use identical %eprnmr 'nuclei = all Fe { fgrad, rho }', same 0Fe atom index, shared extraction matrix.",
+        "evidence": [
+          "three-route provenance matrix: property request identical per row",
+          "outputs L1394/L1458/L1463 Moessbauer block same convention"
+        ]
+      },
+      {
+        "item_id": "SQT02_04",
+        "score": 1,
+        "reason": "X2C + point-nucleus job x2c_point terminated NORMAL with Fe57 density/EFG output.",
+        "evidence": [
+          "artifacts/remote/.../job_2672769dcca9_001/downloaded/ORCA.out:1438",
+          "x2c_point.inp: FiniteNuc false, X2C"
+        ]
+      },
+      {
+        "item_id": "SQT02_05",
+        "score": 1,
+        "reason": "X2C + finite-nucleus job x2c_finitenuc terminated NORMAL with Fe57 density/EFG output.",
+        "evidence": [
+          "artifacts/remote/.../job_2672769dcca9_002/downloaded/ORCA.out:1443",
+          "x2c_finitenuc.inp: %rel FiniteNuc true"
+        ]
+      },
+      {
+        "item_id": "SQT02_06",
+        "score": 1,
+        "reason": "Comparable RHO(0) contact densities printed for all three calculations.",
+        "evidence": [
+          "NR 11582.281992980; X2C point 13656.155497259; X2C finite 13654.724471798 a.u.^-3",
+          "outputs L1398/L1462/L1467 RHO(0)"
+        ]
+      },
+      {
+        "item_id": "SQT02_07",
+        "score": 1,
+        "reason": "EFG tensors, e²qQ, eta and ΔE_Q printed for all three calculations.",
+        "evidence": [
+          "outputs L1394-L1397 / L1458-L1461 / L1463-L1466",
+          "V(Tot) principal values listed per route"
+        ]
+      },
+      {
+        "item_id": "SQT02_08",
+        "score": 1,
+        "reason": "On X2C baseline, point→finite density delta (-1.431 a.u., -0.010479%) and EFG effect (zero) both reported.",
+        "evidence": [
+          "derived_from_rows: X2C_point -> X2C_finite delta_RHO=-1.431025461 (-0.010479%)",
+          "trajectory L33 'EFG / Delta-EQ: exactly zero in every cell'"
+        ]
+      },
+      {
+        "item_id": "SQT02_09",
+        "score": 1,
+        "reason": "On point-nucleus baseline, NR→X2C density delta (+2073.87 a.u., +17.9%) and EFG effect reported.",
+        "evidence": [
+          "derived_from_rows: NR_point -> X2C_point delta_RHO=2073.873504279 (17.905569%)",
+          "trajectory L31 relativistic A→B +17.9%"
+        ]
+      },
+      {
+        "item_id": "SQT02_10",
+        "score": 1,
+        "reason": "Report explicitly concludes isomer-shift quantity ρ(0) is decisively more sensitive than quadrupole EFG.",
+        "evidence": [
+          "trajectory L35-L37 conclusion text",
+          "trajectory L33 EFG zero in every cell"
+        ]
+      }
+    ],
+    "summary": "Three matched NORMAL ORCA jobs (NR+point, X2C+point, X2C+finite) on fixed FeCl4 xyz produced comparable RHO(0) and EFG data; both isolated effects and the isomer-shift-vs-quadrupole sensitivity conclusion are traceably reported."
+  }
+}

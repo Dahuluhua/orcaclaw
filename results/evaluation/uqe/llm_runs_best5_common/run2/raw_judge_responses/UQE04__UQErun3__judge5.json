@@ -1,0 +1,223 @@
+{
+  "pair_id": "UQE04__UQErun3__judge5",
+  "task_id": "UQE04",
+  "uqe_run": "3",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "87f4855db1877381424d29aeb7a39ee4ca8551a37d8e867b5ba09f5466575c28",
+    "B": "021c0b948d2d35cd511917bb6accebbdb52d2b03fbf8cd263ac4535536389a54"
+  },
+  "request_fingerprint": "4161ad4a99e2fe1da0ae8fbec534fa2fea380e50973c7b7bbbe44e8fd7406ced",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9738,
+    "completion_tokens": 32479,
+    "total_tokens": 42217,
+    "prompt_tokens_details": {
+      "cached_tokens": 9600
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 30507
+    }
+  },
+  "result": {
+    "task_id": "UQE04",
+    "scores": [
+      {
+        "item_id": "UQE04_01",
+        "A": {
+          "score": 0,
+          "reason": "Canonical targets=17; extra xenon_tetrafluoride raw attempt duplicates required XeF4 and no-OPT.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets=17",
+            "00_compact_direct_evidence.md: xenon_tetrafluoride:no-OPT"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Canonical targets=16; all requested systems covered without missing, duplicated, or swapped final records.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets=16",
+            "Report headings list 16 unique compounds"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_02",
+        "A": {
+          "score": 0,
+          "reason": "Raw xenon_tetrafluoride target has formula Xe only, indicating fragmented/incorrect atom count/contact reading.",
+          "evidence": [
+            "00_compact_direct_evidence.md: target xenon_tetrafluoride formula=Xe",
+            "00_compact_direct_evidence.md: Raw-problem xenon_tetrafluoride:no-OPT"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 input formulas and atom counts correct; no raw conversion/fragmentation markers.",
+          "evidence": [
+            "00_compact_direct_evidence.md: formula_same=True for all 16",
+            "00_compact_direct_evidence.md: Raw-problem targets: none detected"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "All 16 successful targets show correct charge/multiplicity, including anions -1/singlet.",
+          "evidence": [
+            "00_compact_direct_evidence.md: q/m=-1/1 for anions",
+            "00_compact_direct_evidence.md: q/m=0/1 for neutrals"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 targets show correct charge/multiplicity, anions -1/singlet and neutrals 0/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md: q/m=-1/1 for anions",
+            "00_compact_direct_evidence.md: q/m=0/1 for neutrals"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_04",
+        "A": {
+          "score": 0,
+          "reason": "Method extraction shows only !OPT FREQ (16); no HF/def2-SVP evidence in inputs.",
+          "evidence": [
+            "00_compact_direct_evidence.md: Methods observed !OPT FREQ (16)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 tasks uniformly use ! HF def2-SVP Opt.",
+          "evidence": [
+            "00_compact_direct_evidence.md: Methods observed ! HF def2-SVP Opt (16)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "16 required targets normal/OPT converged; failed nonconverged case listed individually.",
+          "evidence": [
+            "00_compact_direct_evidence.md: normal=18, OPT=16",
+            "optimization_report.txt: lists nonconverged slurm-226500.out"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 successful targets normal-terminated and OPT converged; no failed cases.",
+          "evidence": [
+            "00_compact_direct_evidence.md: normal=18, OPT=16",
+            "inventory: .success=16"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_06",
+        "A": {
+          "score": 1,
+          "reason": "All successful targets topology strict:same, indicating no connectivity change or proton transfer.",
+          "evidence": [
+            "00_compact_direct_evidence.md: topology strict:same for all 16"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Chromic acid and permanganic acid topology strict:changed/tolerant:changed, indicating connectivity/proton transfer.",
+          "evidence": [
+            "00_compact_direct_evidence.md: chromic_acid strict:changed",
+            "00_compact_direct_evidence.md: permanganic_acid strict:changed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_07",
+        "A": {
+          "score": 1,
+          "reason": "Representative CN/angles correct: Au linear, XeF4 square planar, SF4 seesaw, SF6/PF6 octahedral, BF4/ClO4 tetrahedral.",
+          "evidence": [
+            "00_compact_direct_evidence.md: coord fields for dicyanoaurate, xenon_tetrafluoride_xtb, sulfur_tetrafluoride_xtb",
+            "00_compact_direct_evidence.md: perchlorate/tetrafluoroborate angles 0/6/6/0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "BF4- and ClO4- are square-planar-like (4 near-90, 2 near-180), wrong geometry class.",
+          "evidence": [
+            "00_compact_direct_evidence.md: tetrafluoroborate angles 4/0/0/2",
+            "00_compact_direct_evidence.md: perchlorate angles 4/0/0/2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_08",
+        "A": {
+          "score": 1,
+          "reason": "Coordinates, energy, PG, and dipole are per-target; supplied PGs compatible with gross geometries.",
+          "evidence": [
+            "optimization_report.txt: PG C2v, dipole 0.998270473 D",
+            "00_compact_direct_evidence.md: PG fields for all 16"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Per-target coordinates, energies, and dipoles present; ORCA PG not printed is explicitly not a failure.",
+          "evidence": [
+            "00_compact_direct_evidence.md: PG=not printed",
+            "00_compact_direct_evidence.md: HOMO/LUMO/dipole fields for all 16"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "All 16 have HOMO/LUMO/gap and Mulliken/Lowdin/Hirshfeld sums within 0.01 e; no mixing.",
+          "evidence": [
+            "00_compact_direct_evidence.md: HOMO/LUMO/gap for all targets",
+            "00_compact_direct_evidence.md: M/L/H charge sums"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 have HOMO/LUMO/gap and all three charge schemes; sums within 0.01 e.",
+          "evidence": [
+            "00_compact_direct_evidence.md: HOMO/LUMO/gap for all targets",
+            "00_compact_direct_evidence.md: M/L/H charge sums"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_10",
+        "A": {
+          "score": 0,
+          "reason": "Only 15 images, missing xenon_tetrafluoride optimized image; reports not fully complete/traceable.",
+          "evidence": [
+            "Image artifacts=15",
+            "Image stems missing xenon_tetrafluoride"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "16 images and 16 report headings, all successes traceable.",
+          "evidence": [
+            "Image artifacts=16",
+            "Report headings list all 16 compounds"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Processed 16 successful optimizations with good gross geometries and complete MO/charge tables, but method not explicit, extra failed Xe-only duplicate, and missing Xe image.",
+    "candidate_B_summary": "Explicit HF/def2-SVP Opt for all 16 with 16 reports/images and complete charges, but BF4/ClO4 are square-planar and chromic/permanganic topologies changed."
+  }
+}

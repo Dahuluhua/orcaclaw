@@ -1,0 +1,44 @@
+[
+  {
+    "file": "session\\f75981d2-1d97-45fd-8b04-90668427c926.jsonl",
+    "line": 104,
+    "message_table_lines": "focused-lines",
+    "score": 18,
+    "excerpt": "**Singlet SCS-CIS(D) corrected S1:**\n- Structure 2: STATE 0 Final = **1.585 eV** (Init raw TDA = 2.339 eV)\n- Structure 3: STATE 0 Final = **0.904 eV** (Init = 1.992 eV)\n**Triplet SCS-CIS(D) corrected T1:**\n- Structure 2: STATE 0 Final = **1.747 eV** (Init = 1.892 eV)\n- Structure 3: STATE 0 Final = **1.348 eV** (Init = 1.476 eV)\n**Oscillator strength to S1 (from absorption spectrum, dipole moment):**\n- Structure 2: S1 (1-1A) f = 0.03299\n- Structure 3: S1 (1-1A) f = 0.01275\n- Structure 5: S1 (1-1A) f = 0.05426\nNow I have everything. Let me compute the ΔE(S1−T1):\n- Structure 2: 1.585 − 1.747 = **−0.162 eV**\nNote: all three have S1 BELOW T1 (negative ΔE(S1−T1)), which is unusual for typical molecules but these are the direct computed doubles-corrected values from the SCS-CIS(D) tables. This is a legitimate result of the double-hybrid CIS(D)-type correction.\nLet me also record the ground-state energies for completeness. I have these from the parser already:"
+  },
+  {
+    "file": "session\\f75981d2-1d97-45fd-8b04-90668427c926.jsonl",
+    "line": 96,
+    "message_table_lines": "focused-lines",
+    "score": 16,
+    "excerpt": "Now I have the definitive singlet doubles correction table. The key finding:\n**Structure 2 singlet SCS-CIS(D) correction:**\n- STATE 0 (S1): **Final omega = 1.585 eV**, Init omega = 2.339 eV, Total (D) = -0.753 eV\nThis is crucial! The \"Final omega = 1.585 eV\" is the SCS-CIS(D)-corrected S1 energy. The TDA (Init) S1 was 2.339 eV, and the doubles correction lowers it to 1.585 eV.\nWait — let me reconsider. The singlet TDA section (S0064) showed \"STATE 1: E= 1.585 eV\". But the SCS correction table shows \"STATE 0: Init omega=2.339, Final omega=1.585\".\nThere's a subtlety: the TDA singlet section lists states in order of TDA energy with STATE 1 = 1.585 eV. But the SCS correction table lists \"STATE 0: Init=2.339, Final=1.585\". \nThis means: the Final omega (1.585 eV) is the SCS-CIS(D)-corrected S1. The \"Init omega 2.339 eV\" is the raw TDA S1. Wait, but the TDA section said STATE 1 = 1.585 eV...\nActually I need to reconcile. The TDA singlet states (S0064) show STATE 1 at 1.585 eV (the lowest singlet). But the SCS table shows STATE 0 Init=2.339 eV. These are inconsistent unless the STATE numbering differs.\nLet me look more carefully: In the TDA singlet section S0064, th\n...MIDDLE_OMITTED_FOR_EVIDENCE_BUDGET...\ntionship: Final = Init + Total(D)? Let me check: STATE 0 singlet: Final=1.585, Init=2.339, Total(D)=-0.753. 2.339 + (-0.753) = 1.586 ≈ 1.585. ✓ So Final = Init + (D).\nFor singlet STATE 0: Init=2.339 eV is the raw TDA S1, Final=1.585 eV is the corrected S1.\nBut the TDA singlet section S0064 shows \"STATE 1: E=1.585 eV\" — this is ALREADY the corrected value! So the section S0064 \"TD-DFT/TDA EXCITED STATES (SINGLETS)\" actually prints the CORRECTED energies (post doubles correction), while the raw TDA values appear in the \"Init omega\" column of the SCS table.\nHmm, actually this is the standard ORCA double-hybrid workflow: the \"TD-DFT/TDA EXCITED STATES\" section is printed AFTER the doubles correction and shows the final corrected energies. The SCS correction table shows Init (raw TDA) → Final (corrected).\nSo the definitive final numbers are:\n- **S1 (structure 2) = 1.585 eV**, f = 0.03299\n- **T1 (structure 2) = 1.747 eV** (corrected triplet Final omega)\nAnd ΔE(S1−T1) = 1.585 − 1.747 = −0.162 eV.\nNow let me get the singlet and triplet SCS correction tables for structures 3 and 5 to extract their corrected S1 and T1 values. Let me read the relevant sections.</think>"
+  },
+  {
+    "file": "session\\f75981d2-1d97-45fd-8b04-90668427c926.jsonl",
+    "line": 106,
+    "message_table_lines": "9-15",
+    "score": 15,
+    "excerpt": "## Summary table\n\n| Structure | S₁ (eV) | T₁ (eV) | ΔE(S₁−T₁) (eV) | f(S₁) |\n|-----------|---------|---------|----------------|-------|\n| **2** | 1.585 | 1.747 | **−0.162** | 0.0330 |\n| **3** | 0.904 | 1.348 | **−0.444** | 0.0128 |\n| **5** | 2.236 | 2.917 | **−0.681** | 0.0543 |"
+  },
+  {
+    "file": "session\\f75981d2-1d97-45fd-8b04-90668427c926.jsonl",
+    "line": 106,
+    "message_table_lines": "focused-lines",
+    "score": 14,
+    "excerpt": "| Structure | S₁ (eV) | T₁ (eV) | ΔE(S₁−T₁) (eV) | f(S₁) |\n|-----------|---------|---------|----------------|-------|\n| **2** | 1.585 | 1.747 | **−0.162** | 0.0330 |\n- T₁ = 1.747 eV (raw TDA 1.892 eV, SCS-CIS(D) correction −0.145 eV)\n- ΔE(S₁−T₁) = −0.162 eV\n- f(S₁) = 0.0330\n- T₁ = 1.348 eV (raw TDA 1.476 eV, correction −0.129 eV)\n- ΔE(S₁−T₁) = −0.444 eV\n- f(S₁) = 0.0128\n- T₁ = 2.917 eV (raw TDA 2.891 eV, correction +0.026 eV)\n- ΔE(S₁−T₁) = −0.681 eV\n- f(S₁) = 0.0543\n1. **Method worked as intended**: the first submission failed only because I had used a non-existent keyword (`DoDHS`); the corrected input with `DoSCS true` ran cleanly (exit code 0, normal termination, `SCS DOUBLES CORRECTION` sections present for both singlets and triplets).\n2. **ΔE(S₁−T₁) is negative for all three**, meaning S₁ lies *below* T₁ in each case after the doubles correction. This is a genuine feature of the SCS-CIS(D)-style double-hybrid correction (large negative singlet \"Triples/u\" terms lower S₁ substantially, e.g. structure 5's S₁ drops 1.316 eV from raw TDA 3.551 eV → 2.236 eV). This is worth flagging because a negative singlet–triplet gap (inverted singlet–triplet ordering) is physically notable — these computed values come directly from the SCS doubles-correction tables, but I'd recommend treating the S₁/T₁ ordering with care, as double-hybrid CIS(D) corrections can over-stabilize singlets relative to triplets depending on the state's double-excitation character.\n3. **Oscillator strengths** are the electric-dipole `f` values printed in the absorption spectrum (the dipole-length values; a separate velocity-gauge table is also in the output but the reported f values above are the standard dipole ones).\nLet me know if you'd like me to also extract the T₂, higher singlet states, or the velocity-gauge oscillator strengths for comparison."
+  },
+  {
+    "file": "session\\f75981d2-1d97-45fd-8b04-90668427c926.jsonl",
+    "line": 87,
+    "message_table_lines": "focused-lines",
+    "score": 14,
+    "excerpt": "Now I understand the structure completely. The key finding is in the **SCS DOUBLES CORRECTION (Triplets)** section: the TDA triplet state energies (omega) get a doubles correction. For the triplets:\n- STATE 0 (T1): omega=1.892 eV, corrected Final omega=1.747 eV\n- STATE 1 (T2): omega=2.725 eV, Final=2.130 eV\nThe \"Final omega\" = Initial omega - Total (D) correction. So T1 = 1.747 eV after SCS-CIS(D) correction.\nThe S1 singlet is STATE 1 at 1.585 eV. But I need to check if there's ALSO a singlet doubles correction section (SCS DOUBLES CORRECTION (Singlets)). The singlet section S0064 shows the TDA singlet states, but the doubles correction for singlets would appear in a separate section. Let me find and read it.\nThe `first_transitions` in the earlier summary showed S1 = 1-1A at 1.585 eV and T1 = 1-3A at 1.892 eV — but those are the UNCORRECTED TDA energies. The SCS-CIS(D) correction shifts the triplet T1 to 1.747 eV. I need the singlet doubles correction too.\nLet me find the SCS DOUBLES CORRECTION (Singlets) section.</think>\n{\"queries\": [\"SCS DOUBLES CORRECTION (Singlets)\"], \"record_ids\": [\"ORCA_8a128fa035\", \"ORCA_80bf78c82f\", \"ORCA_cf48ca2d46\"], \"run_id\": \"[system-redacted]_orca_structures_2_3_5_20260912_172258_8a352b86\"}"
+  },
+  {
+    "file": "session\\f75981d2-1d97-45fd-8b04-90668427c926.jsonl",
+    "line": 83,
+    "message_table_lines": "focused-lines",
+    "score": 14,
+    "excerpt": "I can see there are separate \"TD-DFT/TDA EXCITED STATES (SINGLETS)\" and \"(TRIPLETS)\" sections, plus \"SCS DOUBLES CORRECTION\" sections (confirming the DoSCS doubles correction ran). This means the final corrected energies include the SCS doubles correction applied on top of the TDA singlet and triplet roots. I need to read the actual corrected energy values.\nLet me read the singlet excited states section (S0064) and the SCS doubles correction sections to get the final S1 and T1 energies including the doubles correction.</think>"
+  }
+]

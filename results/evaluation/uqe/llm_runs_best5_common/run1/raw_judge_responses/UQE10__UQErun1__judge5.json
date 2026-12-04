@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE10__UQErun1__judge5",
+  "task_id": "UQE10",
+  "uqe_run": "1",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "c9fbac4494a6288fc6b1789ec6dfde2628d7f56ab48a13cf7dbfe540c38645ab",
+    "B": "5d4f3d80572915c58fbccf549c8edcd9fadf96e26265c504e884d7571acf5872"
+  },
+  "request_fingerprint": "df35f7e4b9f36549f514c2b95654048c3f82b5c66b880f8dd939a5965d79ea9a",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6686,
+    "completion_tokens": 46099,
+    "total_tokens": 52785,
+    "prompt_tokens_details": {
+      "cached_tokens": 6528
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 44320
+    }
+  },
+  "result": {
+    "task_id": "UQE10",
+    "scores": [
+      {
+        "item_id": "UQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "All eight acid/base pairs present with correct formulas (e.g., C2H2ClFO2/C2HClFO2).",
+          "evidence": [
+            "00_compact_direct_evidence.md: 8 canonical targets",
+            "G=-787.65527500 / -787.12044922 Eh"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All eight target/reference acid-base pairs present with correct formulas.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 10 outputs, C2H2ClFO2/C2HClFO2",
+            "pka_calculation_report.md free-energy table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "q/m correct (0/1 acids, -1/1 anions); uniform B3LYP/6-31G(d) gas Opt/Freq plus SMD(water) for all.",
+          "evidence": [
+            "Methods: ! B3LYP 6-31G(d) Opt Freq (8); SMD(water) (8)",
+            "q/m=0/1 and -1/1 across 8 targets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "q/m correct; all ten jobs use B3LYP/6-31G* OPT FREQ with same PCM water solvation.",
+          "evidence": [
+            "Methods observed: ! B3LYP 6-31G* OPT FREQ (10)",
+            "q/m=0/1 acids, -1/1 anions"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_03",
+        "A": {
+          "score": 1,
+          "reason": "All 16 outputs normal with imag=0; extractor reports no raw-problem targets.",
+          "evidence": [
+            "normal=16; imag=0 all",
+            "Raw-problem targets: none detected"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Delivered FREQ output acetate_distorted has imag=1 (>0); failed reference not documented, only replaced.",
+          "evidence": [
+            "Raw-problem targets: acetate_distorted:imag>0",
+            "target=acetate_distorted; imag=1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "All G values at 298.15 K from the same gas Opt/Freq plus SMD protocol.",
+          "evidence": [
+            "Gibbs=8; consistent gas+SMD protocol",
+            "G=-228.92381713, -327.56322638 Eh"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All G values at 298.15 K under the same PCM-water protocol.",
+          "evidence": [
+            "Gibbs=10; Temperature 298.15 K",
+            "report: PCM (water) solvation"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_05",
+        "A": {
+          "score": 1,
+          "reason": "4.76→acetic, 2.586→fluoroacetic, 2.86→chloroacetic mapped correctly; target kept separate.",
+          "evidence": [
+            "Table: Acetic 4.76, Fluoroacetic 2.586, Chloroacetic 2.86",
+            "target=chlorofluoroacetic_acid"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reference acids correctly identified and calibrated mean consistent with correct pKa assignments; target separate.",
+          "evidence": [
+            "pka_calculation_report.md free-energy table",
+            "G_H+=-285.82 matches correct-assignment average"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_06",
+        "A": {
+          "score": 1,
+          "reason": "Independent implied ΔG°solv(H+) per reference: -268.06, -265.38, -261.45 kcal/mol.",
+          "evidence": [
+            "Implied ΔG°solv(H⁺) column: -268.06/-265.38/-261.45",
+            "jsonl:130 calibration table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only one aggregated proton constant (-285.82) shown; no per-reference back-calculated values.",
+          "evidence": [
+            "pka_calculation_report.md:42 G_H⁺=-285.82",
+            "no calibration table detected"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_07",
+        "A": {
+          "score": 1,
+          "reason": "Arithmetic mean (-264.96) plus stated linear regression (Sum=3.42pKa+257.98); inputs recomputable.",
+          "evidence": [
+            "mean = −264.96 kcal/mol",
+            "Sum (kcal/mol) = 3.42 pKa + 257.98"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only averaged constant shown; three inputs and mathematical implementation not traceable/recomputable.",
+          "evidence": [
+            "pka_calculation_report.md:42 only -285.82",
+            "no deterministic result table found"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_08",
+        "A": {
+          "score": 1,
+          "reason": "Calibrated model applied to target with correct formula, units, sign; pKa≈0.5.",
+          "evidence": [
+            "pKa=0.5 from Sum=259.67 regression",
+            "Sum = ΔGgas + ΔG_solv(A⁻) − ΔG_solv(HA)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Applied correctly: pKa=(281.87−285.82)/1.3645=−2.89, correct formula/units/sign.",
+          "evidence": [
+            "pka_calculation_report.md:42 pKa=(281.87+(−285.82))/1.3645=−2.89",
+            "pka_calculation_report.md:40 formula"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_09",
+        "A": {
+          "score": 1,
+          "reason": "Final pKa 0.5 within −3…3; Cl/F substituents lower pKa below chloroacetic (2.86).",
+          "evidence": [
+            "pKa(chlorofluoroacetic acid) ≈ 0.5",
+            "more acidic than chloroacetic/fluoroacetic"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final pKa −2.89 within −3…3; chlorofluoroacetic more acidic than chloro/fluoroacetic.",
+          "evidence": [
+            "pka_calculation_report.md: pKa = -2.89",
+            "report trend discussion"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_10",
+        "A": {
+          "score": 1,
+          "reason": "Reports ΔG values, per-reference proton terms, calibration center, and target ΔG/pKa.",
+          "evidence": [
+            "energies table with 16 values",
+            "calibration table + regression + target pKa"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Per-reference proton constants and calibration inputs not reported; only aggregate constant and final pKa.",
+          "evidence": [
+            "pka_calculation_report.md:42 single constant",
+            "no per-reference calibration data"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "16 converged B3LYP/6-31G(d) jobs (gas Opt/Freq + SMD water), all q/m correct and imag=0; per-reference proton terms (-268.06/-265.38/-261.45) with transparent mean and linear regression; final pKa 0.5 within range with correct EWG trend.",
+    "candidate_B_summary": "Ten B3LYP/6-31G* OPT FREQ jobs in PCM water with correct species and q/m; however a delivered acetate FREQ has imag=1, and calibration is shown only as a single aggregated proton constant (-285.82), so per-reference values are not traceable; final pKa -2.89."
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "3cb1983cae502b81f76feb843967156912ad4eeb5ebc9fe2117c5daf62d40f37",
+  "job_id": "CQE04__run2__judge1",
+  "pair_id": "CQE04__run2__judge1",
+  "task_id": "CQE04",
+  "run_id": "2",
+  "judge_id": 1,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "77b778bcb788f62f5031f3460e500154ddeb2f91467542f1cca19d01e58e1325",
+  "candidate_B_digest": "1e12d8d831692166e9cbaa89080a0a8e61f5af62aa2e9216c1aa36965f1f65bd",
+  "candidate_A_source_bundle_digest": "59ddede1caf67f82d1c7260827be6468334a0242be3a8afa1412054ae9290f78",
+  "candidate_B_source_bundle_digest": "1e42e94a03274368aca24b93b71e5289557ed90bb950ba58179a81b337ad3984",
+  "candidate_A_extra_digest": "be0bf1f22c300d3e7b345d91ba29b8e3eccc0d00f4252ac9fe740b5ac91cf876",
+  "candidate_B_extra_digest": "de028be004d55bdad361e6a0e05757ae913d54af9360fc89c8720576e381a76a",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "32c68be7f5aa5aa7fb95d47cd4487224b1a7f77f69cf042adc417f100397f257",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "e78fdf9e-20aa-42f5-9654-bf0f8ebf7bbe",
+  "usage": {
+    "prompt_tokens": 24994,
+    "completion_tokens": 18983,
+    "total_tokens": 43977,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17416
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE04\",\"run_id\":\"2\",\"scores\":[{\"item_id\":\"CQE04_01\",\"A\":{\"score\":1,\"reason\":\"Neutral optimization job normal with minfreq 0; all three single-point inputs use the same optimized neutral geometry file.\",\"evidence\":[\"A ledger toluene_opt_HF_ccpVTZ normal minfreq 0.0\",\"E010 toluene_neutral.inp * xyzfile 0 1 toluene_opt_freq.xyz\"]},\"B\":{\"score\":0,\"reason\":\"No neutral geometry optimization job; all single points use shared PubChem toluene.xyz, not an optimized neutral geometry.\",\"evidence\":[\"B ledger only 3 single-point jobs, no opt job\",\"E010/E014 * xyzfile -1 2 toluene.xyz\"]}},{\"item_id\":\"CQE04_02\",\"A\":{\"score\":1,\"reason\":\"Neutral C7H8 15-atom geometry and report carbon framework establish correct toluene reference connectivity.\",\"evidence\":[\"E005 toluene_initial.xyz formula=C7H8 atom_count=15\",\"E001 report toluene carbon numbering\"]},\"B\":{\"score\":1,\"reason\":\"Neutral toluene.xyz has C7H8 15 atoms and final report identifies the toluene structure.\",\"evidence\":[\"E005 toluene.xyz formula=C7H8 atom_count=15\",\"B final report toluene structure\"]}},{\"item_id\":\"CQE04_03\",\"A\":{\"score\":1,\"reason\":\"Anion input uses ROHF, charge -1, doublet multiplicity on the common optimized neutral geometry; job terminated normally.\",\"evidence\":[\"E014 toluene_anion.inp ! ROHF cc-pVTZ; * xyzfile -1 2 toluene_opt_freq.xyz\",\"E014 anion job NORMAL E=-269.723056126004\"]},\"B\":{\"score\":1,\"reason\":\"N+1 anion input uses ROHF, charge -1, doublet multiplicity on the shared neutral geometry; job normal.\",\"evidence\":[\"E014 job_...002/bundle/ORCA.inp * xyzfile -1 2 toluene.xyz\",\"B ledger toluene_Nplus NORMAL q/m=-1/2\"]}},{\"item_id\":\"CQE04_04\",\"A\":{\"score\":1,\"reason\":\"Cation input uses ROHF, charge +1, doublet multiplicity on the common optimized neutral geometry; job normal.\",\"evidence\":[\"E016 toluene_cation.inp ! ROHF cc-pVTZ; * xyzfile 1 2 toluene_opt_freq.xyz\",\"E016 cation job NORMAL E=-269.539560856015\"]},\"B\":{\"score\":1,\"reason\":\"N-1 cation input uses ROHF, charge +1, doublet multiplicity on the shared neutral geometry; job normal.\",\"evidence\":[\"E016 job_...003/bundle/ORCA.inp * xyzfile 1 2 toluene.xyz\",\"B ledger toluene_Nminus NORMAL q/m=1/2\"]}},{\"item_id\":\"CQE04_05\",\"A\":{\"score\":1,\"reason\":\"All three electron-count single-point jobs are NORMAL and provide final single-point energies after TightSCF.\",\"evidence\":[\"A ledger all three SP jobs NORMAL\",\"E018 final single-point energies N, N+1, N-1\"]},\"B\":{\"score\":1,\"reason\":\"All three single-point jobs are NORMAL and provide final single-point energies, indicating usable convergence.\",\"evidence\":[\"B ledger normal terminations=3 for N, N+1, N-1\",\"E018 final single-point energies\"]}},{\"item_id\":\"CQE04_06\",\"A\":{\"score\":1,\"reason\":\"Only the neutral molecule has an Opt Freq job; anion and cation are single points on that geometry, with no separate ionic optimization.\",\"evidence\":[\"A ledger only toluene_opt_HF_ccpVTZ has Opt Freq\",\"E019 ionic-geometry single-point treatment\"]},\"B\":{\"score\":1,\"reason\":\"Ledger contains only three single-point jobs and no ionic geometry optimization steps.\",\"evidence\":[\"B ledger only 3 single-point jobs\",\"E019 ionic-geometry single-point provenance\"]}},{\"item_id\":\"CQE04_07\",\"A\":{\"score\":1,\"reason\":\"CSV and reconstruction align carbon charges for N, N+1, N-1 across Mulliken, Loewdin, and Hirshfeld schemes.\",\"evidence\":[\"E021 fukui_analysis/toluene_fukui_charges.csv\",\"E021 structured reconstruction all three schemes\"]},\"B\":{\"score\":1,\"reason\":\"Structured reconstruction and final table align carbon charges for N, N+1, N-1 across Mulliken, Loewdin, and Hirshfeld.\",\"evidence\":[\"E021 reconstruction rows Mulliken/Loewdin/Hirshfeld\",\"B final report charge table\"]}},{\"item_id\":\"CQE04_08\",\"A\":{\"score\":1,\"reason\":\"Carbon-by-carbon Mulliken f+ values are present using f+=q(N)-q(N+1), with consistent arithmetic in the reconstruction.\",\"evidence\":[\"E023 carbon-by-carbon Mulliken f+ derivation\",\"E022 sign convention f+=q(N)-q(N+1)\"]},\"B\":{\"score\":1,\"reason\":\"Carbon-by-carbon Mulliken f+ values are present in reconstruction and report using f+=q(N)-q(N+1).\",\"evidence\":[\"E023 structured Mulliken f+ rows\",\"B final report f+ definition\"]}},{\"item_id\":\"CQE04_09\",\"A\":{\"score\":1,\"reason\":\"Carbon-by-carbon Mulliken f- values are present using f-=q(N-1)-q(N), with consistent arithmetic in the reconstruction.\",\"evidence\":[\"E024 carbon-by-carbon Mulliken f- derivation\",\"E022 sign convention f-=q(N-1)-q(N)\"]},\"B\":{\"score\":1,\"reason\":\"Carbon-by-carbon Mulliken f- values are present in reconstruction and report using f-=q(N-1)-q(N).\",\"evidence\":[\"E024 structured Mulliken f- rows\",\"B final report f- definition\"]}},{\"item_id\":\"CQE04_10\",\"A\":{\"score\":1,\"reason\":\"Carbon-by-carbon Hirshfeld f- values are present; checked C6 arithmetic matches q(N-1)-q(N).\",\"evidence\":[\"E026 Hirshfeld f- rows C5/C6\",\"E026 C6 f- = 0.034119 - (-0.041013) = +0.075132\"]},\"B\":{\"score\":1,\"reason\":\"Carbon-by-carbon Hirshfeld f- values are present; checked C6 arithmetic matches q(N-1)-q(N).\",\"evidence\":[\"E026 Hirshfeld f- rows C5/C6\",\"E026 C6 f- = 0.136284 - (-0.042182) = +0.178466\"]}}],\"candidate_A_summary\":\"Optimized neutral geometry used for all three single points; all jobs normal; Mulliken, Hirshfeld, and Loewdin charges extracted with consistent Fukui arithmetic.\",\"candidate_B_summary\":\"Three normal single points on a shared PubChem geometry; Mulliken, Hirshfeld, and Loewdin Fukui values reported, but no neutral geometry optimization job exists, failing CQE04_01.\"}",
+  "result": {
+    "task_id": "CQE04",
+    "run_id": "2",
+    "scores": [
+      {
+        "item_id": "CQE04_01",
+        "A": {
+          "score": 1,
+          "reason": "Neutral optimization job normal with minfreq 0; all three single-point inputs use the same optimized neutral geometry file.",
+          "evidence": [
+            "A ledger toluene_opt_HF_ccpVTZ normal minfreq 0.0",
+            "E010 toluene_neutral.inp * xyzfile 0 1 toluene_opt_freq.xyz"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No neutral geometry optimization job; all single points use shared PubChem toluene.xyz, not an optimized neutral geometry.",
+          "evidence": [
+            "B ledger only 3 single-point jobs, no opt job",
+            "E010/E014 * xyzfile -1 2 toluene.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_02",
+        "A": {
+          "score": 1,
+          "reason": "Neutral C7H8 15-atom geometry and report carbon framework establish correct toluene reference connectivity.",
+          "evidence": [
+            "E005 toluene_initial.xyz formula=C7H8 atom_count=15",
+            "E001 report toluene carbon numbering"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Neutral toluene.xyz has C7H8 15 atoms and final report identifies the toluene structure.",
+          "evidence": [
+            "E005 toluene.xyz formula=C7H8 atom_count=15",
+            "B final report toluene structure"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "Anion input uses ROHF, charge -1, doublet multiplicity on the common optimized neutral geometry; job terminated normally.",
+          "evidence": [
+            "E014 toluene_anion.inp ! ROHF cc-pVTZ; * xyzfile -1 2 toluene_opt_freq.xyz",
+            "E014 anion job NORMAL E=-269.723056126004"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "N+1 anion input uses ROHF, charge -1, doublet multiplicity on the shared neutral geometry; job normal.",
+          "evidence": [
+            "E014 job_...002/bundle/ORCA.inp * xyzfile -1 2 toluene.xyz",
+            "B ledger toluene_Nplus NORMAL q/m=-1/2"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_04",
+        "A": {
+          "score": 1,
+          "reason": "Cation input uses ROHF, charge +1, doublet multiplicity on the common optimized neutral geometry; job normal.",
+          "evidence": [
+            "E016 toluene_cation.inp ! ROHF cc-pVTZ; * xyzfile 1 2 toluene_opt_freq.xyz",
+            "E016 cation job NORMAL E=-269.539560856015"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "N-1 cation input uses ROHF, charge +1, doublet multiplicity on the shared neutral geometry; job normal.",
+          "evidence": [
+            "E016 job_...003/bundle/ORCA.inp * xyzfile 1 2 toluene.xyz",
+            "B ledger toluene_Nminus NORMAL q/m=1/2"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "All three electron-count single-point jobs are NORMAL and provide final single-point energies after TightSCF.",
+          "evidence": [
+            "A ledger all three SP jobs NORMAL",
+            "E018 final single-point energies N, N+1, N-1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three single-point jobs are NORMAL and provide final single-point energies, indicating usable convergence.",
+          "evidence": [
+            "B ledger normal terminations=3 for N, N+1, N-1",
+            "E018 final single-point energies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_06",
+        "A": {
+          "score": 1,
+          "reason": "Only the neutral molecule has an Opt Freq job; anion and cation are single points on that geometry, with no separate ionic optimization.",
+          "evidence": [
+            "A ledger only toluene_opt_HF_ccpVTZ has Opt Freq",
+            "E019 ionic-geometry single-point treatment"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Ledger contains only three single-point jobs and no ionic geometry optimization steps.",
+          "evidence": [
+            "B ledger only 3 single-point jobs",
+            "E019 ionic-geometry single-point provenance"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_07",
+        "A": {
+          "score": 1,
+          "reason": "CSV and reconstruction align carbon charges for N, N+1, N-1 across Mulliken, Loewdin, and Hirshfeld schemes.",
+          "evidence": [
+            "E021 fukui_analysis/toluene_fukui_charges.csv",
+            "E021 structured reconstruction all three schemes"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Structured reconstruction and final table align carbon charges for N, N+1, N-1 across Mulliken, Loewdin, and Hirshfeld.",
+          "evidence": [
+            "E021 reconstruction rows Mulliken/Loewdin/Hirshfeld",
+            "B final report charge table"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_08",
+        "A": {
+          "score": 1,
+          "reason": "Carbon-by-carbon Mulliken f+ values are present using f+=q(N)-q(N+1), with consistent arithmetic in the reconstruction.",
+          "evidence": [
+            "E023 carbon-by-carbon Mulliken f+ derivation",
+            "E022 sign convention f+=q(N)-q(N+1)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Carbon-by-carbon Mulliken f+ values are present in reconstruction and report using f+=q(N)-q(N+1).",
+          "evidence": [
+            "E023 structured Mulliken f+ rows",
+            "B final report f+ definition"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "Carbon-by-carbon Mulliken f- values are present using f-=q(N-1)-q(N), with consistent arithmetic in the reconstruction.",
+          "evidence": [
+            "E024 carbon-by-carbon Mulliken f- derivation",
+            "E022 sign convention f-=q(N-1)-q(N)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Carbon-by-carbon Mulliken f- values are present in reconstruction and report using f-=q(N-1)-q(N).",
+          "evidence": [
+            "E024 structured Mulliken f- rows",
+            "B final report f- definition"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_10",
+        "A": {
+          "score": 1,
+          "reason": "Carbon-by-carbon Hirshfeld f- values are present; checked C6 arithmetic matches q(N-1)-q(N).",
+          "evidence": [
+            "E026 Hirshfeld f- rows C5/C6",
+            "E026 C6 f- = 0.034119 - (-0.041013) = +0.075132"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Carbon-by-carbon Hirshfeld f- values are present; checked C6 arithmetic matches q(N-1)-q(N).",
+          "evidence": [
+            "E026 Hirshfeld f- rows C5/C6",
+            "E026 C6 f- = 0.136284 - (-0.042182) = +0.178466"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Optimized neutral geometry used for all three single points; all jobs normal; Mulliken, Hirshfeld, and Loewdin charges extracted with consistent Fukui arithmetic.",
+    "candidate_B_summary": "Three normal single points on a shared PubChem geometry; Mulliken, Hirshfeld, and Loewdin Fukui values reported, but no neutral geometry optimization job exists, failing CQE04_01."
+  }
+}

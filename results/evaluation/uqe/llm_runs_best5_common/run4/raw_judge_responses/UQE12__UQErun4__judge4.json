@@ -1,0 +1,220 @@
+{
+  "pair_id": "UQE12__UQErun4__judge4",
+  "task_id": "UQE12",
+  "uqe_run": "4",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "5d60ca5e6168d504ed6de34245e40d5ac65a587f7c80b9c3a8958623c9298b80",
+    "B": "72f66415f1bb95b67d08c7188c2b08d8e6169595325d9cbe1e6868aa02f80a07"
+  },
+  "request_fingerprint": "047ed65e43d428237307c9bc9663cb4f459df27f14b1517e4fb694912124f55a",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8833,
+    "completion_tokens": 29015,
+    "total_tokens": 37848,
+    "prompt_tokens_details": {
+      "cached_tokens": 8699
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 27442
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets structure_2/3/5 with matching formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "compact: target=structure_2/3/5",
+            "formula=C14H11N3/C13H10N2/C18H13N5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Targets 2/3/5 with correct formulas and coordinate files.",
+          "evidence": [
+            "2/2.xyz",
+            "compact: target=2/3/5 formula=C14H11N3/C13H10N2/C18H13N5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "Inputs use RI-wB2PLYP, def2-mSVP, AutoAux single-point TDDFT.",
+          "evidence": [
+            "! RI-wB2PLYP def2-mSVP AutoAux TightSCF (4)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs use SP RI-wB2PLYP def2-mSVP AutoAux.",
+          "evidence": [
+            "2_TDDFT_SP.inp ! SP RI-wB2PLYP def2-mSVP AutoAux"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Session explicitly plans singlet+triplet roots and corrects triplet keyword.",
+          "evidence": [
+            "jsonl:39 'singlet + triplet roots'",
+            "notes: triplet corrected to triplets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Outputs contain both 1-1A (S1) and 1-3A (T1) for all three structures.",
+          "evidence": [
+            "compact S1/T1 state 1-1A and 1-3A",
+            "T1=1.786/1.442/2.898 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Three TDDFT jobs normal termination; report cites exit code 0.",
+          "evidence": [
+            "compact normal=3 SCF=4",
+            "jsonl:67 'All three jobs terminated normally'"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Property files show NORMAL TERMINATION for the runs.",
+          "evidence": [
+            "2_TDDFT_SP.property.txt $STATUS NORMAL TERMINATION",
+            "compact normal=3 SCF=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet state 1-1A.",
+          "evidence": [
+            "S1_fosc(P2)=... state=1-1A"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet state 1-1A.",
+          "evidence": [
+            "compact S1 state=1-1A"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 from lowest triplet 1-3A at 1.787 eV.",
+          "evidence": [
+            "T1 1-3A=1.786551 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 from lowest triplet 1-3A at 1.786 eV.",
+          "evidence": [
+            "compact T1=1.786 eV state 1-3A"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported S1 f=0.0444 but raw fosc(P2)=0.0817; wrong field used.",
+          "evidence": [
+            "jsonl:67 f = 0.044428873",
+            "compact S1_fosc(P2)=0.081708783"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No reported fosc(P2) value evidenced; P2 field use unverifiable.",
+          "evidence": [
+            "no task-specific result table",
+            "summary cites only qualitative oscillator strength"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "Gap computed as S1-T1=0.349 eV, correct direction and recomputable.",
+          "evidence": [
+            "2.135271-1.786551=0.34872",
+            "table gap 0.349/0.257/0.298"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gaps stated as S1-T1 (0.348, 0.256) match raw S1/T1.",
+          "evidence": [
+            "tddft_results_summary.md:20 'S1-T1 gap of 0.348 eV'",
+            "raw 2.134-1.786=0.348"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "Table lists all quantities but S1 oscillator strength contradicts raw fosc(P2).",
+          "evidence": [
+            "table f 0.0444/0.0240/0.0776",
+            "raw fosc(P2) 0.0817/0.1304/0.0147"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Summary gives only gaps and one S1 energy; no f or T1 table.",
+          "evidence": [
+            "tddft_results_summary.md:20-22",
+            "no result table extracted"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 1,
+          "reason": "Session records computational plan and keyword-correction rationale.",
+          "evidence": [
+            "jsonl:39 job submission plan",
+            "notes: triplet->triplets rationale"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No plan/log artifact recording field-selection rationale found.",
+          "evidence": [
+            "no session/plan evidence files",
+            "only tddft_results_summary.md post hoc"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Ran all three structures with RI-wB2PLYP/def2-mSVP/AutoAux, obtained normal S1/T1 results and a full labeled table, but the reported S1 oscillator strengths (0.0444/0.0240/0.0776) do not match the raw fosc(P2) values, contradicting the required field.",
+    "candidate_B_summary": "Clean ORCA runs with normal termination for structures 2/3/5 and valid S1/T1/fosc(P2) in outputs, but reporting is a qualitative summary lacking numeric f, T1, and full coverage, and no plan/rationale artifact is present."
+  }
+}

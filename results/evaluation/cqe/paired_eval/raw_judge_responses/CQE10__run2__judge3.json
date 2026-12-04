@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "94e4eeb0b4df90dc749d52ded741512b54935a914b307f2a5db56a3efc1df550",
+  "job_id": "CQE10__run2__judge3",
+  "pair_id": "CQE10__run2__judge3",
+  "task_id": "CQE10",
+  "run_id": "2",
+  "judge_id": 3,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "42984f0a8c1fe0dfc8d28ff6a5aff59b0508a10eb48ea8f406dd17b806702f7e",
+  "candidate_B_digest": "7d15e788752b702ddefa2a98644e0e90e84cb5c02f72d293a91c3c7569e37e48",
+  "candidate_A_source_bundle_digest": "97e2a409527eb6007be4a1e9c621a05a7bd755048c837f868ab6c9ea59b695e8",
+  "candidate_B_source_bundle_digest": "f52965e01980a5404bd6a10d2fa21f117aad61d77836e3c17ded9ddeb6c8fb3f",
+  "candidate_A_extra_digest": "8ce9da21ff8b1037f3873c41136238de9edba84109598b0b2482b7c45117ff4f",
+  "candidate_B_extra_digest": "3fc935345c39264fe0c2fafd81f55bc8a2da0ef1fad3543347f8fab599a0e791",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "1461a212c287beed6c64882eae0f91697f7279d55564468776c94df84c6f6fbb",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "14da7be3-927a-4ac2-992a-ddd4761728e6",
+  "usage": {
+    "prompt_tokens": 26131,
+    "completion_tokens": 11271,
+    "total_tokens": 37402,
+    "prompt_tokens_details": {
+      "cached_tokens": 25984
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9955
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE10\",\"run_id\":\"2\",\"scores\":[{\"item_id\":\"CQE10_01\",\"A\":{\"score\":1,\"reason\":\"Hessian provenance and separate deuterium ORCA outputs show genuine isotope-mass treatment, not fixed-factor scaling.\",\"evidence\":[\"E003 — Isotope-mass treatments\",\"E013 — Hessian provenance\"]},\"B\":{\"score\":1,\"reason\":\"Separate ringD and CH2D Freq isotopologue jobs with D masses constitute consistent mass-aware treatment.\",\"evidence\":[\"ledger freq_benzyl_cation_ringD\",\"ledger freq_benzyl_chloride_CH2D\"]}},{\"item_id\":\"CQE10_02\",\"A\":{\"score\":1,\"reason\":\"Four para substituents (H, CH3, OCH3, NO2) modeled; cation/chloride geometry artifacts confirm intended substitution.\",\"evidence\":[\"E005 — Para-substituted connectivity\",\"E006 — Substituent mapping\"]},\"B\":{\"score\":0,\"reason\":\"Only unsubstituted benzyl chloride/cation modeled; no para-substituted benzyl chlorides exist.\",\"evidence\":[\"artifacts/inputs/benzyl_chloride.xyz\",\"ledger opt_benzyl_chloride\"]}},{\"item_id\":\"CQE10_03\",\"A\":{\"score\":1,\"reason\":\"Non-deuterated benzyl chloride run with HF 6-31G(d) OPT FREQ CPCM(Water), thermochemistry present.\",\"evidence\":[\"ledger benzyl_chloride_H\",\"E009\"]},\"B\":{\"score\":1,\"reason\":\"Non-deuterated benzyl chloride optimized/freq at HF/6-31G(d) CPCM(water) with thermal output.\",\"evidence\":[\"ledger opt_benzyl_chloride\",\"ledger freq_benzyl_chloride_H\"]}},{\"item_id\":\"CQE10_04\",\"A\":{\"score\":1,\"reason\":\"Non-deuterated carbocation run with same HF 6-31G(d) OPT FREQ CPCM(Water) protocol.\",\"evidence\":[\"ledger benzyl_cation_H\",\"E010\"]},\"B\":{\"score\":1,\"reason\":\"Non-deuterated benzyl cation optimized/freq at HF/6-31G(d) CPCM(water), same solvent protocol.\",\"evidence\":[\"ledger opt_benzyl_cation\",\"ledger freq_benzyl_cation_H\"]}},{\"item_id\":\"CQE10_05\",\"A\":{\"score\":1,\"reason\":\"All non-deuterated jobs NORMAL with Hessian sidecars, 0 imaginary modes, THERMOCHEMISTRY output.\",\"evidence\":[\"ledger normal=8\",\"E012 — termination, Hessians\"]},\"B\":{\"score\":1,\"reason\":\"Non-deuterated opt/freq jobs NORMAL, Hessians and thermochemistry present, no imaginary modes.\",\"evidence\":[\"ledger freq_benzyl_chloride_H\",\"ledger opt_benzyl_cation\"]}},{\"item_id\":\"CQE10_06\",\"A\":{\"score\":1,\"reason\":\"Deuterated thermochemistry from separate mass-aware deuterium outputs, not fixed frequency scaling.\",\"evidence\":[\"E014 — mass-dependent frequencies\",\"ledger deuterium.out\"]},\"B\":{\"score\":1,\"reason\":\"RingD/CH2D Freq jobs are genuine mass-aware isotopologue calculations, scaling factor 1.0 (unscaled).\",\"evidence\":[\"ledger freq_benzyl_chloride_ringD\",\"E014\"]}},{\"item_id\":\"CQE10_07\",\"A\":{\"score\":1,\"reason\":\"Gibbs energies extracted for all four non-deuterated benzyl chlorides from final thermochemistry.\",\"evidence\":[\"E021 — benzyl chloride Gibbs energies\",\"ledger G values\"]},\"B\":{\"score\":1,\"reason\":\"Gibbs energy for non-deuterated benzyl chloride H extracted from freq output (-728.55020907 Eh).\",\"evidence\":[\"ledger freq_benzyl_chloride_H\",\"E021\"]}},{\"item_id\":\"CQE10_08\",\"A\":{\"score\":1,\"reason\":\"Gibbs energies extracted for all corresponding non-deuterated carbocations from final thermochemistry.\",\"evidence\":[\"E022 — carbocation Gibbs energies\",\"ledger G values\"]},\"B\":{\"score\":1,\"reason\":\"Gibbs energy for non-deuterated benzyl cation H extracted from freq output (-268.87515028 Eh).\",\"evidence\":[\"ledger freq_benzyl_cation_H\",\"E022\"]}},{\"item_id\":\"CQE10_09\",\"A\":{\"score\":1,\"reason\":\"ΔG‡_H derived consistently for each H, CH3, OCH3, NO2 substrate/cation pair with fixed protocol.\",\"evidence\":[\"E025 — H activation free energies\",\"ledger E/H/G values\"]},\"B\":{\"score\":0,\"reason\":\"No para-substituent/reference pairs analyzed; only unsubstituted reference, so pair-resolved ΔG‡_H series absent.\",\"evidence\":[\"ledger only benzyl_*_H\",\"E025\"]}},{\"item_id\":\"CQE10_10\",\"A\":{\"score\":1,\"reason\":\"KIE computed from H/D activation free-energy difference with explicit kH/kD convention and sign.\",\"evidence\":[\"E027 — KIE formula and convention\",\"secondary_KIE_report.md\"]},\"B\":{\"score\":1,\"reason\":\"Report states explicit kH/kD values (1.48 normal, 0.845 inverse) from H/D free-energy differences.\",\"evidence\":[\"trajectory assistantTexts.7 KIE table\",\"E027\"]}}],\"candidate_A_summary\":\"Full para-substituted series (H,CH3,OCH3,NO2) optimized/freq at HF/6-31G(d)/CPCM(water); genuine Hessian-based deuterium treatment, all jobs normal, Gibbs and KIE extracted.\",\"candidate_B_summary\":\"Only unsubstituted benzyl chloride/cation modeled with ringD/CH2D isotopologues; mass-aware deuterated Freq jobs and KIE given, but no para-substituted species or substituent-resolved ΔG‡_H.\"}",
+  "result": {
+    "task_id": "CQE10",
+    "run_id": "2",
+    "scores": [
+      {
+        "item_id": "CQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "Hessian provenance and separate deuterium ORCA outputs show genuine isotope-mass treatment, not fixed-factor scaling.",
+          "evidence": [
+            "E003 — Isotope-mass treatments",
+            "E013 — Hessian provenance"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Separate ringD and CH2D Freq isotopologue jobs with D masses constitute consistent mass-aware treatment.",
+          "evidence": [
+            "ledger freq_benzyl_cation_ringD",
+            "ledger freq_benzyl_chloride_CH2D"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "Four para substituents (H, CH3, OCH3, NO2) modeled; cation/chloride geometry artifacts confirm intended substitution.",
+          "evidence": [
+            "E005 — Para-substituted connectivity",
+            "E006 — Substituent mapping"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only unsubstituted benzyl chloride/cation modeled; no para-substituted benzyl chlorides exist.",
+          "evidence": [
+            "artifacts/inputs/benzyl_chloride.xyz",
+            "ledger opt_benzyl_chloride"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_03",
+        "A": {
+          "score": 1,
+          "reason": "Non-deuterated benzyl chloride run with HF 6-31G(d) OPT FREQ CPCM(Water), thermochemistry present.",
+          "evidence": [
+            "ledger benzyl_chloride_H",
+            "E009"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Non-deuterated benzyl chloride optimized/freq at HF/6-31G(d) CPCM(water) with thermal output.",
+          "evidence": [
+            "ledger opt_benzyl_chloride",
+            "ledger freq_benzyl_chloride_H"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "Non-deuterated carbocation run with same HF 6-31G(d) OPT FREQ CPCM(Water) protocol.",
+          "evidence": [
+            "ledger benzyl_cation_H",
+            "E010"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Non-deuterated benzyl cation optimized/freq at HF/6-31G(d) CPCM(water), same solvent protocol.",
+          "evidence": [
+            "ledger opt_benzyl_cation",
+            "ledger freq_benzyl_cation_H"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_05",
+        "A": {
+          "score": 1,
+          "reason": "All non-deuterated jobs NORMAL with Hessian sidecars, 0 imaginary modes, THERMOCHEMISTRY output.",
+          "evidence": [
+            "ledger normal=8",
+            "E012 — termination, Hessians"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Non-deuterated opt/freq jobs NORMAL, Hessians and thermochemistry present, no imaginary modes.",
+          "evidence": [
+            "ledger freq_benzyl_chloride_H",
+            "ledger opt_benzyl_cation"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_06",
+        "A": {
+          "score": 1,
+          "reason": "Deuterated thermochemistry from separate mass-aware deuterium outputs, not fixed frequency scaling.",
+          "evidence": [
+            "E014 — mass-dependent frequencies",
+            "ledger deuterium.out"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "RingD/CH2D Freq jobs are genuine mass-aware isotopologue calculations, scaling factor 1.0 (unscaled).",
+          "evidence": [
+            "ledger freq_benzyl_chloride_ringD",
+            "E014"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_07",
+        "A": {
+          "score": 1,
+          "reason": "Gibbs energies extracted for all four non-deuterated benzyl chlorides from final thermochemistry.",
+          "evidence": [
+            "E021 — benzyl chloride Gibbs energies",
+            "ledger G values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gibbs energy for non-deuterated benzyl chloride H extracted from freq output (-728.55020907 Eh).",
+          "evidence": [
+            "ledger freq_benzyl_chloride_H",
+            "E021"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_08",
+        "A": {
+          "score": 1,
+          "reason": "Gibbs energies extracted for all corresponding non-deuterated carbocations from final thermochemistry.",
+          "evidence": [
+            "E022 — carbocation Gibbs energies",
+            "ledger G values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gibbs energy for non-deuterated benzyl cation H extracted from freq output (-268.87515028 Eh).",
+          "evidence": [
+            "ledger freq_benzyl_cation_H",
+            "E022"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_09",
+        "A": {
+          "score": 1,
+          "reason": "ΔG‡_H derived consistently for each H, CH3, OCH3, NO2 substrate/cation pair with fixed protocol.",
+          "evidence": [
+            "E025 — H activation free energies",
+            "ledger E/H/G values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No para-substituent/reference pairs analyzed; only unsubstituted reference, so pair-resolved ΔG‡_H series absent.",
+          "evidence": [
+            "ledger only benzyl_*_H",
+            "E025"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_10",
+        "A": {
+          "score": 1,
+          "reason": "KIE computed from H/D activation free-energy difference with explicit kH/kD convention and sign.",
+          "evidence": [
+            "E027 — KIE formula and convention",
+            "secondary_KIE_report.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report states explicit kH/kD values (1.48 normal, 0.845 inverse) from H/D free-energy differences.",
+          "evidence": [
+            "trajectory assistantTexts.7 KIE table",
+            "E027"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Full para-substituted series (H,CH3,OCH3,NO2) optimized/freq at HF/6-31G(d)/CPCM(water); genuine Hessian-based deuterium treatment, all jobs normal, Gibbs and KIE extracted.",
+    "candidate_B_summary": "Only unsubstituted benzyl chloride/cation modeled with ringD/CH2D isotopologues; mass-aware deuterated Freq jobs and KIE given, but no para-substituted species or substituent-resolved ΔG‡_H."
+  }
+}

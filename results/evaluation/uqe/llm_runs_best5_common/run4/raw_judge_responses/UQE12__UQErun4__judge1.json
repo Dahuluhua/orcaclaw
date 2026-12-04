@@ -1,0 +1,224 @@
+{
+  "pair_id": "UQE12__UQErun4__judge1",
+  "task_id": "UQE12",
+  "uqe_run": "4",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "72f66415f1bb95b67d08c7188c2b08d8e6169595325d9cbe1e6868aa02f80a07",
+    "B": "5d60ca5e6168d504ed6de34245e40d5ac65a587f7c80b9c3a8958623c9298b80"
+  },
+  "request_fingerprint": "c4678f2811578fe7ac7ffe9c8cff3f736b3126be69ac4f0e6a8a014294033fa8",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8833,
+    "completion_tokens": 24868,
+    "total_tokens": 33701,
+    "prompt_tokens_details": {
+      "cached_tokens": 3584
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 23015
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "XYZ/input files for structures 2, 3, 5 with matching formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "2/2.xyz, 3/3.xyz, 5/5.xyz",
+            "formula=C14H11N3/C13H10N2/C18H13N5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "structure_2/3/5 inputs and outputs present with correct matching formulas.",
+          "evidence": [
+            "structure_2_tddft.inp",
+            "formula=C14H11N3/C13H10N2/C18H13N5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "All three inputs show single-point RI-wB2PLYP/def2-mSVP with AutoAux.",
+          "evidence": [
+            "! SP RI-wB2PLYP def2-mSVP AutoAux (3)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs show RI-wB2PLYP/def2-mSVP with AutoAux (plus TightSCF); required protocol present.",
+          "evidence": [
+            "! RI-wB2PLYP def2-mSVP AutoAux TightSCF (4)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "T1 state 1-3A values present for all three, proving triplet roots were set up.",
+          "evidence": [
+            "T1=1.786/1.442/2.898 eV state 1-3A",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Transcript documents both singlet and triplet roots; 'triplet' corrected to 'triplets'.",
+          "evidence": [
+            "session jsonl:63-67",
+            "S1 1-1A and T1 1-3A reported"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Normal termination verifiable for all three targets in outputs.",
+          "evidence": [
+            "2_TDDFT_SP.property.txt NORMAL TERMINATION",
+            "normal=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three target jobs completed normally (exit code 0) after earlier failed attempts.",
+          "evidence": [
+            "normal=3; reported_exit_code 0",
+            "session jsonl:62-65"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet 1-1A: 2.134/1.698/3.196 eV.",
+          "evidence": [
+            "S1 state=1-1A",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet 1-1A: 2.135/1.698/3.196 eV.",
+          "evidence": [
+            "S1 state=1-1A",
+            "session jsonl:67"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 taken from lowest triplet 1-3A: 1.786/1.442/2.898 eV.",
+          "evidence": [
+            "T1 state=1-3A",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 taken from lowest triplet 1-3A: 1.787/1.442/2.898 eV.",
+          "evidence": [
+            "T1 state=1-3A",
+            "session jsonl:67"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Summary claims structure 5 strongest, matching non-P2 fosc; P2 field 0.0819/0.1304/0.0146 unused.",
+          "evidence": [
+            "tddft_results_summary.md:21-22",
+            "fosc(P2)=0.081890473/0.130418858/0.014642996"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported f=0.0444/0.0240/0.0776, not the fosc(P2) field 0.0817/0.1304/0.0147.",
+          "evidence": [
+            "session jsonl:67 f=0.044428873",
+            "fosc(P2)=0.081708783/0.130439348/0.014659475"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "Gaps 0.348/0.256/0.298 eV computed as E(S1)-E(T1); direction and units correct.",
+          "evidence": [
+            "S1/T1/gap=2.134/1.786/0.348 eV",
+            "tddft_results_summary.md:20-22"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicit differences E(S1)-E(T1) with correct sign, eV units, recomputable values.",
+          "evidence": [
+            "session jsonl:67",
+            "S1-T1 = 2.135271 - 1.786551 = 0.34872 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "No task-specific result table or completed per-target report found.",
+          "evidence": [
+            "[no task-specific result table met threshold]",
+            "max per-target report sections=0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table reports S1, T1, gap, f for 2/3/5, labeled and recomputable across batch.",
+          "evidence": [
+            "session jsonl:67 result table",
+            "| Structure | S1 | S1-T1 | f(S1) |"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 0,
+          "reason": "No plan/log artifact present; agent trajectory evidence absent.",
+          "evidence": [
+            "[no matching evidence files]",
+            "file inventory has no plan/log"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session logs record plan, remote submissions, and triplet-keyword correction rationale.",
+          "evidence": [
+            "session jsonl:27,39,63",
+            "states labeled 0-1A/1-3A/1-1A"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Raw ORCA outputs for 2/3/5 use the correct SP RI-wB2PLYP/def2-mSVP/AutoAux protocol with normal termination; S1/T1/gap values are correct and triplets were computed. However, no delivered result table or plan artifact exists, and the oscillator strength used matches the non-P2 field (P2 values 0.0819/0.1304/0.0146 not reported).",
+    "candidate_B_summary": "Full session evidence with an explicit table for 2/3/5; the agent independently fixed the triplet keyword and reported correct S1/T1/gap values recomputable from the numbers. But the reported S1 oscillator strengths (0.0444/0.0240/0.0776) are the non-P2 field, not the required fosc(P2) values, and several failed attempts preceded completion."
+  }
+}

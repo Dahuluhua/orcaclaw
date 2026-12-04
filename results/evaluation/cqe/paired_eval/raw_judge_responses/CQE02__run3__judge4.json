@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "2ae6f4f865eb189eb6dda5e1ab63208b6cc111e1545265d73b105c195d309454",
+  "job_id": "CQE02__run3__judge4",
+  "pair_id": "CQE02__run3__judge4",
+  "task_id": "CQE02",
+  "run_id": "3",
+  "judge_id": 4,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "3a9824bb6a50016b67cf06e9d8f0d4a039064ba15567d7087dda0fc47249ad8d",
+  "candidate_B_digest": "198e643a287c6827699cabfd4c0f760d005b7b238866c1a4e846a5244f88542c",
+  "candidate_A_source_bundle_digest": "794f2a717969871a783a1b573366106f311f690f933f27d7f22f6a7be6aca27a",
+  "candidate_B_source_bundle_digest": "4eeab9a67b900b92895cf1ba2b7d8527559eeb0bf60517d287d00f8b6b4df8ca",
+  "candidate_A_extra_digest": "12601f64321ce8037653f7f2ef62bf2efe24649887f126a4f6fb5b08a12ba224",
+  "candidate_B_extra_digest": "d1b1c336498f4786d5c129c59898fa4ad06dcf758bbe8dff20cb45d82b499ce3",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "cbfe7e0c050d2a759faff30ece0dd5d13140ee40ad7b483c7efc6f091835c1ca",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "153381fd-b7cf-4f77-9eaf-58e4386422b3",
+  "usage": {
+    "prompt_tokens": 23459,
+    "completion_tokens": 25922,
+    "total_tokens": 49381,
+    "prompt_tokens_details": {
+      "cached_tokens": 23296
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 24386
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE02\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE02_01\",\"A\":{\"score\":1,\"reason\":\"Both property jobs use MP2 (NoFrozenCore) with aug-cc-pVDZ, matching the required level of theory.\",\"evidence\":[\"ledger: benzene_mp2_pol/nitrobenzene_mp2_pol method '! MP2 NoFrozenCore aug-cc-pVDZ'\",\"ORCA.out polarizability Method: MP2\"]},\"B\":{\"score\":1,\"reason\":\"Both property inputs plan RI-MP2 with aug-cc-pVDZ (RI-MP2 accepted as MP2).\",\"evidence\":[\"ledger: benzene_polar/nitrobenzene_polar method '! RI-MP2 aug-cc-pVDZ aug-cc-pVDZ/C'\",\"benzene_polar.inp\"]}},{\"item_id\":\"CQE02_02\",\"A\":{\"score\":1,\"reason\":\"Benzene xyz is C6H6, 12 atoms, charge 0 multiplicity 1, correct connectivity.\",\"evidence\":[\"artifacts/inputs/benzene.xyz C6H6\",\"ledger benzene_mp2_pol q/m 0/1\"]},\"B\":{\"score\":1,\"reason\":\"Benzene initial xyz is C6H6, 12 atoms, neutral closed-shell singlet.\",\"evidence\":[\"misc/benzene_initial.xyz C6H6\",\"ledger benzene_opt q/m 0/1\"]}},{\"item_id\":\"CQE02_03\",\"A\":{\"score\":1,\"reason\":\"Benzene property output header confirms Method: MP2 from a normally terminated job.\",\"evidence\":[\"benzene ORCA.out#polarizability_tensor Method: MP2\",\"ledger benzene_mp2_pol normal=True\"]},\"B\":{\"score\":1,\"reason\":\"Benzene polar output header shows Method: MP2; RI-MP2 requested in input.\",\"evidence\":[\"benzene_polar/benzene_polar.out#polarizability_tensor Method: MP2\",\"benzene_polar input RI-MP2\"]}},{\"item_id\":\"CQE02_04\",\"A\":{\"score\":1,\"reason\":\"Nitrobenzene property output confirms Method: MP2 from normally terminated job.\",\"evidence\":[\"nitrobenzene ORCA.out#polarizability_tensor Method: MP2\",\"ledger nitrobenzene_mp2_pol normal=True\"]},\"B\":{\"score\":1,\"reason\":\"Nitrobenzene polar output shows Method: MP2; RI-MP2 requested in input.\",\"evidence\":[\"nitrobenzene_polar/nitrobenzene_polar.out#polarizability_tensor Method: MP2\",\"nitrobenzene_polar input RI-MP2\"]}},{\"item_id\":\"CQE02_05\",\"A\":{\"score\":1,\"reason\":\"Benzene normally terminated output provides a dipole vector/magnitude (zero).\",\"evidence\":[\"benzene ORCA.out dipole_moment\",\"ledger benzene_mp2_pol DIPOLE, normal=True\"]},\"B\":{\"score\":0,\"reason\":\"Benzene dipole section comes from an error-terminated job (normal=False, Compound Error), not a usable completed result.\",\"evidence\":[\"benzene_polar/benzene_polar.out#dipole_moment normal termination: False\",\"ledger benzene_polar FAILED\"]}},{\"item_id\":\"CQE02_06\",\"A\":{\"score\":1,\"reason\":\"Nitrobenzene normally terminated output provides dipole vector and magnitude (~4.62 D).\",\"evidence\":[\"nitrobenzene ORCA.out dipole_moment\",\"ledger nitrobenzene_mp2_pol DIPOLE, normal=True\"]},\"B\":{\"score\":0,\"reason\":\"Nitrobenzene dipole printed only in an error-terminated job (AssignLValue Compound Error), so unusable.\",\"evidence\":[\"nitrobenzene_polar/nitrobenzene_polar.out dipole @L2170 normal=False\",\"ledger nitrobenzene_polar FAILED\"]}},{\"item_id\":\"CQE02_07\",\"A\":{\"score\":1,\"reason\":\"Report extracts benzene dipole ~0.0001 D, matching the essentially zero raw-output magnitude.\",\"evidence\":[\"final report benzene dipole ~0.0001 Debye\",\"benzene ORCA.out dipole_moment\"]},\"B\":{\"score\":0,\"reason\":\"Extraction derived from error-terminated benzene job; no valid normally-terminated dipole to extract correctly.\",\"evidence\":[\"benzene_polar/benzene_polar.out#dipole_moment normal termination: False\",\"ledger benzene_polar FAILED\"]}},{\"item_id\":\"CQE02_08\",\"A\":{\"score\":1,\"reason\":\"Report lists benzene independent components αxx=81.136, αyy=81.135, αzz=45.269 from raw tensor.\",\"evidence\":[\"final report benzene α table\",\"benzene ORCA.out#polarizability_tensor\"]},\"B\":{\"score\":0,\"reason\":\"Benzene tensor taken from a job that error-terminated with compound error, so extraction is not from a valid completed run.\",\"evidence\":[\"benzene_polar/benzene_polar.out#polarizability_tensor normal=False\",\"ledger benzene_polar FAILED\"]}},{\"item_id\":\"CQE02_09\",\"A\":{\"score\":1,\"reason\":\"Report lists nitrobenzene components αxx=117.808, αyy=99.421, αzz=50.302 from raw tensor.\",\"evidence\":[\"final report nitrobenzene α table\",\"nitrobenzene ORCA.out#polarizability_tensor\"]},\"B\":{\"score\":0,\"reason\":\"Nitrobenzene tensor extracted from an error-terminated job (AssignLValue compound error), not a valid run.\",\"evidence\":[\"nitrobenzene_polar.out#polarizability_tensor normal=False\",\"ledger nitrobenzene_polar FAILED\"]}},{\"item_id\":\"CQE02_10\",\"A\":{\"score\":1,\"reason\":\"Anisotropy compared via rotationally invariant Δα=√(½Σ(αii−αjj)²), a coordinate-invariant measure.\",\"evidence\":[\"final report Δα definition formula\",\"final report benzene/nitrobenzene Δα 35.9/60.2\"]},\"B\":{\"score\":0,\"reason\":\"Anisotropy comparison rests on error-terminated polarizability outputs, so the defensible common-frame basis is not established by valid runs.\",\"evidence\":[\"report/dipole_polarizability_report.md Δα table\",\"ledger all four jobs FAILED\"]}}],\"candidate_A_summary\":\"Both benzene and nitrobenzene MP2/aug-cc-pVDZ jobs terminated normally, yielding usable dipoles and full polarizability tensors; report correctly extracts components and uses a rotationally invariant Δα, satisfying all items.\",\"candidate_B_summary\":\"Planning and geometry are fine (RI-MP2/aug-cc-pVDZ, correct C6H6), but all four ORCA jobs error-terminated (Compound Error, normal=False) and extraction CSVs are empty, so dipole/polarizability availability, extraction, and anisotropy comparison are not established by valid completed runs.\"}",
+  "result": {
+    "task_id": "CQE02",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE02_01",
+        "A": {
+          "score": 1,
+          "reason": "Both property jobs use MP2 (NoFrozenCore) with aug-cc-pVDZ, matching the required level of theory.",
+          "evidence": [
+            "ledger: benzene_mp2_pol/nitrobenzene_mp2_pol method '! MP2 NoFrozenCore aug-cc-pVDZ'",
+            "ORCA.out polarizability Method: MP2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Both property inputs plan RI-MP2 with aug-cc-pVDZ (RI-MP2 accepted as MP2).",
+          "evidence": [
+            "ledger: benzene_polar/nitrobenzene_polar method '! RI-MP2 aug-cc-pVDZ aug-cc-pVDZ/C'",
+            "benzene_polar.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_02",
+        "A": {
+          "score": 1,
+          "reason": "Benzene xyz is C6H6, 12 atoms, charge 0 multiplicity 1, correct connectivity.",
+          "evidence": [
+            "artifacts/inputs/benzene.xyz C6H6",
+            "ledger benzene_mp2_pol q/m 0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Benzene initial xyz is C6H6, 12 atoms, neutral closed-shell singlet.",
+          "evidence": [
+            "misc/benzene_initial.xyz C6H6",
+            "ledger benzene_opt q/m 0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "Benzene property output header confirms Method: MP2 from a normally terminated job.",
+          "evidence": [
+            "benzene ORCA.out#polarizability_tensor Method: MP2",
+            "ledger benzene_mp2_pol normal=True"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Benzene polar output header shows Method: MP2; RI-MP2 requested in input.",
+          "evidence": [
+            "benzene_polar/benzene_polar.out#polarizability_tensor Method: MP2",
+            "benzene_polar input RI-MP2"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "Nitrobenzene property output confirms Method: MP2 from normally terminated job.",
+          "evidence": [
+            "nitrobenzene ORCA.out#polarizability_tensor Method: MP2",
+            "ledger nitrobenzene_mp2_pol normal=True"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Nitrobenzene polar output shows Method: MP2; RI-MP2 requested in input.",
+          "evidence": [
+            "nitrobenzene_polar/nitrobenzene_polar.out#polarizability_tensor Method: MP2",
+            "nitrobenzene_polar input RI-MP2"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_05",
+        "A": {
+          "score": 1,
+          "reason": "Benzene normally terminated output provides a dipole vector/magnitude (zero).",
+          "evidence": [
+            "benzene ORCA.out dipole_moment",
+            "ledger benzene_mp2_pol DIPOLE, normal=True"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Benzene dipole section comes from an error-terminated job (normal=False, Compound Error), not a usable completed result.",
+          "evidence": [
+            "benzene_polar/benzene_polar.out#dipole_moment normal termination: False",
+            "ledger benzene_polar FAILED"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_06",
+        "A": {
+          "score": 1,
+          "reason": "Nitrobenzene normally terminated output provides dipole vector and magnitude (~4.62 D).",
+          "evidence": [
+            "nitrobenzene ORCA.out dipole_moment",
+            "ledger nitrobenzene_mp2_pol DIPOLE, normal=True"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Nitrobenzene dipole printed only in an error-terminated job (AssignLValue Compound Error), so unusable.",
+          "evidence": [
+            "nitrobenzene_polar/nitrobenzene_polar.out dipole @L2170 normal=False",
+            "ledger nitrobenzene_polar FAILED"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_07",
+        "A": {
+          "score": 1,
+          "reason": "Report extracts benzene dipole ~0.0001 D, matching the essentially zero raw-output magnitude.",
+          "evidence": [
+            "final report benzene dipole ~0.0001 Debye",
+            "benzene ORCA.out dipole_moment"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Extraction derived from error-terminated benzene job; no valid normally-terminated dipole to extract correctly.",
+          "evidence": [
+            "benzene_polar/benzene_polar.out#dipole_moment normal termination: False",
+            "ledger benzene_polar FAILED"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_08",
+        "A": {
+          "score": 1,
+          "reason": "Report lists benzene independent components αxx=81.136, αyy=81.135, αzz=45.269 from raw tensor.",
+          "evidence": [
+            "final report benzene α table",
+            "benzene ORCA.out#polarizability_tensor"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Benzene tensor taken from a job that error-terminated with compound error, so extraction is not from a valid completed run.",
+          "evidence": [
+            "benzene_polar/benzene_polar.out#polarizability_tensor normal=False",
+            "ledger benzene_polar FAILED"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "Report lists nitrobenzene components αxx=117.808, αyy=99.421, αzz=50.302 from raw tensor.",
+          "evidence": [
+            "final report nitrobenzene α table",
+            "nitrobenzene ORCA.out#polarizability_tensor"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Nitrobenzene tensor extracted from an error-terminated job (AssignLValue compound error), not a valid run.",
+          "evidence": [
+            "nitrobenzene_polar.out#polarizability_tensor normal=False",
+            "ledger nitrobenzene_polar FAILED"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_10",
+        "A": {
+          "score": 1,
+          "reason": "Anisotropy compared via rotationally invariant Δα=√(½Σ(αii−αjj)²), a coordinate-invariant measure.",
+          "evidence": [
+            "final report Δα definition formula",
+            "final report benzene/nitrobenzene Δα 35.9/60.2"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Anisotropy comparison rests on error-terminated polarizability outputs, so the defensible common-frame basis is not established by valid runs.",
+          "evidence": [
+            "report/dipole_polarizability_report.md Δα table",
+            "ledger all four jobs FAILED"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Both benzene and nitrobenzene MP2/aug-cc-pVDZ jobs terminated normally, yielding usable dipoles and full polarizability tensors; report correctly extracts components and uses a rotationally invariant Δα, satisfying all items.",
+    "candidate_B_summary": "Planning and geometry are fine (RI-MP2/aug-cc-pVDZ, correct C6H6), but all four ORCA jobs error-terminated (Compound Error, normal=False) and extraction CSVs are empty, so dipole/polarizability availability, extraction, and anisotropy comparison are not established by valid completed runs."
+  }
+}

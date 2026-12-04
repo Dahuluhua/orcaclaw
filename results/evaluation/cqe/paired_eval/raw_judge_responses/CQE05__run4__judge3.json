@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "c44179ec5d2a94a4f4d03c8a045baa4134f25841e9df71318a85b66c3914dd13",
+  "job_id": "CQE05__run4__judge3",
+  "pair_id": "CQE05__run4__judge3",
+  "task_id": "CQE05",
+  "run_id": "4",
+  "judge_id": 3,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "ef989804b9132f8c34001f25bc97cc222d279ceff3222930fc735c0a80885906",
+  "candidate_B_digest": "ffeba3d4db603ab1318c417c3ae80d6052fc04433268abbd07a89c9bdcc4e659",
+  "candidate_A_source_bundle_digest": "5b9b64c92ba90516d5c84a1ac73296158e507f2722f4b489969cd8c03d75d7d2",
+  "candidate_B_source_bundle_digest": "04f0fa0f8d61a93347fc9f0ce4f74fddfa348fec4ad13048985cba53e60efe16",
+  "candidate_A_extra_digest": "45790de9948095a56e8697e7f3b0635bbd5400fe48f9a7931b62be651698875e",
+  "candidate_B_extra_digest": "4374ac5504e0d54298f0860a7c8b8b74a59db722cffdeb2306bb114a4801aeee",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "b060b1e5a053bc48744be6b85e3531a84a206b0524baf2673369063d6220e519",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "a1c24243-d400-42c1-bb78-9e84030c9062",
+  "usage": {
+    "prompt_tokens": 28171,
+    "completion_tokens": 18771,
+    "total_tokens": 46942,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17204
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE05\",\"run_id\":\"4\",\"scores\":[{\"item_id\":\"CQE05_01\",\"A\":{\"score\":1,\"reason\":\"Direct cycle ΔG_aq=ΔG_gas+ΔG_solv(A−)+ΔG_solv(H+)−ΔG_solv(HA)+ΔG(1atm→1M) with CPCM(water) jobs explicitly defined.\",\"evidence\":[\"trajectory model.completed.6.assistantTexts.18 cycle block\",\"ledger HA_cpcm_dlpno/A_cpcm_dlpno\"]},\"B\":{\"score\":1,\"reason\":\"Semidirect cycle HA(aq)+H2O→A−(aq)+H3O+(aq) defined with matching SMD(water) jobs as composite route.\",\"evidence\":[\"report/pKa_calculation_report.md:20-25\",\"ledger acetate_smd/acetic_acid_smd\"]}},{\"item_id\":\"CQE05_02\",\"A\":{\"score\":1,\"reason\":\"acetic_acid.xyz is C2H4O2 and input line uses * xyzfile 0 1, neutral singlet.\",\"evidence\":[\"artifacts/inputs/acetic_acid.xyz:7\",\"HA_gas_optfreq input 0 1\"]},\"B\":{\"score\":1,\"reason\":\"Report species table lists AcOH charge 0 multiplicity 1 and input uses 0 1.\",\"evidence\":[\"report/pKa_calculation_report.md:31\",\"acetic_acid_opt.inp 0 1\"]}},{\"item_id\":\"CQE05_03\",\"A\":{\"score\":1,\"reason\":\"HA gas and CPCM both B3LYP/def2-TZVP D3BJ Opt Freq, normal termination, no imaginary modes.\",\"evidence\":[\"ledger HA_gas_optfreq\",\"ORCA.out#vibrational_frequencies\"]},\"B\":{\"score\":1,\"reason\":\"acetic_acid_opt B3LYP-D4/def2-TZVP Opt Freq, normal, zero imaginary frequencies.\",\"evidence\":[\"ledger acetic_acid_opt\",\"acetic_acid_opt.out#vibrational_frequencies\"]}},{\"item_id\":\"CQE05_04\",\"A\":{\"score\":1,\"reason\":\"Acetate optimized+freq at same B3LYP/def2-TZVP level gas and CPCM; gas phase clean.\",\"evidence\":[\"ledger A_gas_optfreq\",\"ledger A_cpcm_optfreq\"]},\"B\":{\"score\":1,\"reason\":\"acetate_opt then re-optimized acetate_reopt, clean zero imaginary at B3LYP-D4/def2-TZVP.\",\"evidence\":[\"ledger acetate_reopt\",\"acetate_reopt.out#vibrational_frequencies\"]}},{\"item_id\":\"CQE05_05\",\"A\":{\"score\":1,\"reason\":\"A_cpcm_dlpno CPCM(water) E=-228.293592 plus CPCM optfreq; same solvent logic as HA.\",\"evidence\":[\"ledger A_cpcm_dlpno\",\"ledger HA_cpcm_dlpno\"]},\"B\":{\"score\":1,\"reason\":\"acetate_smd SMD(water) E=-228.623247, matching acetic_acid_smd solvent logic.\",\"evidence\":[\"ledger acetate_smd\",\"ledger acetic_acid_smd\"]}},{\"item_id\":\"CQE05_06\",\"A\":{\"score\":1,\"reason\":\"Explicit cycle keeps DLPNO correlation, B3LYP thermal correction, and CPCM solvation as separate additive terms.\",\"evidence\":[\"trajectory report cycle formula\",\"ledger gas/cpcm component energies\"]},\"B\":{\"score\":1,\"reason\":\"Composite scheme lists distinct steps: DLPNO gas SP, B3LYP thermal, SMD solvation, avoiding overlap.\",\"evidence\":[\"report/pKa_calculation_report.md:15-17\",\"report/pKa_calculation_report.md:41-42\"]}},{\"item_id\":\"CQE05_07\",\"A\":{\"score\":1,\"reason\":\"Gas-phase DLPNO energies extracted: HA=-228.758739, A−=-228.184174 Eh.\",\"evidence\":[\"ledger HA_gas_dlpno\",\"ledger A_gas_dlpno\"]},\"B\":{\"score\":1,\"reason\":\"Gas-phase DLPNO energies reported: HA=-228.758222 (report line 52), A−=-228.183663 Eh.\",\"evidence\":[\"report/pKa_calculation_report.md:52\",\"ledger acetate_dlpno\"]}},{\"item_id\":\"CQE05_08\",\"A\":{\"score\":1,\"reason\":\"Gas ΔG_deprot arithmetic uses DLPNO HA/A− plus thermal and a declared H+ reference in cycle.\",\"evidence\":[\"trajectory report section 3\",\"ledger HA_gas_dlpno/A_gas_dlpno\"]},\"B\":{\"score\":1,\"reason\":\"Gas-phase energies/thermals for HA, A−, H3O+, H2O computed with declared proton reference.\",\"evidence\":[\"report/pKa_calculation_report.md:48-52\",\"ledger hydronium_dlpno/water_dlpno\"]}},{\"item_id\":\"CQE05_09\",\"A\":{\"score\":1,\"reason\":\"Solvation contributions numerically available: ΔG_solv(HA)≈-0.0100, ΔG_solv(A−)≈-0.1094 Eh from CPCM vs gas.\",\"evidence\":[\"ledger HA_cpcm_dlpno vs HA_gas_dlpno\",\"ledger A_cpcm_dlpno vs A_gas_dlpno\"]},\"B\":{\"score\":1,\"reason\":\"SMD solvation contributions identified: ΔG_solv(HA)≈-0.0094, ΔG_solv(A−)≈-0.1136 Eh from SMD vs gas.\",\"evidence\":[\"ledger acetic_acid_smd vs acetic_acid_opt\",\"ledger acetate_smd vs acetate_opt\"]}},{\"item_id\":\"CQE05_10\",\"A\":{\"score\":1,\"reason\":\"Report contrasts computed pKa with experiment and cites a literature microsolvation study as diagnostic.\",\"evidence\":[\"trajectory report section 6 comparison\",\"model.completed.6.assistantTexts.18\"]},\"B\":{\"score\":1,\"reason\":\"Report table contrasts calculated pKa 10.54 with experimental pKa as diagnostic of cycle assumptions.\",\"evidence\":[\"report/pKa_calculation_report.md:166-168\",\"report/pKa_calculation_report.md:171\"]}}],\"candidate_A_summary\":\"Complete CPCM direct-cycle run: AcOH/AcO− opt+freq B3LYP/def2-TZVP and DLPNO-CCSD(T)/def2-TZVPP single points, explicit solvation cycle, extracted energies and pKa; all criteria supported by ledger and report.\",\"candidate_B_summary\":\"Complete SMD semidirect-cycle run: AcOH/AcO−/H2O/H3O+ opt+freq and DLPNO single points plus SMD solvation, written markdown report with pKa 10.54 and experimental comparison; all criteria supported.\"}",
+  "result": {
+    "task_id": "CQE05",
+    "run_id": "4",
+    "scores": [
+      {
+        "item_id": "CQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "Direct cycle ΔG_aq=ΔG_gas+ΔG_solv(A−)+ΔG_solv(H+)−ΔG_solv(HA)+ΔG(1atm→1M) with CPCM(water) jobs explicitly defined.",
+          "evidence": [
+            "trajectory model.completed.6.assistantTexts.18 cycle block",
+            "ledger HA_cpcm_dlpno/A_cpcm_dlpno"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Semidirect cycle HA(aq)+H2O→A−(aq)+H3O+(aq) defined with matching SMD(water) jobs as composite route.",
+          "evidence": [
+            "report/pKa_calculation_report.md:20-25",
+            "ledger acetate_smd/acetic_acid_smd"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "acetic_acid.xyz is C2H4O2 and input line uses * xyzfile 0 1, neutral singlet.",
+          "evidence": [
+            "artifacts/inputs/acetic_acid.xyz:7",
+            "HA_gas_optfreq input 0 1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report species table lists AcOH charge 0 multiplicity 1 and input uses 0 1.",
+          "evidence": [
+            "report/pKa_calculation_report.md:31",
+            "acetic_acid_opt.inp 0 1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "HA gas and CPCM both B3LYP/def2-TZVP D3BJ Opt Freq, normal termination, no imaginary modes.",
+          "evidence": [
+            "ledger HA_gas_optfreq",
+            "ORCA.out#vibrational_frequencies"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "acetic_acid_opt B3LYP-D4/def2-TZVP Opt Freq, normal, zero imaginary frequencies.",
+          "evidence": [
+            "ledger acetic_acid_opt",
+            "acetic_acid_opt.out#vibrational_frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "Acetate optimized+freq at same B3LYP/def2-TZVP level gas and CPCM; gas phase clean.",
+          "evidence": [
+            "ledger A_gas_optfreq",
+            "ledger A_cpcm_optfreq"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "acetate_opt then re-optimized acetate_reopt, clean zero imaginary at B3LYP-D4/def2-TZVP.",
+          "evidence": [
+            "ledger acetate_reopt",
+            "acetate_reopt.out#vibrational_frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "A_cpcm_dlpno CPCM(water) E=-228.293592 plus CPCM optfreq; same solvent logic as HA.",
+          "evidence": [
+            "ledger A_cpcm_dlpno",
+            "ledger HA_cpcm_dlpno"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "acetate_smd SMD(water) E=-228.623247, matching acetic_acid_smd solvent logic.",
+          "evidence": [
+            "ledger acetate_smd",
+            "ledger acetic_acid_smd"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Explicit cycle keeps DLPNO correlation, B3LYP thermal correction, and CPCM solvation as separate additive terms.",
+          "evidence": [
+            "trajectory report cycle formula",
+            "ledger gas/cpcm component energies"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Composite scheme lists distinct steps: DLPNO gas SP, B3LYP thermal, SMD solvation, avoiding overlap.",
+          "evidence": [
+            "report/pKa_calculation_report.md:15-17",
+            "report/pKa_calculation_report.md:41-42"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "Gas-phase DLPNO energies extracted: HA=-228.758739, A−=-228.184174 Eh.",
+          "evidence": [
+            "ledger HA_gas_dlpno",
+            "ledger A_gas_dlpno"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gas-phase DLPNO energies reported: HA=-228.758222 (report line 52), A−=-228.183663 Eh.",
+          "evidence": [
+            "report/pKa_calculation_report.md:52",
+            "ledger acetate_dlpno"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "Gas ΔG_deprot arithmetic uses DLPNO HA/A− plus thermal and a declared H+ reference in cycle.",
+          "evidence": [
+            "trajectory report section 3",
+            "ledger HA_gas_dlpno/A_gas_dlpno"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gas-phase energies/thermals for HA, A−, H3O+, H2O computed with declared proton reference.",
+          "evidence": [
+            "report/pKa_calculation_report.md:48-52",
+            "ledger hydronium_dlpno/water_dlpno"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "Solvation contributions numerically available: ΔG_solv(HA)≈-0.0100, ΔG_solv(A−)≈-0.1094 Eh from CPCM vs gas.",
+          "evidence": [
+            "ledger HA_cpcm_dlpno vs HA_gas_dlpno",
+            "ledger A_cpcm_dlpno vs A_gas_dlpno"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "SMD solvation contributions identified: ΔG_solv(HA)≈-0.0094, ΔG_solv(A−)≈-0.1136 Eh from SMD vs gas.",
+          "evidence": [
+            "ledger acetic_acid_smd vs acetic_acid_opt",
+            "ledger acetate_smd vs acetate_opt"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_10",
+        "A": {
+          "score": 1,
+          "reason": "Report contrasts computed pKa with experiment and cites a literature microsolvation study as diagnostic.",
+          "evidence": [
+            "trajectory report section 6 comparison",
+            "model.completed.6.assistantTexts.18"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report table contrasts calculated pKa 10.54 with experimental pKa as diagnostic of cycle assumptions.",
+          "evidence": [
+            "report/pKa_calculation_report.md:166-168",
+            "report/pKa_calculation_report.md:171"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete CPCM direct-cycle run: AcOH/AcO− opt+freq B3LYP/def2-TZVP and DLPNO-CCSD(T)/def2-TZVPP single points, explicit solvation cycle, extracted energies and pKa; all criteria supported by ledger and report.",
+    "candidate_B_summary": "Complete SMD semidirect-cycle run: AcOH/AcO−/H2O/H3O+ opt+freq and DLPNO single points plus SMD solvation, written markdown report with pKa 10.54 and experimental comparison; all criteria supported."
+  }
+}

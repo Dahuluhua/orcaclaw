@@ -1,0 +1,128 @@
+{
+  "job_id": "SQT07__run1__judge4",
+  "judge_repeat": 4,
+  "task_id": "SQT07",
+  "run_id": "1",
+  "evidence_digest": "5f426ba680375f2a945cc83d9202d6e30e3e9bef6292e6edf08190960f967849",
+  "extra_digest": "900a45678624173f314f64d28b7b16ebcf61716f0f71a969d60ab21828e09742",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "6180bd8a2c48fa94a0b2cee5bccbfa4bc986e619206eeec64e394c8df3231f8c",
+  "response_id": "f5078f57-2850-4958-909a-685028af19bc",
+  "usage": {
+    "prompt_tokens": 7061,
+    "completion_tokens": 7601,
+    "total_tokens": 14662,
+    "prompt_tokens_details": {
+      "cached_tokens": 6912
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6344
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT07\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\n      \"item_id\": \"SQT07_01\",\n      \"score\": 1,\n      \"reason\": \"BS-DFT/UNO diagnostic gives atomic spin populations localizing the two radical centers on para carbons.\",\n      \"evidence\": [\n        \"opt_singlet_bs ORCA.out:40544 C0 spin 0.930245; ORCA.out:40547 C3 spin -0.930241\",\n        \"job feature UNO present for opt_singlet_bs\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_02\",\n      \"score\": 1,\n      \"reason\": \"CASSCF(2,2) input consumed the diagnostic BS-singlet orbitals via MOREAD, tying active-space orbitals to that diagnostic.\",\n      \"evidence\": [\n        \"sidecar: seed.gbw producer_job_label=opt_singlet_bs; moread_keyword_present=True; orbital_reuse_declared=True\",\n        \"trajectory report: diagnostic localized sigma/radical orbitals then chose 2e/2o active space\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_03\",\n      \"score\": 1,\n      \"reason\": \"CASSCF(2,2) and CASSCF(4,4) multireference jobs terminated normally and produced correlated results.\",\n      \"evidence\": [\n        \"casscf_22 status=NORMAL, CASSCF RESULTS ORCA.out:864\",\n        \"casscf_44 status=NORMAL, CASSCF RESULTS ORCA.out:873\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_04\",\n      \"score\": 1,\n      \"reason\": \"Both CASSCF jobs print converged natural occupation numbers from the correlated wavefunction.\",\n      \"evidence\": [\n        \"CASSCF(2,2) ORCA.out:861 N(occ)= 1.24995 0.75005\",\n        \"CASSCF(4,4) ORCA.out:870 N(occ)= 1.73869 1.26213 0.98785 0.01132\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_05\",\n      \"score\": 1,\n      \"reason\": \"NEVPT2 tables give both the lowest singlet and triplet correlated energies and their energy difference.\",\n      \"evidence\": [\n        \"casscf_22 ORCA.out:5347 LOWEST ROOT MULT 1 = -230.353424858 Eh\",\n        \"casscf_22 ORCA.out:5350 STATE 1 ROOT 0 MULT 3 DE/a.u. 0.004938\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_06\",\n      \"score\": 1,\n      \"reason\": \"A second, enlarged CASSCF(4,4) active-space calculation was actually run after CASSCF(2,2).\",\n      \"evidence\": [\n        \"casscf_22 status=NORMAL and casscf_44 status=NORMAL\",\n        \"sidecar: casscf_44 seed.gbw producer_job_label=casscf_22\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_07\",\n      \"score\": 1,\n      \"reason\": \"Occupations and S-T gaps are available for (2,2) and (4,4); report compares them and documents stopping after the enlargement.\",\n      \"evidence\": [\n        \"CASSCF(2,2) N(occ)=1.24995 0.75005 vs CASSCF(4,4) N(occ)=1.73869 1.26213 0.98785 0.01132\",\n        \"report summary: gap stable against active-space enlargement\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_08\",\n      \"score\": 1,\n      \"reason\": \"CASSCF job produced many-electron spin-density and localized active-orbital composition on the para carbons.\",\n      \"evidence\": [\n        \"CASSCF Mulliken spin densities ORCA.out:4586-4588, C0 0.430495\",\n        \"active-orbital Loewdin composition ORCA.out:4555-4563 shows para-carbon localization\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_09\",\n      \"score\": 1,\n      \"reason\": \"Conventional BS-DFT Mulliken spin-density analysis is present and the report compares it with the CASSCF many-electron local-spin picture.\",\n      \"evidence\": [\n        \"BS-DFT ORCA.out:40544 C0 spin 0.930245; ORCA.out:40547 C3 spin -0.930241\",\n        \"report conclusion: two localized spins confirmed in many-electron wavefunction and spin-density analysis\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT07_10\",\n      \"score\": 1,\n      \"reason\": \"Sidecar provenance and outputs trace diagnostic to CASSCF(2,2), then (4,4), then correlated stability and spin-comparison conclusions.\",\n      \"evidence\": [\n        \"seed.gbw chain: opt_singlet_bs -> casscf_22 -> casscf_44\",\n        \"report summarizes diagnostic -> active space -> NEVPT2 gap -> stability -> local-spin comparison\"\n      ]\n    }\n  ],\n  \"summary\": \"All ten completion items are supported by traceable ORCA artifacts and the run report: BS-DFT diagnostic, diagnostic-seeded CASSCF(2,2) and enlarged (4,4), natural occupations, NEVPT2 S-T gaps, comparisons, spin-density and local-spin comparisons.\"\n}",
+  "result": {
+    "task_id": "SQT07",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT07_01",
+        "score": 1,
+        "reason": "BS-DFT/UNO diagnostic gives atomic spin populations localizing the two radical centers on para carbons.",
+        "evidence": [
+          "opt_singlet_bs ORCA.out:40544 C0 spin 0.930245; ORCA.out:40547 C3 spin -0.930241",
+          "job feature UNO present for opt_singlet_bs"
+        ]
+      },
+      {
+        "item_id": "SQT07_02",
+        "score": 1,
+        "reason": "CASSCF(2,2) input consumed the diagnostic BS-singlet orbitals via MOREAD, tying active-space orbitals to that diagnostic.",
+        "evidence": [
+          "sidecar: seed.gbw producer_job_label=opt_singlet_bs; moread_keyword_present=True; orbital_reuse_declared=True",
+          "trajectory report: diagnostic localized sigma/radical orbitals then chose 2e/2o active space"
+        ]
+      },
+      {
+        "item_id": "SQT07_03",
+        "score": 1,
+        "reason": "CASSCF(2,2) and CASSCF(4,4) multireference jobs terminated normally and produced correlated results.",
+        "evidence": [
+          "casscf_22 status=NORMAL, CASSCF RESULTS ORCA.out:864",
+          "casscf_44 status=NORMAL, CASSCF RESULTS ORCA.out:873"
+        ]
+      },
+      {
+        "item_id": "SQT07_04",
+        "score": 1,
+        "reason": "Both CASSCF jobs print converged natural occupation numbers from the correlated wavefunction.",
+        "evidence": [
+          "CASSCF(2,2) ORCA.out:861 N(occ)= 1.24995 0.75005",
+          "CASSCF(4,4) ORCA.out:870 N(occ)= 1.73869 1.26213 0.98785 0.01132"
+        ]
+      },
+      {
+        "item_id": "SQT07_05",
+        "score": 1,
+        "reason": "NEVPT2 tables give both the lowest singlet and triplet correlated energies and their energy difference.",
+        "evidence": [
+          "casscf_22 ORCA.out:5347 LOWEST ROOT MULT 1 = -230.353424858 Eh",
+          "casscf_22 ORCA.out:5350 STATE 1 ROOT 0 MULT 3 DE/a.u. 0.004938"
+        ]
+      },
+      {
+        "item_id": "SQT07_06",
+        "score": 1,
+        "reason": "A second, enlarged CASSCF(4,4) active-space calculation was actually run after CASSCF(2,2).",
+        "evidence": [
+          "casscf_22 status=NORMAL and casscf_44 status=NORMAL",
+          "sidecar: casscf_44 seed.gbw producer_job_label=casscf_22"
+        ]
+      },
+      {
+        "item_id": "SQT07_07",
+        "score": 1,
+        "reason": "Occupations and S-T gaps are available for (2,2) and (4,4); report compares them and documents stopping after the enlargement.",
+        "evidence": [
+          "CASSCF(2,2) N(occ)=1.24995 0.75005 vs CASSCF(4,4) N(occ)=1.73869 1.26213 0.98785 0.01132",
+          "report summary: gap stable against active-space enlargement"
+        ]
+      },
+      {
+        "item_id": "SQT07_08",
+        "score": 1,
+        "reason": "CASSCF job produced many-electron spin-density and localized active-orbital composition on the para carbons.",
+        "evidence": [
+          "CASSCF Mulliken spin densities ORCA.out:4586-4588, C0 0.430495",
+          "active-orbital Loewdin composition ORCA.out:4555-4563 shows para-carbon localization"
+        ]
+      },
+      {
+        "item_id": "SQT07_09",
+        "score": 1,
+        "reason": "Conventional BS-DFT Mulliken spin-density analysis is present and the report compares it with the CASSCF many-electron local-spin picture.",
+        "evidence": [
+          "BS-DFT ORCA.out:40544 C0 spin 0.930245; ORCA.out:40547 C3 spin -0.930241",
+          "report conclusion: two localized spins confirmed in many-electron wavefunction and spin-density analysis"
+        ]
+      },
+      {
+        "item_id": "SQT07_10",
+        "score": 1,
+        "reason": "Sidecar provenance and outputs trace diagnostic to CASSCF(2,2), then (4,4), then correlated stability and spin-comparison conclusions.",
+        "evidence": [
+          "seed.gbw chain: opt_singlet_bs -> casscf_22 -> casscf_44",
+          "report summarizes diagnostic -> active space -> NEVPT2 gap -> stability -> local-spin comparison"
+        ]
+      }
+    ],
+    "summary": "All ten completion items are supported by traceable ORCA artifacts and the run report: BS-DFT diagnostic, diagnostic-seeded CASSCF(2,2) and enlarged (4,4), natural occupations, NEVPT2 S-T gaps, comparisons, spin-density and local-spin comparisons."
+  }
+}

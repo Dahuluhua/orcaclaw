@@ -1,0 +1,219 @@
+{
+  "pair_id": "UQE07__UQErun2__judge2",
+  "task_id": "UQE07",
+  "uqe_run": "2",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "a6fdcd9e356a5deebc82779be98e1aad10752fa587eb1720223f1ebf43b503b3",
+    "B": "1cd649a86a5c5455df85aa92cc49f754cbe3a341ca119370e1161d2d34de179a"
+  },
+  "request_fingerprint": "259c0b8861a14f8a5032ef34a607963c97e3bdfa59d23cbbed83e51645232631",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 7065,
+    "completion_tokens": 28919,
+    "total_tokens": 35984,
+    "prompt_tokens_details": {
+      "cached_tokens": 6912
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 27203
+    }
+  },
+  "result": {
+    "task_id": "UQE07",
+    "scores": [
+      {
+        "item_id": "UQE07_01",
+        "A": {
+          "score": 1,
+          "reason": "Ten canonical targets cover all five reactions' reactants and methyl products with correct formulas.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 10 targets C4-C8 + methyl C3-C7",
+            "formulas C4H8..C8H16"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Eleven targets include all five reactants and five methyl products; ring sizes/stoichiometry correct.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 11 targets",
+            "cyclopentane..methylcycloheptane_xtb"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_02",
+        "A": {
+          "score": 1,
+          "reason": "All ten inputs use '! B3LYP 6-31G(d) Opt Freq'; no method switching, frequencies present.",
+          "evidence": [
+            "00_compact_direct_evidence.md: Methods observed (10)",
+            ".inp=40"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All eleven ORCA inputs use '! OPT FREQ B3LYP 6-31G(d)'; uniform with frequencies present.",
+          "evidence": [
+            "00_compact_direct_evidence.md: Methods observed (11)",
+            ".inp=11"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_03",
+        "A": {
+          "score": 1,
+          "reason": "All ten outputs normal with imag=0 (no frequencies below -20 cm-1).",
+          "evidence": [
+            "00_compact_direct_evidence.md: imag=0 for 10 targets"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "cyclobutane_xtb has imag>0, a significant imaginary frequency; fails the imag=0 pass rule.",
+          "evidence": [
+            "cyclobutane_xtb imag=1",
+            "Raw-problem targets: cyclobutane_xtb:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_04",
+        "A": {
+          "score": 0,
+          "reason": "Cyclohexane H=-235.51319 lies ~6.6 kcal above the chair, indicating a high-energy twist-boat representative.",
+          "evidence": [
+            "cyclohexane H=-156... -235.51318978Eh",
+            "cyclohexane_xtb H=-235.52364561Eh"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Methylcyclohexane H=-274.77588 is 2.3 kcal above the global chair, indicating a non-global conformer.",
+          "evidence": [
+            "methylcyclohexane_xtb H=-274.77587934Eh",
+            "methylcyclohexane H=-274.77958965Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_05",
+        "A": {
+          "score": 1,
+          "reason": "Table computes ΔH/ΔG as product minus reactant with signs matching the stated reaction direction.",
+          "evidence": [
+            "jsonl:147 'Δ = product − reactant' table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No ΔH/ΔG reaction table present in supplied evidence; product-reactant sign unverifiable.",
+          "evidence": [
+            "00_compact_direct_evidence.md: no result table",
+            "report/report.md truncated"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_06",
+        "A": {
+          "score": 1,
+          "reason": "Recurrence RS(n-1)=RS(n)+Δ(n) applied from cyclooctane=0, then uniformly re-zeroed to cyclohexane=0; arithmetic consistent.",
+          "evidence": [
+            "jsonl:147 accumulate table",
+            "jsonl:147 re-zero table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No recurrence derivation or shifted zero-point shown in supplied evidence.",
+          "evidence": [
+            "00_compact_direct_evidence.md: no formula block"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_07",
+        "A": {
+          "score": 1,
+          "reason": "Uses 627.51 kcal/mol consistently on enthalpies and Gibbs separately with no energy-type mixing.",
+          "evidence": [
+            "jsonl:147 '(1 Eh = 627.51 kcal/mol)'"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No conversion or table in evidence to verify Hartree-to-kcal/mol handling.",
+          "evidence": [
+            "00_compact_direct_evidence.md: no result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_08",
+        "A": {
+          "score": 0,
+          "reason": "Final table gives cyclopentane strain -2.19 kcal/mol (impossible) and 3~4, a gross trend error from an unchecked cyclohexane conformer.",
+          "evidence": [
+            "jsonl:147 ring5: -2.19",
+            "jsonl:147 rings3/4: 13.85/13.62"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Final strain numbers absent from supplied evidence; only narrative trend claims, unverifiable.",
+          "evidence": [
+            "report/report.md:55-68 claims",
+            "00_compact_direct_evidence.md: no result table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_09",
+        "A": {
+          "score": 1,
+          "reason": "Strain ΔH and ΔG reported for rings 3-8 with both reference states and formulas stated.",
+          "evidence": [
+            "jsonl:147 re-zero table rings 3-8"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No complete strain table visible; reference/formula statements not verifiable from supplied evidence.",
+          "evidence": [
+            "report/report.md truncated",
+            "00_compact_direct_evidence.md: no table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE07_10",
+        "A": {
+          "score": 1,
+          "reason": "Each tabulated value traces to the raw ORCA H/G values and the explicitly shown recurrence step.",
+          "evidence": [
+            "jsonl:147 raw H/G table",
+            "jsonl:147 accumulate table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No per-value table linking ORCA outputs and conformers to reported strains.",
+          "evidence": [
+            "00_compact_direct_evidence.md: no result table"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete 10-structure B3LYP/6-31G(d) Opt+Freq set, all imag=0, with full product-minus-reactant ΔH/ΔG tables, correct recurrence and re-zeroing; however cyclohexane appears as a ~6.6 kcal high twist-boat, producing an impossible negative cyclopentane strain and a gross trend error.",
+    "candidate_B_summary": "B3LYP/6-31G(d) Opt+Freq set with xTB-prefixed geometries covering all species, but one cyclobutane is a saddle (imag>0) and no verifiable final ring-strain table or recurrence is present in the supplied evidence; conformers are not uniformly global (methylcyclohexane ~2.3 kcal high)."
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "pair_id": "UQE02__UQErun4__judge1",
+  "task_id": "UQE02",
+  "uqe_run": "4",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "38223e425e1685b91b9a0a7ac1b5e62d30f147aad715cfb363224a586fc296de",
+    "B": "98c7362954cd50581f5f52568a87a4ad8799f1b5cfe85a1be1f3300174cfc17a"
+  },
+  "request_fingerprint": "946dbf9eb72ddfb9607fffe485ae15ceed810128be86283390feb9595c403ece",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9731,
+    "completion_tokens": 33806,
+    "total_tokens": 43537,
+    "prompt_tokens_details": {
+      "cached_tokens": 9597
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 32005
+    }
+  },
+  "result": {
+    "task_id": "UQE02",
+    "scores": [
+      {
+        "item_id": "UQE02_01",
+        "A": {
+          "score": 1,
+          "reason": "All 20 requested molecules present with names matching the list; outputs and images map one-to-one.",
+          "evidence": [
+            "20 canonical targets in 00_compact_direct_evidence.md",
+            "target names equal list (caffeine, d-glucose_pubchem, etc.)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 required molecules present and mapped; two extra 'distorted' reruns do not break identity mapping.",
+          "evidence": [
+            "22 canonical targets incl. the 20 required",
+            "targets carry _openbabel_xtb suffix"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_02",
+        "A": {
+          "score": 1,
+          "reason": "Formulas and atom counts match expected for all 20 inputs; no scrambling, drops or file swaps.",
+          "evidence": [
+            "formulas C8H10N4O2, C9H8O4, C4H7N3O, etc. for all 20",
+            "strict topology same for 18/20"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer starts as C4H5N3O2 (14 atoms), not the expected C4H7N3O creatinine tautomer.",
+          "evidence": [
+            "formula=C4H5N3O2; charges M:14",
+            "formula_same=True so wrong input geometry"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "Charges/multiplicities correct for every molecule: neutrals 0/1, anions -1/1, cation +1/1.",
+          "evidence": [
+            "q/m=0/1, -1/1, +1/1 per target",
+            "3-methylbutanoate -1/1, diisopropylammonium +1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct for all targets, including two anions and one cation.",
+          "evidence": [
+            "q/m=-1/1 for both anions",
+            "q/m=+1/1 for ammonium cation"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "Every task uses HF/def2-SVP geometry optimization in gas phase with no silent method switch.",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP Opt (21)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All tasks consistently HF/def2-SVP OPT (plus FREQ); no method switching detected.",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP OPT FREQ (22)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_05",
+        "A": {
+          "score": 1,
+          "reason": "All 20 SCF and optimizations terminated normally, reported per molecule.",
+          "evidence": [
+            "normal=20; OPT=20",
+            "SCF=21, no raw-problem targets"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Runs terminate, but acetaminophen has an imaginary frequency, so one optimization is not a true minimum.",
+          "evidence": [
+            "Raw-problem targets: acetaminophen_openbabel_xtb:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_06",
+        "A": {
+          "score": 0,
+          "reason": "l-phenylalanine_zwitterion topology strict:changed and creatinine_imine tolerant:changed, so protomer/identity not preserved.",
+          "evidence": [
+            "topology strict:changed for l-phenylalanine_zwitterion",
+            "tolerant:changed for creatinine_imine_tautomer"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer output is not the specified tautomer; final structure is C4H5N3O2, not C4H7N3O.",
+          "evidence": [
+            "formula=C4H5N3O2 vs expected C4H7N3O"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_07",
+        "A": {
+          "score": 1,
+          "reason": "Coordinates, energy, dipole (D) come from each molecule's own record; raw output lacks PG but no conflicting PG shown.",
+          "evidence": [
+            "dipole e.g. caffeine 4.290761779D",
+            "PG=not printed for all targets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Coordinates, energy, point group (C1/C2) and dipole drawn from each molecule's own converged record.",
+          "evidence": [
+            "PG=C1/C2 printed",
+            "dipole 5.469758594D for 2-chloronitrobenzene"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_08",
+        "A": {
+          "score": 1,
+          "reason": "Each molecule has distinct HOMO/LUMO/gap values; no orbital data mixed across molecules.",
+          "evidence": [
+            "HOMO/LUMO/gap per target",
+            "e.g. caffeine -8.7339/3.0522/11.7861 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Per-molecule HOMO/LUMO/gap present and self-consistent with no cross-molecule mixing.",
+          "evidence": [
+            "HOMO/LUMO/gap per target",
+            "e.g. limonene -9.1134/4.6063/13.7197 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin and Hirshfeld complete with correct atom counts; all sums within 0.01 e.",
+          "evidence": [
+            "sums -0.0000000 to 0.000377 e",
+            "e.g. triazaadamantane H sum 0.000377"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three charge schemes complete; every molecule's sum is within 0.01 e of Qmol.",
+          "evidence": [
+            "triazaadamantane H -0.000482",
+            "3-methylbutanoate M -1.0000000"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_10",
+        "A": {
+          "score": 1,
+          "reason": "20 per-molecule structure images plus report sections covering the molecules exist; no missing component flagged.",
+          "evidence": [
+            "Image artifacts=20",
+            "per-target report sections present in messages"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 individual .md reports and 20 matching structure images delivered.",
+          "evidence": [
+            "reports/*.md=20",
+            "png=20"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Exactly 20 targets matching the list, all HF/def2-SVP Opt, correct charges/multiplicity, per-molecule MO and three charge schemes within tolerance, 20 images. Fails structure preservation: l-phenylalanine zwitterion and creatinine imine topology changed.",
+    "candidate_B_summary": "More thorough run (FREQ/Gibbs/PG, 20 md reports, 20 images) with correct charges and preserved topology, but creatinine_imine_tautomer is a wrong molecule (C4H5N3O2) and acetaminophen shows an imaginary frequency.",
+    "extra": "Scoring uses only supplied artifact evidence; no ranking or winner is asserted."
+  }
+}

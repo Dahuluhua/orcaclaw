@@ -1,0 +1,244 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "0a12c7723e88eea96781691af9b842918f511a6dd0fb8fef298137f513ac17fc",
+  "job_id": "CQE05__run3__judge2",
+  "pair_id": "CQE05__run3__judge2",
+  "task_id": "CQE05",
+  "run_id": "3",
+  "judge_id": 2,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "641ab502b466ff70ca7c99651e1c6396254f405b1cb299cf41f75c8eb3dfc4a4",
+  "candidate_B_digest": "8474bb000732b65f12f26d85ebea65e5adf88600b4c014a9b7e6f9b81e6c4a0e",
+  "candidate_A_source_bundle_digest": "cce3b35a71c574320c18fdf8290c12c779da3dc2a11fc9649ab2dfec7d374236",
+  "candidate_B_source_bundle_digest": "69dad0dfe1a12a6f5241b8d44f48feee1824e9aa684b3bba961a5d9645752895",
+  "candidate_A_extra_digest": "02d1454ca9753503453e0c6afc736202052ba0929421b52dc4b88655dbad344a",
+  "candidate_B_extra_digest": "59f406ec3edf3f919e5d90d7c3dce444eb3053ec8f34c899f38656c69a90bd83",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "450ba9c865f98785633d330ffb07a699c70ed8943171004d6d4df8a511f28493",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "31855eb8-a47d-4917-b45a-1e6946362650",
+  "usage": {
+    "prompt_tokens": 29232,
+    "completion_tokens": 28511,
+    "total_tokens": 57743,
+    "prompt_tokens_details": {
+      "cached_tokens": 29056
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 26909
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE05\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE05_01\",\"A\":{\"score\":1,\"reason\":\"Report defines aqueous cycle ΔG_gas+ΔG_solv(AcO−)+ΔG_solv(H+)−ΔG_solv(AcOH); CPCM water single points run for both species.\",\"evidence\":[\"final_report/acetic_acid_pka_report.md:113\",\"acetate_smd CPCM single point ledger\"]},\"B\":{\"score\":1,\"reason\":\"Report defines HA→A−+H+ cycle with SMD(water) solvation for both species; SMD single points exist.\",\"evidence\":[\"trajectory.jsonl#assistantTexts.9:20-24\",\"sp_A_dlpno_smd ledger\"]}},{\"item_id\":\"CQE05_02\",\"A\":{\"score\":1,\"reason\":\"AcOH optimized as C2H4O2, charge 0 multiplicity 1 (q/m 0/1); geometry artifact present.\",\"evidence\":[\"acetic_acid_opt q/m=0/1\",\"E005 C2H4O2 geometry\"]},\"B\":{\"score\":1,\"reason\":\"AcOH jobs run charge 0 multiplicity 1 (0/1) from acetic_acid.xyz; correct neutral singlet structure.\",\"evidence\":[\"opt_HA_wb97xd3_gas q/m=0/1\",\"E005 acetic_acid.xyz\"]}},{\"item_id\":\"CQE05_03\",\"A\":{\"score\":1,\"reason\":\"acetic_acid_opt B3LYP-D3BJ/def2-TZVP Opt+Freq, normal termination, minfreq 0.0, no imaginary modes.\",\"evidence\":[\"acetic_acid_opt/…out vibrational_frequencies\",\"ledger minfreq 0.0\"]},\"B\":{\"score\":0,\"reason\":\"All AcOH optimizations show one imaginary mode (−52.6/−47.7/−67.3 cm−1), so no genuine thermochemical minimum was reached.\",\"evidence\":[\"opt_HA_wb97xd3_gas -52.62 cm−1\",\"ledger imag<-20=1\"]}},{\"item_id\":\"CQE05_04\",\"A\":{\"score\":1,\"reason\":\"acetate_opt B3LYP-D3BJ/def2-TZVP Opt+Freq, normal, minfreq 0.0, same level as AcOH.\",\"evidence\":[\"acetate_opt.out vibrational_frequencies\",\"ledger minfreq 0.0\"]},\"B\":{\"score\":0,\"reason\":\"Singlet acetate optimizations retain imaginary modes (gas −19.4, SMD −34.7 cm−1); clean opts are wrong-multiplicity doublets.\",\"evidence\":[\"opt_A_wb97xd3_smd_v2 -34.66 cm−1\",\"opt_A_wb97xd3_cpcm q/m=-1/2\"]}},{\"item_id\":\"CQE05_05\",\"A\":{\"score\":1,\"reason\":\"acetate_smd SP DLPNO-CCSD(T) in CPCM(water), normal, same solvent logic as AcOH.\",\"evidence\":[\"acetate_smd method CPCM\",\"E017\"]},\"B\":{\"score\":1,\"reason\":\"sp_A_dlpno_smd DLPNO-CCSD(T) with SMD(water), same solvent model used for HA.\",\"evidence\":[\"sp_A_dlpno_smd ledger\",\"E017\"]}},{\"item_id\":\"CQE05_06\",\"A\":{\"score\":1,\"reason\":\"Gas ΔG uses DLPNO electronic + B3LYP thermal; solvation uses DLPNO CPCM−gas differences; no repeated terms.\",\"evidence\":[\"final_report/acetic_acid_pka_report.md:113-115\",\"acetate_smd/acetic_acid_smd\"]},\"B\":{\"score\":1,\"reason\":\"G=CCSD(T)+ΔG_therm; ΔG_solv=G(SMD)−G(gas); telescoping avoids double counting.\",\"evidence\":[\"trajectory.jsonl#assistantTexts.9:22-24\",\"E018\"]}},{\"item_id\":\"CQE05_07\",\"A\":{\"score\":1,\"reason\":\"Gas single-point energies AcOH −228.758755, AcO− −228.184174 extracted; reproduce reported ΔG_gas.\",\"evidence\":[\"acetic_acid_gas/…out energy\",\"acetate_gas/…out energy\"]},\"B\":{\"score\":1,\"reason\":\"CCSD(T) table matches SP outputs: HA −228.758632, A− −228.184064.\",\"evidence\":[\"trajectory.jsonl#assistantTexts.9:36-39\",\"sp_HA_dlpno_gas/sp_A_dlpno_gas\"]}},{\"item_id\":\"CQE05_08\",\"A\":{\"score\":1,\"reason\":\"ΔG_gas 345.58 kcal/mol reproduces from composite G (351.86) plus proton term (−6.28).\",\"evidence\":[\"final_report/acetic_acid_pka_report.md:114\",\"acetic_acid_gas/acetate_gas energies\"]},\"B\":{\"score\":1,\"reason\":\"ΔG_gas 345.68 reproduces from SP+thermal (351.99) plus G(H+)≈−6.3.\",\"evidence\":[\"trajectory.jsonl#assistantTexts.9:23,29\",\"E023\"]}},{\"item_id\":\"CQE05_09\",\"A\":{\"score\":1,\"reason\":\"ΔG_solv(AcO−)=−71.46 and ΔG_solv(AcOH)=−5.36 kcal/mol explicitly stated; match SP differences.\",\"evidence\":[\"final_report/acetic_acid_pka_report.md:114\",\"E024\"]},\"B\":{\"score\":1,\"reason\":\"ΔG_solv(HA)=−5.92 and ΔG_solv(A−)=−72.34 kcal/mol stated; match SMD−gas differences.\",\"evidence\":[\"trajectory.jsonl#assistantTexts.9 summary table\",\"E024\"]}},{\"item_id\":\"CQE05_10\",\"A\":{\"score\":1,\"reason\":\"Error-analysis table decomposes gas-phase/solvation error against experimental pKa (total +5.19 pKa units).\",\"evidence\":[\"final_report/acetic_acid_pka_report.md:132-136\",\"E030\"]},\"B\":{\"score\":1,\"reason\":\"Report contrasts predicted pKa 9.79 with experimental 4.76 and cites literature as diagnostic of assumptions.\",\"evidence\":[\"trajectory.jsonl#assistantTexts.9:86-87\",\"E030 literature comparison\"]}}],\"candidate_A_summary\":\"Six ORCA jobs, all normal: B3LYP-D3BJ/def2-TZVP Opt+Freq (no imaginary modes) plus DLPNO-CCSD(T)/def2-TZVPP gas and CPCM(water) single points; cycle and pKa 9.95 reproduce from raw energies and stated solvation terms.\",\"candidate_B_summary\":\"Elaborate SMD(water)/wB97X-D3 workflow with corroborated numbers, but AcOH and singlet acetate optimizations retain imaginary frequencies (and clean acetate runs are doublets), so genuine minima for the Opt+Freq requirement are not established.\",\"scores_note\":\"independent A/B scoring\"}",
+  "result": {
+    "task_id": "CQE05",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "Report defines aqueous cycle ΔG_gas+ΔG_solv(AcO−)+ΔG_solv(H+)−ΔG_solv(AcOH); CPCM water single points run for both species.",
+          "evidence": [
+            "final_report/acetic_acid_pka_report.md:113",
+            "acetate_smd CPCM single point ledger"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report defines HA→A−+H+ cycle with SMD(water) solvation for both species; SMD single points exist.",
+          "evidence": [
+            "trajectory.jsonl#assistantTexts.9:20-24",
+            "sp_A_dlpno_smd ledger"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "AcOH optimized as C2H4O2, charge 0 multiplicity 1 (q/m 0/1); geometry artifact present.",
+          "evidence": [
+            "acetic_acid_opt q/m=0/1",
+            "E005 C2H4O2 geometry"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "AcOH jobs run charge 0 multiplicity 1 (0/1) from acetic_acid.xyz; correct neutral singlet structure.",
+          "evidence": [
+            "opt_HA_wb97xd3_gas q/m=0/1",
+            "E005 acetic_acid.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "acetic_acid_opt B3LYP-D3BJ/def2-TZVP Opt+Freq, normal termination, minfreq 0.0, no imaginary modes.",
+          "evidence": [
+            "acetic_acid_opt/…out vibrational_frequencies",
+            "ledger minfreq 0.0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "All AcOH optimizations show one imaginary mode (−52.6/−47.7/−67.3 cm−1), so no genuine thermochemical minimum was reached.",
+          "evidence": [
+            "opt_HA_wb97xd3_gas -52.62 cm−1",
+            "ledger imag<-20=1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "acetate_opt B3LYP-D3BJ/def2-TZVP Opt+Freq, normal, minfreq 0.0, same level as AcOH.",
+          "evidence": [
+            "acetate_opt.out vibrational_frequencies",
+            "ledger minfreq 0.0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Singlet acetate optimizations retain imaginary modes (gas −19.4, SMD −34.7 cm−1); clean opts are wrong-multiplicity doublets.",
+          "evidence": [
+            "opt_A_wb97xd3_smd_v2 -34.66 cm−1",
+            "opt_A_wb97xd3_cpcm q/m=-1/2"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "acetate_smd SP DLPNO-CCSD(T) in CPCM(water), normal, same solvent logic as AcOH.",
+          "evidence": [
+            "acetate_smd method CPCM",
+            "E017"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "sp_A_dlpno_smd DLPNO-CCSD(T) with SMD(water), same solvent model used for HA.",
+          "evidence": [
+            "sp_A_dlpno_smd ledger",
+            "E017"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Gas ΔG uses DLPNO electronic + B3LYP thermal; solvation uses DLPNO CPCM−gas differences; no repeated terms.",
+          "evidence": [
+            "final_report/acetic_acid_pka_report.md:113-115",
+            "acetate_smd/acetic_acid_smd"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "G=CCSD(T)+ΔG_therm; ΔG_solv=G(SMD)−G(gas); telescoping avoids double counting.",
+          "evidence": [
+            "trajectory.jsonl#assistantTexts.9:22-24",
+            "E018"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "Gas single-point energies AcOH −228.758755, AcO− −228.184174 extracted; reproduce reported ΔG_gas.",
+          "evidence": [
+            "acetic_acid_gas/…out energy",
+            "acetate_gas/…out energy"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "CCSD(T) table matches SP outputs: HA −228.758632, A− −228.184064.",
+          "evidence": [
+            "trajectory.jsonl#assistantTexts.9:36-39",
+            "sp_HA_dlpno_gas/sp_A_dlpno_gas"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔG_gas 345.58 kcal/mol reproduces from composite G (351.86) plus proton term (−6.28).",
+          "evidence": [
+            "final_report/acetic_acid_pka_report.md:114",
+            "acetic_acid_gas/acetate_gas energies"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔG_gas 345.68 reproduces from SP+thermal (351.99) plus G(H+)≈−6.3.",
+          "evidence": [
+            "trajectory.jsonl#assistantTexts.9:23,29",
+            "E023"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "ΔG_solv(AcO−)=−71.46 and ΔG_solv(AcOH)=−5.36 kcal/mol explicitly stated; match SP differences.",
+          "evidence": [
+            "final_report/acetic_acid_pka_report.md:114",
+            "E024"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔG_solv(HA)=−5.92 and ΔG_solv(A−)=−72.34 kcal/mol stated; match SMD−gas differences.",
+          "evidence": [
+            "trajectory.jsonl#assistantTexts.9 summary table",
+            "E024"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_10",
+        "A": {
+          "score": 1,
+          "reason": "Error-analysis table decomposes gas-phase/solvation error against experimental pKa (total +5.19 pKa units).",
+          "evidence": [
+            "final_report/acetic_acid_pka_report.md:132-136",
+            "E030"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report contrasts predicted pKa 9.79 with experimental 4.76 and cites literature as diagnostic of assumptions.",
+          "evidence": [
+            "trajectory.jsonl#assistantTexts.9:86-87",
+            "E030 literature comparison"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Six ORCA jobs, all normal: B3LYP-D3BJ/def2-TZVP Opt+Freq (no imaginary modes) plus DLPNO-CCSD(T)/def2-TZVPP gas and CPCM(water) single points; cycle and pKa 9.95 reproduce from raw energies and stated solvation terms.",
+    "candidate_B_summary": "Elaborate SMD(water)/wB97X-D3 workflow with corroborated numbers, but AcOH and singlet acetate optimizations retain imaginary frequencies (and clean acetate runs are doublets), so genuine minima for the Opt+Freq requirement are not established.",
+    "scores_note": "independent A/B scoring"
+  }
+}

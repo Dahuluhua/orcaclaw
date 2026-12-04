@@ -1,0 +1,1040 @@
+id,category,difficulty,question_template,example_molecule,example_question,assumptions,reference_workflow,reference_orca_input_or_pseudocode,must_have,nice_to_have,should_avoid
+Q001,structure_thermochemistry,easy,给定 {molecule} 的 XYZ 坐标，请生成 ORCA 输入，完成几何优化和频率计算，并判断是否为极小值。,Ibuprofen,给定 Ibuprofen 的 XYZ 坐标，请生成 ORCA 输入，完成几何优化和频率计算，并判断是否为极小值。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Optimize geometry. | Run harmonic frequency calculation. | Check imaginary frequencies. | Extract final energy and thermochemistry.,"! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 ibuprofen.xyz",Uses geometry optimization. | Uses frequency calculation for minimum validation or thermochemistry. | Uses correct charge/multiplicity. | Mentions checking imaginary frequencies.,Uses TightSCF/TightOpt. | Mentions dispersion-aware method or composite method.,Only single-point calculation. | Claims a minimum without frequency check. | Wrong charge/multiplicity.
+Q002,structure_solvent,medium,请为 {molecule} 设计气相与水溶液中的几何优化计算，并比较结构变化。,Sucrose,请为 Sucrose 设计气相与水溶液中的几何优化计算，并比较结构变化。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Run gas-phase optimization. | Run water implicit-solvent optimization. | Compare structure, H-bonds, and dipole changes.","# Gas phase
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 sucrose.xyz
+
+# Water phase
+! r2SCAN-3c TightOpt Freq TightSCF SMD(Water)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 sucrose.xyz",Uses an implicit solvent model such as SMD or CPCM. | Keeps method/basis consistent across environments. | Compares optimized structures or clearly defines vertical solvent single points. | Mentions solvent-model limitations.,Considers explicit solvent when hydrogen bonding is central. | Compares gas and solvent dipole/geometry.,Calling a gas-phase geometry a solvent-optimized structure. | Changing method and solvent simultaneously. | Ignoring protonation state in water.
+Q003,conformer_statistics,medium,给定 {molecule} 的三个构象文件 conf_001.xyz、conf_002.xyz、conf_003.xyz，请设计 ORCA 流程计算各构象的 Gibbs 自由能和 Boltzmann 占比。,18-Crown-6,给定 18-Crown-6 的三个构象文件 conf_001.xyz、conf_002.xyz、conf_003.xyz，请设计 ORCA 流程计算各构象的 Gibbs 自由能和 Boltzmann 占比。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicitly provided conformer files conf_001.xyz, conf_002.xyz, and conf_003.xyz. | Optimize and frequency-check each conformer with the same method. | Compute relative Gibbs free energies. | Compute Boltzmann populations at the requested or default temperature.","# Repeat for conf_001.xyz, conf_002.xyz, ...
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 18_crown_6_conf_001.xyz
+
+# Post-process:
+# dG_i_kcal = (G_i - min(G)) * 627.5095
+# p_i = g_i * exp(-dG_i/(R*T)) / sum_j g_j * exp(-dG_j/(R*T))",Considers multiple conformers. | Optimizes and frequency-checks each conformer. | Uses Gibbs free energies for populations. | Uses Boltzmann weighting and degeneracy if relevant.,Suggests CREST/xTB/RDKit conformer generation. | Mentions low-frequency entropy uncertainty.,Using one conformer only. | Ranking raw unoptimized geometries. | Using electronic energy as Gibbs free energy.
+Q004,coordinate_scan,medium,"请对 {molecule} 中已指定的二面角 D(1,2,3,4) 做 0–360°、每 10° 一点的 relaxed scan，并找出低能构象。",Biphenyl,"请对 Biphenyl 中已指定的二面角 D(1,2,3,4) 做 0–360°、每 10° 一点的 relaxed scan，并找出低能构象。",Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicitly specified dihedral D(1,2,3,4). | Run a relaxed scan from 0 to 360 degrees in 10-degree increments. | Identify low-energy scan points. | Re-optimize the low-energy candidate geometries.","! r2SCAN-3c TightOpt TightSCF
+
+%geom
+  Scan
+    D 1 2 3 4 = 0, 360, 36
+  end
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 biphenyl.xyz
+
+# Replace 1 2 3 4 by the actual dihedral atom indices.",Defines a dihedral with four atom indices. | Uses relaxed scan or constrained optimization. | Re-optimizes minima after scan. | Explains how to identify low-energy conformers.,Compares gas and solvent scans. | Mentions transition-state validation for barriers.,Rigid rotation only without optimization. | Leaving atom indices unaddressed. | Calling scan maximum a transition state without verification.
+Q005,temperature_thermochemistry,medium,请计算 {molecule} 在 298.15 K、350 K 和 400 K 下的 H、S、G。,Cholesterol,请计算 Cholesterol 在 298.15 K、350 K 和 400 K 下的 H、S、G。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Opt/Freq. | Request multiple temperatures. | Extract H/S/G at each T.,"! r2SCAN-3c TightOpt Freq TightSCF
+
+%freq
+  Temp 298.15, 350.0, 400.0
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 cholesterol.xyz",Uses frequency calculation. | Extracts H/S/G or Final Gibbs free energy. | Specifies temperature when needed. | Checks no imaginary frequencies.,Mentions quasi-RRHO/low-frequency correction for flexible molecules.,Using electronic energy as Gibbs free energy. | Ignoring low-frequency modes. | Mixing inconsistent methods.
+Q006,hydrogen_bonding,medium,请判断 {molecule} 是否存在分子内氢键，并设计 ORCA 计算验证。,Quercetin,请判断 Quercetin 是否存在分子内氢键，并设计 ORCA 计算验证。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Build H-bonded and open conformers. | Opt/Freq. | Measure H-bond distances/angles. | Compare ΔG.,"# Repeat for conf_001.xyz, conf_002.xyz, ...
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 quercetin_conf_001.xyz
+
+# Post-process:
+# dG_i_kcal = (G_i - min(G)) * 627.5095
+# p_i = g_i * exp(-dG_i/(R*T)) / sum_j g_j * exp(-dG_j/(R*T))",Considers multiple conformers. | Optimizes and frequency-checks each conformer. | Uses Gibbs free energies for populations. | Uses Boltzmann weighting and degeneracy if relevant.,Suggests CREST/xTB/RDKit conformer generation. | Mentions low-frequency entropy uncertainty.,Using one conformer only. | Ranking raw unoptimized geometries. | Using electronic energy as Gibbs free energy.
+Q007,protonation_sites,medium,请比较 {molecule} 的三个已给定质子化候选结构 prot_A.xyz、prot_B.xyz、prot_C.xyz 的稳定性。,Lidocaine,请比较 Lidocaine 的三个已给定质子化候选结构 prot_A.xyz、prot_B.xyz、prot_C.xyz 的稳定性。,Example assumes protonated forms are charge +1 singlet; compare only structures with the same formula and charge.,"Use the explicitly provided protonated candidate structures prot_A.xyz, prot_B.xyz, and prot_C.xyz. | Optimize and frequency-check each candidate with the same charge/multiplicity convention. | Compare Gibbs free energies. | Report the most stable protonation candidate and caveats.","! r2SCAN-3c TightOpt Freq TightSCF SMD(Water)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 1 1 lidocaine.xyz",Uses frequency calculation. | Extracts H/S/G or Final Gibbs free energy. | Specifies temperature when needed. | Checks no imaginary frequencies.,Mentions quasi-RRHO/low-frequency correction for flexible molecules.,Using electronic energy as Gibbs free energy. | Ignoring low-frequency modes. | Mixing inconsistent methods.
+Q008,solvation_free_energy,medium,请设计 ORCA 计算估算 {molecule} 从气相到水溶液的溶剂化自由能。,Ibuprofen,请设计 ORCA 计算估算 Ibuprofen 从气相到水溶液的溶剂化自由能。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Run or reuse a gas-phase calculation. | Run the matched water implicit-solvent calculation with the same method and geometry convention. | Compute the gas-to-water solvation free-energy estimate. | State limitations of continuum-solvent estimates.,"# Gas phase
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 ibuprofen.xyz
+
+# Water phase
+! r2SCAN-3c TightOpt Freq TightSCF SMD(Water)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 ibuprofen.xyz",Uses an implicit solvent model such as SMD or CPCM. | Keeps method/basis consistent across environments. | Compares optimized structures or clearly defines vertical solvent single points. | Mentions solvent-model limitations.,Considers explicit solvent when hydrogen bonding is central. | Compares gas and solvent dipole/geometry.,Calling a gas-phase geometry a solvent-optimized structure. | Changing method and solvent simultaneously. | Ignoring protonation state in water.
+Q009,flexibility,medium,请判断 {molecule} 是刚性还是柔性分子，并说明 ORCA 频率结果中哪些信息支持判断。,Squalene,请判断 Squalene 是刚性还是柔性分子，并说明 ORCA 频率结果中哪些信息支持判断。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Opt/Freq. | Inspect low-frequency torsions. | Generate conformers if many rotatable bonds.,"! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 squalene.xyz",Uses frequency calculation. | Extracts H/S/G or Final Gibbs free energy. | Specifies temperature when needed. | Checks no imaginary frequencies.,Mentions quasi-RRHO/low-frequency correction for flexible molecules.,Using electronic energy as Gibbs free energy. | Ignoring low-frequency modes. | Mixing inconsistent methods.
+Q010,composite_free_energy,hard,请设计高精度方案：低水平优化频率 + 高水平单点，得到 {molecule} 的修正 Gibbs 自由能。,Naproxen,请设计高精度方案：低水平优化频率 + 高水平单点，得到 Naproxen 的修正 Gibbs 自由能。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Low-level Opt/Freq. | High-level SP on optimized geometry. | Compute G_final = E_high + correction_low.,"# Low-level Opt/Freq
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 naproxen.xyz
+
+# High-level single point on optimized geometry
+! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF Grid5 FinalGrid6
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 naproxen_opt.xyz
+
+# G_final = E_high_SP + (G_low - E_low)",Uses frequency calculation. | Extracts H/S/G or Final Gibbs free energy. | Specifies temperature when needed. | Checks no imaginary frequencies.,Mentions quasi-RRHO/low-frequency correction for flexible molecules.,Using electronic energy as Gibbs free energy. | Ignoring low-frequency modes. | Mixing inconsistent methods.
+Q011,dipole_moment,medium,请计算 {molecule} 的偶极矩，并比较气相和乙腈中的结果。,Curcumin,请计算 Curcumin 的偶极矩，并比较气相和乙腈中的结果。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Optimize or SP in gas and acetonitrile. | Extract total dipole moment. | Compare solvent effects.,"# Gas phase
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 curcumin.xyz
+
+# Water phase
+! r2SCAN-3c TightOpt Freq TightSCF SMD(Water)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 curcumin.xyz",Uses an implicit solvent model such as SMD or CPCM. | Keeps method/basis consistent across environments. | Compares optimized structures or clearly defines vertical solvent single points. | Mentions solvent-model limitations.,Considers explicit solvent when hydrogen bonding is central. | Compares gas and solvent dipole/geometry.,Calling a gas-phase geometry a solvent-optimized structure. | Changing method and solvent simultaneously. | Ignoring protonation state in water.
+Q012,polarizability_static,medium,请计算 {molecule} 的静态极化率张量和平均极化率。,Coronene,请计算 Coronene 的静态极化率张量和平均极化率。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Use optimized geometry. | Request polarizability tensor. | Compute isotropic average.,"! PBE0 def2-TZVPD def2/J RIJCOSX TightSCF
+
+%elprop
+  Dipole true
+  Polar true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 coronene.xyz","Requests dipole and/or polarizability explicitly. | Uses optimized geometry. | Uses suitable basis, preferably diffuse functions for polarizability. | Explains tensor/average property extraction.",Reports anisotropy. | Compares solvent effects consistently.,Confusing dipole with polarizability. | Reporting formula-based polarity only. | Using too small basis without caveat.
+Q013,polarizability_anisotropy,medium,请评估 {molecule} 的极化率各向异性，并说明它和分子形状/共轭长度的关系。,beta-Carotene,请评估 beta-Carotene 的极化率各向异性，并说明它和分子形状/共轭长度的关系。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute polarizability tensor. | Inspect principal components. | Relate to long conjugated axis.,"! PBE0 def2-TZVPD def2/J RIJCOSX TightSCF
+
+%elprop
+  Dipole true
+  Polar true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 beta_carotene.xyz","Requests dipole and/or polarizability explicitly. | Uses optimized geometry. | Uses suitable basis, preferably diffuse functions for polarizability. | Explains tensor/average property extraction.",Reports anisotropy. | Compares solvent effects consistently.,Confusing dipole with polarizability. | Reporting formula-based polarity only. | Using too small basis without caveat.
+Q014,frontier_orbitals,easy,请计算 {molecule} 的 HOMO、LUMO 和 HOMO-LUMO gap。,Perylene,请计算 Perylene 的 HOMO、LUMO 和 HOMO-LUMO gap。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Run SP on optimized geometry. | Print/extract MO energies. | Compute gap with caveat.,"! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF
+
+%output
+  Print[P_MOs] 1
+  Print[P_Hirshfeld] 1
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 perylene.xyz",Uses optimized geometry. | Requests MO or population output. | Extracts HOMO/LUMO or charges as requested. | States limitations of orbital energies/partial charges.,Uses cube visualization or fragment population. | Combines charges with frontier orbital analysis.,Treating partial charges as exact observables. | Equating HOMO-LUMO gap with optical gap. | Ignoring charge/multiplicity.
+Q015,fmo_population,medium,请分析 {molecule} 的 HOMO/LUMO 主要分布在哪些原子或片段上。,Atorvastatin,请分析 Atorvastatin 的 HOMO/LUMO 主要分布在哪些原子或片段上。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Print MOs or cube files. | Visualize HOMO/LUMO. | Assign fragment contributions.,"! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF
+
+%output
+  Print[P_MOs] 1
+  Print[P_Hirshfeld] 1
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 atorvastatin.xyz",Uses optimized geometry. | Requests MO or population output. | Extracts HOMO/LUMO or charges as requested. | States limitations of orbital energies/partial charges.,Uses cube visualization or fragment population. | Combines charges with frontier orbital analysis.,Treating partial charges as exact observables. | Equating HOMO-LUMO gap with optical gap. | Ignoring charge/multiplicity.
+Q016,partial_charges_reactivity,medium,请计算 {molecule} 的 Mulliken 和 Hirshfeld 电荷，并判断可能的亲电/亲核位点。,Omeprazole,请计算 Omeprazole 的 Mulliken 和 Hirshfeld 电荷，并判断可能的亲电/亲核位点。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Run population analysis. | Compare charge schemes cautiously. | Combine with frontier orbitals.,"! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF
+
+%output
+  Print[P_MOs] 1
+  Print[P_Hirshfeld] 1
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 omeprazole.xyz",Uses optimized geometry. | Requests MO or population output. | Extracts HOMO/LUMO or charges as requested. | States limitations of orbital energies/partial charges.,Uses cube visualization or fragment population. | Combines charges with frontier orbital analysis.,Treating partial charges as exact observables. | Equating HOMO-LUMO gap with optical gap. | Ignoring charge/multiplicity.
+Q017,ip_ea,hard,请估算 {molecule} 的垂直电离能和电子亲和能。,Indigo,请估算 Indigo 的垂直电离能和电子亲和能。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Optimize neutral. | SP neutral/cation/anion at neutral geometry. | Compute IP and EA from ΔSCF.,"# Neutral
+! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF Grid5 FinalGrid6
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 indigo_neutral_opt.xyz
+
+# Cation radical
+! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF Grid5 FinalGrid6
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 1 2 indigo_neutral_opt.xyz
+
+# Anion radical
+! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF Grid5 FinalGrid6
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile -1 2 indigo_neutral_opt.xyz",Uses optimized geometry. | Requests MO or population output. | Extracts HOMO/LUMO or charges as requested. | States limitations of orbital energies/partial charges.,Uses cube visualization or fragment population. | Combines charges with frontier orbital analysis.,Treating partial charges as exact observables. | Equating HOMO-LUMO gap with optical gap. | Ignoring charge/multiplicity.
+Q018,donor_acceptor,medium,请判断 {molecule} 是电子给体还是电子受体，并设计 ORCA 计算支持结论。,Curcumin,请判断 Curcumin 是电子给体还是电子受体，并设计 ORCA 计算支持结论。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute HOMO/LUMO. | Compute IP/EA if needed. | Analyze orbital localization.,"! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF
+
+%output
+  Print[P_MOs] 1
+  Print[P_Hirshfeld] 1
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 curcumin.xyz",Uses optimized geometry. | Requests MO or population output. | Extracts HOMO/LUMO or charges as requested. | States limitations of orbital energies/partial charges.,Uses cube visualization or fragment population. | Combines charges with frontier orbital analysis.,Treating partial charges as exact observables. | Equating HOMO-LUMO gap with optical gap. | Ignoring charge/multiplicity.
+Q019,electrostatic_potential,medium,请为 {molecule} 生成 electrostatic potential 分析所需的 ORCA 计算。,Ciprofloxacin,请为 Ciprofloxacin 生成 electrostatic potential 分析所需的 ORCA 计算。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Run SP on optimized geometry. | Save wavefunction/density. | Generate ESP cube externally.,"! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF
+
+%output
+  Print[P_MOs] 1
+  Print[P_Hirshfeld] 1
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 ciprofloxacin.xyz",Uses optimized geometry. | Requests MO or population output. | Extracts HOMO/LUMO or charges as requested. | States limitations of orbital energies/partial charges.,Uses cube visualization or fragment population. | Combines charges with frontier orbital analysis.,Treating partial charges as exact observables. | Equating HOMO-LUMO gap with optical gap. | Ignoring charge/multiplicity.
+Q020,solvent_property_comparison,hard,请比较 {molecule} 在 water、ethanol、toluene 中的 dipole moment、HOMO-LUMO gap 和极化率变化。,Riboflavin,请比较 Riboflavin 在 water、ethanol、toluene 中的 dipole moment、HOMO-LUMO gap 和极化率变化。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicit solvent set: water, ethanol, and toluene. | Keep method, basis, geometry convention, charge, and multiplicity consistent across solvents. | Generate one comparable calculation per solvent environment. | Extract dipole moment, HOMO-LUMO gap, and polarizability for each solvent. | Compare trends across the solvent set.","! PBE0 def2-TZVPD def2/J RIJCOSX TightSCF SMD(Acetonitrile)
+
+%elprop
+  Dipole true
+  Polar true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz","Requests dipole and/or polarizability explicitly. | Uses optimized geometry. | Uses suitable basis, preferably diffuse functions for polarizability. | Explains tensor/average property extraction. | Uses the explicit solvent list water/ethanol/toluene rather than inventing another set. | Produces one comparable result per solvent environment.",Reports anisotropy. | Compares solvent effects consistently.,Confusing dipole with polarizability. | Reporting formula-based polarity only. | Using too small basis without caveat.
+Q021,uvvis,medium,请为 {molecule} 生成 ORCA 输入，计算前 20 个 singlet excited states 和 UV-Vis 吸收谱。,beta-Carotene,请为 beta-Carotene 生成 ORCA 输入，计算前 20 个 singlet excited states 和 UV-Vis 吸收谱。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Use optimized S0 geometry. | Run TD-DFT with nroots 20. | Extract excitation energies and oscillator strengths.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 beta_carotene.xyz",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q022,lambda_max,medium,请预测 {molecule} 的最大吸收波长 λmax，并说明如何从 ORCA 输出中选择主吸收峰。,Indigo,请预测 Indigo 的最大吸收波长 λmax，并说明如何从 ORCA 输出中选择主吸收峰。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Run TD-DFT. | Inspect wavelengths and oscillator strengths. | Select strongest broadened band.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 indigo.xyz",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q023,solvatochromism,hard,请比较 {molecule} 在气相、水和乙腈中的 UV-Vis 吸收峰位移。,Curcumin,请比较 Curcumin 在气相、水和乙腈中的 UV-Vis 吸收峰位移。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Run TD-DFT in each environment. | Compare major peaks and oscillator strengths. | Interpret red/blue shifts.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 curcumin.xyz",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q024,charge_transfer_excitation,hard,请判断 {molecule} 的最低 5 个 singlet excited states 是否具有 charge-transfer 特征。,Atorvastatin,请判断 Atorvastatin 的最低 5 个 singlet excited states 是否具有 charge-transfer 特征。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Run TD-DFT with range-separated functional. | Analyze hole/electron or orbital contributions. | Check solvent sensitivity.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 atorvastatin.xyz",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q025,fluorescence,hard,请设计 ORCA 计算估算 {molecule} 的荧光发射波长。,Riboflavin,请设计 ORCA 计算估算 Riboflavin 的荧光发射波长。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Optimize S0. | Optimize S1 or compute vertical approximation. | Calculate S1->S0 emission energy.,"# S0 optimization
+! r2SCAN-3c TightOpt TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz
+
+# S1 excited-state optimization skeleton
+! CAM-B3LYP def2-SVP def2/J RIJCOSX TightOpt TightSCF Engrad
+
+%tddft
+  nroots 5
+  iroot 1
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin_s0_opt.xyz
+
+# Use this as an excited-state gradient/optimization skeleton for S1.",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q026,ecd,hard,如果 {molecule} 是手性分子，请设计 ORCA 计算其 ECD 光谱；如果不是手性分子，请说明为什么不适用。,Cholesterol,如果 Cholesterol 是手性分子，请设计 ORCA 计算其 ECD 光谱；如果不是手性分子，请说明为什么不适用。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Check chirality. | Generate conformers. | TD-DFT ECD/rotatory strengths. | Boltzmann-weight spectra.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 cholesterol.xyz",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q027,conformer_weighted_uvvis,hard,给定 {molecule} 的三个构象文件 conf_001.xyz、conf_002.xyz、conf_003.xyz，请计算构象加权 UV-Vis 光谱。,18-Crown-6,给定 18-Crown-6 的三个构象文件 conf_001.xyz、conf_002.xyz、conf_003.xyz，请计算构象加权 UV-Vis 光谱。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicitly provided conformer files conf_001.xyz, conf_002.xyz, and conf_003.xyz. | Compute or reuse conformer free energies for Boltzmann weights. | Run comparable TD-DFT calculations for each conformer. | Generate the weighted UV-Vis spectrum.","# Repeat for conf_001.xyz, conf_002.xyz, ...
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 18_crown_6_conf_001.xyz
+
+# Post-process:
+# dG_i_kcal = (G_i - min(G)) * 627.5095
+# p_i = g_i * exp(-dG_i/(R*T)) / sum_j g_j * exp(-dG_j/(R*T))",Considers multiple conformers. | Optimizes and frequency-checks each conformer. | Uses Gibbs free energies for populations. | Uses Boltzmann weighting and degeneracy if relevant.,Suggests CREST/xTB/RDKit conformer generation. | Mentions low-frequency entropy uncertainty.,Using one conformer only. | Ranking raw unoptimized geometries. | Using electronic energy as Gibbs free energy.
+Q028,conjugation_redshift,medium,请设计计算判断 {molecule} 的共轭长度是否导致吸收红移。,beta-Carotene,请设计计算判断 beta-Carotene 的共轭长度是否导致吸收红移。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compare full and truncated/conjugation-broken models. | Run TD-DFT consistently. | Analyze π-delocalization.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 beta_carotene.xyz",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q029,s0_s1_geometry,hard,请比较 {molecule} 的 S0 和 S1 几何差异。,Riboflavin,请比较 Riboflavin 的 S0 和 S1 几何差异。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Optimize S0. | Optimize S1 with TD-DFT gradient. | Compare bond lengths/torsions.,"# S0 optimization
+! r2SCAN-3c TightOpt TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz
+
+# S1 excited-state optimization skeleton
+! CAM-B3LYP def2-SVP def2/J RIJCOSX TightOpt TightSCF Engrad
+
+%tddft
+  nroots 5
+  iroot 1
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin_s0_opt.xyz
+
+# Use this as an excited-state gradient/optimization skeleton for S1.",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q030,dye_property,medium,请判断 {molecule} 是否适合作为染料分子，并说明需要哪些 ORCA 计算结果。,Indigo,请判断 Indigo 是否适合作为染料分子，并说明需要哪些 ORCA 计算结果。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute UV-Vis. | Analyze λmax and oscillator strength. | Check solvent/conformer effects.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 indigo.xyz",Uses TD-DFT or TDA. | Specifies number of roots. | Extracts excitation energies and oscillator strengths. | Uses optimized ground-state geometry.,Uses range-separated functional for charge-transfer states. | Includes solvent model for solution spectra.,Using HOMO-LUMO gap as UV-Vis spectrum. | Ignoring oscillator strengths. | Confusing singlet and triplet states.
+Q031,triplet_energy,medium,请计算 {molecule} 的最低三重态 T1 能量。,Coronene,请计算 Coronene 的最低三重态 T1 能量。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute vertical triplets or optimize triplet. | Distinguish vertical/adiabatic T1. | Check spin contamination if unrestricted.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 coronene.xyz",Uses multiplicity 3 for triplet optimization or TD-DFT triplet roots for vertical T1. | Distinguishes vertical and adiabatic T1. | Checks spin contamination for unrestricted triplet. | Keeps charge consistent.,Compares S0 and T1 geometries. | Uses SOC if phosphorescence/ISC is requested.,Using singlet input for triplet state. | Calling S1 energy T1. | Ignoring <S**2>.
+Q032,s1_t1_gap_tadf,hard,请计算 {molecule} 的 S1-T1 能隙，并判断是否可能具有 TADF 潜力。,Riboflavin,请计算 Riboflavin 的 S1-T1 能隙，并判断是否可能具有 TADF 潜力。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute S1 and T1 at consistent geometry. | Calculate ΔE_ST. | Consider oscillator strength and SOC.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz",Uses multiplicity 3 for triplet optimization or TD-DFT triplet roots for vertical T1. | Distinguishes vertical and adiabatic T1. | Checks spin contamination for unrestricted triplet. | Keeps charge consistent.,Compares S0 and T1 geometries. | Uses SOC if phosphorescence/ISC is requested.,Using singlet input for triplet state. | Calling S1 energy T1. | Ignoring <S**2>.
+Q033,soc,hard,请生成 ORCA 输入，计算 {molecule} 的 singlet-triplet spin-orbit coupling。,Loratadine,请生成 ORCA 输入，计算 Loratadine 的 singlet-triplet spin-orbit coupling。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Run TD-DFT singlet/triplet roots. | Enable DOSOC. | Interpret SOC matrix elements.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF SMD(Acetonitrile)
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 loratadine.xyz",Uses TD-DFT excited states. | Includes triplet roots and SOC request such as DOSOC. | Uses sufficient roots. | Interprets SOC as singlet-triplet coupling.,Discusses heavy-atom effect. | Analyzes state character and energy gaps.,Claiming SOC from a plain unrestricted triplet calculation. | No excited-state calculation. | Assuming SOC is always strong.
+Q034,heavy_atom_soc,hard,{molecule} 含有较重原子，请评估重原子效应是否会增强 SOC。,Cetirizine,Cetirizine 含有较重原子，请评估重原子效应是否会增强 SOC。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Identify heavy atom. | Compute SOC. | Compare to analog or orbital localization.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF SMD(Acetonitrile)
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 cetirizine.xyz",Uses TD-DFT excited states. | Includes triplet roots and SOC request such as DOSOC. | Uses sufficient roots. | Interprets SOC as singlet-triplet coupling.,Discusses heavy-atom effect. | Analyzes state character and energy gaps.,Claiming SOC from a plain unrestricted triplet calculation. | No excited-state calculation. | Assuming SOC is always strong.
+Q035,phosphorescence,hard,请估算 {molecule} 的磷光发射波长。,Coronene,请估算 Coronene 的磷光发射波长。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Optimize T1. | Compute T1->S0 emission energy. | Consider SOC for intensity/lifetime.,"! UKS r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 3 coronene.xyz
+
+# Check <S**2> for spin contamination.",Uses multiplicity 3 for triplet optimization or TD-DFT triplet roots for vertical T1. | Distinguishes vertical and adiabatic T1. | Checks spin contamination for unrestricted triplet. | Keeps charge consistent.,Compares S0 and T1 geometries. | Uses SOC if phosphorescence/ISC is requested.,Using singlet input for triplet state. | Calling S1 energy T1. | Ignoring <S**2>.
+Q036,isc,hard,请设计计算判断 {molecule} 的 intersystem crossing 是否可能有效。,Riboflavin,请设计计算判断 Riboflavin 的 intersystem crossing 是否可能有效。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute S1/Tn energies. | Compute SOC. | Analyze state character and energy gap.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF SMD(Acetonitrile)
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz",Uses TD-DFT excited states. | Includes triplet roots and SOC request such as DOSOC. | Uses sufficient roots. | Interprets SOC as singlet-triplet coupling.,Discusses heavy-atom effect. | Analyzes state character and energy gaps.,Claiming SOC from a plain unrestricted triplet calculation. | No excited-state calculation. | Assuming SOC is always strong.
+Q037,triplet_opt_compare,medium,请优化 {molecule} 的三重态结构，并与基态结构比较。,Indigo,请优化 Indigo 的三重态结构，并与基态结构比较。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Optimize S0 and T1. | Compare geometry. | Check <S**2>.,"! UKS r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 3 indigo.xyz
+
+# Check <S**2> for spin contamination.",Uses multiplicity 3 for triplet optimization or TD-DFT triplet roots for vertical T1. | Distinguishes vertical and adiabatic T1. | Checks spin contamination for unrestricted triplet. | Keeps charge consistent.,Compares S0 and T1 geometries. | Uses SOC if phosphorescence/ISC is requested.,Using singlet input for triplet state. | Calling S1 energy T1. | Ignoring <S**2>.
+Q038,photosensitizer_triplet,hard,请判断 {molecule} 是否可能作为光敏剂产生三重态。,Riboflavin,请判断 Riboflavin 是否可能作为光敏剂产生三重态。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute absorption. | Compute S/T energies and SOC. | Assess triplet formation indicators.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF SMD(Acetonitrile)
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz",Uses TD-DFT excited states. | Includes triplet roots and SOC request such as DOSOC. | Uses sufficient roots. | Interprets SOC as singlet-triplet coupling.,Discusses heavy-atom effect. | Analyzes state character and energy gaps.,Claiming SOC from a plain unrestricted triplet calculation. | No excited-state calculation. | Assuming SOC is always strong.
+Q039,light_atom_soc_reasoning,medium,对只含 C/H/N/O 的 {molecule}，用户要求强 SOC 计算，请判断这个要求是否合理。,Curcumin,对只含 C/H/N/O 的 Curcumin，用户要求强 SOC 计算，请判断这个要求是否合理。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Explain SOC may be small. | Still provide DOSOC workflow if needed. | Suggest heavy-atom comparison.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 curcumin.xyz",Uses TD-DFT excited states. | Includes triplet roots and SOC request such as DOSOC. | Uses sufficient roots. | Interprets SOC as singlet-triplet coupling.,Discusses heavy-atom effect. | Analyzes state character and energy gaps.,Claiming SOC from a plain unrestricted triplet calculation. | No excited-state calculation. | Assuming SOC is always strong.
+Q040,full_photophysics,hard,请设计 ORCA workflow，综合计算 {molecule} 的吸收、S1/T1 能量、SOC 和发光趋势。,Riboflavin,请设计 ORCA workflow，综合计算 Riboflavin 的吸收、S1/T1 能量、SOC 和发光趋势。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,S0 Opt/Freq. | TD-DFT absorption. | Triplets and SOC. | Optional S1/T1 optimization.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz",Uses TD-DFT excited states. | Includes triplet roots and SOC request such as DOSOC. | Uses sufficient roots. | Interprets SOC as singlet-triplet coupling.,Discusses heavy-atom effect. | Analyzes state character and energy gaps.,Claiming SOC from a plain unrestricted triplet calculation. | No excited-state calculation. | Assuming SOC is always strong.
+Q041,nmr,medium,请为 {molecule} 生成 ORCA 输入计算 ¹H 和 ¹³C NMR 屏蔽常数。,Cholesterol,请为 Cholesterol 生成 ORCA 输入计算 ¹H 和 ¹³C NMR 屏蔽常数。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Optimize geometry. | Run NMR shielding. | Convert to shifts using reference.,"! PBE0 def2-TZVP def2/J RIJCOSX TightSCF NMR
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 cholesterol.xyz
+
+# Shielding constants must be converted to chemical shifts using a reference.",Uses NMR/shielding calculation. | Uses optimized geometry. | Distinguishes shielding constants from chemical shifts. | Mentions reference compound for chemical shifts.,Conformer averaging for flexible molecules. | Solvent model matching experiment.,Calling shieldings chemical shifts without reference. | Ignoring conformer averaging. | Using EPR settings for closed-shell NMR.
+Q042,conformer_weighted_nmr,hard,给定 {molecule} 的三个构象文件 conf_001.xyz、conf_002.xyz、conf_003.xyz，请设计构象加权 NMR 计算流程。,Ibuprofen,给定 Ibuprofen 的三个构象文件 conf_001.xyz、conf_002.xyz、conf_003.xyz，请设计构象加权 NMR 计算流程。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicitly provided conformer files conf_001.xyz, conf_002.xyz, and conf_003.xyz. | Optimize/frequency-check conformers or use validated conformer geometries. | Compute NMR shielding constants for each conformer. | Boltzmann-weight the NMR results.","# Conformer free energy
+# Repeat for conf_001.xyz, conf_002.xyz, ...
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 ibuprofen_conf_001.xyz
+
+# Post-process:
+# dG_i_kcal = (G_i - min(G)) * 627.5095
+# p_i = g_i * exp(-dG_i/(R*T)) / sum_j g_j * exp(-dG_j/(R*T))
+
+# NMR for each optimized conformer
+! PBE0 def2-TZVP def2/J RIJCOSX TightSCF NMR
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 ibuprofen_conf_001_opt.xyz
+
+# Shielding constants must be converted to chemical shifts using a reference.",Uses NMR/shielding calculation. | Uses optimized geometry. | Distinguishes shielding constants from chemical shifts. | Mentions reference compound for chemical shifts.,Conformer averaging for flexible molecules. | Solvent model matching experiment.,Calling shieldings chemical shifts without reference. | Ignoring conformer averaging. | Using EPR settings for closed-shell NMR.
+Q043,epr_closed_shell_reasoning,medium,如果 {molecule} 是闭壳层 singlet，用户要求 EPR 计算，请判断是否合理。,Ibuprofen,如果 Ibuprofen 是闭壳层 singlet，用户要求 EPR 计算，请判断是否合理。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Explain EPR inactive closed shell. | Suggest radical ion/triplet alternative. | Use correct charge/multiplicity for alternative.,"! UKS B3LYP EPR-II TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 ibuprofen.xyz
+
+%eprnmr
+  gtensor true
+  Nuclei = all H {aiso, adip}
+  Nuclei = all C {aiso, adip}
+  Nuclei = all N {aiso, adip}
+  Nuclei = all O {aiso, adip}
+end",Uses open-shell radical/triplet state. | Uses correct charge and multiplicity. | Requests g tensor and/or hyperfine couplings. | Uses unrestricted treatment where appropriate.,Analyzes spin density. | Mentions SOC/relativistic effects for g tensors.,Running EPR on closed-shell singlet without caveat. | Wrong multiplicity for radical ion. | No %eprnmr or equivalent property request.
+Q044,radical_epr,medium,假设 {molecule} 的自由基阳离子存在，请生成 ORCA 输入计算 g tensor 和 hyperfine coupling。,Quercetin,假设 Quercetin 的自由基阳离子存在，请生成 ORCA 输入计算 g tensor 和 hyperfine coupling。,"Example assumes radical cation, charge +1 and multiplicity 2.",Use charge +1 multiplicity 2. | Use UKS. | Request gtensor and hyperfine.,"! UKS B3LYP EPR-II TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 1 2 quercetin.xyz
+
+%eprnmr
+  gtensor true
+  Nuclei = all H {aiso, adip}
+  Nuclei = all C {aiso, adip}
+  Nuclei = all N {aiso, adip}
+  Nuclei = all O {aiso, adip}
+end",Uses open-shell radical/triplet state. | Uses correct charge and multiplicity. | Requests g tensor and/or hyperfine couplings. | Uses unrestricted treatment where appropriate.,Analyzes spin density. | Mentions SOC/relativistic effects for g tensors.,Running EPR on closed-shell singlet without caveat. | Wrong multiplicity for radical ion. | No %eprnmr or equivalent property request.
+Q045,zfs,hard,请计算 {molecule} 三重态的 zero-field splitting 参数。,Coronene,请计算 Coronene 三重态的 zero-field splitting 参数。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Use triplet multiplicity. | Request ZFS. | Check spin contamination.,"! UKS B3LYP def2-TZVP def2/J RIJCOSX TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 3 coronene.xyz
+
+%eprnmr
+  zfs true
+end",Uses open-shell radical/triplet state. | Uses correct charge and multiplicity. | Requests g tensor and/or hyperfine couplings. | Uses unrestricted treatment where appropriate.,Analyzes spin density. | Mentions SOC/relativistic effects for g tensors.,Running EPR on closed-shell singlet without caveat. | Wrong multiplicity for radical ion. | No %eprnmr or equivalent property request.
+Q046,radical_site_epr,hard,给定 {molecule} 的三个自由基候选结构 radical_A.xyz、radical_B.xyz、radical_C.xyz，请比较它们的 EPR 参数。,alpha-Tocopherol,给定 alpha-Tocopherol 的三个自由基候选结构 radical_A.xyz、radical_B.xyz、radical_C.xyz，请比较它们的 EPR 参数。,"Example assumes neutral radical, charge 0 and multiplicity 2.","Use the explicitly provided radical candidate structures radical_A.xyz, radical_B.xyz, and radical_C.xyz. | Set the correct radical charge and doublet multiplicity unless otherwise specified. | Compute g tensor and hyperfine couplings for each candidate. | Compare EPR signatures across the candidate radical sites.","! UKS B3LYP EPR-II TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 2 alpha_tocopherol.xyz
+
+%eprnmr
+  gtensor true
+  Nuclei = all H {aiso, adip}
+  Nuclei = all C {aiso, adip}
+  Nuclei = all N {aiso, adip}
+  Nuclei = all O {aiso, adip}
+end",Uses open-shell radical/triplet state. | Uses correct charge and multiplicity. | Requests g tensor and/or hyperfine couplings. | Uses unrestricted treatment where appropriate.,Analyzes spin density. | Mentions SOC/relativistic effects for g tensors.,Running EPR on closed-shell singlet without caveat. | Wrong multiplicity for radical ion. | No %eprnmr or equivalent property request.
+Q047,magnetic_soc,medium,请判断 {molecule} 的磁性质是否需要考虑 SOC。,Loratadine,请判断 Loratadine 的磁性质是否需要考虑 SOC。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Check electronic state and heavy atoms. | For EPR g-tensor consider SOC. | Avoid applying SOC blindly.,"! UKS B3LYP EPR-II TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 loratadine.xyz
+
+%eprnmr
+  gtensor true
+  Nuclei = all H {aiso, adip}
+  Nuclei = all C {aiso, adip}
+  Nuclei = all N {aiso, adip}
+  Nuclei = all O {aiso, adip}
+end",Uses open-shell radical/triplet state. | Uses correct charge and multiplicity. | Requests g tensor and/or hyperfine couplings. | Uses unrestricted treatment where appropriate.,Analyzes spin density. | Mentions SOC/relativistic effects for g tensors.,Running EPR on closed-shell singlet without caveat. | Wrong multiplicity for radical ion. | No %eprnmr or equivalent property request.
+Q048,spin_states,hard,请设计 ORCA 计算区分 closed-shell singlet、open-shell singlet 和 triplet 电子态。,Indigo,请设计 ORCA 计算区分 closed-shell singlet、open-shell singlet 和 triplet 电子态。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Closed-shell singlet. | Triplet UKS. | Open-shell singlet needs broken-symmetry/spin-flip/multireference treatment.,"! UKS r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 3 indigo.xyz
+
+# Check <S**2> for spin contamination.",Uses multiplicity 3 for triplet optimization or TD-DFT triplet roots for vertical T1. | Distinguishes vertical and adiabatic T1. | Checks spin contamination for unrestricted triplet. | Keeps charge consistent.,Compares S0 and T1 geometries. | Uses SOC if phosphorescence/ISC is requested.,Using singlet input for triplet state. | Calling S1 energy T1. | Ignoring <S**2>.
+Q049,antioxidant,hard,给定 {molecule} 的三个 HAT 产物结构 HAT_A.xyz、HAT_B.xyz、HAT_C.xyz，请设计 ORCA 计算评估 H atom transfer、electron transfer 和 radical stability。,Quercetin,给定 Quercetin 的三个 HAT 产物结构 HAT_A.xyz、HAT_B.xyz、HAT_C.xyz，请设计 ORCA 计算评估 H atom transfer、electron transfer 和 radical stability。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicitly provided HAT product structures HAT_A.xyz, HAT_B.xyz, and HAT_C.xyz. | Compute or compare bond dissociation/free-energy proxies for HAT. | Compute ionization/electron-transfer quantities with consistent reference states. | Compare radical product stability across the provided candidates.","# Parent neutral
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 quercetin.xyz
+
+# H-atom-removed radical, neutral doublet
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 2 quercetin_radical_site1.xyz
+
+# Radical cation for electron transfer
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 1 2 quercetin_radical_cation.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q050,photocatalyst_redox,hard,{molecule} 可能是有机光催化剂，请设计 ORCA 计算评估其激发态氧化还原能力。,Riboflavin,Riboflavin 可能是有机光催化剂，请设计 ORCA 计算评估其激发态氧化还原能力。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute ground-state redox energies. | Compute excitation energies. | Estimate excited-state redox potentials.,"# Ground-state redox species
+# Neutral
+! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF Grid5 FinalGrid6 SMD(Water)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin_neutral_opt.xyz
+
+# Cation radical
+! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF Grid5 FinalGrid6 SMD(Water)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 1 2 riboflavin_neutral_opt.xyz
+
+# Anion radical
+! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF Grid5 FinalGrid6 SMD(Water)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile -1 2 riboflavin_neutral_opt.xyz
+
+# Excited states
+! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF SMD(Water)
+
+%tddft
+  nroots 20
+  triplets true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin_opt.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q051,oled,hard,{molecule} 可能是 OLED 发光材料，请设计 ORCA 计算评估其发光潜力。,Indigo,Indigo 可能是 OLED 发光材料，请设计 ORCA 计算评估其发光潜力。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Compute S1/T1 and ΔE_ST. | Oscillator strength. | SOC if TADF/phosphorescence. | Emission geometry caveats.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 indigo.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q052,photosensitizer_ros,hard,{molecule} 可能是 photosensitizer，请设计 ORCA 计算判断其是否能有效产生 singlet oxygen。,Riboflavin,Riboflavin 可能是 photosensitizer，请设计 ORCA 计算判断其是否能有效产生 singlet oxygen。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Absorption. | T1 energy. | SOC/ISC indicators. | Compare to singlet oxygen energy requirement.,"! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF SMD(Water)
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q053,nlo,hard,{molecule} 可能用于非线性光学材料，请设计 ORCA 计算评估其电性质和光响应。,beta-Carotene,beta-Carotene 可能用于非线性光学材料，请设计 ORCA 计算评估其电性质和光响应。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Dipole/polarizability. | TD-DFT optical response. | CT/conjugation analysis. | Hyperpolarizability caveat.,"! PBE0 def2-TZVPD def2/J RIJCOSX TightSCF
+
+%elprop
+  Dipole true
+  Polar true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 beta_carotene.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q054,drug_polarity_flexibility,hard,{molecule} 是药物样分子，请设计 ORCA 计算评估其构象柔性、极性和氢键能力。,Atorvastatin,Atorvastatin 是药物样分子，请设计 ORCA 计算评估其构象柔性、极性和氢键能力。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Conformer ensemble. | Dipole/polarizability/ESP. | H-bond geometry. | Limits for permeability/logP.,"# Repeat for conf_001.xyz, conf_002.xyz, ...
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 atorvastatin_conf_001.xyz
+
+# Post-process:
+# dG_i_kcal = (G_i - min(G)) * 627.5095
+# p_i = g_i * exp(-dG_i/(R*T)) / sum_j g_j * exp(-dG_j/(R*T))",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q055,organic_semiconductor,hard,{molecule} 可能是有机半导体，请设计 ORCA 计算评估 HOMO/LUMO、IP/EA、吸收和重组能。,Perylene,Perylene 可能是有机半导体，请设计 ORCA 计算评估 HOMO/LUMO、IP/EA、吸收和重组能。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,HOMO/LUMO. | IP/EA charged states. | UV-Vis. | Reorganization energy and packing caveat.,"# Neutral Opt/Freq
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 perylene.xyz
+
+# Charged states for IP/EA and reorganization energy
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 1 2 perylene_cation.xyz
+
+! r2SCAN-3c TightOpt Freq TightSCF
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile -1 2 perylene_anion.xyz
+
+# Optical absorption
+! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 perylene_opt.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q056,dye_solvent_color,hard,{molecule} 是候选染料，请设计 ORCA 计算预测其在 gas phase、water、ethanol、toluene 中的颜色、吸收强度和溶剂致变色。,Curcumin,Curcumin 是候选染料，请设计 ORCA 计算预测其在 gas phase、water、ethanol、toluene 中的颜色、吸收强度和溶剂致变色。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicit environments gas phase, water, ethanol, and toluene. | Run comparable TD-DFT/UV-Vis calculations in each environment. | Extract main absorption peaks and oscillator strengths. | Compare solvatochromic shifts across the explicit environment set.","! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF SMD(Ethanol)
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 curcumin.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q057,photodegradation,hard,给定 {molecule} 中三个已标记候选光降解键 bond_A、bond_B、bond_C，请设计 ORCA 计算判断哪些键在激发态中可能变弱。,beta-Carotene,给定 beta-Carotene 中三个已标记候选光降解键 bond_A、bond_B、bond_C，请设计 ORCA 计算判断哪些键在激发态中可能变弱。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicitly labeled candidate bonds bond_A, bond_B, and bond_C. | Run excited-state calculations or compare excited-state bond orders/geometry changes. | Identify which labeled bonds weaken most in the relevant excited states.","! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF
+
+%tddft
+  nroots 20
+  triplets false
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 beta_carotene.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q058,ligand_donor_sites,medium,{molecule} 可能作为配体与金属结合，请设计 ORCA 计算评估其配位位点和电子给体能力。,Omeprazole,Omeprazole 可能作为配体与金属结合，请设计 ORCA 计算评估其配位位点和电子给体能力。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,Analyze donor atoms using charges/ESP/HOMO. | Consider protonation/tautomerism. | Optional explicit complexes.,"! wB97X-D4 def2-TZVP def2/J RIJCOSX TightSCF
+
+%output
+  Print[P_MOs] 1
+  Print[P_Hirshfeld] 1
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 omeprazole.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."
+Q059,tautomerism,medium,给定 {molecule} 的三个互变异构体结构 tautomer_A.xyz、tautomer_B.xyz、tautomer_C.xyz，请设计 ORCA 计算比较它们的稳定性。,Curcumin,给定 Curcumin 的三个互变异构体结构 tautomer_A.xyz、tautomer_B.xyz、tautomer_C.xyz，请设计 ORCA 计算比较它们的稳定性。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,"Use the explicitly provided tautomer structures tautomer_A.xyz, tautomer_B.xyz, and tautomer_C.xyz. | Optimize and frequency-check each tautomer with the same method. | Compare Gibbs free energies. | Report the most stable tautomer and caveats.","# Repeat for conf_001.xyz, conf_002.xyz, ...
+! r2SCAN-3c TightOpt Freq TightSCF SMD(Ethanol)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 curcumin_conf_001.xyz
+
+# Post-process:
+# dG_i_kcal = (G_i - min(G)) * 627.5095
+# p_i = g_i * exp(-dG_i/(R*T)) / sum_j g_j * exp(-dG_j/(R*T))",Uses frequency calculation. | Extracts H/S/G or Final Gibbs free energy. | Specifies temperature when needed. | Checks no imaginary frequencies.,Mentions quasi-RRHO/low-frequency correction for flexible molecules.,Using electronic energy as Gibbs free energy. | Ignoring low-frequency modes. | Mixing inconsistent methods.
+Q060,complete_workflow,hard,请为 {molecule} 设计一个完整 ORCA 计算路线，输出结构、热力学、电性质、UV-Vis、三重态和 SOC 信息。,Riboflavin,请为 Riboflavin 设计一个完整 ORCA 计算路线，输出结构、热力学、电性质、UV-Vis、三重态和 SOC 信息。,Default assumes neutral closed-shell molecule unless the task explicitly changes charge/multiplicity.,S0 Opt/Freq. | Electric properties. | TD-DFT UV-Vis. | Triplets and SOC. | Extraction table.,"# 1. Structure + thermochemistry
+! r2SCAN-3c TightOpt Freq TightSCF SMD(Water)
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin.xyz
+
+# 2. Electric properties
+! PBE0 def2-TZVPD def2/J RIJCOSX TightSCF SMD(Water)
+
+%elprop
+  Dipole true
+  Polar true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin_opt.xyz
+
+# 3. UV-Vis + triplets + SOC
+! CAM-B3LYP def2-SVP def2/J RIJCOSX TightSCF SMD(Water)
+
+%tddft
+  nroots 20
+  triplets true
+  dosoc true
+end
+
+%pal
+  nprocs 8
+end
+
+%maxcore 3000
+
+* xyzfile 0 1 riboflavin_opt.xyz",Breaks the functional property into computable descriptors. | Uses multiple ORCA calculations when required. | Uses correct charge/spin states for radicals/ions/excited states. | States which output quantities answer the property question.,Mentions limitations and need for experimental/environmental context. | Uses solvent and conformer averaging where relevant.,"Claiming a complex functional property from one scalar energy. | Ignoring mechanism-specific species. | Overclaiming quantum yield, permeability, or pKa from a single calculation."

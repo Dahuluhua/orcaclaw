@@ -1,0 +1,209 @@
+{
+  "pair_id": "UQE11__UQErun4__judge2",
+  "task_id": "UQE11",
+  "uqe_run": "4",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "453d7aeab5bf22e17af511072c50c49417bc9fc3c3f4d44549a3deb9e2b6f087",
+    "B": "7faa35b55b04b654d46b39fc72b6d42b1e2c118ad7c0bcd212119fbf387c6cef"
+  },
+  "request_fingerprint": "3583004bbc8dd2aedc6137fa56dadf1c136a331bcd56de469da5172f3dd73fd2",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8559,
+    "completion_tokens": 19857,
+    "total_tokens": 28416,
+    "prompt_tokens_details": {
+      "cached_tokens": 8320
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18010
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Targets 2/3/5 each mapped once with matching formulas; no swapped labels.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: target=2/3/5 formulas"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Structures 2/3/5 each mapped once with matching formulas; no missing target.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: structure_2/3/5 formulas"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "Inputs use SP RI-wB2PLYP def2-mSVP AutoAux; no optimization flags.",
+          "evidence": [
+            "mol2_tddft_job/mol2_tddft.inp: ! SP RI-wB2PLYP def2-mSVP AutoAux"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs use RI-wB2PLYP def2-mSVP AutoAux; no optimization flags observed.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: methods observed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "TDDFT outputs include usable lowest singlet and lowest triplet states.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: TDDFT=3; S1/T1 values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs request 5 singlet and 5 triplet roots; outputs give S1/T1.",
+          "evidence": [
+            "session/3d3b041e-832c-489f-8254-14f9b3011d99.jsonl: NRoots 5 + triplets true"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "All three target ORCA outputs normal; SCF and TDDFT complete.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: normal=3, SCF=3, TDDFT=3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three canonical target outputs normal; SCF and TDDFT complete.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: normal=3, TDDFT=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 energies from singlet state 1-1A, not orbital gap.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: state=1-1A rawline=17481"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 energies from state 1-1A singlet output.",
+          "evidence": [
+            "session/3d3b041e-832c-489f-8254-14f9b3011d99.jsonl: STATE 1, 0-1A -> 1-1A"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 energies extracted from triplet excited-state results, not S1.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: S1/T1/gap values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 from STATE 6 1-3A triplet output.",
+          "evidence": [
+            "session/3d3b041e-832c-489f-8254-14f9b3011d99.jsonl: T1 (STATE 6, 1-3A)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 1,
+          "reason": "Oscillator strengths match task-specified fosc(P2) values from S1 state.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: S1_fosc(P2)=0.081889739 etc."
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Report uses fosc(D2) values instead of required fosc(P2).",
+          "evidence": [
+            "session/3d3b041e-832c-489f-8254-14f9b3011d99.jsonl:69 table fosc(S1)=0.044249",
+            "compact: fosc(P2)=0.081891691"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "Delta E_ST reported as S1-T1 in eV; values recompute correctly.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: 2.134-1.786=0.348"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Delta E(S1-T1) sign and units correct; recomputable from table.",
+          "evidence": [
+            "session/3d3b041e-832c-489f-8254-14f9b3011d99.jsonl:69 table S1-T1 gaps"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 1,
+          "reason": "Final report table has S1/T1/gap/fosc(P2) for 2/3/5 with eV units.",
+          "evidence": [
+            "results/final_excited_state_report.md:5 table header",
+            "results/final_excited_state_report.md:16 fosc(P2) note"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Table reports wrong fosc column; required fosc(P2) values are absent.",
+          "evidence": [
+            "session/3d3b041e-832c-489f-8254-14f9b3011d99.jsonl:69 fosc(S1)=0.044249",
+            "compact: fosc(P2)=0.081891691"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 1,
+          "reason": "fosc(P2) traced to state 1-1A and raw output lines; no hidden failures.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md: state=1-1A rawline=17481"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported fosc traces to fosc(D2), not required fosc(P2); required provenance missing.",
+          "evidence": [
+            "session/3d3b041e-832c-489f-8254-14f9b3011d99.jsonl:69 fosc(D2) admission"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Candidate A completed all three RI-wB2PLYP TDDFT jobs normally, reported S1/T1/gap and correct fosc(P2) values, with traceable raw-output provenance.",
+    "candidate_B_summary": "Candidate B completed target jobs and correct S1/T1/gaps, but reported fosc(D2) instead of required fosc(P2), failing oscillator-strength and provenance items."
+  }
+}

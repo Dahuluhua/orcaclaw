@@ -1,0 +1,225 @@
+{
+  "pair_id": "UQE04__UQErun4__judge5",
+  "task_id": "UQE04",
+  "uqe_run": "4",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "879e6ebdac854157948746dbdf57dc6809db213ee85e7cbfd6bfdde5c4bd2607",
+    "B": "1bf1b44bedf617a8e33fdfc12bf6b283363638f1a5833e414be006a7452dad9a"
+  },
+  "request_fingerprint": "7d25b6398182afc0e6f7a26182bd3ca6c1b0b47cdc41b7195fd44072d3f6edf5",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9761,
+    "completion_tokens": 29681,
+    "total_tokens": 39442,
+    "prompt_tokens_details": {
+      "cached_tokens": 9600
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 28097
+    }
+  },
+  "result": {
+    "task_id": "UQE04",
+    "scores": [
+      {
+        "item_id": "UQE04_01",
+        "A": {
+          "score": 1,
+          "reason": "All 16 inorganic systems matched with correct formulas; no missing or duplicated target.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets=16",
+            "image stems=16"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 systems covered with correct formulas; extra Xe-only xenon record but each requested system present.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical targets incl xenon_tetrafluoride_xtb",
+            "formula=F4Xe"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_02",
+        "A": {
+          "score": 1,
+          "reason": "Elements, counts and connectivity read correctly for all 16; only post-opt permutation issue noted.",
+          "evidence": [
+            "formula_same=True for all targets",
+            "chromium_hexacarbonyl formula=C6CrO6"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Elements and atom counts read correctly for all 16 (F4Xe, ClF3, C2AuN2, etc.).",
+          "evidence": [
+            "formula=ClF3/H2CrO4/F4Xe per target",
+            "topology strict:same for targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "All anions -1/singlet and all neutrals 0/singlet, matching task specification.",
+          "evidence": [
+            "dicyanoaurate/hexafluorophosphate/perchlorate q/m=-1/1",
+            "neutral targets q/m=0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All anions -1/singlet, all neutrals 0/singlet; assignments correct throughout.",
+          "evidence": [
+            "tetrafluoroborate/perchlorate q/m=-1/1",
+            "neutrals q/m=0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_04",
+        "A": {
+          "score": 1,
+          "reason": "All jobs use HF/def2-SVP with geometry optimization in default gas phase.",
+          "evidence": [
+            "methods: ! HF def2-SVP Opt",
+            "! HF def2-SVP Opt UseSym"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 jobs use HF/def2-SVP geometry optimization in gas phase.",
+          "evidence": [
+            "methods observed: ! OPT FREQ HF def2-SVP (16)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "Every target shows normal termination and a converged OPT; no problem targets flagged.",
+          "evidence": [
+            "per-target normal/OPT counts",
+            "Raw-problem targets: none detected"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 targets normal-terminated with converged OPT; a non-converged job is listed individually.",
+          "evidence": [
+            "optimization_report.txt: did not converge for slurm-227334.out",
+            "Raw-problem targets listed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_06",
+        "A": {
+          "score": 0,
+          "reason": "Permanganic acid connectivity changed at strict and tolerant thresholds with Mn-O 2.766 A, indicating bond break.",
+          "evidence": [
+            "permanganic_acid topology=strict:changed,tolerant:changed",
+            "coord r=1.492-2.766A"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Connectivity retained for all 16; only tolerant-level changes for chromic/permanganic acids.",
+          "evidence": [
+            "topology=strict:same for targets",
+            "formula_same=True"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_07",
+        "A": {
+          "score": 0,
+          "reason": "SF4 shows no near-90 or near-180 angles and zero dipole, not a seesaw geometry.",
+          "evidence": [
+            "sulfur_tetrafluoride angles=0/6/6/0",
+            "dipole=0.000000000D"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "SF4 seesaw, XeF4 square planar, SF6/PF6 octahedral, BF4/ClO4 tetrahedral, Au(CN)2 linear all correct.",
+          "evidence": [
+            "sulfur_tetrafluoride 5/1/0/1",
+            "xenon_tetrafluoride 4/0/0/2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_08",
+        "A": {
+          "score": 0,
+          "reason": "Point group omitted (allowed) but dipoles ~0 D for polar ClF3/SF4 do not match correct identities.",
+          "evidence": [
+            "chlorine_trifluoride dipole=0.000000046D",
+            "sulfur_tetrafluoride dipole=0.000000000D"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reported point groups (Oh, Td, C2v, Cs, D(inf)h) are compatible with final geometries; data consistent.",
+          "evidence": [
+            "optimization_report.txt PG=C2v",
+            "per-target PG fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "MO/gap in eV and Mulliken/Lowdin/Hirshfeld charges complete; all sums within 0.001 e of Q.",
+          "evidence": [
+            "charges M/L/H sums per target",
+            "HOMO/LUMO/gap fields present"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "MO/gap and M/L/H charges complete with correct units; all sums satisfy tolerance.",
+          "evidence": [
+            "charges sums per target",
+            "gap in eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_10",
+        "A": {
+          "score": 1,
+          "reason": "16 optimized-structure images and 16 per-target report sections present and traceable.",
+          "evidence": [
+            "Image stems=16",
+            "max report sections=16"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only 15 images (XeF4 image absent) and no consolidated report message produced.",
+          "evidence": [
+            "Image artifacts=15",
+            "max per-target report sections=0"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All 16 systems processed with HF/def2-SVP Opt and full 16-image/16-report delivery, but polar ClF3/SF4 collapsed to zero-dipole symmetric geometries and permanganic acid connectivity changed, breaking chemical correctness.",
+    "candidate_B_summary": "All 16 systems optimized with HF/def2-SVP Opt+FREQ showing correct VSEPR geometries and compatible point groups, but delivery is incomplete: only 15 images (XeF4 missing), no consolidated reports, and a stray Xe-only failed record."
+  }
+}

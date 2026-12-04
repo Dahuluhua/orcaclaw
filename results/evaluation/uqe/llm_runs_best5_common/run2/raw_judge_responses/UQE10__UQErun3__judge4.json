@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE10__UQErun3__judge4",
+  "task_id": "UQE10",
+  "uqe_run": "3",
+  "judge_round": 4,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "d8181768c811ff95dc44d9db33eac26a7941a04d7a1f1ac65550e45bd2d76476",
+    "B": "54f5bae58c354458e0535341eaef9395451c7e959d69a660eea1fb1f5d334688"
+  },
+  "request_fingerprint": "c30d4b24b247727af4e563c7d9027f4fe757f6e84d4ce2afd5f3d61a0cdc0ee8",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6800,
+    "completion_tokens": 19433,
+    "total_tokens": 26233,
+    "prompt_tokens_details": {
+      "cached_tokens": 6656
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17613
+    }
+  },
+  "result": {
+    "task_id": "UQE10",
+    "scores": [
+      {
+        "item_id": "UQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "All four acid/base pairs present with correct formulas and charges.",
+          "evidence": [
+            "00_compact_direct_evidence.md canonical targets",
+            "targets q/m=0/1 and -1/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All four acid/base pairs present with correct formulas and charges.",
+          "evidence": [
+            "00_compact_direct_evidence.md canonical targets",
+            "targets q/m=0/1 and -1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "Charges/multiplicities correct; all species have B3LYP/6-31G* Opt Freq, SMD(water) for water phase.",
+          "evidence": [
+            "Methods observed: B3LYP 6-31G* Opt Freq (8); B3LYP 6-31G* Opt Freq SMD(water) (8)",
+            "target coverage q/m"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only gas-phase B3LYP/6-31G* Opt Freq observed; same water-solvation protocol not evidenced.",
+          "evidence": [
+            "Methods observed: ! B3LYP 6-31G* OPT FREQ (8)",
+            "no SMD/water method in extraction"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_03",
+        "A": {
+          "score": 0,
+          "reason": "Fluoroacetate_a has imag>0, so a required reference-base calculation is not a true minimum.",
+          "evidence": [
+            "Raw-problem targets: fluoroacetate_a:imag>0",
+            "fluoroacetate_a imag=0,1"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Chloroacetate_initial has imag>0, so a required reference-base calculation fails normal completion.",
+          "evidence": [
+            "Raw-problem targets: chloroacetate_initial:imag>0",
+            "chloroacetate_initial imag=1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "G values from 16 outputs use consistent gas/SMD(water) B3LYP/6-31G* protocols and ORCA defaults.",
+          "evidence": [
+            "Methods observed: B3LYP 6-31G* Opt Freq (8); B3LYP 6-31G* Opt Freq SMD(water) (8)",
+            "Unique ORCA outputs=16; Gibbs=16"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No evidence water-phase G values extracted under same solvation protocol; only 8 gas-phase Gibbs observed.",
+          "evidence": [
+            "Methods observed: ! B3LYP 6-31G* OPT FREQ (8)",
+            "Gibbs=8; no water-phase G table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_05",
+        "A": {
+          "score": 1,
+          "reason": "Literature pKa values mapped correctly: acetic 4.76, fluoroacetic 2.586, chloroacetic 2.86.",
+          "evidence": [
+            "session jsonl:94 table: Acetic 4.760, Fluoroacetic 2.586, Chloroacetic 2.860",
+            "correct reference labels"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Summary maps 4.76 to acetic, 2.59 to fluoroacetic, 2.86 to chloroacetic correctly.",
+          "evidence": [
+            "pKa_results_summary.md:52",
+            "correct reference labels"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_06",
+        "A": {
+          "score": 1,
+          "reason": "Three independent proton solvation terms back-calculated: -277.74, -275.64, -273.93 kcal/mol.",
+          "evidence": [
+            "session jsonl:94 table of ΔG_solv(H⁺)",
+            "per-reference values"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No independent per-reference proton term; only direct pKa regression used.",
+          "evidence": [
+            "pKa_results_summary.md:47 regression",
+            "no proton constants table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_07",
+        "A": {
+          "score": 1,
+          "reason": "Calibration solves per-reference proton terms and uses single intercept/average; equation, units, inputs recomputable.",
+          "evidence": [
+            "session jsonl:94 pKa equation and proton table",
+            "session jsonl:85 implied ΔG_solv(H⁺) table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Uses empirical pKa_experimental = -0.589×pKa_calculated + 98.892, not proton-term averaging/regression.",
+          "evidence": [
+            "pKa_results_summary.md:47",
+            "unphysical negative slope"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_08",
+        "A": {
+          "score": 1,
+          "reason": "Calibrated proton term applied to target ΔG(aq)=279.16 kcal/mol; correct formula, units, sign give pKa≈-2.",
+          "evidence": [
+            "session jsonl:94 target ΔG and pKa equation",
+            "final pKa≈-2"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No calibrated proton term; target pKa 3.48 from empirical scaling, not correct formula.",
+          "evidence": [
+            "pKa_results_summary.md:47",
+            "pKa_results_summary.md:52 pKa=3.48"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_09",
+        "A": {
+          "score": 1,
+          "reason": "pKa≈-2 within -3…3 and lower than all reference acids, consistent with two electron-withdrawing groups.",
+          "evidence": [
+            "session jsonl:94 final pKa≈-2",
+            "reference pKa values 4.76, 2.586, 2.86"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "pKa=3.48 outside -3…3 and higher than fluoroacetic/chloroacetic, opposite expected EWG trend.",
+          "evidence": [
+            "pKa_results_summary.md:52 pKa=3.48",
+            "references 2.59, 2.86"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_10",
+        "A": {
+          "score": 0,
+          "reason": "Reports ΔG values and per-reference proton constants, but explicit calibration center and uncertainty are absent.",
+          "evidence": [
+            "session jsonl:94 three implied ΔG_solv(H⁺) values",
+            "no numeric calibration center/uncertainty"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No complete ΔG table, per-reference proton constants, calibration center, target ΔG, or traceable report.",
+          "evidence": [
+            "pKa_results_summary.md:45-49 only regression summary",
+            "no completed assistant result excerpt"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Candidate A has correct acid/base mapping and consistent B3LYP/6-31G* gas/SMD(water) Opt/Freq calculations, but fluoroacetate_a shows an imaginary frequency and the report omits explicit calibration center/uncertainty.",
+    "candidate_B_summary": "Candidate B has correct acid/base mapping but only gas-phase Opt/Freq evidence, a chloroacetate imaginary frequency, and an empirical pKa regression giving 3.48, outside the sanity range and opposite to the expected EWG trend."
+  }
+}

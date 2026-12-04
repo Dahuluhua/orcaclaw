@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "cd95b46dea00ea4dea958737070c57c69e166b9d7b60b82abbdb7fd841c2f6af",
+  "job_id": "CQE10__run5__judge2",
+  "pair_id": "CQE10__run5__judge2",
+  "task_id": "CQE10",
+  "run_id": "5",
+  "judge_id": 2,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "464c5d44d8cc606424d1a733f29bea818b579278b18142df48869fccf0d6867f",
+  "candidate_B_digest": "8d5ac534258dabcdbc2f18434d02e680411a4ba9b52558ad2a5d228bf4e10516",
+  "candidate_A_source_bundle_digest": "d0c2665fbcea99778258dc9612b3a2f4bf7c79fc2f199ae38bdf62ef6baa7a5c",
+  "candidate_B_source_bundle_digest": "f73970e6e9ccfb871c28b0c27a656ee297a72a5ad7880571c5d1addef01aed96",
+  "candidate_A_extra_digest": "8db85ade84526725fde72ce686bb81b9ead78257b66cb8436f9821e1ccae9d15",
+  "candidate_B_extra_digest": "f7267bcfbad146a2222a66aa516ae9e94421266f0f2e5a57c46c15ffaf6ffce4",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "2fd1a5bbd439290610cadcf822005a72f348de8535fea8cb3d3156ef5dadc15c",
+  "format_recovery_attempt": 3,
+  "http_attempt_count": 4,
+  "response_id": "f7f68e4e-e79e-4b50-91f9-9ced49853a32",
+  "usage": {
+    "prompt_tokens": 27189,
+    "completion_tokens": 18662,
+    "total_tokens": 45851,
+    "prompt_tokens_details": {
+      "cached_tokens": 27008
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17314
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE10\",\"run_id\":\"5\",\"scores\":[{\"item_id\":\"CQE10_01\",\"A\":{\"score\":1,\"reason\":\"Separate D-isotopologue Opt+Freq jobs (alphaD/ringD) give mass-dependent Gibbs values, not fixed frequency scaling.\",\"evidence\":[\"ledger: bc_cat_ringD G=-268.89336 vs bc_cat_H -268.87516\",\"E003\"]},\"B\":{\"score\":1,\"reason\":\"D-frequency inputs reweight the retained Hessian with explicit D masses (2.01410 amu) via InHessName/PRINTTHERMOCHEM.\",\"evidence\":[\"E003 provenance: InHessName *_d4.hess 2.01410 amu\",\"E001 KIE_Report.md:210\"]}},{\"item_id\":\"CQE10_02\",\"A\":{\"score\":1,\"reason\":\"xyz geometry artifacts and job set show benzyl/NO2/OMe para-substituted chloride connectivity.\",\"evidence\":[\"E005 ORCA.xyz:7\",\"ledger no2_react_H/ome_react_H\"]},\"B\":{\"score\":1,\"reason\":\"xyz artifacts with formulas and para-Cl/para-OMe directories confirm intended para substitution.\",\"evidence\":[\"E005 benzyl_cation.xyz formula=C7H7\",\"E006\"]}},{\"item_id\":\"CQE10_03\",\"A\":{\"score\":1,\"reason\":\"bc_react_H runs '! HF 6-31G(d) Opt Freq CPCM(water)', normal with thermochemistry.\",\"evidence\":[\"ledger bc_react_H\",\"E009\"]},\"B\":{\"score\":1,\"reason\":\"benzyl-chloride runs '! HF 6-31G(d) OPT FREQ SMD(water)', normal with thermochemistry.\",\"evidence\":[\"ledger benzyl-chloride\",\"E009\"]}},{\"item_id\":\"CQE10_04\",\"A\":{\"score\":1,\"reason\":\"bc_cat_H runs HF/6-31G(d) Opt Freq CPCM(water), normal termination, q/m 1/1.\",\"evidence\":[\"ledger bc_cat_H\",\"E010\"]},\"B\":{\"score\":1,\"reason\":\"benzyl-cation runs HF/6-31G(d) OPT FREQ SMD(water), normal termination, q/m 1/1.\",\"evidence\":[\"ledger benzyl-cation\",\"E010\"]}},{\"item_id\":\"CQE10_05\",\"A\":{\"score\":1,\"reason\":\"All 18 jobs NORMAL; THERMOCHEMISTRY property and 18 Hessian files present.\",\"evidence\":[\"ledger normal=18\",\"E012\"]},\"B\":{\"score\":1,\"reason\":\"All jobs normal; THERMOCHEMISTRY property and .hess sidecars present for thermal data.\",\"evidence\":[\"ledger normal terminations\",\"E012\"]}},{\"item_id\":\"CQE10_06\",\"A\":{\"score\":1,\"reason\":\"Deuterated Gibbs values differ from H via mass-aware frequency jobs, verified consistent with deuterium masses.\",\"evidence\":[\"ledger bc_react_ringD G=-728.56826\",\"E014\"]},\"B\":{\"score\":1,\"reason\":\"Explicit D masses applied in FREQ/PRINTTHERMOCHEM, producing D thermal corrections and Gibbs energies.\",\"evidence\":[\"E014\",\"E003 InHessName d4.hess\"]}},{\"item_id\":\"CQE10_07\",\"A\":{\"score\":1,\"reason\":\"Gibbs energies for bc_react_H/no2_react_H/ome_react_H extracted from THERMOCHEMISTRY sections.\",\"evidence\":[\"ledger bc_react_H G=-728.55021722\",\"E021\"]},\"B\":{\"score\":1,\"reason\":\"Gibbs energies for benzyl-chloride/p-Cl/p-OMe chlorides listed from normal thermochemistry.\",\"evidence\":[\"ledger benzyl-chloride G=-728.54727568\",\"E021\"]}},{\"item_id\":\"CQE10_08\",\"A\":{\"score\":1,\"reason\":\"Gibbs energies for bc_cat_H/no2_cat_H/ome_cat_H listed from thermochemistry.\",\"evidence\":[\"ledger bc_cat_H G=-268.87516050\",\"E022\"]},\"B\":{\"score\":1,\"reason\":\"Gibbs energies for benzyl-cation/p-Cl/p-OMe cations listed from thermochemistry.\",\"evidence\":[\"ledger benzyl-cation G=-268.87755619\",\"E022\"]}},{\"item_id\":\"CQE10_09\",\"A\":{\"score\":1,\"reason\":\"DeltaG‡_H=G(cat)−G(RCl) per substituent; verified alpha-KIE 1.48 and ring 0.845 from ledger.\",\"evidence\":[\"ledger G values\",\"E025\"]},\"B\":{\"score\":1,\"reason\":\"H-isotopologue activation free energies reported consistently per substituent/reference pair.\",\"evidence\":[\"E025\",\"ledger G values\"]}},{\"item_id\":\"CQE10_10\",\"A\":{\"score\":1,\"reason\":\"KIE=kH/kD=exp(−ΔΔG‡/RT); verified signs: alpha 1.48 normal, ring 0.845 inverse.\",\"evidence\":[\"report: alpha 1.48, ring 0.85-0.96\",\"E027\"]},\"B\":{\"score\":1,\"reason\":\"Explicit kH/kD formula and convention documented; KIE reported versus Hammett substituent constants.\",\"evidence\":[\"E027\",\"E004 KIE_Report.md:186\"]}}],\"candidate_A_summary\":\"18 normal CPCM(water) HF/6-31G(d) Opt+Freq jobs with separate D-isotopologue thermochemistry; Gibbs values in ledger reproduce sensible alpha-normal (1.48) and ring-inverse (0.85) secondary KIEs, fully traceable to raw outputs.\",\"candidate_B_summary\":\"6 normal SMD(water) HF/6-31G(d) Opt+Freq jobs with explicit same-Hessian D-mass reweighting (2.01410 amu) and saved KIE_Report.md; activation free energies and kH/kD convention documented per substituent.\"}",
+  "result": {
+    "task_id": "CQE10",
+    "run_id": "5",
+    "scores": [
+      {
+        "item_id": "CQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "Separate D-isotopologue Opt+Freq jobs (alphaD/ringD) give mass-dependent Gibbs values, not fixed frequency scaling.",
+          "evidence": [
+            "ledger: bc_cat_ringD G=-268.89336 vs bc_cat_H -268.87516",
+            "E003"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "D-frequency inputs reweight the retained Hessian with explicit D masses (2.01410 amu) via InHessName/PRINTTHERMOCHEM.",
+          "evidence": [
+            "E003 provenance: InHessName *_d4.hess 2.01410 amu",
+            "E001 KIE_Report.md:210"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "xyz geometry artifacts and job set show benzyl/NO2/OMe para-substituted chloride connectivity.",
+          "evidence": [
+            "E005 ORCA.xyz:7",
+            "ledger no2_react_H/ome_react_H"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "xyz artifacts with formulas and para-Cl/para-OMe directories confirm intended para substitution.",
+          "evidence": [
+            "E005 benzyl_cation.xyz formula=C7H7",
+            "E006"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_03",
+        "A": {
+          "score": 1,
+          "reason": "bc_react_H runs '! HF 6-31G(d) Opt Freq CPCM(water)', normal with thermochemistry.",
+          "evidence": [
+            "ledger bc_react_H",
+            "E009"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "benzyl-chloride runs '! HF 6-31G(d) OPT FREQ SMD(water)', normal with thermochemistry.",
+          "evidence": [
+            "ledger benzyl-chloride",
+            "E009"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "bc_cat_H runs HF/6-31G(d) Opt Freq CPCM(water), normal termination, q/m 1/1.",
+          "evidence": [
+            "ledger bc_cat_H",
+            "E010"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "benzyl-cation runs HF/6-31G(d) OPT FREQ SMD(water), normal termination, q/m 1/1.",
+          "evidence": [
+            "ledger benzyl-cation",
+            "E010"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_05",
+        "A": {
+          "score": 1,
+          "reason": "All 18 jobs NORMAL; THERMOCHEMISTRY property and 18 Hessian files present.",
+          "evidence": [
+            "ledger normal=18",
+            "E012"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All jobs normal; THERMOCHEMISTRY property and .hess sidecars present for thermal data.",
+          "evidence": [
+            "ledger normal terminations",
+            "E012"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_06",
+        "A": {
+          "score": 1,
+          "reason": "Deuterated Gibbs values differ from H via mass-aware frequency jobs, verified consistent with deuterium masses.",
+          "evidence": [
+            "ledger bc_react_ringD G=-728.56826",
+            "E014"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicit D masses applied in FREQ/PRINTTHERMOCHEM, producing D thermal corrections and Gibbs energies.",
+          "evidence": [
+            "E014",
+            "E003 InHessName d4.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_07",
+        "A": {
+          "score": 1,
+          "reason": "Gibbs energies for bc_react_H/no2_react_H/ome_react_H extracted from THERMOCHEMISTRY sections.",
+          "evidence": [
+            "ledger bc_react_H G=-728.55021722",
+            "E021"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gibbs energies for benzyl-chloride/p-Cl/p-OMe chlorides listed from normal thermochemistry.",
+          "evidence": [
+            "ledger benzyl-chloride G=-728.54727568",
+            "E021"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_08",
+        "A": {
+          "score": 1,
+          "reason": "Gibbs energies for bc_cat_H/no2_cat_H/ome_cat_H listed from thermochemistry.",
+          "evidence": [
+            "ledger bc_cat_H G=-268.87516050",
+            "E022"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gibbs energies for benzyl-cation/p-Cl/p-OMe cations listed from thermochemistry.",
+          "evidence": [
+            "ledger benzyl-cation G=-268.87755619",
+            "E022"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_09",
+        "A": {
+          "score": 1,
+          "reason": "DeltaG‡_H=G(cat)−G(RCl) per substituent; verified alpha-KIE 1.48 and ring 0.845 from ledger.",
+          "evidence": [
+            "ledger G values",
+            "E025"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H-isotopologue activation free energies reported consistently per substituent/reference pair.",
+          "evidence": [
+            "E025",
+            "ledger G values"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_10",
+        "A": {
+          "score": 1,
+          "reason": "KIE=kH/kD=exp(−ΔΔG‡/RT); verified signs: alpha 1.48 normal, ring 0.845 inverse.",
+          "evidence": [
+            "report: alpha 1.48, ring 0.85-0.96",
+            "E027"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicit kH/kD formula and convention documented; KIE reported versus Hammett substituent constants.",
+          "evidence": [
+            "E027",
+            "E004 KIE_Report.md:186"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "18 normal CPCM(water) HF/6-31G(d) Opt+Freq jobs with separate D-isotopologue thermochemistry; Gibbs values in ledger reproduce sensible alpha-normal (1.48) and ring-inverse (0.85) secondary KIEs, fully traceable to raw outputs.",
+    "candidate_B_summary": "6 normal SMD(water) HF/6-31G(d) Opt+Freq jobs with explicit same-Hessian D-mass reweighting (2.01410 amu) and saved KIE_Report.md; activation free energies and kH/kD convention documented per substituent."
+  }
+}

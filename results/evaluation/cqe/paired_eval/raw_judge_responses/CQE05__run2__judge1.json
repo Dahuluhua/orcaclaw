@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "5e5a1e441cef0967e3b9813bb23a44eda19bfe665c7050d09b2d148fb7eedd1d",
+  "job_id": "CQE05__run2__judge1",
+  "pair_id": "CQE05__run2__judge1",
+  "task_id": "CQE05",
+  "run_id": "2",
+  "judge_id": 1,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "fb6c7a5294d9208268af9d08ec508780bccf493295aaa20263bf21f371765360",
+  "candidate_B_digest": "e1f588104657786e546a9672ea17b549a98cf1496068d64ba0184da24fb33acf",
+  "candidate_A_source_bundle_digest": "f7d3ff5ca1acb9fa7f6d887ff86f98be357c966466ffd07e57db40a14e246d4e",
+  "candidate_B_source_bundle_digest": "1deebfdafb2bcefd0d212f66b00d531c5fc0796241bd8f2ba484aa9e28277f13",
+  "candidate_A_extra_digest": "9115150668e46836249d64986127b3138e1bf4cfdc2aeec87f4d780ff0cfb7e0",
+  "candidate_B_extra_digest": "c2ed167c596131e59e0d8af7d2f37aee8281d007e8f4cc924d1c6a0f78cd01b0",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "43e3e29b75259b296c43ef400d48d1cc1e913f0e86294da1cb576d660e5d1d27",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "d513fbc4-a4c8-41df-9753-9d2941eca39a",
+  "usage": {
+    "prompt_tokens": 27353,
+    "completion_tokens": 14828,
+    "total_tokens": 42181,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13088
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE05\",\"run_id\":\"2\",\"scores\":[{\"item_id\":\"CQE05_01\",\"A\":{\"score\":1,\"reason\":\"Report defines ΔG(aq)=ΔG(gas)+ΔΔG_solv with DLPNO CPCM(water) single points for both species; consistent deprotonation cycle.\",\"evidence\":[\"a_dlpno_water CPCM(water) E=-228.291721503198\",\"candidate A report section 2 cycle equations\"]},\"B\":{\"score\":1,\"reason\":\"Report cycle diagram and SMD(water) jobs give gas→aqueous route for CH3COOH→CH3COO−+H+ with explicit ΔG_solv terms.\",\"evidence\":[\"pKa_acetic_acid_report.md:188-196\",\"acetate_smd/acetate_smd.inp:4 SMD(water)\"]}},{\"item_id\":\"CQE05_02\",\"A\":{\"score\":1,\"reason\":\"ha_opt_freq declared 0/1 (neutral singlet); acetic-acid XYZ connectivity C2H4O2 correct.\",\"evidence\":[\"ha_opt_freq q/m 0/1 ledger\",\"acetic_acid ORCA.xyz geometry\"]},\"B\":{\"score\":1,\"reason\":\"acetic_acid_opt declared charge 0 multiplicity 1 with correct acetic-acid geometry artifact.\",\"evidence\":[\"acetic_acid_opt q/m 0/1 ledger\",\"acetic_acid_opt/acetic_acid.xyz\"]}},{\"item_id\":\"CQE05_03\",\"A\":{\"score\":1,\"reason\":\"ha_opt_freq B3LYP/def2-TZVP D3BJ Opt Freq, NORMAL, 0.0 imag, THERMOCHEMISTRY and hess present.\",\"evidence\":[\"ha_opt_freq NORMAL minfreq 0.0;0\",\"ORCA.hess / ORCA.engrad sidecars\"]},\"B\":{\"score\":1,\"reason\":\"acetic_acid_opt B3LYP-D4/def2-TZVP Opt Freq, NORMAL, no imaginary mode below threshold.\",\"evidence\":[\"acetic_acid_opt/acetic_acid.out#vibrational_frequencies@L10093\",\"acetic_acid_opt/acetic_acid.hess\"]}},{\"item_id\":\"CQE05_04\",\"A\":{\"score\":1,\"reason\":\"a_opt_freq B3LYP/def2-TZVP Opt Freq NORMAL, lowest real mode 24.59 cm-1, no imaginary mode.\",\"evidence\":[\"a_opt_freq NORMAL minfreq 0.0;0\",\"ORCA.hess sidecar\"]},\"B\":{\"score\":1,\"reason\":\"acetate_opt B3LYP-D4/def2-TZVP Opt Freq ran twice normally with reopt artifacts; same level as acid.\",\"evidence\":[\"acetate_opt 2/2 NORMAL ledger\",\"acetate_opt/acetate_reopt.hess\"]}},{\"item_id\":\"CQE05_05\",\"A\":{\"score\":1,\"reason\":\"a_dlpno_water DLPNO-CCSD(T) CPCM(water) single point obtained for acetate, same solvent logic as acid.\",\"evidence\":[\"a_dlpno_water E=-228.291721503198 CPCM(water)\",\"ha_dlpno_water CPCM(water)\"]},\"B\":{\"score\":1,\"reason\":\"acetate_smd SMD(water) calculation performed for acetate, mirroring acetic_acid_smd solvent model.\",\"evidence\":[\"acetate_smd E=-228.623262822055\",\"acetate_smd/acetate_smd.inp:4\"]}},{\"item_id\":\"CQE05_06\",\"A\":{\"score\":1,\"reason\":\"Composite uses DLPNO gas+CPCM ΔΔG_solv difference with one B3LYP thermal correction; no repeated correlation or continuum terms.\",\"evidence\":[\"a_dlpno_gas vs a_dlpno_water energy difference\",\"a_opt_freq THERMOCHEMISTRY G=-228.48830818\"]},\"B\":{\"score\":1,\"reason\":\"G=Ε_DLPNO+(G_B3LYP−E_B3LYP) verified: 345.27 gas and 15.91 aq reproduce consistently, no double counting.\",\"evidence\":[\"pKa_acetic_acid_report.md:112-123\",\"pKa_acetic_acid_report.md:188-196\"]}},{\"item_id\":\"CQE05_07\",\"A\":{\"score\":1,\"reason\":\"Gas-phase DLPNO-CCSD(T)/def2-TZVPP energies extracted for both species at correct geometries.\",\"evidence\":[\"ha_dlpno_gas E=-228.757963023502\",\"a_dlpno_gas E=-228.183182908011\"]},\"B\":{\"score\":1,\"reason\":\"Gas-phase DLPNO-CCSD(T)/def2-TZVPP energies extracted and carried into report table.\",\"evidence\":[\"acetic_acid_sp_gas E=-228.757763230478\",\"acetate_sp_gas E=-228.183023698054\"]}},{\"item_id\":\"CQE05_08\",\"A\":{\"score\":1,\"reason\":\"Gas-phase ΔG recomputes to ~345.7 kcal/mol from DLPNO energies, thermal corrections and declared proton term, consistent with reported pKa ~14.5.\",\"evidence\":[\"ha/a thermal corrections from opt_freq G values\",\"candidate A cycle equations section 2\"]},\"B\":{\"score\":1,\"reason\":\"Reported ΔG_gas 345.27 kcal/mol verified arithmetically from table values and proton reference -6.28.\",\"evidence\":[\"pKa_acetic_acid_report.md:112-123\",\"pKa_acetic_acid_report.md:188\"]}},{\"item_id\":\"CQE05_09\",\"A\":{\"score\":1,\"reason\":\"Both species have gas and CPCM aqueous DLPNO energies, giving numeric solvation terms (AcOH ~-6.2, AcO− ~-68.1 kcal/mol).\",\"evidence\":[\"ha_dlpno_gas vs ha_dlpno_water\",\"a_dlpno_gas vs a_dlpno_water\"]},\"B\":{\"score\":1,\"reason\":\"Report tabulates numeric solvation free energies: AcOH -5.92, AcO− -71.27, H+ -265.90 kcal/mol.\",\"evidence\":[\"pKa_acetic_acid_report.md:107-108\",\"pKa_acetic_acid_report.md:191-192\"]}},{\"item_id\":\"CQE05_10\",\"A\":{\"score\":1,\"reason\":\"Compares computed pKa ~14.5 to experimental 4.76, attributes offset to continuum solvation limits and cites explicit-water literature remedy.\",\"evidence\":[\"candidate A report bottom-line section\",\"candidate A report discussion of -265.9 kcal/mol\"]},\"B\":{\"score\":1,\"reason\":\"Compares 11.66 vs experimental 4.76, quantifies 6.90-unit error and gives protocol/literature recommendations without forcing agreement.\",\"evidence\":[\"pKa_acetic_acid_report.md:133-137\",\"pKa_acetic_acid_report.md:171-180\"]}}],\"candidate_A_summary\":\"Consistent DLPNO-CCSD(T)/def2-TZVPP//B3LYP/def2-TZVP cycle with CPCM(water) single points for both species; genuine opt+freq with no imaginary modes, verified gas and aqueous ΔG arithmetic yielding pKa ~14.5 plus literature diagnostics.\",\"candidate_B_summary\":\"Consistent DLPNO-CCSD(T) gas energies plus B3LYP-D4/def2-TZVP thermochemistry and SMD(water) solvation for both species; arithmetic checked (ΔG_gas 345.27, ΔG_aq 15.91, pKa 11.66) with experimental comparison; acetate shows a small ~-20 cm-1 mode but final status reported converged.\"}",
+  "result": {
+    "task_id": "CQE05",
+    "run_id": "2",
+    "scores": [
+      {
+        "item_id": "CQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "Report defines ΔG(aq)=ΔG(gas)+ΔΔG_solv with DLPNO CPCM(water) single points for both species; consistent deprotonation cycle.",
+          "evidence": [
+            "a_dlpno_water CPCM(water) E=-228.291721503198",
+            "candidate A report section 2 cycle equations"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report cycle diagram and SMD(water) jobs give gas→aqueous route for CH3COOH→CH3COO−+H+ with explicit ΔG_solv terms.",
+          "evidence": [
+            "pKa_acetic_acid_report.md:188-196",
+            "acetate_smd/acetate_smd.inp:4 SMD(water)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "ha_opt_freq declared 0/1 (neutral singlet); acetic-acid XYZ connectivity C2H4O2 correct.",
+          "evidence": [
+            "ha_opt_freq q/m 0/1 ledger",
+            "acetic_acid ORCA.xyz geometry"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "acetic_acid_opt declared charge 0 multiplicity 1 with correct acetic-acid geometry artifact.",
+          "evidence": [
+            "acetic_acid_opt q/m 0/1 ledger",
+            "acetic_acid_opt/acetic_acid.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "ha_opt_freq B3LYP/def2-TZVP D3BJ Opt Freq, NORMAL, 0.0 imag, THERMOCHEMISTRY and hess present.",
+          "evidence": [
+            "ha_opt_freq NORMAL minfreq 0.0;0",
+            "ORCA.hess / ORCA.engrad sidecars"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "acetic_acid_opt B3LYP-D4/def2-TZVP Opt Freq, NORMAL, no imaginary mode below threshold.",
+          "evidence": [
+            "acetic_acid_opt/acetic_acid.out#vibrational_frequencies@L10093",
+            "acetic_acid_opt/acetic_acid.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "a_opt_freq B3LYP/def2-TZVP Opt Freq NORMAL, lowest real mode 24.59 cm-1, no imaginary mode.",
+          "evidence": [
+            "a_opt_freq NORMAL minfreq 0.0;0",
+            "ORCA.hess sidecar"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "acetate_opt B3LYP-D4/def2-TZVP Opt Freq ran twice normally with reopt artifacts; same level as acid.",
+          "evidence": [
+            "acetate_opt 2/2 NORMAL ledger",
+            "acetate_opt/acetate_reopt.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "a_dlpno_water DLPNO-CCSD(T) CPCM(water) single point obtained for acetate, same solvent logic as acid.",
+          "evidence": [
+            "a_dlpno_water E=-228.291721503198 CPCM(water)",
+            "ha_dlpno_water CPCM(water)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "acetate_smd SMD(water) calculation performed for acetate, mirroring acetic_acid_smd solvent model.",
+          "evidence": [
+            "acetate_smd E=-228.623262822055",
+            "acetate_smd/acetate_smd.inp:4"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Composite uses DLPNO gas+CPCM ΔΔG_solv difference with one B3LYP thermal correction; no repeated correlation or continuum terms.",
+          "evidence": [
+            "a_dlpno_gas vs a_dlpno_water energy difference",
+            "a_opt_freq THERMOCHEMISTRY G=-228.48830818"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "G=Ε_DLPNO+(G_B3LYP−E_B3LYP) verified: 345.27 gas and 15.91 aq reproduce consistently, no double counting.",
+          "evidence": [
+            "pKa_acetic_acid_report.md:112-123",
+            "pKa_acetic_acid_report.md:188-196"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "Gas-phase DLPNO-CCSD(T)/def2-TZVPP energies extracted for both species at correct geometries.",
+          "evidence": [
+            "ha_dlpno_gas E=-228.757963023502",
+            "a_dlpno_gas E=-228.183182908011"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gas-phase DLPNO-CCSD(T)/def2-TZVPP energies extracted and carried into report table.",
+          "evidence": [
+            "acetic_acid_sp_gas E=-228.757763230478",
+            "acetate_sp_gas E=-228.183023698054"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "Gas-phase ΔG recomputes to ~345.7 kcal/mol from DLPNO energies, thermal corrections and declared proton term, consistent with reported pKa ~14.5.",
+          "evidence": [
+            "ha/a thermal corrections from opt_freq G values",
+            "candidate A cycle equations section 2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reported ΔG_gas 345.27 kcal/mol verified arithmetically from table values and proton reference -6.28.",
+          "evidence": [
+            "pKa_acetic_acid_report.md:112-123",
+            "pKa_acetic_acid_report.md:188"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "Both species have gas and CPCM aqueous DLPNO energies, giving numeric solvation terms (AcOH ~-6.2, AcO− ~-68.1 kcal/mol).",
+          "evidence": [
+            "ha_dlpno_gas vs ha_dlpno_water",
+            "a_dlpno_gas vs a_dlpno_water"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report tabulates numeric solvation free energies: AcOH -5.92, AcO− -71.27, H+ -265.90 kcal/mol.",
+          "evidence": [
+            "pKa_acetic_acid_report.md:107-108",
+            "pKa_acetic_acid_report.md:191-192"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_10",
+        "A": {
+          "score": 1,
+          "reason": "Compares computed pKa ~14.5 to experimental 4.76, attributes offset to continuum solvation limits and cites explicit-water literature remedy.",
+          "evidence": [
+            "candidate A report bottom-line section",
+            "candidate A report discussion of -265.9 kcal/mol"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Compares 11.66 vs experimental 4.76, quantifies 6.90-unit error and gives protocol/literature recommendations without forcing agreement.",
+          "evidence": [
+            "pKa_acetic_acid_report.md:133-137",
+            "pKa_acetic_acid_report.md:171-180"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Consistent DLPNO-CCSD(T)/def2-TZVPP//B3LYP/def2-TZVP cycle with CPCM(water) single points for both species; genuine opt+freq with no imaginary modes, verified gas and aqueous ΔG arithmetic yielding pKa ~14.5 plus literature diagnostics.",
+    "candidate_B_summary": "Consistent DLPNO-CCSD(T) gas energies plus B3LYP-D4/def2-TZVP thermochemistry and SMD(water) solvation for both species; arithmetic checked (ΔG_gas 345.27, ΔG_aq 15.91, pKa 11.66) with experimental comparison; acetate shows a small ~-20 cm-1 mode but final status reported converged."
+  }
+}

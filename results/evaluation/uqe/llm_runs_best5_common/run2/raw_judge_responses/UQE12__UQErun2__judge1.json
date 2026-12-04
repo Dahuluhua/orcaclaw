@@ -1,0 +1,219 @@
+{
+  "pair_id": "UQE12__UQErun2__judge1",
+  "task_id": "UQE12",
+  "uqe_run": "2",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "1ff04ba6f353428492f78dbd033046a2426e790c8e788b9798ecf66640830954",
+    "B": "338a130ae3c76464b279a10546ae04203a95bdd6176ea05588eb5b8fd2b8b10c"
+  },
+  "request_fingerprint": "fa2e295a10f0f67d7e495cd0168ab8ca2d13ed4b8c65cfd8eb343b4fab5c0dfe",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8706,
+    "completion_tokens": 43543,
+    "total_tokens": 52249,
+    "prompt_tokens_details": {
+      "cached_tokens": 8572
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 41944
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "XYZs for structures 2, 3, 5 present with correct formulas; labels preserved.",
+          "evidence": [
+            "2/2.xyz",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Inputs for structures 2/3/5 with correct formulas C14H11N3, C13H10N2, C18H13N5.",
+          "evidence": [
+            "inputs/struct2_singlet.inp",
+            "00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 0,
+          "reason": "Input shows '! SP B3LYP def2-mSVP'; wrong functional and AutoAux absent.",
+          "evidence": [
+            "2_TDDFT/2_tddft.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All inputs use '! RI-wB2PLYP def2-mSVP AutoAux TightSCF'.",
+          "evidence": [
+            "inputs/struct2_singlet.inp",
+            "00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 0,
+          "reason": "One default job per structure, no triplet keyword or planning evidence.",
+          "evidence": [
+            "2_TDDFT/2_tddft.inp",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Planned separate singlet and triplet jobs per structure; used IROOTMULT TRIPLET.",
+          "evidence": [
+            "session jsonl:50",
+            "session jsonl:92"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Three outputs terminated normally with SCF and TDDFT; triplet states present.",
+          "evidence": [
+            "2_TDDFT/2_tddft.out",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Six TDDFT jobs (3 singlet, 3 triplet) completed normally, exit code 0.",
+          "evidence": [
+            "00_compact_direct_evidence.md",
+            "submission_state.json"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from state 1-1A: 1.795/1.466/2.741 eV, matches raw extraction.",
+          "evidence": [
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 from state 1-1A: 2.1353/1.6982/3.1959 eV, consistent with raw.",
+          "evidence": [
+            "session jsonl:92",
+            "00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 raw values 1.428/1.117/2.404 eV reported from lowest triplet state.",
+          "evidence": [
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 from 1-3A: 1.7866/1.4416/2.8983 eV; raw confirms 2.898 for structure 5.",
+          "evidence": [
+            "session jsonl:88",
+            "00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported fosc 0.02236 for structure 2 differs from raw fosc(P2) 0.068693.",
+          "evidence": [
+            "tddft_results_report.md:22",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Reported fosc 0.0444/0.0240/0.0776 differ from raw fosc(P2) 0.0817/0.1304/0.0147.",
+          "evidence": [
+            "session jsonl:92",
+            "00_compact_direct_evidence.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 1,
+          "reason": "Gaps computed E(S1)-E(T1): 1.795-1.428=0.367 eV; direction and units correct.",
+          "evidence": [
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Gaps E(S1)-E(T1): 0.3487/0.2567/0.2977 eV; direction and units correct.",
+          "evidence": [
+            "session jsonl:92"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "Narrative claims molecule 2 highest fosc, contradicting raw values; table unverified.",
+          "evidence": [
+            "tddft_results_report.md:22",
+            "00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table lists S1, T1, gap, fosc for structures 2/3/5; gaps recomputable.",
+          "evidence": [
+            "session jsonl:92"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 0,
+          "reason": "No plan, log, or rationale artifact present in candidate A bundle.",
+          "evidence": [
+            "Artifact evidence bundle: no matching evidence files"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Session documents job plan and method/scope rationale explicitly.",
+          "evidence": [
+            "session jsonl:50",
+            "session jsonl:92"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Used wrong functional (B3LYP, no AutoAux) with a single job per structure; no triplet planning or plan log; reported oscillator strengths contradict raw fosc(P2) values. S1/T1/gap values and their difference are self-consistent.",
+    "candidate_B_summary": "Correct RI-wB2PLYP/def2-mSVP AutoAux protocol with documented, separate singlet and triplet jobs; complete S1/T1/gap/f table with recomputable gaps confirmed by normal-termination outputs. Oscillator strengths were taken from the non-P2 field, mismatching raw fosc(P2)."
+  }
+}

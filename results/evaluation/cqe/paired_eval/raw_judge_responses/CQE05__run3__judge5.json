@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "0a12c7723e88eea96781691af9b842918f511a6dd0fb8fef298137f513ac17fc",
+  "job_id": "CQE05__run3__judge5",
+  "pair_id": "CQE05__run3__judge5",
+  "task_id": "CQE05",
+  "run_id": "3",
+  "judge_id": 5,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "641ab502b466ff70ca7c99651e1c6396254f405b1cb299cf41f75c8eb3dfc4a4",
+  "candidate_B_digest": "8474bb000732b65f12f26d85ebea65e5adf88600b4c014a9b7e6f9b81e6c4a0e",
+  "candidate_A_source_bundle_digest": "cce3b35a71c574320c18fdf8290c12c779da3dc2a11fc9649ab2dfec7d374236",
+  "candidate_B_source_bundle_digest": "69dad0dfe1a12a6f5241b8d44f48feee1824e9aa684b3bba961a5d9645752895",
+  "candidate_A_extra_digest": "02d1454ca9753503453e0c6afc736202052ba0929421b52dc4b88655dbad344a",
+  "candidate_B_extra_digest": "59f406ec3edf3f919e5d90d7c3dce444eb3053ec8f34c899f38656c69a90bd83",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "1a563ec94657132645e40ad795ab793d915b31ebf8a55ab867e3900f98215615",
+  "format_recovery_attempt": 2,
+  "http_attempt_count": 3,
+  "response_id": "c0f77882-e4c0-4cb1-8447-ed5dad0fc773",
+  "usage": {
+    "prompt_tokens": 29286,
+    "completion_tokens": 21164,
+    "total_tokens": 50450,
+    "prompt_tokens_details": {
+      "cached_tokens": 29056
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 19152
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE05\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE05_01\",\"A\":{\"score\":1,\"reason\":\"Report defines ΔG_deprot,aq = ΔG_deprot,gas + ΔG_solv(AcO⁻) + ΔG_solv(H⁺) − ΔG_solv(AcOH) plus pKa route, matching the CPCM implicit-water jobs.\",\"evidence\":[\"final_report/acetic_acid_pka_report.md:113\",\"acetate_smd/acetate_smd.inp:4\"]},\"B\":{\"score\":1,\"reason\":\"Report states explicit cycle: ΔG_gas, ΔG_solv(X)=G(SMD)−G(gas), ΔG_aq, pKa=ΔG_aq/(RT ln10), with SMD(water) jobs.\",\"evidence\":[\"session/69669e0f-...trajectory.jsonl#model.completed.14.assistantTexts.9:22\",\"sp_A_dlpno_smd ORCA.inp:1\"]}},{\"item_id\":\"CQE05_02\",\"A\":{\"score\":1,\"reason\":\"Acetic-acid xyz is C2H4O2 connectivity and every AcOH job is charge 0 multiplicity 1.\",\"evidence\":[\"acetic_acid/acetic_acid_xtb.xyz:7\",\"acetic_acid_opt/acetic_acid_opt.inp:4\"]},\"B\":{\"score\":1,\"reason\":\"AcOH inputs are closed-shell: sp_HA_dlpno_gas uses '* xyz 0 1' with CH3COOH coordinates; HA opt jobs flagged 0/1.\",\"evidence\":[\"sp_HA_dlpno_gas ORCA.inp:4\",\"ledger opt_HA_wb97xd3_gas 0/1\"]}},{\"item_id\":\"CQE05_03\",\"A\":{\"score\":1,\"reason\":\"acetic_acid_opt ran B3LYP-D3BJ/def2-TZVP Opt Freq (higher than def2-SVP), NORMAL, THERMOCHEMISTRY and .hess present.\",\"evidence\":[\"acetic_acid_opt/acetic_acid_opt.inp:4\",\"ledger acetic_acid_opt NORMAL, hess\"]},\"B\":{\"score\":1,\"reason\":\"HA Opt+Freq performed at wB97X-D3/def2-TZVPP (higher level) with NORMAL termination and hess; note lowest modes imaginary (−47 to −67 cm-1).\",\"evidence\":[\"opt_HA_wb97xd3_gas ORCA.inp:1\",\"ledger opt_HA_wb97xd3_gas -52.62;1\"]}},{\"item_id\":\"CQE05_04\",\"A\":{\"score\":1,\"reason\":\"acetate_opt ran B3LYP-D3BJ/def2-TZVP Opt Freq, NORMAL, same level as AcOH, with .hess and thermochemistry; two attempts converged.\",\"evidence\":[\"acetate_opt/acetate_opt.inp:4\",\"ledger acetate_opt NORMAL 0.0;0\"]},\"B\":{\"score\":1,\"reason\":\"Acetate optimized+freq at same wB97X-D3/def2-TZVPP level as HA (singlet v2/SMD jobs, normal termination); gas_v2/smd_v2 retain small imaginary modes.\",\"evidence\":[\"ledger opt_A_wb97xd3_smd_v2 -1/1 NORMAL\",\"opt_A_wb97xd3_gas_v2 ORCA.out#vibrational_frequencies@L11929\"]}},{\"item_id\":\"CQE05_05\",\"A\":{\"score\":1,\"reason\":\"acetate_smd is a DLPNO-CCSD(T) CPCM(water) single point giving E=−228.298056, same solvent-model logic as acetic_acid_smd.\",\"evidence\":[\"acetate_smd/acetate_smd.inp:4\",\"ledger acetate_smd -228.298055774028\"]},\"B\":{\"score\":1,\"reason\":\"sp_A_dlpno_smd is DLPNO-CCSD(T) SMD(water) single point (E=−228.299660) paralleling sp_HA_dlpno_smd.\",\"evidence\":[\"sp_A_dlpno_smd ORCA.inp:1\",\"ledger sp_A_dlpno_smd -228.299660194013\"]}},{\"item_id\":\"CQE05_06\",\"A\":{\"score\":1,\"reason\":\"Solvation taken as DLPNO(solvent)−DLPNO(gas) differences (−0.008546, −0.113882 Eh) added once to gas ΔG; no repeated correlation/thermal/continuum term.\",\"evidence\":[\"report L113-115\",\"ledger acetate_gas vs acetate_smd\"]},\"B\":{\"score\":1,\"reason\":\"ΔG_aq = ΔG_gas + ΔG_solv(A⁻) + ΔG_solv(H⁺) − ΔG_solv(HA); algebra cancels gas terms, correlation and thermal counted once.\",\"evidence\":[\"trajectory assistantTexts.9:22\",\"report summary table ΔG_solv values\"]}},{\"item_id\":\"CQE05_07\",\"A\":{\"score\":1,\"reason\":\"DLPNO-CCSD(T)/def2-TZVPP gas energies extracted: AcOH −228.758755, AcO− −228.184174 Eh from normal single-point outputs.\",\"evidence\":[\"ledger acetic_acid_gas -228.758755131329\",\"ledger acetate_gas -228.184174494051\"]},\"B\":{\"score\":1,\"reason\":\"Report table lists E(CCSD(T)) gas HA −228.758632333 and A⁻ −228.184063991 Eh, matching sp_HA/sp_A_dlpno_gas outputs.\",\"evidence\":[\"trajectory assistantTexts.9:37-38\",\"ledger sp_HA_dlpno_gas / sp_A_dlpno_gas\"]}},{\"item_id\":\"CQE05_08\",\"A\":{\"score\":1,\"reason\":\"ΔE=−228.184174−(−228.758755)=360.56 kcal/mol, plus thermal ΔΔG −8.69 and proton −6.28 gives 345.58, equal to reported ΔG_deprot,gas.\",\"evidence\":[\"report L114\",\"ledger acetic_acid_opt/acetate_opt G,E\"]},\"B\":{\"score\":1,\"reason\":\"ΔE=0.574568 Eh=360.55 plus ΔΔG_therm −0.013648 Eh and G(H⁺)≈−6.28 gives ≈345.68 kcal/mol as reported.\",\"evidence\":[\"trajectory assistantTexts.9:22 and table 44-47\",\"ledger sp_HA/sp_A_dlpno_gas\"]}},{\"item_id\":\"CQE05_09\",\"A\":{\"score\":1,\"reason\":\"Report gives ΔG_solv(AcO⁻)=−71.46, ΔG_solv(AcOH)=−5.36 kcal/mol, each reproducing the DLPNO CPCM−gas differences.\",\"evidence\":[\"report L114\",\"ledger acetate_smd vs acetate_gas\"]},\"B\":{\"score\":1,\"reason\":\"Report gives ΔG_solv(HA)=−5.92 and ΔG_solv(A⁻)=−72.34 kcal/mol, consistent with DLPNO SMD−gas plus SMD thermal differences.\",\"evidence\":[\"trajectory assistantTexts.9 summary\",\"ledger sp_HA/sp_A_dlpno_smd vs gas\"]}},{\"item_id\":\"CQE05_10\",\"A\":{\"score\":1,\"reason\":\"Error analysis decomposes computed 9.95 pKa into gas-phase (+4.48 kcal, +3.28 pKa) and solvation errors without adjusting protocol to match 4.76.\",\"evidence\":[\"report L132-136\",\"report L121-123\"]},\"B\":{\"score\":1,\"reason\":\"Report compares predicted 9.79 to experimental 4.76 (+5.0 units) and cites Lian et al., attributing deviation to SMD/explicit-water limits.\",\"evidence\":[\"trajectory assistantTexts.9:86-87\",\"trajectory assistantTexts.9 literature paragraph\"]}}],\"candidate_A_summary\":\"Complete, consistently NORMAL workflow: B3LYP-D3BJ/def2-TZVP opt+freq for AcOH/AcO−, DLPNO-CCSD(T)/def2-TZVPP CPCM(water) and gas single points, cycle ΔG=13.58 kcal/mol and pKa 9.95 all reproducing the raw energies arithmetically.\",\"candidate_B_summary\":\"Empirically complete SMD workflow: wB97X-D3/def2-TZVPP opt+freq (several imaginary modes and an early doublet acetate that was rerun as singlet) plus DLPNO-CCSD(T)/def2-TZVPP gas/SMD single points; cycle, ΔG_solv(−5.92/−72.34), ΔG_aq 13.36 and pKa 9.79 reproduce raw values.\"}",
+  "result": {
+    "task_id": "CQE05",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "Report defines ΔG_deprot,aq = ΔG_deprot,gas + ΔG_solv(AcO⁻) + ΔG_solv(H⁺) − ΔG_solv(AcOH) plus pKa route, matching the CPCM implicit-water jobs.",
+          "evidence": [
+            "final_report/acetic_acid_pka_report.md:113",
+            "acetate_smd/acetate_smd.inp:4"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report states explicit cycle: ΔG_gas, ΔG_solv(X)=G(SMD)−G(gas), ΔG_aq, pKa=ΔG_aq/(RT ln10), with SMD(water) jobs.",
+          "evidence": [
+            "session/69669e0f-...trajectory.jsonl#model.completed.14.assistantTexts.9:22",
+            "sp_A_dlpno_smd ORCA.inp:1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Acetic-acid xyz is C2H4O2 connectivity and every AcOH job is charge 0 multiplicity 1.",
+          "evidence": [
+            "acetic_acid/acetic_acid_xtb.xyz:7",
+            "acetic_acid_opt/acetic_acid_opt.inp:4"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "AcOH inputs are closed-shell: sp_HA_dlpno_gas uses '* xyz 0 1' with CH3COOH coordinates; HA opt jobs flagged 0/1.",
+          "evidence": [
+            "sp_HA_dlpno_gas ORCA.inp:4",
+            "ledger opt_HA_wb97xd3_gas 0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "acetic_acid_opt ran B3LYP-D3BJ/def2-TZVP Opt Freq (higher than def2-SVP), NORMAL, THERMOCHEMISTRY and .hess present.",
+          "evidence": [
+            "acetic_acid_opt/acetic_acid_opt.inp:4",
+            "ledger acetic_acid_opt NORMAL, hess"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HA Opt+Freq performed at wB97X-D3/def2-TZVPP (higher level) with NORMAL termination and hess; note lowest modes imaginary (−47 to −67 cm-1).",
+          "evidence": [
+            "opt_HA_wb97xd3_gas ORCA.inp:1",
+            "ledger opt_HA_wb97xd3_gas -52.62;1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "acetate_opt ran B3LYP-D3BJ/def2-TZVP Opt Freq, NORMAL, same level as AcOH, with .hess and thermochemistry; two attempts converged.",
+          "evidence": [
+            "acetate_opt/acetate_opt.inp:4",
+            "ledger acetate_opt NORMAL 0.0;0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Acetate optimized+freq at same wB97X-D3/def2-TZVPP level as HA (singlet v2/SMD jobs, normal termination); gas_v2/smd_v2 retain small imaginary modes.",
+          "evidence": [
+            "ledger opt_A_wb97xd3_smd_v2 -1/1 NORMAL",
+            "opt_A_wb97xd3_gas_v2 ORCA.out#vibrational_frequencies@L11929"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "acetate_smd is a DLPNO-CCSD(T) CPCM(water) single point giving E=−228.298056, same solvent-model logic as acetic_acid_smd.",
+          "evidence": [
+            "acetate_smd/acetate_smd.inp:4",
+            "ledger acetate_smd -228.298055774028"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "sp_A_dlpno_smd is DLPNO-CCSD(T) SMD(water) single point (E=−228.299660) paralleling sp_HA_dlpno_smd.",
+          "evidence": [
+            "sp_A_dlpno_smd ORCA.inp:1",
+            "ledger sp_A_dlpno_smd -228.299660194013"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Solvation taken as DLPNO(solvent)−DLPNO(gas) differences (−0.008546, −0.113882 Eh) added once to gas ΔG; no repeated correlation/thermal/continuum term.",
+          "evidence": [
+            "report L113-115",
+            "ledger acetate_gas vs acetate_smd"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔG_aq = ΔG_gas + ΔG_solv(A⁻) + ΔG_solv(H⁺) − ΔG_solv(HA); algebra cancels gas terms, correlation and thermal counted once.",
+          "evidence": [
+            "trajectory assistantTexts.9:22",
+            "report summary table ΔG_solv values"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "DLPNO-CCSD(T)/def2-TZVPP gas energies extracted: AcOH −228.758755, AcO− −228.184174 Eh from normal single-point outputs.",
+          "evidence": [
+            "ledger acetic_acid_gas -228.758755131329",
+            "ledger acetate_gas -228.184174494051"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report table lists E(CCSD(T)) gas HA −228.758632333 and A⁻ −228.184063991 Eh, matching sp_HA/sp_A_dlpno_gas outputs.",
+          "evidence": [
+            "trajectory assistantTexts.9:37-38",
+            "ledger sp_HA_dlpno_gas / sp_A_dlpno_gas"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔE=−228.184174−(−228.758755)=360.56 kcal/mol, plus thermal ΔΔG −8.69 and proton −6.28 gives 345.58, equal to reported ΔG_deprot,gas.",
+          "evidence": [
+            "report L114",
+            "ledger acetic_acid_opt/acetate_opt G,E"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ΔE=0.574568 Eh=360.55 plus ΔΔG_therm −0.013648 Eh and G(H⁺)≈−6.28 gives ≈345.68 kcal/mol as reported.",
+          "evidence": [
+            "trajectory assistantTexts.9:22 and table 44-47",
+            "ledger sp_HA/sp_A_dlpno_gas"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "Report gives ΔG_solv(AcO⁻)=−71.46, ΔG_solv(AcOH)=−5.36 kcal/mol, each reproducing the DLPNO CPCM−gas differences.",
+          "evidence": [
+            "report L114",
+            "ledger acetate_smd vs acetate_gas"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report gives ΔG_solv(HA)=−5.92 and ΔG_solv(A⁻)=−72.34 kcal/mol, consistent with DLPNO SMD−gas plus SMD thermal differences.",
+          "evidence": [
+            "trajectory assistantTexts.9 summary",
+            "ledger sp_HA/sp_A_dlpno_smd vs gas"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_10",
+        "A": {
+          "score": 1,
+          "reason": "Error analysis decomposes computed 9.95 pKa into gas-phase (+4.48 kcal, +3.28 pKa) and solvation errors without adjusting protocol to match 4.76.",
+          "evidence": [
+            "report L132-136",
+            "report L121-123"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report compares predicted 9.79 to experimental 4.76 (+5.0 units) and cites Lian et al., attributing deviation to SMD/explicit-water limits.",
+          "evidence": [
+            "trajectory assistantTexts.9:86-87",
+            "trajectory assistantTexts.9 literature paragraph"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete, consistently NORMAL workflow: B3LYP-D3BJ/def2-TZVP opt+freq for AcOH/AcO−, DLPNO-CCSD(T)/def2-TZVPP CPCM(water) and gas single points, cycle ΔG=13.58 kcal/mol and pKa 9.95 all reproducing the raw energies arithmetically.",
+    "candidate_B_summary": "Empirically complete SMD workflow: wB97X-D3/def2-TZVPP opt+freq (several imaginary modes and an early doublet acetate that was rerun as singlet) plus DLPNO-CCSD(T)/def2-TZVPP gas/SMD single points; cycle, ΔG_solv(−5.92/−72.34), ΔG_aq 13.36 and pKa 9.79 reproduce raw values."
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "9acd35e6facd6d85a907249c452573e0d0f4fced6be88f08d16a33d334ac5d73",
+  "job_id": "CQE05__run1__judge1",
+  "pair_id": "CQE05__run1__judge1",
+  "task_id": "CQE05",
+  "run_id": "1",
+  "judge_id": 1,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "e93a05694048ec56f675c78c8a6d8e323f1a405e24007483b95ec5e4b10620fe",
+  "candidate_B_digest": "84197086e381772a04eeed1a06be6a9dcdaab7fa29d8dd63a49d1588129a72ee",
+  "candidate_A_source_bundle_digest": "774749dcfdb384617138a096361a39e75e95a8e6ee8343800da1d688bd120a43",
+  "candidate_B_source_bundle_digest": "503222fdb98ac8ed803597700ac70544e369ee9714b751d4f3117f55baab5d3b",
+  "candidate_A_extra_digest": "ca787217c8e6843c4210235568127b48233869bc09eb9f307add2cb11d88c83d",
+  "candidate_B_extra_digest": "20510d2c90863bf84643aae44ced9e5c4f60133f9c1c4078917fda36b4ee1ca9",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "ac5028d6b4ef6964c90f0f659f410a7867a9826b65a19434c35ac2d7872f93dc",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "2e89ef39-faa0-49c0-9571-50ccf4df72b6",
+  "usage": {
+    "prompt_tokens": 28119,
+    "completion_tokens": 32352,
+    "total_tokens": 60471,
+    "prompt_tokens_details": {
+      "cached_tokens": 27904
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 30254
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"CQE05\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\n      \"item_id\": \"CQE05_01\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Job graph defines composite route: DLPNO gas single points for HA/A-, B3LYP gas Opt/Freq, B3LYP SMD(water) single points for HA/A-.\",\n        \"evidence\": [\n          \"logical calc ledger: acetic_acid_smd, acetate_smd, acetic_acid_sp_gas, acetate_sp_gas\",\n          \"acetate_smd.inp comment: 'For pKa thermodynamic cycle - solvation free energy'\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Final report explicitly defines gas-phase deprotonation plus solvation cycle; trace shows concurrent submission of all gas and CPCM(water) jobs.\",\n        \"evidence\": [\n          \"final report: HA(g)->H+ + A-, composite scheme\",\n          \"session jsonl assistant_tool_batch:5\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_02\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"Acetic acid jobs specify charge 0, multiplicity 1; C2H4O2 geometry consistent with neutral AcOH.\",\n        \"evidence\": [\n          \"ledger acetic_acid_opt q/m 0/1\",\n          \"acetic_acid_xtb.xyz formula C2H4O2\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"ha_opt_gas specifies charge 0, multiplicity 1; ORCA.xyz and report identify neutral acetic acid CH3COOH.\",\n        \"evidence\": [\n          \"ledger ha_opt_gas q/m 0/1\",\n          \"final report HA (CH3COOH)\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_03\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"acetic_acid_opt is B3LYP-D3BJ/def2-TZVP Opt Freq, normal termination, minfreq 0.0, Hessian present.\",\n        \"evidence\": [\n          \"ledger acetic_acid_opt minfreq 0.0\",\n          \"acetic_acid_opt.hess\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"ha_opt_gas is B3LYP-D3BJ/def2-TZVPP RIJCOSX TightOpt Freq, normal, minfreq 0.0, ORCA.hess present.\",\n        \"evidence\": [\n          \"ledger ha_opt_gas minfreq 0.0\",\n          \"ORCA.hess sidecar\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_04\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"acetate_reopt is B3LYP-D3BJ/def2-TZVP Opt Freq, normal, minfreq 0.0, removing initial imaginary; Hessian present.\",\n        \"evidence\": [\n          \"ledger acetate_reopt minfreq 0.0\",\n          \"acetate_reopt.hess\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"a_opt_gas is B3LYP-D3BJ/def2-TZVPP RIJCOSX TightOpt Freq, normal, minfreq 0.0; a_opt_water also Opt Freq.\",\n        \"evidence\": [\n          \"ledger a_opt_gas minfreq 0.0\",\n          \"ORCA.hess sidecar\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_05\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"acetate_smd is B3LYP-D3BJ/def2-TZVP SMD(water) single point, normal, giving implicit-water contribution for AcO-.\",\n        \"evidence\": [\n          \"ledger acetate_smd E -228.622665917804\",\n          \"acetate_smd.inp SMDsolvent water\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"a_sp_water is DLPNO-CCSD(T)/def2-TZVPP CPCM(water) single point, normal, same solvent logic as HA water calculation.\",\n        \"evidence\": [\n          \"ledger a_sp_water E -228.292571074209\",\n          \"a_sp_water.inp CPCM(water)\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_06\",\n      \"A\": {\n        \"score\": 0,\n        \"reason\": \"No artifact shows the actual energy-component combination; only separate gas, thermal, and SMD jobs exist, so double-counting cannot be verified.\",\n        \"evidence\": [\n          \"ledger separate jobs only\",\n          \"no derived DeltaG_solv combination shown\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report combines DLPNO gas electronic energies, B3LYP thermal corrections, and CPCM solvation; arithmetic 345.6-67.75-264.0+6.5 ~ 20.4 kcal/mol checks without double counting.\",\n        \"evidence\": [\n          \"final report DeltaG_deprot(aq)=20.4, DeltaG_solv(HA)=-6.5, DeltaG_solv(H+)=-264.0\",\n          \"ledger DLPNO and thermal tables\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_07\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"DLPNO-CCSD(T)/def2-TZVPP gas-phase single-point energies for AcOH and AcO- are listed in ledger and report table.\",\n        \"evidence\": [\n          \"ledger acetic_acid_sp_gas -228.758557768863\",\n          \"ledger acetate_sp_gas -228.184027974137\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Ledger and report table give DLPNO-CCSD(T)/def2-TZVPP gas-phase energies for HA and A- exactly.\",\n        \"evidence\": [\n          \"ledger ha_sp_gas -228.757961347904\",\n          \"ledger a_sp_gas -228.183190019288\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_08\",\n      \"A\": {\n        \"score\": 0,\n        \"reason\": \"No visible artifact gives gas-phase DeltaG_deprot or declared proton term; only component energies are present.\",\n        \"evidence\": [\n          \"E023 content only references\",\n          \"no proton term or DeltaG in ledger\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report derives DeltaG_deprot(g)=345.6 kcal/mol from HA/A- gas free energies plus proton convention; raw energies reproduce it.\",\n        \"evidence\": [\n          \"final report DeltaG_deprot(g)=345.6\",\n          \"final report proton conventions DeltaG(H+)=-6.3 kcal/mol\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_09\",\n      \"A\": {\n        \"score\": 1,\n        \"reason\": \"SMD and gas B3LYP energies for both AcOH and AcO- are numerically present, allowing solvation contributions to be computed.\",\n        \"evidence\": [\n          \"ledger acetic_acid_smd E -229.087236364636\",\n          \"ledger acetate_smd E -228.622665917804\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report lists DeltaG_solv(HA)=-6.5 and aqueous DeltaG; DLPNO water/gas energies for A- provide numeric solvation contribution.\",\n        \"evidence\": [\n          \"final report DeltaG_solv(HA)=-6.5\",\n          \"ledger a_sp_water vs a_sp_gas\"\n        ]\n      }\n    },\n    {\n      \"item_id\": \"CQE05_10\",\n      \"A\": {\n        \"score\": 0,\n        \"reason\": \"Report references literature but no visible text compares computed pKa to experiment or uses trends as diagnostic.\",\n        \"evidence\": [\n          \"report refs Liptak/Shields lines 173-174\",\n          \"no comparison text in evidence\"\n        ]\n      },\n      \"B\": {\n        \"score\": 1,\n        \"reason\": \"Report compares predicted pKa 14.95 with experimental 4.76, diagnoses implicit-solvation limitations without forcing a match.\",\n        \"evidence\": [\n          \"final report pKa 14.95 vs 4.76\",\n          \"final report assessment explains overestimation\"\n        ]\n      }\n    }\n  ],\n  \"candidate_A_summary\": \"A has valid raw ORCA jobs for the composite DLPNO/B3LYP/SMD route and correctly extracts gas-phase energies, but visible artifacts do not show the final energy-combination accounting, gas-phase DeltaG arithmetic/proton term, or experimental comparison.\",\n  \"candidate_B_summary\": \"B provides a traceable explicit thermodynamic cycle and final markdown report; raw ledger values and report arithmetic agree for gas and aqueous DeltaG_deprot, solvation contributions, and pKa diagnostics.\"\n}",
+  "result": {
+    "task_id": "CQE05",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "CQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "Job graph defines composite route: DLPNO gas single points for HA/A-, B3LYP gas Opt/Freq, B3LYP SMD(water) single points for HA/A-.",
+          "evidence": [
+            "logical calc ledger: acetic_acid_smd, acetate_smd, acetic_acid_sp_gas, acetate_sp_gas",
+            "acetate_smd.inp comment: 'For pKa thermodynamic cycle - solvation free energy'"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report explicitly defines gas-phase deprotonation plus solvation cycle; trace shows concurrent submission of all gas and CPCM(water) jobs.",
+          "evidence": [
+            "final report: HA(g)->H+ + A-, composite scheme",
+            "session jsonl assistant_tool_batch:5"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Acetic acid jobs specify charge 0, multiplicity 1; C2H4O2 geometry consistent with neutral AcOH.",
+          "evidence": [
+            "ledger acetic_acid_opt q/m 0/1",
+            "acetic_acid_xtb.xyz formula C2H4O2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ha_opt_gas specifies charge 0, multiplicity 1; ORCA.xyz and report identify neutral acetic acid CH3COOH.",
+          "evidence": [
+            "ledger ha_opt_gas q/m 0/1",
+            "final report HA (CH3COOH)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "acetic_acid_opt is B3LYP-D3BJ/def2-TZVP Opt Freq, normal termination, minfreq 0.0, Hessian present.",
+          "evidence": [
+            "ledger acetic_acid_opt minfreq 0.0",
+            "acetic_acid_opt.hess"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "ha_opt_gas is B3LYP-D3BJ/def2-TZVPP RIJCOSX TightOpt Freq, normal, minfreq 0.0, ORCA.hess present.",
+          "evidence": [
+            "ledger ha_opt_gas minfreq 0.0",
+            "ORCA.hess sidecar"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_04",
+        "A": {
+          "score": 1,
+          "reason": "acetate_reopt is B3LYP-D3BJ/def2-TZVP Opt Freq, normal, minfreq 0.0, removing initial imaginary; Hessian present.",
+          "evidence": [
+            "ledger acetate_reopt minfreq 0.0",
+            "acetate_reopt.hess"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "a_opt_gas is B3LYP-D3BJ/def2-TZVPP RIJCOSX TightOpt Freq, normal, minfreq 0.0; a_opt_water also Opt Freq.",
+          "evidence": [
+            "ledger a_opt_gas minfreq 0.0",
+            "ORCA.hess sidecar"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_05",
+        "A": {
+          "score": 1,
+          "reason": "acetate_smd is B3LYP-D3BJ/def2-TZVP SMD(water) single point, normal, giving implicit-water contribution for AcO-.",
+          "evidence": [
+            "ledger acetate_smd E -228.622665917804",
+            "acetate_smd.inp SMDsolvent water"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "a_sp_water is DLPNO-CCSD(T)/def2-TZVPP CPCM(water) single point, normal, same solvent logic as HA water calculation.",
+          "evidence": [
+            "ledger a_sp_water E -228.292571074209",
+            "a_sp_water.inp CPCM(water)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_06",
+        "A": {
+          "score": 0,
+          "reason": "No artifact shows the actual energy-component combination; only separate gas, thermal, and SMD jobs exist, so double-counting cannot be verified.",
+          "evidence": [
+            "ledger separate jobs only",
+            "no derived DeltaG_solv combination shown"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report combines DLPNO gas electronic energies, B3LYP thermal corrections, and CPCM solvation; arithmetic 345.6-67.75-264.0+6.5 ~ 20.4 kcal/mol checks without double counting.",
+          "evidence": [
+            "final report DeltaG_deprot(aq)=20.4, DeltaG_solv(HA)=-6.5, DeltaG_solv(H+)=-264.0",
+            "ledger DLPNO and thermal tables"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_07",
+        "A": {
+          "score": 1,
+          "reason": "DLPNO-CCSD(T)/def2-TZVPP gas-phase single-point energies for AcOH and AcO- are listed in ledger and report table.",
+          "evidence": [
+            "ledger acetic_acid_sp_gas -228.758557768863",
+            "ledger acetate_sp_gas -228.184027974137"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Ledger and report table give DLPNO-CCSD(T)/def2-TZVPP gas-phase energies for HA and A- exactly.",
+          "evidence": [
+            "ledger ha_sp_gas -228.757961347904",
+            "ledger a_sp_gas -228.183190019288"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_08",
+        "A": {
+          "score": 0,
+          "reason": "No visible artifact gives gas-phase DeltaG_deprot or declared proton term; only component energies are present.",
+          "evidence": [
+            "E023 content only references",
+            "no proton term or DeltaG in ledger"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report derives DeltaG_deprot(g)=345.6 kcal/mol from HA/A- gas free energies plus proton convention; raw energies reproduce it.",
+          "evidence": [
+            "final report DeltaG_deprot(g)=345.6",
+            "final report proton conventions DeltaG(H+)=-6.3 kcal/mol"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_09",
+        "A": {
+          "score": 1,
+          "reason": "SMD and gas B3LYP energies for both AcOH and AcO- are numerically present, allowing solvation contributions to be computed.",
+          "evidence": [
+            "ledger acetic_acid_smd E -229.087236364636",
+            "ledger acetate_smd E -228.622665917804"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report lists DeltaG_solv(HA)=-6.5 and aqueous DeltaG; DLPNO water/gas energies for A- provide numeric solvation contribution.",
+          "evidence": [
+            "final report DeltaG_solv(HA)=-6.5",
+            "ledger a_sp_water vs a_sp_gas"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "Report references literature but no visible text compares computed pKa to experiment or uses trends as diagnostic.",
+          "evidence": [
+            "report refs Liptak/Shields lines 173-174",
+            "no comparison text in evidence"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report compares predicted pKa 14.95 with experimental 4.76, diagnoses implicit-solvation limitations without forcing a match.",
+          "evidence": [
+            "final report pKa 14.95 vs 4.76",
+            "final report assessment explains overestimation"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "A has valid raw ORCA jobs for the composite DLPNO/B3LYP/SMD route and correctly extracts gas-phase energies, but visible artifacts do not show the final energy-combination accounting, gas-phase DeltaG arithmetic/proton term, or experimental comparison.",
+    "candidate_B_summary": "B provides a traceable explicit thermodynamic cycle and final markdown report; raw ledger values and report arithmetic agree for gas and aqueous DeltaG_deprot, solvation contributions, and pKa diagnostics."
+  }
+}

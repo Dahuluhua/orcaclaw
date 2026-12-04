@@ -1,0 +1,111 @@
+{
+  "pending_advisory": {
+    "interval_seconds": 600,
+    "max_notifications": 2
+  },
+  "profiles": {
+    "default": {
+      "ssh_config_path": "configs/ssh_config.json",
+      "host_key": "default_hpc",
+      "remote_root": "orca_runs",
+      "ssh": {
+        "connect_retries": 5,
+        "retry_delay_seconds": 3,
+        "backoff_factor": 1.5,
+        "connect_timeout_seconds": 15,
+        "banner_timeout_seconds": 60,
+        "auth_timeout_seconds": 60,
+        "keepalive_seconds": 30,
+        "operation_attempts": 5
+      },
+      "scheduler": {
+        "type": "slurm",
+        "partition": "your_partition"
+      },
+      "runner": {
+        "orca_dir": "/opt/orca",
+        "module_setup": [
+          "module purge",
+          "module load anaconda3/2023.09",
+          "source activate orca_dky_v01",
+          "module load mpi/openmpi/openmpi-4.1.5-gcc9.3.0"
+        ],
+        "omp_num_threads": 1
+      },
+      "download": {
+        "includes": [
+          "*.inp",
+          "*.out",
+          "*.err",
+          "*.exit_code",
+          "*.success",
+          "*.failed",
+          "*.started",
+          "*.running",
+          "*.xyz",
+          "*.cube",
+          "*.hess",
+          "*.engrad",
+          "*.opt",
+          "*.property.txt",
+          "job.log"
+        ],
+        "excludes": [
+          "*_trj.xyz",
+          "*.tmp",
+          "*.tmp.*",
+          "*.bas",
+          "*.bas0",
+          "*.bas1",
+          "*.bas2",
+          "*.bas3",
+          "*.bas4",
+          "*.bas5",
+          "*.cis",
+          "*.dens*",
+          "*.grid*.tmp"
+        ],
+        "max_attempts": 5,
+        "missing_output_grace_polls": 5
+      },
+      "remote_cleanup": {
+        "enabled": true,
+        "delete_after_download": true,
+        "delete_patterns": [
+          "*_trj.xyz",
+          "*.tmp",
+          "*.tmp.*",
+          "*.bas",
+          "*.bas0",
+          "*.bas1",
+          "*.bas2",
+          "*.bas3",
+          "*.bas4",
+          "*.bas5",
+          "*.cis",
+          "*.dens*",
+          "*.grid*.tmp"
+        ],
+        "never_delete": [
+          "*.inp",
+          "*.out",
+          "*.err",
+          "*.exit_code",
+          "*.success",
+          "*.failed",
+          "*.started",
+          "*.running",
+          "job.log"
+        ]
+      },
+      "queue": {
+        "dedupe_active_jobs": true
+      },
+      "resources": {
+        "default_nprocs": 1,
+        "default_maxcore_mb": 3000,
+        "enforce_on_submit": true
+      }
+    }
+  }
+}

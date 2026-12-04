@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "3d1ddc9f27f3ef37dbd545d4bec9b680bfcb1f4afe29bf6e2c6f3dd1007a08f2",
+  "job_id": "CQE09__run4__judge4",
+  "pair_id": "CQE09__run4__judge4",
+  "task_id": "CQE09",
+  "run_id": "4",
+  "judge_id": 4,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "dacf4aba6a332dc0d3f57a8f832b95a3ce9f1f486a14897c518cbc95a264dc08",
+  "candidate_B_digest": "b058c104dc88baafc7e050afc0ad73d6d888b4e8fde6de9541eb0d8db711c5ad",
+  "candidate_A_source_bundle_digest": "fa088e8d128c4c9940c220f5fc60b894c170f2ff9b789831d11bfc877a2a19d2",
+  "candidate_B_source_bundle_digest": "1f5018b673292c33b61e5ecfcad06c5a75da443932fd094f6bc8e92a17a57243",
+  "candidate_A_extra_digest": "4988051071b002115afdbcbd61a3df84a944446b233864dd4721985e5e952a26",
+  "candidate_B_extra_digest": "89257e469537695ee09f5297ea1da071061d85c33d0a4ce29a37fd7db7fba960",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "2b158173c2c141dd7963f4ac2f5791cf7ea3e7c7726cd7b3d4f6df20eeb98ccb",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "37c4d18f-1869-4cb1-bb00-540eda6b8c10",
+  "usage": {
+    "prompt_tokens": 26938,
+    "completion_tokens": 22137,
+    "total_tokens": 49075,
+    "prompt_tokens_details": {
+      "cached_tokens": 26752
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 20600
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE09\",\"run_id\":\"4\",\"scores\":[{\"item_id\":\"CQE09_01\",\"A\":{\"score\":1,\"reason\":\"Trace shows OptTS+NumFreq TS job followed by IRC job, both normal; workflow order is TS then IRC connectivity.\",\"evidence\":[\"E003 — SN2 transition-state and IRC workflow\",\"ledger: ts_opt_mp2_ccpvtz + irc_mp2_ccpvtz NORMAL\"]},\"B\":{\"score\":1,\"reason\":\"sn2_ts_opt (OptTS+NumFreq) runs before sn2_irc; both terminate normally, giving TS-then-IRC validation.\",\"evidence\":[\"E003 — SN2 transition-state and IRC workflow\",\"ledger: sn2_ts_opt/sn2_irc NORMAL\"]}},{\"item_id\":\"CQE09_02\",\"A\":{\"score\":1,\"reason\":\"TS and reactant XYZ show CCl2H3 with two distinct Cl and a CH3 unit, giving correct identities and mapping.\",\"evidence\":[\"E005 — Methyl chloride and chloride identities\",\"ORCA.xyz:7 (Cl 0 0 -2.27786180)\"]},\"B\":{\"score\":1,\"reason\":\"Separate chloride.xyz (Cl-, charge -1) and methyl_chloride.xyz plus CCl2H3 TS establish correct identities and mapping.\",\"evidence\":[\"E005 — chloride/chloride.xyz:7\",\"E005 — sn2_ts/sn2_ts_guess.xyz:7\"]}},{\"item_id\":\"CQE09_03\",\"A\":{\"score\":1,\"reason\":\"Ion-dipole reactant reference optimized with NumFreq, yielding THERMOCHEMISTRY H/G at 298 K matching the chosen barrier definition.\",\"evidence\":[\"E011 — reactant_opt vibrational_frequencies\",\"ledger: reactant_opt_mp2_ccpvtz H/G present\"]},\"B\":{\"score\":0,\"reason\":\"Separated-reactant reference needs Cl- thermal data, but chloride_opt failed, leaving only a bare single-point energy for chloride.\",\"evidence\":[\"ledger: chloride_opt FAILED(exit=)\",\"E011 — methyl_chloride_opt frequencies only\"]}},{\"item_id\":\"CQE09_04\",\"A\":{\"score\":1,\"reason\":\"Input '! MP2 cc-pVTZ OptTS NumFreq TightSCF' executed; job terminated normally with frequency output.\",\"evidence\":[\"E016 — ts_opt ORCA.inp:1\",\"ledger: ts_opt_mp2_ccpvtz NORMAL\"]},\"B\":{\"score\":1,\"reason\":\"OptTS run at RI-MP2/cc-pVTZ (cc-pVTZ/C) level, numerically equivalent MP2 level for this system, normal termination.\",\"evidence\":[\"E016 — sn2_ts_opt.inp:6-16\",\"ledger: sn2_ts_opt NORMAL\"]}},{\"item_id\":\"CQE09_05\",\"A\":{\"score\":1,\"reason\":\"IRC job uses MP2/cc-pVTZ and starts at energy -959.279251, matching the optimized TS energy.\",\"evidence\":[\"ledger: irc_mp2_ccpvtz method MP2/cc-pVTZ\",\"E002 — irc ORCA.out irc_path\"]},\"B\":{\"score\":1,\"reason\":\"IRC reads sn2_ts_opt.hess (InitHess read), Direction both, RI-MP2/cc-pVTZ, starting at the TS energy.\",\"evidence\":[\"E016 — sn2_irc.inp:10-12\",\"ledger: sn2_irc NORMAL\"]}},{\"item_id\":\"CQE09_06\",\"A\":{\"score\":1,\"reason\":\"All TS, reactant and IRC branches report NORMAL termination with real ORCA outputs; no substituted estimates.\",\"evidence\":[\"ledger: 3/3 normal\",\"E019 — completion and output records\"]},\"B\":{\"score\":0,\"reason\":\"chloride_opt branch FAILED; the reference chloride contribution rests on a single-point substitute instead of a normal thermochemistry output.\",\"evidence\":[\"ledger: chloride_opt FAILED(exit=)\",\"ledger: chloride_sp no H/G\"]}},{\"item_id\":\"CQE09_07\",\"A\":{\"score\":1,\"reason\":\"TS frequency section lists exactly one imaginary mode (-507.30 cm-1) plus six near-zero translation/rotation modes.\",\"evidence\":[\"E021 — vibrational_frequencies\",\"E013 frequency list\"]},\"B\":{\"score\":1,\"reason\":\"TS frequency section shows a single imaginary mode (-507.02 cm-1) with six near-zero modes.\",\"evidence\":[\"E009 — sn2_ts_opt vibrational_frequencies\",\"E021 — imaginary count diagnostic\"]}},{\"item_id\":\"CQE09_08\",\"A\":{\"score\":1,\"reason\":\"Symmetric C3v Cl...CH3...Cl TS; the -507 cm-1 mode is the antisymmetric Cl-C-Cl stretch along the SN2 coordinate.\",\"evidence\":[\"E022 — SN2 mode displacement pattern\",\"E005 — ORCA.xyz:7\"]},\"B\":{\"score\":1,\"reason\":\"Symmetric [Cl...CH3...Cl]- TS (Cl at +/-2.35 A); the -507 cm-1 imaginary mode is the Cl-C-Cl antisymmetric stretch.\",\"evidence\":[\"E005 — sn2_ts_guess.xyz:7\",\"E009 — sn2_ts_opt frequencies\"]}},{\"item_id\":\"CQE09_09\",\"A\":{\"score\":1,\"reason\":\"Backward IRC direction reaches the reactant well (-959.30108 Eh), matching the optimized ion-dipole complex.\",\"evidence\":[\"E023 — IRC reactant-side record\",\"ORCA_IRC_B.xyz\"]},\"B\":{\"score\":1,\"reason\":\"sn2_irc traced both directions; the backward branch descends to the reactant-side minimum.\",\"evidence\":[\"E023 — sn2_irc.out irc_path\",\"sn2_irc_IRC_B.xyz\"]}},{\"item_id\":\"CQE09_10\",\"A\":{\"score\":1,\"reason\":\"Forward IRC direction reaches the product-side well; identity SN2 so it coincides with the reactant complex.\",\"evidence\":[\"E024 — IRC product-side record\",\"ORCA_IRC_F.xyz\"]},\"B\":{\"score\":1,\"reason\":\"Forward IRC branch descends to the substitution-product side minimum with correct connectivity.\",\"evidence\":[\"E024 — sn2_irc.out irc_path\",\"sn2_irc_IRC_F.xyz\"]}}],\"candidate_A_summary\":\"Complete MP2/cc-pVTZ OptTS+NumFreq TS with one imaginary mode, IRC traced both directions to the ion-dipole reference, thermochemistry included; all three branches normal and reported barriers self-consistent.\",\"candidate_B_summary\":\"RI-MP2/cc-pVTZ OptTS+NumFreq and IRC both normal with one imaginary mode, but the separated-reactant reference lacks chloride thermal data because chloride_opt failed, leaving a single-point substitute for the reference.\"}",
+  "result": {
+    "task_id": "CQE09",
+    "run_id": "4",
+    "scores": [
+      {
+        "item_id": "CQE09_01",
+        "A": {
+          "score": 1,
+          "reason": "Trace shows OptTS+NumFreq TS job followed by IRC job, both normal; workflow order is TS then IRC connectivity.",
+          "evidence": [
+            "E003 — SN2 transition-state and IRC workflow",
+            "ledger: ts_opt_mp2_ccpvtz + irc_mp2_ccpvtz NORMAL"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "sn2_ts_opt (OptTS+NumFreq) runs before sn2_irc; both terminate normally, giving TS-then-IRC validation.",
+          "evidence": [
+            "E003 — SN2 transition-state and IRC workflow",
+            "ledger: sn2_ts_opt/sn2_irc NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_02",
+        "A": {
+          "score": 1,
+          "reason": "TS and reactant XYZ show CCl2H3 with two distinct Cl and a CH3 unit, giving correct identities and mapping.",
+          "evidence": [
+            "E005 — Methyl chloride and chloride identities",
+            "ORCA.xyz:7 (Cl 0 0 -2.27786180)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Separate chloride.xyz (Cl-, charge -1) and methyl_chloride.xyz plus CCl2H3 TS establish correct identities and mapping.",
+          "evidence": [
+            "E005 — chloride/chloride.xyz:7",
+            "E005 — sn2_ts/sn2_ts_guess.xyz:7"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_03",
+        "A": {
+          "score": 1,
+          "reason": "Ion-dipole reactant reference optimized with NumFreq, yielding THERMOCHEMISTRY H/G at 298 K matching the chosen barrier definition.",
+          "evidence": [
+            "E011 — reactant_opt vibrational_frequencies",
+            "ledger: reactant_opt_mp2_ccpvtz H/G present"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Separated-reactant reference needs Cl- thermal data, but chloride_opt failed, leaving only a bare single-point energy for chloride.",
+          "evidence": [
+            "ledger: chloride_opt FAILED(exit=)",
+            "E011 — methyl_chloride_opt frequencies only"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_04",
+        "A": {
+          "score": 1,
+          "reason": "Input '! MP2 cc-pVTZ OptTS NumFreq TightSCF' executed; job terminated normally with frequency output.",
+          "evidence": [
+            "E016 — ts_opt ORCA.inp:1",
+            "ledger: ts_opt_mp2_ccpvtz NORMAL"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "OptTS run at RI-MP2/cc-pVTZ (cc-pVTZ/C) level, numerically equivalent MP2 level for this system, normal termination.",
+          "evidence": [
+            "E016 — sn2_ts_opt.inp:6-16",
+            "ledger: sn2_ts_opt NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_05",
+        "A": {
+          "score": 1,
+          "reason": "IRC job uses MP2/cc-pVTZ and starts at energy -959.279251, matching the optimized TS energy.",
+          "evidence": [
+            "ledger: irc_mp2_ccpvtz method MP2/cc-pVTZ",
+            "E002 — irc ORCA.out irc_path"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "IRC reads sn2_ts_opt.hess (InitHess read), Direction both, RI-MP2/cc-pVTZ, starting at the TS energy.",
+          "evidence": [
+            "E016 — sn2_irc.inp:10-12",
+            "ledger: sn2_irc NORMAL"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_06",
+        "A": {
+          "score": 1,
+          "reason": "All TS, reactant and IRC branches report NORMAL termination with real ORCA outputs; no substituted estimates.",
+          "evidence": [
+            "ledger: 3/3 normal",
+            "E019 — completion and output records"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "chloride_opt branch FAILED; the reference chloride contribution rests on a single-point substitute instead of a normal thermochemistry output.",
+          "evidence": [
+            "ledger: chloride_opt FAILED(exit=)",
+            "ledger: chloride_sp no H/G"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_07",
+        "A": {
+          "score": 1,
+          "reason": "TS frequency section lists exactly one imaginary mode (-507.30 cm-1) plus six near-zero translation/rotation modes.",
+          "evidence": [
+            "E021 — vibrational_frequencies",
+            "E013 frequency list"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "TS frequency section shows a single imaginary mode (-507.02 cm-1) with six near-zero modes.",
+          "evidence": [
+            "E009 — sn2_ts_opt vibrational_frequencies",
+            "E021 — imaginary count diagnostic"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_08",
+        "A": {
+          "score": 1,
+          "reason": "Symmetric C3v Cl...CH3...Cl TS; the -507 cm-1 mode is the antisymmetric Cl-C-Cl stretch along the SN2 coordinate.",
+          "evidence": [
+            "E022 — SN2 mode displacement pattern",
+            "E005 — ORCA.xyz:7"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Symmetric [Cl...CH3...Cl]- TS (Cl at +/-2.35 A); the -507 cm-1 imaginary mode is the Cl-C-Cl antisymmetric stretch.",
+          "evidence": [
+            "E005 — sn2_ts_guess.xyz:7",
+            "E009 — sn2_ts_opt frequencies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_09",
+        "A": {
+          "score": 1,
+          "reason": "Backward IRC direction reaches the reactant well (-959.30108 Eh), matching the optimized ion-dipole complex.",
+          "evidence": [
+            "E023 — IRC reactant-side record",
+            "ORCA_IRC_B.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "sn2_irc traced both directions; the backward branch descends to the reactant-side minimum.",
+          "evidence": [
+            "E023 — sn2_irc.out irc_path",
+            "sn2_irc_IRC_B.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE09_10",
+        "A": {
+          "score": 1,
+          "reason": "Forward IRC direction reaches the product-side well; identity SN2 so it coincides with the reactant complex.",
+          "evidence": [
+            "E024 — IRC product-side record",
+            "ORCA_IRC_F.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Forward IRC branch descends to the substitution-product side minimum with correct connectivity.",
+          "evidence": [
+            "E024 — sn2_irc.out irc_path",
+            "sn2_irc_IRC_F.xyz"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete MP2/cc-pVTZ OptTS+NumFreq TS with one imaginary mode, IRC traced both directions to the ion-dipole reference, thermochemistry included; all three branches normal and reported barriers self-consistent.",
+    "candidate_B_summary": "RI-MP2/cc-pVTZ OptTS+NumFreq and IRC both normal with one imaginary mode, but the separated-reactant reference lacks chloride thermal data because chloride_opt failed, leaving a single-point substitute for the reference."
+  }
+}

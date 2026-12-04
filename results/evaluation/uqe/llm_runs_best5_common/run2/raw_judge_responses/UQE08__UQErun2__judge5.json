@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE08__UQErun2__judge5",
+  "task_id": "UQE08",
+  "uqe_run": "2",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "af00720ded77e5d25493cccdbe97d9611038fa3fe0fde4356c4ac214ab1190df",
+    "B": "38c36ff3a0a0df8fd3959b07af8fcf95e0340e5e4c5f1f52a7d6cb96dac6d946"
+  },
+  "request_fingerprint": "8b85b4161cedd7119b58e1f2525d98b684986ba236d86d396311771b050f41b2",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 7010,
+    "completion_tokens": 38047,
+    "total_tokens": 45057,
+    "prompt_tokens_details": {
+      "cached_tokens": 6784
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 36421
+    }
+  },
+  "result": {
+    "task_id": "UQE08",
+    "scores": [
+      {
+        "item_id": "UQE08_01",
+        "A": {
+          "score": 1,
+          "reason": "All C3–C8 cycloalkanes and methylcycloalkanes generated with correct ring sizes and formulas.",
+          "evidence": [
+            "00_compact_direct_evidence.md target list",
+            "c8h16_xtb formula=C8H16"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All eleven cycloalkanes and methylcycloalkanes present with correct ring sizes and formulas.",
+          "evidence": [
+            "00_compact_direct_evidence.md target list",
+            "methylcycloheptane formula=C8H16"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_02",
+        "A": {
+          "score": 1,
+          "reason": "All twelve inputs specify B3LYP/6-31G(d) with OPT and FREQ.",
+          "evidence": [
+            "00_compact_direct_evidence.md methods line",
+            "C3H5_CH3/C3H5_CH3.inp"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All eleven inputs specify B3LYP/6-31G(d) with Opt and Freq.",
+          "evidence": [
+            "00_compact_direct_evidence.md methods line",
+            "inputs/cyclobutane.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_03",
+        "A": {
+          "score": 0,
+          "reason": "Target c4h8_xtb has imag=1 (imag>0); clean convergence for H/G not established.",
+          "evidence": [
+            "00_compact_direct_evidence.md Raw-problem targets: c4h8_xtb:imag>0",
+            "c4h8_xtb imag=1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All eleven ORCA outputs show imag=0.",
+          "evidence": [
+            "00_compact_direct_evidence.md canonical targets",
+            "all targets imag=0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_04",
+        "A": {
+          "score": 0,
+          "reason": "Cyclooctane and methylcycloheptane lie 1.7 and 4.1 kcal/mol above lower conformers, indicating higher local minima.",
+          "evidence": [
+            "c8h16_xtb H=-314.01064701",
+            "c7h13_ch3_xtb H=-314.01498741"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Cyclooctane and methylcycloheptane sit at the lowest energies, consistent with low-lying minima conformers.",
+          "evidence": [
+            "cyclooctane H=-314.01332697",
+            "methylcycloheptane H=-314.02148250"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_05",
+        "A": {
+          "score": 1,
+          "reason": "Reaction direction/sign correct; report cites cyclopentane→methylcyclobutane positive energy consistent with data.",
+          "evidence": [
+            "report.md:37",
+            "cyclopentane H=-196.26052391, c4h7_ch3 H=-196.23529018"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reaction table uses correct direction and signs, e.g., cyclobutane→methylcyclopropane ΔH = +0.23.",
+          "evidence": [
+            "session jsonl:80",
+            "cyclobutane H=-156.97749746, methylcyclopropane H=-156.97713135"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_06",
+        "A": {
+          "score": 0,
+          "reason": "Reported cycloheptane strain −0.77 conflicts with correct recurrence RS(n)=RS(n−1)−ΔH(n), which gives +8.13.",
+          "evidence": [
+            "report.md:30",
+            "c7h14 H=-274.76661839, c6h11_ch3 H=-274.77956824"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicitly anchors RS(cyclohexane)=0 and sums the ladder; recurrence matches raw energies.",
+          "evidence": [
+            "session jsonl:80",
+            "RS(7)=−ΔH(7)=+8.13"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_07",
+        "A": {
+          "score": 1,
+          "reason": "Energies in Eh converted to kcal/mol consistently; reaction values agree with independent recomputation.",
+          "evidence": [
+            "report.md reaction energies",
+            "c5h10/c4h7_ch3 ΔH=+15.8"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Hartree energies converted with ×627.5095 to kcal/mol consistently across tables.",
+          "evidence": [
+            "session jsonl:80",
+            "×627.5095 factor"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_08",
+        "A": {
+          "score": 1,
+          "reason": "Reported strains span roughly −1 to +14 kcal/mol; magnitudes reasonable, no gross undiagnosed outliers.",
+          "evidence": [
+            "report.md:30-31",
+            "report.md:35"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Strains span about −3 to +14 kcal/mol; compressed but coherent and discussed, no gross outliers.",
+          "evidence": [
+            "session jsonl:80",
+            "RS table 3–8"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_09",
+        "A": {
+          "score": 1,
+          "reason": "Report contains a ring-size vs ΔH/ΔG strain table plus stated B3LYP/6-31G(d) method.",
+          "evidence": [
+            "report.md:30-31",
+            "report.md Methodology"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete ΔH and ΔG strain tables for rings 3–8 reported with calculation method.",
+          "evidence": [
+            "session jsonl:80 RS tables",
+            "session jsonl:80 reaction table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_10",
+        "A": {
+          "score": 1,
+          "reason": "Report documents reference choice (cyclohexane zero) and methodology; no hard-coded ground truth.",
+          "evidence": [
+            "report.md:35",
+            "report.md Methodology"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reference choice and background documented; no hard-coded or unknown formula adopted.",
+          "evidence": [
+            "wikipedia_20260911_043353_415658840.json",
+            "session jsonl:80"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "12 ORCA jobs (C3–C8 cycloalkanes plus methylcycloalkanes) at B3LYP/6-31G(d); one cyclobutane target retains an imaginary frequency, cyclooctane/methylcycloheptane sit in higher conformers, and the reported recurrence/cycloheptane strain (−0.77) is inconsistent with the correct ladder.",
+    "candidate_B_summary": "11 clean, fully converged B3LYP/6-31G(d) jobs; complete reaction and strain ΔH/ΔG tables anchored at cyclohexane=0, with a recurrence that matches the raw energies and correct kcal/mol units."
+  }
+}

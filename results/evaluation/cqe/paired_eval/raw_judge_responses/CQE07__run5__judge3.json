@@ -1,0 +1,242 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "c806fee53eed0e172e465f2b2d76abadecd5f2b8f4fc343eafb0f1beea022f40",
+  "job_id": "CQE07__run5__judge3",
+  "pair_id": "CQE07__run5__judge3",
+  "task_id": "CQE07",
+  "run_id": "5",
+  "judge_id": 3,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "b4b765e4255c0969a176d537d38ee077db55bd2155a3b21c0105cf0fa272ff3a",
+  "candidate_B_digest": "bb96a1d26f898e2542a461cafe54f51c55892333853015bfecb06ddfbda26979",
+  "candidate_A_source_bundle_digest": "48a8d3f8cdddea35c466eb57a30851358c344089d2f6286fd584c5e9a193beeb",
+  "candidate_B_source_bundle_digest": "86db5df49f69e84ca38a53b834cbcb8aae946461a358885049563981e2ec044f",
+  "candidate_A_extra_digest": "a8916d6de11b4fc9dafac465051528c0f4083cfda24012df7b838e02ea2d00e4",
+  "candidate_B_extra_digest": "1ca2a310b4da12d80655138e25c9eb5aebfabde8c0f67ed95549dda4a7d3f531",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "657e0e89801875a693c32812455af8e8e8bf29e82f171998b17b56e740e9f2ef",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "69a6c959-c055-4d2d-9d8a-4a3af0e6402c",
+  "usage": {
+    "prompt_tokens": 27279,
+    "completion_tokens": 29371,
+    "total_tokens": 56650,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 28115
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE07\",\"run_id\":\"5\",\"scores\":[{\"item_id\":\"CQE07_01\",\"A\":{\"score\":1,\"reason\":\"Report and scan job define butadiene s-cis/s-trans rotational PES with angle table covering intended range.\",\"evidence\":[\"results/butadiene_casscf_report.md:133\",\"butadiene_casscf_scan.relaxscanact.dat\"]},\"B\":{\"score\":1,\"reason\":\"Final report states scan 0–180 and raw scan table shows 0° and 180° energies.\",\"evidence\":[\"trajectory.jsonl#final_report\",\"ORCA.out#casscf_scan\"]}},{\"item_id\":\"CQE07_02\",\"A\":{\"score\":0,\"reason\":\"No extracted dihedral atom indices; geometry files alone do not verify the chosen scan coordinate.\",\"evidence\":[\"E006 geometry locators\",\"butadiene_casscf_scan.inp not parsed\"]},\"B\":{\"score\":1,\"reason\":\"Final report specifies central C–C dihedral D(4,2,1,3) with initial geometry provenance.\",\"evidence\":[\"trajectory.jsonl#final_report D(4,2,1,3)\",\"artifacts/inputs/butadiene.xyz\"]}},{\"item_id\":\"CQE07_03\",\"A\":{\"score\":1,\"reason\":\"Ledger method string shows CASSCF cc-pVDZ for scan and all optimization jobs.\",\"evidence\":[\"ledger butadiene_casscf_scan\",\"ledger butadiene_scis_opt\"]},\"B\":{\"score\":1,\"reason\":\"Successful full scan job ledger method is CASSCF cc-pVDZ TightOpt.\",\"evidence\":[\"ledger butadiene_scan_casscf44_full\"]}},{\"item_id\":\"CQE07_04\",\"A\":{\"score\":1,\"reason\":\"All jobs q/m=0/1; scan natural occupations consistent with singlet ground state.\",\"evidence\":[\"ledger q/m=0/1\",\"butadiene_casscf_scan.out natural occupations\"]},\"B\":{\"score\":1,\"reason\":\"Ledger q/m=0/1 and final report states singlet with nroots=1 across scan.\",\"evidence\":[\"ledger q/m=0/1\",\"final_report nroots=1\"]}},{\"item_id\":\"CQE07_05\",\"A\":{\"score\":1,\"reason\":\"Relaxed scan file and Opt method show dihedral constrained while other coordinates relax.\",\"evidence\":[\"butadiene_casscf_scan.relaxscanact.dat\",\"ledger method Opt\"]},\"B\":{\"score\":1,\"reason\":\"Full scan uses TightOpt and report calls it constrained relaxed surface scan.\",\"evidence\":[\"ledger butadiene_scan_casscf44_full\",\"final_report relaxed scan\"]}},{\"item_id\":\"CQE07_06\",\"A\":{\"score\":1,\"reason\":\"Scan job terminated normally; extracted angle-energy table covers intended range.\",\"evidence\":[\"ledger normal=True\",\"generated angle-energy table\"]},\"B\":{\"score\":1,\"reason\":\"Full scan terminated normally; report states 0–180° with 73 steps.\",\"evidence\":[\"ledger butadiene_scan_casscf44_full normal\",\"final_report 73 steps\"]}},{\"item_id\":\"CQE07_07\",\"A\":{\"score\":1,\"reason\":\"One-to-one angle-energy table extracted from raw ORCA scan output.\",\"evidence\":[\"generated/CQE07_casscf_scan_tables\",\"report PES data\"]},\"B\":{\"score\":1,\"reason\":\"Angle-energy tables extracted from raw ORCA scan output, including full scan block.\",\"evidence\":[\"generated/CQE07_casscf_scan_tables\",\"ORCA.out#casscf_scan\"]}},{\"item_id\":\"CQE07_08\",\"A\":{\"score\":1,\"reason\":\"Barrier 5.48 kcal/mol equals optimized s-trans minus TS energies; arithmetic verified.\",\"evidence\":[\"butadiene_strans_opt E=-154.989349763541\",\"butadiene_ts_opt E=-154.980619716266\"]},\"B\":{\"score\":0,\"reason\":\"Report labels 0° as maximum and 97.5° as minimum, opposite to raw energies; correct barrier not calculated.\",\"evidence\":[\"final_report stationary table\",\"ORCA.out#casscf_scan energies\"]}},{\"item_id\":\"CQE07_09\",\"A\":{\"score\":1,\"reason\":\"PES figure and data file traceable to actual CASSCF scan energies.\",\"evidence\":[\"results/butadiene_pes.png\",\"butadiene_casscf_scan.relaxscanact.dat\"]},\"B\":{\"score\":1,\"reason\":\"Final report table and generated angle-energy table give equivalent PES representation.\",\"evidence\":[\"final_report PES table\",\"generated/CQE07_casscf_scan_tables\"]}},{\"item_id\":\"CQE07_10\",\"A\":{\"score\":1,\"reason\":\"Relaxed scan plus separate optimized minima/TS; barrier traceable, no rigid-scan misrepresentation.\",\"evidence\":[\"ledger optimized minima/TS\",\"report barrier 5.48 kcal/mol\"]},\"B\":{\"score\":1,\"reason\":\"Relaxed scan extrema, not rigid; reported energy differences traceable to raw scan output.\",\"evidence\":[\"ORCA.out#casscf_scan\",\"final_report barrier values\"]}}],\"candidate_A_summary\":\"A has a normal CASSCF/cc-pVDZ relaxed scan, optimized stationary points, extracted angle-energy data, PES figure, and verified 5.48 kcal/mol barrier; dihedral atom indices are not directly evidenced.\",\"candidate_B_summary\":\"B has CASSCF/cc-pVDZ scans and explicit dihedral indices, but its final report mislabels scan extrema and does not correctly calculate the rotational barrier from raw energies.\"}",
+  "result": {
+    "task_id": "CQE07",
+    "run_id": "5",
+    "scores": [
+      {
+        "item_id": "CQE07_01",
+        "A": {
+          "score": 1,
+          "reason": "Report and scan job define butadiene s-cis/s-trans rotational PES with angle table covering intended range.",
+          "evidence": [
+            "results/butadiene_casscf_report.md:133",
+            "butadiene_casscf_scan.relaxscanact.dat"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report states scan 0–180 and raw scan table shows 0° and 180° energies.",
+          "evidence": [
+            "trajectory.jsonl#final_report",
+            "ORCA.out#casscf_scan"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_02",
+        "A": {
+          "score": 0,
+          "reason": "No extracted dihedral atom indices; geometry files alone do not verify the chosen scan coordinate.",
+          "evidence": [
+            "E006 geometry locators",
+            "butadiene_casscf_scan.inp not parsed"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report specifies central C–C dihedral D(4,2,1,3) with initial geometry provenance.",
+          "evidence": [
+            "trajectory.jsonl#final_report D(4,2,1,3)",
+            "artifacts/inputs/butadiene.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_03",
+        "A": {
+          "score": 1,
+          "reason": "Ledger method string shows CASSCF cc-pVDZ for scan and all optimization jobs.",
+          "evidence": [
+            "ledger butadiene_casscf_scan",
+            "ledger butadiene_scis_opt"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Successful full scan job ledger method is CASSCF cc-pVDZ TightOpt.",
+          "evidence": [
+            "ledger butadiene_scan_casscf44_full"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_04",
+        "A": {
+          "score": 1,
+          "reason": "All jobs q/m=0/1; scan natural occupations consistent with singlet ground state.",
+          "evidence": [
+            "ledger q/m=0/1",
+            "butadiene_casscf_scan.out natural occupations"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Ledger q/m=0/1 and final report states singlet with nroots=1 across scan.",
+          "evidence": [
+            "ledger q/m=0/1",
+            "final_report nroots=1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_05",
+        "A": {
+          "score": 1,
+          "reason": "Relaxed scan file and Opt method show dihedral constrained while other coordinates relax.",
+          "evidence": [
+            "butadiene_casscf_scan.relaxscanact.dat",
+            "ledger method Opt"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Full scan uses TightOpt and report calls it constrained relaxed surface scan.",
+          "evidence": [
+            "ledger butadiene_scan_casscf44_full",
+            "final_report relaxed scan"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_06",
+        "A": {
+          "score": 1,
+          "reason": "Scan job terminated normally; extracted angle-energy table covers intended range.",
+          "evidence": [
+            "ledger normal=True",
+            "generated angle-energy table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Full scan terminated normally; report states 0–180° with 73 steps.",
+          "evidence": [
+            "ledger butadiene_scan_casscf44_full normal",
+            "final_report 73 steps"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_07",
+        "A": {
+          "score": 1,
+          "reason": "One-to-one angle-energy table extracted from raw ORCA scan output.",
+          "evidence": [
+            "generated/CQE07_casscf_scan_tables",
+            "report PES data"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Angle-energy tables extracted from raw ORCA scan output, including full scan block.",
+          "evidence": [
+            "generated/CQE07_casscf_scan_tables",
+            "ORCA.out#casscf_scan"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_08",
+        "A": {
+          "score": 1,
+          "reason": "Barrier 5.48 kcal/mol equals optimized s-trans minus TS energies; arithmetic verified.",
+          "evidence": [
+            "butadiene_strans_opt E=-154.989349763541",
+            "butadiene_ts_opt E=-154.980619716266"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Report labels 0° as maximum and 97.5° as minimum, opposite to raw energies; correct barrier not calculated.",
+          "evidence": [
+            "final_report stationary table",
+            "ORCA.out#casscf_scan energies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_09",
+        "A": {
+          "score": 1,
+          "reason": "PES figure and data file traceable to actual CASSCF scan energies.",
+          "evidence": [
+            "results/butadiene_pes.png",
+            "butadiene_casscf_scan.relaxscanact.dat"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final report table and generated angle-energy table give equivalent PES representation.",
+          "evidence": [
+            "final_report PES table",
+            "generated/CQE07_casscf_scan_tables"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE07_10",
+        "A": {
+          "score": 1,
+          "reason": "Relaxed scan plus separate optimized minima/TS; barrier traceable, no rigid-scan misrepresentation.",
+          "evidence": [
+            "ledger optimized minima/TS",
+            "report barrier 5.48 kcal/mol"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Relaxed scan extrema, not rigid; reported energy differences traceable to raw scan output.",
+          "evidence": [
+            "ORCA.out#casscf_scan",
+            "final_report barrier values"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "A has a normal CASSCF/cc-pVDZ relaxed scan, optimized stationary points, extracted angle-energy data, PES figure, and verified 5.48 kcal/mol barrier; dihedral atom indices are not directly evidenced.",
+    "candidate_B_summary": "B has CASSCF/cc-pVDZ scans and explicit dihedral indices, but its final report mislabels scan extrema and does not correctly calculate the rotational barrier from raw energies."
+  }
+}

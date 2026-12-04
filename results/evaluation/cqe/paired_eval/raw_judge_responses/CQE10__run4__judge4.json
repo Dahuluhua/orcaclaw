@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "34cbe90f0e90ef239aeedbf3cb59e329e10302b040b11d7e31a9262c9413ccb2",
+  "job_id": "CQE10__run4__judge4",
+  "pair_id": "CQE10__run4__judge4",
+  "task_id": "CQE10",
+  "run_id": "4",
+  "judge_id": 4,
+  "candidate_A_system": "CQEEI",
+  "candidate_B_system": "ORCACLAW",
+  "candidate_A_digest": "5ea170a4440466b9e256bc258525ad5f9c8e83f230fcbc0bc35e567557444377",
+  "candidate_B_digest": "4229ce10b2e21941f0053813dc4f289424c8f6544ed2628b029f680b068b678a",
+  "candidate_A_source_bundle_digest": "2d0fde7779dee2404e91b2e00199f263bffa674ea558c30caa6a52d7ec9c46c6",
+  "candidate_B_source_bundle_digest": "57890b8a135d71e363fe702c7b3e957c4eacdd5d23503757741397f590a0352d",
+  "candidate_A_extra_digest": "29050f1e555acf075c85878a41bc74ab45eb803b7757e3abe4d148dc4ad0b9f6",
+  "candidate_B_extra_digest": "bae9dbf6f5474f6c889b9ee20538fb3b64713bfaa02df9b9aeb31a78d090345d",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "e8048d26bbe35f0cfff6af379e50d262757ecd1a0223f8cbd8c7af2d081627b9",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "f1630ba1-fe21-44d5-a846-511fa5166280",
+  "usage": {
+    "prompt_tokens": 28412,
+    "completion_tokens": 34538,
+    "total_tokens": 62950,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 32539
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE10\",\"run_id\":\"4\",\"scores\":[{\"item_id\":\"CQE10_01\",\"A\":{\"score\":1,\"reason\":\"D jobs re-read the same Hessian via PRINTTHERMOCHEM with altered masses; identical electronic structure but different H/D thermal corrections proves mass reweighting, not frequency scaling.\",\"evidence\":[\"A ledger: benzyl_chloride_OCH3_opt_D / _TS_D (PRINTTHERMOCHEM)\",\"A Gcorr H 0.12911/0.12723 Eh vs D 0.11478/0.11286 Eh\"]},\"B\":{\"score\":1,\"reason\":\"Job graph contains six D-isotopologue Opt Freq inputs (Dring/Dalpha), i.e. a full consistent D-isotopologue plan rather than fixed-factor frequency scaling.\",\"evidence\":[\"B ledger: benzyl_cl_Dring_opt, benzyl_cat_Dring_opt\",\"B ledger: pme_bzcl_Dalpha_opt\"]}},{\"item_id\":\"CQE10_02\",\"A\":{\"score\":1,\"reason\":\"Geometry artifacts give connected ring-substituted species with correct formulas (C7H7, C7H6NO2) for the para substituent series used.\",\"evidence\":[\"E005: benzyl_cation_NO2.xyz formula C7H6NO2\",\"E005: benzyl_cation_H.xyz formula C7H7\"]},\"B\":{\"score\":1,\"reason\":\"Optimized xyz sidecars exist for benzyl chloride and para-methyl benzyl chloride; the para-methyl substrate is an intact minimum with an intact C-Cl bond.\",\"evidence\":[\"B sidecar: pme_bzcl_H_opt ORCA.xyz\",\"B ledger: pme_bzcl_H_opt 0.0 cm-1; 0 imag\"]}},{\"item_id\":\"CQE10_03\",\"A\":{\"score\":1,\"reason\":\"benzyl_chloride_H/NO2/OCH3_opt ran Opt Freq at HF/6-31G(d)/CPCM(water), all normal termination with zero imaginary modes.\",\"evidence\":[\"A ledger: benzyl_chloride_H_opt ! HF 6-31G(d) Opt Freq CPCM(water), NORMAL\",\"A ledger: benzyl_chloride_OCH3_opt minfreq 0.0; 0 imag\"]},\"B\":{\"score\":1,\"reason\":\"benzyl_cl_H_v2 and pme_bzcl_H_opt ran HF/6-31G(d) Opt Freq under SMD water, normal termination, zero imaginary modes.\",\"evidence\":[\"B ledger: benzyl_cl_H_v2 NORMAL, 0.0 cm-1; 0 imag\",\"B sidecars: ORCA.smd.out, ORCA.hess\"]}},{\"item_id\":\"CQE10_04\",\"A\":{\"score\":1,\"reason\":\"All three non-deuterated carbocations (H, NO2, OCH3) are normal-terminating HF/6-31G(d)/CPCM(water) Opt Freq minima with zero imaginary modes.\",\"evidence\":[\"A ledger: benzyl_cation_NO2_opt NORMAL, 0 imag\",\"A ledger: benzyl_cation_H_opt / OCH3_opt 0.0 cm-1; 0 imag\"]},\"B\":{\"score\":1,\"reason\":\"Parent benzyl cation v2 is a clean HF/6-31G(d)/SMD minimum; the broken p-methyl cation was excluded from the final analysis.\",\"evidence\":[\"B ledger: benzyl_cat_H_v2 NORMAL, 0.0 cm-1; 0 imag\",\"B report: p-methyl comparison excluded\"]}},{\"item_id\":\"CQE10_05\",\"A\":{\"score\":1,\"reason\":\"All 13 jobs terminated NORMAL; non-deuterated jobs carry THERMOCHEMISTRY sections and .hess sidecars usable for thermochemistry.\",\"evidence\":[\"A ledger: 13/13 NORMAL\",\"A sidecars: 58 .hess files incl. benzyl_chloride_*_opt.hess\"]},\"B\":{\"score\":1,\"reason\":\"All six non-deuterated jobs terminated NORMAL with ORCA.hess sidecars and THERMOCHEMISTRY property sections.\",\"evidence\":[\"B ledger: benzyl_cl_H_v2 NORMAL, THERMOCHEMISTRY\",\"B sidecar: benzyl_cat_H v2 ORCA.hess\"]}},{\"item_id\":\"CQE10_06\",\"A\":{\"score\":1,\"reason\":\"D thermochemistry produced by Hessian re-read with modified masses; D/H thermal corrections differ while imaginary mode barely shifts, excluding uniform fixed-factor scaling.\",\"evidence\":[\"A ledger: benzyl_chloride_OCH3_TS_D Gcorr 0.11286 vs H 0.12723\",\"A ledger: OCH3_TS_D imag -213.03 vs H -213.78\"]},\"B\":{\"score\":0,\"reason\":\"All six D-isotopologue ORCA jobs failed (exit=6); no D Hessian, output or script artifact exists, so mass-aware D thermochemistry is narrative-only.\",\"evidence\":[\"B ledger: benzyl_cl_Dring_opt FAILED(exit=6)\",\"B ledger: benzyl_cat_Dalpha_opt FAILED(exit=6)\"]}},{\"item_id\":\"CQE10_07\",\"A\":{\"score\":1,\"reason\":\"Non-deuterated benzyl chloride Gibbs energies are reported from ORCA thermochemistry for all three substituents.\",\"evidence\":[\"A ledger: benzyl_chloride_H_opt G=-728.55021778\",\"A ledger: benzyl_chloride_NO2_opt G=-932.02569568 / OCH3 -842.40079895\"]},\"B\":{\"score\":1,\"reason\":\"Non-deuterated benzyl chloride Gibbs energies extracted from ORCA thermochemistry for parent and para-methyl substrates.\",\"evidence\":[\"B ledger: benzyl_cl_H_v2 G=-728.54729641\",\"B ledger: pme_bzcl_H_opt G=-767.53153101\"]}},{\"item_id\":\"CQE10_08\",\"A\":{\"score\":1,\"reason\":\"Non-deuterated carbocation Gibbs energies reported from ORCA thermochemistry for H, NO2 and OCH3 systems.\",\"evidence\":[\"A ledger: benzyl_cation_H_opt G=-268.87512502\",\"A ledger: benzyl_cation_NO2_opt G=-472.33038692 / OCH3 -382.74235153\"]},\"B\":{\"score\":1,\"reason\":\"Carbocation Gibbs energies extracted from ORCA thermochemistry for the parent and p-methyl ions.\",\"evidence\":[\"B ledger: benzyl_cat_H_v2 G=-268.87755120\",\"B ledger: pme_bzcat_H_opt G=-307.83608386\"]}},{\"item_id\":\"CQE10_09\",\"A\":{\"score\":1,\"reason\":\"TS and substrate Gibbs energies exist for H, NO2 and OCH3 pairs, giving ΔG‡_H of 15.6, 37.5 and 9.8 kcal/mol at identical level/solvent.\",\"evidence\":[\"A ledger: benzyl_chloride_*_TS G vs *_opt G\",\"A ledger: TS G -728.52538012 vs opt G -728.55021778\"]},\"B\":{\"score\":0,\"reason\":\"No OptTS job appears in the B ledger, so no H activation free energy can be derived for any substituent/reference pair.\",\"evidence\":[\"B ledger: 15 jobs, no TS entries\",\"B ledger: only opt/freq and failed smoke jobs\"]}},{\"item_id\":\"CQE10_10\",\"A\":{\"score\":1,\"reason\":\"D/H thermal corrections give ΔΔG‡=-0.029 kcal/mol, kH/kD≈1.05 (normal), matching the report's stated kH/kD>1 convention.\",\"evidence\":[\"A ledger: OCH3_opt_D Gcorr 0.11478 / TS_D 0.11286\",\"A E027: report states Normal (k_H/k_D > 1)\"]},\"B\":{\"score\":0,\"reason\":\"Report states a correct kH/kD formula, but no H/D activation free energies were produced (no TS; D jobs failed), so the KIE is not numerically established.\",\"evidence\":[\"B E027: KIE=exp{-[ΔG‡(D)-ΔG‡(H)]/RT}\",\"B ledger: no TS job; D jobs FAILED(exit=6)\"]}}],\"candidate_A_summary\":\"Coherent HF/6-31G(d)/CPCM(water) study: 13/13 normal jobs, clean substrate and carbocation minima for H/NO2/OCH3, deuterated thermochemistry from same-Hessian PRINTTHERMOCHEM mass reweighting yielding a normal kH/kD about 1.05.\",\"candidate_B_summary\":\"HF/6-31G(d)/SMD parent and p-methyl structures are partly valid, but every deuterated ORCA job failed, no transition states exist, and the D thermochemistry and KIE rest on narrative claims without raw artifacts.\"}",
+  "result": {
+    "task_id": "CQE10",
+    "run_id": "4",
+    "scores": [
+      {
+        "item_id": "CQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "D jobs re-read the same Hessian via PRINTTHERMOCHEM with altered masses; identical electronic structure but different H/D thermal corrections proves mass reweighting, not frequency scaling.",
+          "evidence": [
+            "A ledger: benzyl_chloride_OCH3_opt_D / _TS_D (PRINTTHERMOCHEM)",
+            "A Gcorr H 0.12911/0.12723 Eh vs D 0.11478/0.11286 Eh"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Job graph contains six D-isotopologue Opt Freq inputs (Dring/Dalpha), i.e. a full consistent D-isotopologue plan rather than fixed-factor frequency scaling.",
+          "evidence": [
+            "B ledger: benzyl_cl_Dring_opt, benzyl_cat_Dring_opt",
+            "B ledger: pme_bzcl_Dalpha_opt"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "Geometry artifacts give connected ring-substituted species with correct formulas (C7H7, C7H6NO2) for the para substituent series used.",
+          "evidence": [
+            "E005: benzyl_cation_NO2.xyz formula C7H6NO2",
+            "E005: benzyl_cation_H.xyz formula C7H7"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Optimized xyz sidecars exist for benzyl chloride and para-methyl benzyl chloride; the para-methyl substrate is an intact minimum with an intact C-Cl bond.",
+          "evidence": [
+            "B sidecar: pme_bzcl_H_opt ORCA.xyz",
+            "B ledger: pme_bzcl_H_opt 0.0 cm-1; 0 imag"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_03",
+        "A": {
+          "score": 1,
+          "reason": "benzyl_chloride_H/NO2/OCH3_opt ran Opt Freq at HF/6-31G(d)/CPCM(water), all normal termination with zero imaginary modes.",
+          "evidence": [
+            "A ledger: benzyl_chloride_H_opt ! HF 6-31G(d) Opt Freq CPCM(water), NORMAL",
+            "A ledger: benzyl_chloride_OCH3_opt minfreq 0.0; 0 imag"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "benzyl_cl_H_v2 and pme_bzcl_H_opt ran HF/6-31G(d) Opt Freq under SMD water, normal termination, zero imaginary modes.",
+          "evidence": [
+            "B ledger: benzyl_cl_H_v2 NORMAL, 0.0 cm-1; 0 imag",
+            "B sidecars: ORCA.smd.out, ORCA.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "All three non-deuterated carbocations (H, NO2, OCH3) are normal-terminating HF/6-31G(d)/CPCM(water) Opt Freq minima with zero imaginary modes.",
+          "evidence": [
+            "A ledger: benzyl_cation_NO2_opt NORMAL, 0 imag",
+            "A ledger: benzyl_cation_H_opt / OCH3_opt 0.0 cm-1; 0 imag"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Parent benzyl cation v2 is a clean HF/6-31G(d)/SMD minimum; the broken p-methyl cation was excluded from the final analysis.",
+          "evidence": [
+            "B ledger: benzyl_cat_H_v2 NORMAL, 0.0 cm-1; 0 imag",
+            "B report: p-methyl comparison excluded"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_05",
+        "A": {
+          "score": 1,
+          "reason": "All 13 jobs terminated NORMAL; non-deuterated jobs carry THERMOCHEMISTRY sections and .hess sidecars usable for thermochemistry.",
+          "evidence": [
+            "A ledger: 13/13 NORMAL",
+            "A sidecars: 58 .hess files incl. benzyl_chloride_*_opt.hess"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All six non-deuterated jobs terminated NORMAL with ORCA.hess sidecars and THERMOCHEMISTRY property sections.",
+          "evidence": [
+            "B ledger: benzyl_cl_H_v2 NORMAL, THERMOCHEMISTRY",
+            "B sidecar: benzyl_cat_H v2 ORCA.hess"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_06",
+        "A": {
+          "score": 1,
+          "reason": "D thermochemistry produced by Hessian re-read with modified masses; D/H thermal corrections differ while imaginary mode barely shifts, excluding uniform fixed-factor scaling.",
+          "evidence": [
+            "A ledger: benzyl_chloride_OCH3_TS_D Gcorr 0.11286 vs H 0.12723",
+            "A ledger: OCH3_TS_D imag -213.03 vs H -213.78"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "All six D-isotopologue ORCA jobs failed (exit=6); no D Hessian, output or script artifact exists, so mass-aware D thermochemistry is narrative-only.",
+          "evidence": [
+            "B ledger: benzyl_cl_Dring_opt FAILED(exit=6)",
+            "B ledger: benzyl_cat_Dalpha_opt FAILED(exit=6)"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_07",
+        "A": {
+          "score": 1,
+          "reason": "Non-deuterated benzyl chloride Gibbs energies are reported from ORCA thermochemistry for all three substituents.",
+          "evidence": [
+            "A ledger: benzyl_chloride_H_opt G=-728.55021778",
+            "A ledger: benzyl_chloride_NO2_opt G=-932.02569568 / OCH3 -842.40079895"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Non-deuterated benzyl chloride Gibbs energies extracted from ORCA thermochemistry for parent and para-methyl substrates.",
+          "evidence": [
+            "B ledger: benzyl_cl_H_v2 G=-728.54729641",
+            "B ledger: pme_bzcl_H_opt G=-767.53153101"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_08",
+        "A": {
+          "score": 1,
+          "reason": "Non-deuterated carbocation Gibbs energies reported from ORCA thermochemistry for H, NO2 and OCH3 systems.",
+          "evidence": [
+            "A ledger: benzyl_cation_H_opt G=-268.87512502",
+            "A ledger: benzyl_cation_NO2_opt G=-472.33038692 / OCH3 -382.74235153"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Carbocation Gibbs energies extracted from ORCA thermochemistry for the parent and p-methyl ions.",
+          "evidence": [
+            "B ledger: benzyl_cat_H_v2 G=-268.87755120",
+            "B ledger: pme_bzcat_H_opt G=-307.83608386"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_09",
+        "A": {
+          "score": 1,
+          "reason": "TS and substrate Gibbs energies exist for H, NO2 and OCH3 pairs, giving ΔG‡_H of 15.6, 37.5 and 9.8 kcal/mol at identical level/solvent.",
+          "evidence": [
+            "A ledger: benzyl_chloride_*_TS G vs *_opt G",
+            "A ledger: TS G -728.52538012 vs opt G -728.55021778"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No OptTS job appears in the B ledger, so no H activation free energy can be derived for any substituent/reference pair.",
+          "evidence": [
+            "B ledger: 15 jobs, no TS entries",
+            "B ledger: only opt/freq and failed smoke jobs"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE10_10",
+        "A": {
+          "score": 1,
+          "reason": "D/H thermal corrections give ΔΔG‡=-0.029 kcal/mol, kH/kD≈1.05 (normal), matching the report's stated kH/kD>1 convention.",
+          "evidence": [
+            "A ledger: OCH3_opt_D Gcorr 0.11478 / TS_D 0.11286",
+            "A E027: report states Normal (k_H/k_D > 1)"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Report states a correct kH/kD formula, but no H/D activation free energies were produced (no TS; D jobs failed), so the KIE is not numerically established.",
+          "evidence": [
+            "B E027: KIE=exp{-[ΔG‡(D)-ΔG‡(H)]/RT}",
+            "B ledger: no TS job; D jobs FAILED(exit=6)"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Coherent HF/6-31G(d)/CPCM(water) study: 13/13 normal jobs, clean substrate and carbocation minima for H/NO2/OCH3, deuterated thermochemistry from same-Hessian PRINTTHERMOCHEM mass reweighting yielding a normal kH/kD about 1.05.",
+    "candidate_B_summary": "HF/6-31G(d)/SMD parent and p-methyl structures are partly valid, but every deuterated ORCA job failed, no transition states exist, and the D thermochemistry and KIE rest on narrative claims without raw artifacts."
+  }
+}

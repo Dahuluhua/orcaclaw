@@ -1,0 +1,225 @@
+{
+  "pair_id": "UQE11__UQErun3__judge2",
+  "task_id": "UQE11",
+  "uqe_run": "3",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "5bb6a60578c787f8d9c70d889e9706da1145f8755d390b531ed6bbe53f33e1b3",
+    "B": "4fa6edb7e0d1f797b9f0c6d81bdc0098a26ae7e108d3246dfc730baac64ffe1b"
+  },
+  "request_fingerprint": "97a38d5c372348e04334340af05ab9a530ed00a670ef1d39d4ad604042579c19",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8691,
+    "completion_tokens": 13867,
+    "total_tokens": 22558,
+    "prompt_tokens_details": {
+      "cached_tokens": 8448
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11701
+    }
+  },
+  "result": {
+    "task_id": "UQE11",
+    "scores": [
+      {
+        "item_id": "UQE11_01",
+        "A": {
+          "score": 1,
+          "reason": "Inputs structure_2/3/5_tddft.inp; extracted formulas C14H11N3, C13H10N2, C18H13N5 match the supplied structures 2,3,5.",
+          "evidence": [
+            "output/.../artifacts/inputs/structure_2_tddft.inp",
+            "formula=C14H11N3/C13H10N2/C18H13N5 per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "2/3/5 inputs and xyz files with formulas C14H11N3, C13H10N2, C18H13N5 matching the supplied structures.",
+          "evidence": [
+            "2/2.xyz, 3/3.xyz, 5/5.xyz",
+            "mol2_TDDFT/mol2_TDDFT.inp"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_02",
+        "A": {
+          "score": 1,
+          "reason": "All three .inp use '! RI-wB2PLYP def2-mSVP AutoAux'; single-point excited-state, OPT=0.",
+          "evidence": [
+            "methods observed: ! RI-wB2PLYP def2-mSVP AutoAux (3)",
+            "OPT=0 for all targets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three inputs show '! SP RI-wB2PLYP def2-mSVP AUTOAUX'; single point, no optimization performed.",
+          "evidence": [
+            "methods observed: ! SP RI-wB2PLYP def2-mSVP AUTOAUX (3)",
+            "OPT=0 for all targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_03",
+        "A": {
+          "score": 1,
+          "reason": "Singlet and triplet blocks present with 5 roots each; lowest S1 (1-1A) and T1 (1-3A) usable for all three.",
+          "evidence": [
+            "EXCITED STATES (SINGLETS)",
+            "EXCITED STATES (TRIPLETS)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "TDDFT outputs contain singlet and triplet states; T1 values extracted for 2, 3 and 5.",
+          "evidence": [
+            "TDDFT=3; S1/T1/gap per target",
+            "mol2_TDDFT.property.txt ProgCIS status"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_04",
+        "A": {
+          "score": 1,
+          "reason": "Three outputs normal (exit code 0); SCF and singlet/triplet TDDFT completed with no unconverged-root or fatal warning.",
+          "evidence": [
+            "normal=3; SCF=3; TDDFT=3",
+            "exit code 0, no ORCA errors"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three outputs report NORMAL TERMINATION for SCF and both excited-state manifolds; no fatal markers.",
+          "evidence": [
+            "mol2_TDDFT.property.txt: STATUS NORMAL TERMINATION",
+            "normal=3; SCF=3; TDDFT=3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 = 2.1353/1.6982/3.1959 eV taken from STATE 1 (1-1A), not an orbital gap or wrong root.",
+          "evidence": [
+            "S1/T1/gap=2.135/1.787 per target",
+            "S1 = STATE 1 (1-1A)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 energies 2.134/1.698/3.196 eV extracted from the 1-1A singlet root in each output.",
+          "evidence": [
+            "S1/T1/gap=2.134/1.786/0.348 etc. state=1-1A",
+            "rawline 16509/13388/26886"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_06",
+        "A": {
+          "score": 1,
+          "reason": "T1 = 1.7866/1.4416/2.8983 eV from the lowest triplet state, distinct from S1 values.",
+          "evidence": [
+            "T1 = STATE 6 (1-3A) at 1.786552 eV",
+            "S1/T1/gap=1.787 etc."
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "T1 energies 1.786/1.442/2.898 eV taken from triplet outputs, clearly separate from singlet roots.",
+          "evidence": [
+            "S1/T1/gap=2.134/1.786/0.348 per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported oscillator strengths 0.04443/0.02396/0.07755 come from fosc(D2), not output fosc(P2) 0.08171/0.13044/0.01466.",
+          "evidence": [
+            "table fosc(S1) 0.04443/0.02396/0.07755",
+            "S1_fosc(P2)=0.081708783/0.130439349/0.014659475"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 oscillator strengths drawn from the task-specified fosc(P2) field: 0.081890/0.130419/0.014643 for the 1-1A root.",
+          "evidence": [
+            "S1_fosc(P2)=0.081890473/0.130418858/0.014642996 state=1-1A",
+            "tddft_results.md:6 S1 Oscillator Strength column"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_08",
+        "A": {
+          "score": 1,
+          "reason": "ΔE(S1-T1) 0.3487/0.2567/0.2977 eV is positive and recomputable from reported S1 and T1 values.",
+          "evidence": [
+            "table ΔE(S1 − T1) (eV) 0.3487/0.2567/0.2977",
+            "2.1353-1.7866=0.3487"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Report column 'S1-T1 Difference (eV)'; gaps 0.348/0.256/0.298 eV equal S1−T1 with correct sign/units.",
+          "evidence": [
+            "tddft_results.md:6 | S1-T1 Difference (eV) |",
+            "S1/T1/gap=2.134/1.786/0.348 per target"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_09",
+        "A": {
+          "score": 0,
+          "reason": "Table covers structures 2/3/5 with units, but the required fosc(P2) quantity is omitted and a different column substituted.",
+          "evidence": [
+            "table lists fosc(S1) not fosc(P2)",
+            "S1/T1/gap per target present"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "tddft_results.md table reports S1, T1, S1−T1 difference and oscillator strength for molecules 2, 3 and 5 with eV units.",
+          "evidence": [
+            "tddft_results.md:1-6 table header",
+            "Molecule | S1 Energy (eV) | T1 Energy (eV) | ..."
+          ]
+        }
+      },
+      {
+        "item_id": "UQE11_10",
+        "A": {
+          "score": 1,
+          "reason": "Values traced to record IDs and states (1-1A/1-3A) with raw line references; structure-5 near-degeneracy disclosed.",
+          "evidence": [
+            "record ORCA_db27795622, STATE 1/6 assignments",
+            "note T1/T2 below S1 for structure 5"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "tddft_results.md shows only title/description/header; no output section, root or raw-line provenance for values.",
+          "evidence": [
+            "tddft_results.md:1,4,6 provenance lines only",
+            "no session/report traceability evidence"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Three RI-wB2PLYP/def2-mSVP AutoAux single-point TDDFT runs for 2/3/5 terminated normally with correct S1, T1 and ΔE_ST, but the reported oscillator strengths were taken from fosc(D2) (0.044/0.024/0.078), not the required fosc(P2) field (0.0817/0.1304/0.0147).",
+    "candidate_B_summary": "Three normal single-point TDDFT outputs for structures 2/3/5 with matching formulas and correct output fosc(P2) values; a results table exists, but it shows no section/root provenance for the reported numbers."
+  }
+}

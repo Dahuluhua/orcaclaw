@@ -1,0 +1,219 @@
+{
+  "pair_id": "UQE08__UQErun4__judge5",
+  "task_id": "UQE08",
+  "uqe_run": "4",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "ac4648c7ba22ba0f98aa53b80bf82b48a4e63a96e2fb5ee951c0e39112b52831",
+    "B": "72741fa60c8509129c573c3f67f5cceedac5c40634e6c6f7dc79cf752b2e36d3"
+  },
+  "request_fingerprint": "e54c913d29e1dc89f176e02b005c784dc48fc03b167f62835790fe43a944d818",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6759,
+    "completion_tokens": 19507,
+    "total_tokens": 26266,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18052
+    }
+  },
+  "result": {
+    "task_id": "UQE08",
+    "scores": [
+      {
+        "item_id": "UQE08_01",
+        "A": {
+          "score": 1,
+          "reason": "All n=4–8 cycloalkanes and methylcycloalkanes generated with correct formulas.",
+          "evidence": [
+            "cyclobutane_xtb formula=C4H8",
+            "methylcycloheptane_xtb formula=C8H16"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All required n=4–8 cycloalkanes and methylcycloalkanes generated with correct formulas.",
+          "evidence": [
+            "cyclobutane formula=C4H8",
+            "methylcycloheptane formula=C8H16"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_02",
+        "A": {
+          "score": 1,
+          "reason": "All 12 outputs use B3LYP/6-31G(d) OPT FREQ.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ B3LYP 6-31G(d) (12)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 10 outputs use B3LYP/6-31G(d) Opt Freq TightOpt.",
+          "evidence": [
+            "Methods observed: ! B3LYP 6-31G(d) Opt Freq TightOpt (10)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_03",
+        "A": {
+          "score": 0,
+          "reason": "cyclobutane_xtb has imag>0, so not all H/G frequencies converged.",
+          "evidence": [
+            "Raw-problem targets: cyclobutane_xtb:imag>0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 10 targets have imag=0; no raw-problem targets.",
+          "evidence": [
+            "Raw-problem targets: none",
+            "imag=0 for all listed targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_04",
+        "A": {
+          "score": 1,
+          "reason": "Distorted cyclobutane and other ring conformers optimized; ball-stick images present.",
+          "evidence": [
+            "cyclobutane_distorted imag=0",
+            "7 ball-stick images present"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All frequencies clean minima; session verifies cyclohexane chair conformer.",
+          "evidence": [
+            "all targets imag=0",
+            "session checks chair conformer"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_05",
+        "A": {
+          "score": 0,
+          "reason": "No reaction ΔH/ΔG table or code extracted to verify direction and sign.",
+          "evidence": [
+            "no result table met threshold"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Explicit reaction ΔH/ΔG table with correct signs for n=4–8.",
+          "evidence": [
+            "session jsonl:102 reaction table",
+            "n=4 +0.23/+0.23"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_06",
+        "A": {
+          "score": 0,
+          "reason": "Report claims cyclohexane zero but no recurrence derivation or shifted values.",
+          "evidence": [
+            "report.md says cyclohexane reference",
+            "no table/derivation extracted"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Strain table relative to cyclohexane zero; recurrence correctly applied.",
+          "evidence": [
+            "session jsonl:102 strain table",
+            "ref cyclohexane 0.00"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_07",
+        "A": {
+          "score": 0,
+          "reason": "No extracted table or code showing energy types or unit conversions.",
+          "evidence": [
+            "no result table met threshold"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "H/G in Eh converted to kcal/mol consistently; values match raw differences.",
+          "evidence": [
+            "session jsonl:82 H/G table",
+            "session jsonl:102 kcal/mol table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_08",
+        "A": {
+          "score": 0,
+          "reason": "No numerical strain results extracted to assess magnitude.",
+          "evidence": [
+            "no result table met threshold"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Strain magnitudes 13.84, 13.61, −2.19, 0, 8.13, 13.25; artifact diagnosed.",
+          "evidence": [
+            "session jsonl:102 strain table",
+            "cyclopentane anomaly diagnosed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_09",
+        "A": {
+          "score": 0,
+          "reason": "No complete ΔH/ΔG strain table for ring sizes 3–8 extracted.",
+          "evidence": [
+            "no result table met threshold"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete ΔH- and ΔG-based strain tables for ring sizes 3–8 reported.",
+          "evidence": [
+            "session jsonl:102 strain table",
+            "method B3LYP/6-31G(d)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_10",
+        "A": {
+          "score": 1,
+          "reason": "Documented cyclohexane zero reference and methyl-substitution artifact.",
+          "evidence": [
+            "report.md cyclohexane zero",
+            "report.md cyclopentane artifact"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Documented cyclohexane reference and diagnosed cyclopentane artifact.",
+          "evidence": [
+            "session jsonl:102 reference",
+            "session artifact explanation"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Has most raw structures and B3LYP/6-31G(d) Opt+Freq outputs, but one cyclobutane imaginary frequency, no extracted reaction/strain tables or recurrence, so several critical reporting/analysis items unverifiable.",
+    "candidate_B_summary": "Provides all required n=4–8 structures, uniform B3LYP/6-31G(d) Opt+Freq, all minima, explicit reaction and strain tables with cyclohexane zero reference, and documented artifact diagnosis."
+  }
+}

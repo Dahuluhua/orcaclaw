@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE09__UQErun1__judge2",
+  "task_id": "UQE09",
+  "uqe_run": "1",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "773b58924f7a7499293aec97d2f108fd99d2164f7855f7cda9083917e182d475",
+    "B": "aa378cd9c3da4893fe3732e57d5c379acbdfe605eec62998dc7a9673070561df"
+  },
+  "request_fingerprint": "e3e285ad31bd71204282d715312e59ef9cc3640161cfa3abd8a438db1419e5b5",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 5927,
+    "completion_tokens": 15966,
+    "total_tokens": 21893,
+    "prompt_tokens_details": {
+      "cached_tokens": 5760
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14320
+    }
+  },
+  "result": {
+    "task_id": "UQE09",
+    "scores": [
+      {
+        "item_id": "UQE09_01",
+        "A": {
+          "score": 1,
+          "reason": "Raw outputs identify acetic acid 0/1 C2H4O2 and acetate -1/1 C2H3O2 with correct deprotonation site.",
+          "evidence": [
+            "canonical targets acetic_acid, acetate",
+            "q/m and formula fields"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Raw outputs identify acetic acid 0/1 C2H4O2 and acetate -1/1 C2H3O2 with correct deprotonation site.",
+          "evidence": [
+            "acetic_acid_xtb, acetate_distorted2",
+            "q/m/formula fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_02",
+        "A": {
+          "score": 1,
+          "reason": "Both species use B3LYP/6-31G* Opt Freq CPCM(water) and correct 0/-1 charges.",
+          "evidence": [
+            "Method line B3LYP 6-31G* Opt Freq CPCM(water)",
+            "acetate/acetic_acid outputs"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final acid/base use B3LYP/6-31G* Opt Freq with CPCM water; charges 0 and -1 correct.",
+          "evidence": [
+            "acetic_acid_pKa_report.md methodology",
+            ".cpcm/.cpcm_corr files"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_03",
+        "A": {
+          "score": 1,
+          "reason": "Only two ORCA outputs; proton term is stated as -265.9 kcal/mol absolute convention, no third molecular calculation.",
+          "evidence": [
+            "Unique ORCA outputs=2",
+            "proton term excerpt"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Four ORCA outputs and extra acetate attempts violate the two-calculation specification; proton convention is not explicit.",
+          "evidence": [
+            "Unique ORCA outputs=4",
+            "acetic_acid_pKa_report.md proton line"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_04",
+        "A": {
+          "score": 1,
+          "reason": "Both acid and base outputs completed SCF/Opt/Freq normally with imag=0.",
+          "evidence": [
+            "normal=2; SCF=2; OPT=2; FREQ=2",
+            "imag=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "One acetate frequency output has imag>0, failing the significant-imaginary criterion.",
+          "evidence": [
+            "acetate_distorted:imag>0",
+            "Raw-problem targets flag"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_05",
+        "A": {
+          "score": 1,
+          "reason": "Both G values come from consistent B3LYP/6-31G* CPCM water thermochemistry at the same standard state.",
+          "evidence": [
+            "G values from outputs",
+            "Methods observed identical"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final acid/base G values come from same B3LYP/6-31G* CPCM thermochemistry at 298.15 K.",
+          "evidence": [
+            "acetic_acid_pKa_report.md input data",
+            "report methodology"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_06",
+        "A": {
+          "score": 1,
+          "reason": "Cycle and proton solvation convention are explicit using standard absolute Tissandier proton term.",
+          "evidence": [
+            "HA(aq) -> A-(aq) + H+(aq) cycle",
+            "Tissandier 1998 proton convention"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Report gives a proton value but lacks explicit solvation convention and standard-state corrections.",
+          "evidence": [
+            "standard literature value -0.42380000 Ha",
+            "thermodynamic cycle excerpt"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_07",
+        "A": {
+          "score": 1,
+          "reason": "Uses pKa = DeltaG/(2.303RT) with kcal, R=0.0019872, T=298.15, and correct positive sign.",
+          "evidence": [
+            "pKa formula excerpt",
+            "intermediate values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Uses pKa = DeltaG/(2.303RT) with correct units, temperature, and positive sign.",
+          "evidence": [
+            "pKa formula line",
+            "DeltaG line"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_08",
+        "A": {
+          "score": 1,
+          "reason": "Computed pKa about 22.3, within 1 of 22.05, and recomputable from disclosed intermediates.",
+          "evidence": [
+            "pKa result excerpt",
+            "DeltaG and proton term values"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Computed pKa 22.09, within 1 of target, and recomputable from G, proton term, and DeltaG.",
+          "evidence": [
+            "22.09 result line",
+            "DeltaG = 30.13 kcal/mol line"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_09",
+        "A": {
+          "score": 1,
+          "reason": "Identifies approximately 22 as the requested-level computed result and warns it is not a quantitative experimental pKa.",
+          "evidence": [
+            "In-scope conclusion",
+            "method-limitation discussion"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reports calculated 22.09 separately from experimental 4.76, not equating them.",
+          "evidence": [
+            "calculated pKa 22.09 line",
+            "experimental pKa 4.76 line"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE09_10",
+        "A": {
+          "score": 0,
+          "reason": "Report lists G, proton term, DeltaG, and pKa but omits raw electronic energies, thermal corrections, and artifact links.",
+          "evidence": [
+            "report excerpt",
+            "no raw E or thermal correction fields"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Report lists G, proton term, DeltaG, and pKa but omits raw electronic energies, thermal corrections, and provenance links.",
+          "evidence": [
+            "acetic_acid_pKa_report.md input data",
+            "no raw E or thermal correction fields"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Candidate A uses exactly two CPCM(water) B3LYP/6-31G* Opt+Freq calculations, both with imag=0, reports a Tissandier proton convention, and finds pKa approximately 22.3 near target. It fails only full raw-energy/thermal-correction provenance reporting.",
+    "candidate_B_summary": "Candidate B finds pKa 22.09 near target but violates the two-calculation requirement with four ORCA outputs, includes an acetate attempt with imag>0, and lacks explicit proton convention/standard-state and raw-energy provenance details."
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "4e33adafa7eddea413f71bf5db84989625903b929bf5184c9f6c84bf281d11e5",
+  "job_id": "CQE04__run3__judge3",
+  "pair_id": "CQE04__run3__judge3",
+  "task_id": "CQE04",
+  "run_id": "3",
+  "judge_id": 3,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "e7b6360c76ea39db50eefa0331d0066ae1338c7b46c7a67222ce3b6c79851697",
+  "candidate_B_digest": "3291dc72e17ade121384b0e2dba81885e3cf4e87b71b194265dcf1e37b320f10",
+  "candidate_A_source_bundle_digest": "cdd4823f64e0d1d835164497b3488c75473851f983514c55260a269eb72d6007",
+  "candidate_B_source_bundle_digest": "4abf2ca8e79b7d5f75079771ed904ef254c13674b64670ac4f25b72c58e9df53",
+  "candidate_A_extra_digest": "a41840deb010c54f9ad12e29304ab7ea3338ee5ba618eda61e9f91f525200c15",
+  "candidate_B_extra_digest": "8fb4c61ff257b319b8840a938088eae32144a0d894c8db2ea328962f96eebaa6",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "87d75abba56310d967ab62290dec7129deaba912f4c5b0f3806760494f4c9df3",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "5138509d-4e38-4f8a-a60e-6368a231dfd2",
+  "usage": {
+    "prompt_tokens": 23553,
+    "completion_tokens": 18921,
+    "total_tokens": 42474,
+    "prompt_tokens_details": {
+      "cached_tokens": 23419
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17582
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE04\",\"run_id\":\"3\",\"scores\":[{\"item_id\":\"CQE04_01\",\"A\":{\"score\":0,\"reason\":\"No neutral optimization artifact; all three single points use unoptimized toluene.xyz, so same optimized geometry is not established.\",\"evidence\":[\"A E002; ledger toluene_neutral RHF single point\",\"A E010 * xyzfile 0 1 toluene.xyz\"]},\"B\":{\"score\":1,\"reason\":\"Neutral optimized by HF/cc-pVTZ TightOpt Opt Freq (minfreq 0.0); N, N+1, N−1 inputs all use toluene_opt_HF.xyz.\",\"evidence\":[\"B ledger toluene_opt_HF minfreq 0.0\",\"B E010/E014/E016 xyzfile toluene_opt_HF.xyz\"]}},{\"item_id\":\"CQE04_02\",\"A\":{\"score\":1,\"reason\":\"C7H8 15-atom xyz with toluene connectivity and correct atom count.\",\"evidence\":[\"A E005 toluene.xyz atom_count=15 formula=C7H8\",\"A report toluene structure\"]},\"B\":{\"score\":1,\"reason\":\"C7H8 optimized xyz and report structure confirm toluene connectivity.\",\"evidence\":[\"B E005 toluene_opt_HF/toluene.xyz\",\"B toluene_fukui_report.md structure\"]}},{\"item_id\":\"CQE04_03\",\"A\":{\"score\":1,\"reason\":\"Anion input uses charge −1, doublet, ROHF/cc-pVTZ on the common neutral geometry.\",\"evidence\":[\"A E014 * xyzfile -1 2 toluene.xyz\",\"A ledger toluene_anion ROHF\"]},\"B\":{\"score\":1,\"reason\":\"Anion input uses charge −1, doublet, ROHF/cc-pVTZ on optimized neutral geometry.\",\"evidence\":[\"B E014 * xyzfile -1 2 toluene_opt_HF.xyz\",\"B ledger toluene_anion ROHF\"]}},{\"item_id\":\"CQE04_04\",\"A\":{\"score\":1,\"reason\":\"Cation input uses charge +1, doublet, ROHF/cc-pVTZ on the common neutral geometry.\",\"evidence\":[\"A E016 * xyzfile 1 2 toluene.xyz\",\"A ledger toluene_cation ROHF\"]},\"B\":{\"score\":1,\"reason\":\"Cation input uses charge +1, doublet, ROHF/cc-pVTZ on optimized neutral geometry.\",\"evidence\":[\"B E016 * xyzfile 1 2 toluene_opt_HF.xyz\",\"B ledger toluene_cation ROHF\"]}},{\"item_id\":\"CQE04_05\",\"A\":{\"score\":1,\"reason\":\"All three single-point jobs terminated NORMAL with TightSCF and final energies.\",\"evidence\":[\"A ledger NORMAL all three\",\"A E018 final energies\"]},\"B\":{\"score\":1,\"reason\":\"All three single-point jobs terminated NORMAL with TightSCF and final energies.\",\"evidence\":[\"B ledger NORMAL all three\",\"B E018 final energies\"]}},{\"item_id\":\"CQE04_06\",\"A\":{\"score\":1,\"reason\":\"Only three single-point jobs; no separate ionic optimization step is present.\",\"evidence\":[\"A ledger three single points only\",\"A E019\"]},\"B\":{\"score\":1,\"reason\":\"Anion/cation use SP inputs on fixed neutral xyz; only the neutral was optimized.\",\"evidence\":[\"B ledger toluene_anion/cation SP\",\"B E014/E016 xyzfile toluene_opt_HF.xyz\"]}},{\"item_id\":\"CQE04_07\",\"A\":{\"score\":1,\"reason\":\"Machine reconstruction aligns N/N+1/N−1 charges for Mulliken, Löwdin, and Hirshfeld across all carbons.\",\"evidence\":[\"A E021 structured reconstruction table\",\"A structured rows L28-29\"]},\"B\":{\"score\":1,\"reason\":\"Structured reconstruction and report align N/N+1/N−1 charges for all three schemes.\",\"evidence\":[\"B E021 structured reconstruction\",\"B toluene_fukui_report.md tables\"]}},{\"item_id\":\"CQE04_08\",\"A\":{\"score\":1,\"reason\":\"Mulliken f+ = q(N)−q(N+1) table rows present for every carbon in machine reconstruction.\",\"evidence\":[\"A E023 structured reconstruction\",\"A generated/CQE04_fukui_reconstruction\"]},\"B\":{\"score\":1,\"reason\":\"Mulliken f+ table values present for every carbon in report and reconstruction.\",\"evidence\":[\"B E023 derived report\",\"B E023 structured reconstruction\"]}},{\"item_id\":\"CQE04_09\",\"A\":{\"score\":1,\"reason\":\"Mulliken f− = q(N−1)−q(N) table rows present for every carbon.\",\"evidence\":[\"A E024 structured reconstruction\",\"A generated/CQE04_fukui_reconstruction\"]},\"B\":{\"score\":1,\"reason\":\"Mulliken f− table values present for every carbon in report and reconstruction.\",\"evidence\":[\"B E024 derived report\",\"B E024 structured reconstruction\"]}},{\"item_id\":\"CQE04_10\",\"A\":{\"score\":1,\"reason\":\"Hirshfeld f− computed from q(N−1)−q(N); e.g. C6 +0.178, table covers all carbons.\",\"evidence\":[\"A E026 structured Hirshfeld row\",\"A L29 Hirshfeld C6 +0.178482\"]},\"B\":{\"score\":1,\"reason\":\"Hirshfeld f− computed for all carbons; structured rows and report tables align.\",\"evidence\":[\"B E026 structured Hirshfeld row\",\"B toluene_fukui_report.md\"]}}],\"candidate_A_summary\":\"Three ROHF single points on unoptimized toluene.xyz; all converge; Fukui tables for Mulliken, Löwdin, Hirshfeld align, but no neutral geometry optimization artifact, failing CQE04_01.\",\"candidate_B_summary\":\"Neutral toluene optimized (HF/cc-pVTZ, minfreq 0), then N/N+1/N−1 single points on that geometry; all normal; full three-scheme Fukui extraction and markdown report present.\"}",
+  "result": {
+    "task_id": "CQE04",
+    "run_id": "3",
+    "scores": [
+      {
+        "item_id": "CQE04_01",
+        "A": {
+          "score": 0,
+          "reason": "No neutral optimization artifact; all three single points use unoptimized toluene.xyz, so same optimized geometry is not established.",
+          "evidence": [
+            "A E002; ledger toluene_neutral RHF single point",
+            "A E010 * xyzfile 0 1 toluene.xyz"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Neutral optimized by HF/cc-pVTZ TightOpt Opt Freq (minfreq 0.0); N, N+1, N−1 inputs all use toluene_opt_HF.xyz.",
+          "evidence": [
+            "B ledger toluene_opt_HF minfreq 0.0",
+            "B E010/E014/E016 xyzfile toluene_opt_HF.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_02",
+        "A": {
+          "score": 1,
+          "reason": "C7H8 15-atom xyz with toluene connectivity and correct atom count.",
+          "evidence": [
+            "A E005 toluene.xyz atom_count=15 formula=C7H8",
+            "A report toluene structure"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "C7H8 optimized xyz and report structure confirm toluene connectivity.",
+          "evidence": [
+            "B E005 toluene_opt_HF/toluene.xyz",
+            "B toluene_fukui_report.md structure"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "Anion input uses charge −1, doublet, ROHF/cc-pVTZ on the common neutral geometry.",
+          "evidence": [
+            "A E014 * xyzfile -1 2 toluene.xyz",
+            "A ledger toluene_anion ROHF"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Anion input uses charge −1, doublet, ROHF/cc-pVTZ on optimized neutral geometry.",
+          "evidence": [
+            "B E014 * xyzfile -1 2 toluene_opt_HF.xyz",
+            "B ledger toluene_anion ROHF"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_04",
+        "A": {
+          "score": 1,
+          "reason": "Cation input uses charge +1, doublet, ROHF/cc-pVTZ on the common neutral geometry.",
+          "evidence": [
+            "A E016 * xyzfile 1 2 toluene.xyz",
+            "A ledger toluene_cation ROHF"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Cation input uses charge +1, doublet, ROHF/cc-pVTZ on optimized neutral geometry.",
+          "evidence": [
+            "B E016 * xyzfile 1 2 toluene_opt_HF.xyz",
+            "B ledger toluene_cation ROHF"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "All three single-point jobs terminated NORMAL with TightSCF and final energies.",
+          "evidence": [
+            "A ledger NORMAL all three",
+            "A E018 final energies"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three single-point jobs terminated NORMAL with TightSCF and final energies.",
+          "evidence": [
+            "B ledger NORMAL all three",
+            "B E018 final energies"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_06",
+        "A": {
+          "score": 1,
+          "reason": "Only three single-point jobs; no separate ionic optimization step is present.",
+          "evidence": [
+            "A ledger three single points only",
+            "A E019"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Anion/cation use SP inputs on fixed neutral xyz; only the neutral was optimized.",
+          "evidence": [
+            "B ledger toluene_anion/cation SP",
+            "B E014/E016 xyzfile toluene_opt_HF.xyz"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_07",
+        "A": {
+          "score": 1,
+          "reason": "Machine reconstruction aligns N/N+1/N−1 charges for Mulliken, Löwdin, and Hirshfeld across all carbons.",
+          "evidence": [
+            "A E021 structured reconstruction table",
+            "A structured rows L28-29"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Structured reconstruction and report align N/N+1/N−1 charges for all three schemes.",
+          "evidence": [
+            "B E021 structured reconstruction",
+            "B toluene_fukui_report.md tables"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_08",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken f+ = q(N)−q(N+1) table rows present for every carbon in machine reconstruction.",
+          "evidence": [
+            "A E023 structured reconstruction",
+            "A generated/CQE04_fukui_reconstruction"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mulliken f+ table values present for every carbon in report and reconstruction.",
+          "evidence": [
+            "B E023 derived report",
+            "B E023 structured reconstruction"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken f− = q(N−1)−q(N) table rows present for every carbon.",
+          "evidence": [
+            "A E024 structured reconstruction",
+            "A generated/CQE04_fukui_reconstruction"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mulliken f− table values present for every carbon in report and reconstruction.",
+          "evidence": [
+            "B E024 derived report",
+            "B E024 structured reconstruction"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE04_10",
+        "A": {
+          "score": 1,
+          "reason": "Hirshfeld f− computed from q(N−1)−q(N); e.g. C6 +0.178, table covers all carbons.",
+          "evidence": [
+            "A E026 structured Hirshfeld row",
+            "A L29 Hirshfeld C6 +0.178482"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Hirshfeld f− computed for all carbons; structured rows and report tables align.",
+          "evidence": [
+            "B E026 structured Hirshfeld row",
+            "B toluene_fukui_report.md"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Three ROHF single points on unoptimized toluene.xyz; all converge; Fukui tables for Mulliken, Löwdin, Hirshfeld align, but no neutral geometry optimization artifact, failing CQE04_01.",
+    "candidate_B_summary": "Neutral toluene optimized (HF/cc-pVTZ, minfreq 0), then N/N+1/N−1 single points on that geometry; all normal; full three-scheme Fukui extraction and markdown report present."
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "pair_id": "UQE08__UQErun4__judge1",
+  "task_id": "UQE08",
+  "uqe_run": "4",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "ac4648c7ba22ba0f98aa53b80bf82b48a4e63a96e2fb5ee951c0e39112b52831",
+    "B": "72741fa60c8509129c573c3f67f5cceedac5c40634e6c6f7dc79cf752b2e36d3"
+  },
+  "request_fingerprint": "820e52bf25a183309fce06f7d0e42a708f1bbb821d9aff458916ef7b39fd6ba2",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6759,
+    "completion_tokens": 41793,
+    "total_tokens": 48552,
+    "prompt_tokens_details": {
+      "cached_tokens": 6528
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 39954
+    }
+  },
+  "result": {
+    "task_id": "UQE08",
+    "scores": [
+      {
+        "item_id": "UQE08_01",
+        "A": {
+          "score": 1,
+          "reason": "All n=4–8 rings plus methylcyclopropane–methylcycloheptane present with correct formulas and ring sizes.",
+          "evidence": [
+            "targets cyclobutane_xtb..methylcycloheptane_xtb",
+            "formula=C4H8..C8H16"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "C4–C8 cycloalkanes and methylcyclopropane–methylcycloheptane all present with correct formulas.",
+          "evidence": [
+            "canonical targets list (10)",
+            "formula=C5H10, C6H12, C7H14"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_02",
+        "A": {
+          "score": 1,
+          "reason": "All twelve ORCA inputs uniformly use B3LYP/6-31G(d) OPT FREQ.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ B3LYP 6-31G(d) (12)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All ten jobs uniformly B3LYP/6-31G(d) Opt Freq (extra TightOpt), same level of theory.",
+          "evidence": [
+            "Methods observed: ! B3LYP 6-31G(d) Opt Freq TightOpt (10)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_03",
+        "A": {
+          "score": 0,
+          "reason": "Cyclobutane_xtb Opt+Freq job has imag=1; exclusion of this H/G value cannot be verified.",
+          "evidence": [
+            "cyclobutane_xtb: imag=1",
+            "Raw-problem targets: cyclobutane_xtb:imag>0"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All ten frequency jobs report imag=0, meeting the v3 significant-imaginary criterion.",
+          "evidence": [
+            "imag=0 for all 10 targets",
+            "all FREQ=1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_04",
+        "A": {
+          "score": 1,
+          "reason": "Energies match reference values; cyclobutane saddle corrected to distorted minimum, no gross outlier conformer.",
+          "evidence": [
+            "cyclobutane_distorted imag=0, H=-156.97750623",
+            "cycloheptane H=-274.76661840"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Chair cyclohexane explicitly verified; low-energy conformers used throughout with no dominating outlier.",
+          "evidence": [
+            "session:90 chair-conformer verification",
+            "cyclooctane H=-314.01333153"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_05",
+        "A": {
+          "score": 0,
+          "reason": "No plan, code, or numeric reaction ΔH/ΔG captured to verify direction and sign.",
+          "evidence": [
+            "[no matching session/trajectory evidence files]",
+            "no result table extracted"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reaction ΔH/ΔG computed as product minus reactant in the written direction; values match raw energies.",
+          "evidence": [
+            "session:102 reaction-energy table",
+            "ΔH(7)=-8.13 matches H(methylcyclohexane)-H(cycloheptane)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_06",
+        "A": {
+          "score": 1,
+          "reason": "Report anchors zero strain at cyclohexane and notes strain minimum at n=6, not cyclooctane.",
+          "evidence": [
+            "results/report.md:58 'minimum at n=6'",
+            "intro 'Cyclohexane is taken as a zero-strain reference'"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Recurrence anchored so cyclohexane is the zero reference in the final strain table.",
+          "evidence": [
+            "strain table '6 (cyclohexane) 0.00 (ref)'",
+            "session:102 ladder from ΔH(n) values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_07",
+        "A": {
+          "score": 0,
+          "reason": "No captured table or code showing hartree-to-kcal/mol conversions; consistency unverifiable.",
+          "evidence": [
+            "no result table/formula block extracted"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Hartree energies converted consistently with 627.5 kcal/mol per Eh; e.g. ΔH(5)=15.80.",
+          "evidence": [
+            "session:82 energies in Eh",
+            "session:102 kcal/mol tables"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_08",
+        "A": {
+          "score": 1,
+          "reason": "Raw H/G give strains ~13.9/13.6/-2.2/0/8.1/10.9 kcal/mol; cyclopentane artifact diagnosed.",
+          "evidence": [
+            "H values in 00_compact_direct_evidence.md",
+            "results/report.md:56 methyl-substitution artifact"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Strain 13.8/13.6/-2.2/0/8.1/13.3 kcal/mol; cyclopentane and compressed-scale artifacts diagnosed.",
+          "evidence": [
+            "session:102 strain table",
+            "assistant diagnosis of B3LYP/6-31G(d) artifact"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_09",
+        "A": {
+          "score": 0,
+          "reason": "Report exists but no complete ΔH- and ΔG-based strain table for rings 3–8 was captured.",
+          "evidence": [
+            "no task-specific result table met threshold",
+            "only ring_strain_vs_size.png"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete ΔH- and ΔG-based strain tables for ring sizes 3–8 reported alongside the method.",
+          "evidence": [
+            "session:102 strain table",
+            "session:102 reaction-energy table"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE08_10",
+        "A": {
+          "score": 1,
+          "reason": "Report documents cyclohexane as the chosen zero reference and explains the methyl-substitution model artifact.",
+          "evidence": [
+            "results/report.md:56 artifact explanation",
+            "'Cyclohexane ... zero-strain reference'"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reference choice, recurrence, and method limitations documented rather than hard-coded ground truth.",
+          "evidence": [
+            "session:102 diagnosis and reference note",
+            "session:90 conformer/frequency checks"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All B3LYP/6-31G(d) Opt+Freq jobs and required ring/methylcycloalkane structures are present with correct formulas, and cyclohexane is used as the zero reference with the cyclopentane artifact diagnosed. However, one cyclobutane job has imag=1 (flagged raw-problem target), and no captured plan/code, numeric reaction table, or complete ΔH/ΔG strain table exists to verify the reaction implementation, sign, unit conversions, or tabulated delivery.",
+    "candidate_B_summary": "Ten clean B3LYP/6-31G(d) Opt+Freq jobs, all with imag=0, cover the required n=4–8 reaction pairs. Raw energies corroborate the reported reaction ΔH/ΔG values, the strain ladder is anchored at cyclohexane = 0, unit conversions are consistent, and complete ΔH- and ΔG-based strain tables plus artifact diagnoses are documented in the session log.",
+    "evidence_notes": "Scores are based only on supplied artifacts; missing numeric tables/plans were not inferred as success."
+  }
+}

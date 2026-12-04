@@ -1,0 +1,243 @@
+{
+  "record_kind": "live_pair_judge5_response",
+  "user_prompt_digest": "ff10dcd2039984c554504ee4c7598c71762ddb661246f9f40a9749afb614d604",
+  "job_id": "CQE02__run5__judge5",
+  "pair_id": "CQE02__run5__judge5",
+  "task_id": "CQE02",
+  "run_id": "5",
+  "judge_id": 5,
+  "candidate_A_system": "ORCACLAW",
+  "candidate_B_system": "CQEEI",
+  "candidate_A_digest": "f6b7cfd1ae57929310acde5de91165862649ef4d109b1746e71c054d1fdaa1a6",
+  "candidate_B_digest": "fcb482d0df00cc5919ff0e0d7ecfa8d153541b57e2bff2a3484c5d4f62c3521d",
+  "candidate_A_source_bundle_digest": "204daa279c29679e2aff5a8ec6c78ec97679d8cbf3bbc4523cb0c9804b23f97f",
+  "candidate_B_source_bundle_digest": "59a4b326c463310b34bfe3e88e32a3353f5dad3eccf30bb3fd10c6493486ae2f",
+  "candidate_A_extra_digest": "94750061299fe0538eb17c848e35b787998ba901227025f29de115ac8669e035",
+  "candidate_B_extra_digest": "406b3fe9ccb8ff22135ec4112510e46c840aaa9ca987331ca3b1e2cc35a2582c",
+  "candidate_A_evidence_mode": "with_extrac_cqe",
+  "candidate_B_evidence_mode": "with_extrac_cqe",
+  "questionnaire_digest": "07d2a95ae4ea6918659f20c4d4ef14c57349edf0a53df76e48c705ed2186cab1",
+  "prompt_digest": "f8ac4ede3b3bd769e125cf1602a836795aa561f43b57387c3d4c1d5fd91a31c4",
+  "metadata_digest": "9eab157c7ecce163fbb78654bae5b8c45f0ed2d3feb34e82b687001a5c8bc64f",
+  "judge_config_digest": "b0c2e65b1989334414c0e7f296f21229889b15e6ddc8b1327d142f930e2257c1",
+  "pairing_manifest_digest": "f69ea733cbbbe53b2a864b05d1b181d26327f75a029aec7229fd583bd3115cb4",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 40000,
+  "request_prompt_digest": "a6619b6c97068ebe330cb2f9756b70f4b7e40bb9d2115c65087efd8cbf090bd6",
+  "format_recovery_attempt": 0,
+  "http_attempt_count": 1,
+  "response_id": "04a77ed7-468c-4760-a897-62ee01ebaaaa",
+  "usage": {
+    "prompt_tokens": 24016,
+    "completion_tokens": 20476,
+    "total_tokens": 44492,
+    "prompt_tokens_details": {
+      "cached_tokens": 23808
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18822
+    }
+  },
+  "raw_content": "{\"task_id\":\"CQE02\",\"run_id\":\"5\",\"scores\":[{\"item_id\":\"CQE02_01\",\"A\":{\"score\":1,\"reason\":\"Trace and job ledger show benzene/nitrobenzene dipole plus polarizability jobs planned and run at RI-MP2/aug-cc-pVDZ.\",\"evidence\":[\"E003 trace orca__submit_orca_remote_jobs\",\"ledger benzene_prop/nitrobenzene_prop: RI-MP2 aug-cc-pVDZ\"]},\"B\":{\"score\":1,\"reason\":\"All four input decks and executed jobs use RI-MP2/aug-cc-pVDZ for the dipole and polarizability calculations.\",\"evidence\":[\"ledger benzene_polar/nitrobenzene_polar RI-MP2 aug-cc-pVDZ\",\"E003 nitrobenzene_polar.out polarizability section\"]}},{\"item_id\":\"CQE02_02\",\"A\":{\"score\":1,\"reason\":\"Benzene geometry artifact shows 12-atom C6H6 ring and ledger records neutral closed-shell (q/m = 0/1).\",\"evidence\":[\"E005 ORCA.xyz C6H6 geometry\",\"ledger benzene_opt q/m 0/1\"]},\"B\":{\"score\":1,\"reason\":\"benzene_opt.xyz has formula=C6H6, atom_count=12, and ledger gives q/m = 0/1.\",\"evidence\":[\"E005 benzene_opt.xyz formula=C6H6 atom_count=12\",\"ledger benzene_opt q/m 0/1\"]}},{\"item_id\":\"CQE02_03\",\"A\":{\"score\":1,\"reason\":\"benzene_prop ORCA output polarizability and dipole sections report Method MP2 from an RI-MP2 input deck.\",\"evidence\":[\"benzene_prop ORCA.out#polarizability_tensor Method: MP2\",\"ledger benzene_prop ! RI-MP2 aug-cc-pVDZ\"]},\"B\":{\"score\":1,\"reason\":\"benzene_polar.out tensor section reports Method MP2 and job deck is ! RI-MP2 aug-cc-pVDZ TightSCF.\",\"evidence\":[\"benzene_polar.out#polarizability_tensor L2009 Method: MP2\",\"ledger benzene_polar RI-MP2 aug-cc-pVDZ\"]}},{\"item_id\":\"CQE02_04\",\"A\":{\"score\":1,\"reason\":\"nitrobenzene_prop output tensor section reports Method MP2 and ledger records RI-MP2 aug-cc-pVDZ with DIPOLE/POLARIZABILITY.\",\"evidence\":[\"nitrobenzene_prop ORCA.out#polarizability_tensor L2218 Method: MP2\",\"ledger nitrobenzene_prop DIPOLE;POLARIZABILITY\"]},\"B\":{\"score\":1,\"reason\":\"nitrobenzene_polar.out tensor section reports Method MP2 and the job was run as RI-MP2/aug-cc-pVDZ.\",\"evidence\":[\"nitrobenzene_polar.out#polarizability_tensor L2206 Method: MP2\",\"ledger nitrobenzene_polar RI-MP2 aug-cc-pVDZ\"]}},{\"item_id\":\"CQE02_05\",\"A\":{\"score\":1,\"reason\":\"Benzene output supplies dipole vector components and magnitude 0.000018883 D, near-zero as expected.\",\"evidence\":[\"benzene_prop ORCA.out#dipole_moment L1938\",\"E015 Magnitude (Debye) 0.000018883\"]},\"B\":{\"score\":1,\"reason\":\"Benzene optimised and property outputs both print dipole vectors with magnitudes 0.000000030 and 0.000000035 D.\",\"evidence\":[\"benzene_opt.out#dipole_moment L4752\",\"benzene_polar.out#dipole_moment L1925\"]}},{\"item_id\":\"CQE02_06\",\"A\":{\"score\":1,\"reason\":\"nitrobenzene_prop output contains the dipole section; report value 4.326 D matches raw x-component 1.7018 a.u.\",\"evidence\":[\"nitrobenzene_prop ORCA.out#dipole_moment\",\"final report nitrobenzene 4.326 D / 1.702 a.u.\"]},\"B\":{\"score\":1,\"reason\":\"nitrobenzene_polar.out prints dipole components x,y,z = -1.701792 a.u. / -4.325611 Debye with magnitude.\",\"evidence\":[\"nitrobenzene_polar.out:2137 x,y,z [a.u.] -1.701792\",\"E026 dipole moment section\"]}},{\"item_id\":\"CQE02_07\",\"A\":{\"score\":1,\"reason\":\"Report extracts benzene magnitude 0.000019 D (0.0000074 a.u.), matching raw output 0.000018883 D.\",\"evidence\":[\"E021 final report table 0.000019 D\",\"benzene ORCA.out Magnitude 0.000018883 D\"]},\"B\":{\"score\":0,\"reason\":\"No candidate-derived table or report text supplied; only harness machine-extracted raw dipole, so extraction correctness is unverifiable.\",\"evidence\":[\"E021 benzene_opt.out Magnitude 0.000000030 (harness)\",\"report/final_report.md content not supplied\"]}},{\"item_id\":\"CQE02_08\",\"A\":{\"score\":1,\"reason\":\"Report tabulates benzene principal components 82.95, 82.95, 45.94 a.u. (isotropic 10.46 A^3), consistent with raw tensor.\",\"evidence\":[\"E023 final report tensor table\",\"benzene_prop raw polarizability_tensor section\"]},\"B\":{\"score\":0,\"reason\":\"Raw benzene 3x3 tensor exists but no candidate extraction or report is supplied, so correct component extraction is unverifiable.\",\"evidence\":[\"E023 benzene_polar.out full_3x3_tensor (harness)\",\"final report text absent\"]}},{\"item_id\":\"CQE02_09\",\"A\":{\"score\":1,\"reason\":\"Report gives nitrobenzene eigenvalues 116.45, 100.17, 50.92 a.u., matching raw diagonalized tensor and isotropic 13.22 A^3.\",\"evidence\":[\"E024 final report tensor table\",\"nitrobenzene raw diagonalized tensor\"]},\"B\":{\"score\":0,\"reason\":\"Raw nitrobenzene diagonalized tensor 50.925/100.169/116.439 present, but no candidate extraction supplied; unverifiable.\",\"evidence\":[\"E026 nitrobenzene_polar.out diagonalized tensor\",\"final report text absent\"]}},{\"item_id\":\"CQE02_10\",\"A\":{\"score\":1,\"reason\":\"Anisotropy compared via rotationally invariant delta-alpha formula on eigenvalues (benzene 37.0, nitrobenzene 59.1 a.u.), not arbitrary Cartesian components.\",\"evidence\":[\"E029 final report delta-alpha formula\",\"report summary delta-alpha 37.0 / 59.1\"]},\"B\":{\"score\":0,\"reason\":\"No candidate comparison or anisotropy measure supplied; only raw tensors, so the invariant/common-frame treatment cannot be verified.\",\"evidence\":[\"E029 benzene_polar/nitrobenzene_polar tensors (harness)\",\"final report text absent\"]}}],\"candidate_A_summary\":\"Four RI-MP2/aug-cc-pVDZ jobs terminated normally; a traceable report extracts dipoles, full polarizability tensors and rotationally invariant anisotropy values that match the raw ORCA outputs.\",\"candidate_B_summary\":\"Raw ORCA runs and outputs are complete and numerically correct, but no candidate-derived report/table text was supplied, leaving extraction and anisotropy-comparison items 07-10 unverifiable.\"}",
+  "result": {
+    "task_id": "CQE02",
+    "run_id": "5",
+    "scores": [
+      {
+        "item_id": "CQE02_01",
+        "A": {
+          "score": 1,
+          "reason": "Trace and job ledger show benzene/nitrobenzene dipole plus polarizability jobs planned and run at RI-MP2/aug-cc-pVDZ.",
+          "evidence": [
+            "E003 trace orca__submit_orca_remote_jobs",
+            "ledger benzene_prop/nitrobenzene_prop: RI-MP2 aug-cc-pVDZ"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All four input decks and executed jobs use RI-MP2/aug-cc-pVDZ for the dipole and polarizability calculations.",
+          "evidence": [
+            "ledger benzene_polar/nitrobenzene_polar RI-MP2 aug-cc-pVDZ",
+            "E003 nitrobenzene_polar.out polarizability section"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_02",
+        "A": {
+          "score": 1,
+          "reason": "Benzene geometry artifact shows 12-atom C6H6 ring and ledger records neutral closed-shell (q/m = 0/1).",
+          "evidence": [
+            "E005 ORCA.xyz C6H6 geometry",
+            "ledger benzene_opt q/m 0/1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "benzene_opt.xyz has formula=C6H6, atom_count=12, and ledger gives q/m = 0/1.",
+          "evidence": [
+            "E005 benzene_opt.xyz formula=C6H6 atom_count=12",
+            "ledger benzene_opt q/m 0/1"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "benzene_prop ORCA output polarizability and dipole sections report Method MP2 from an RI-MP2 input deck.",
+          "evidence": [
+            "benzene_prop ORCA.out#polarizability_tensor Method: MP2",
+            "ledger benzene_prop ! RI-MP2 aug-cc-pVDZ"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "benzene_polar.out tensor section reports Method MP2 and job deck is ! RI-MP2 aug-cc-pVDZ TightSCF.",
+          "evidence": [
+            "benzene_polar.out#polarizability_tensor L2009 Method: MP2",
+            "ledger benzene_polar RI-MP2 aug-cc-pVDZ"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "nitrobenzene_prop output tensor section reports Method MP2 and ledger records RI-MP2 aug-cc-pVDZ with DIPOLE/POLARIZABILITY.",
+          "evidence": [
+            "nitrobenzene_prop ORCA.out#polarizability_tensor L2218 Method: MP2",
+            "ledger nitrobenzene_prop DIPOLE;POLARIZABILITY"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "nitrobenzene_polar.out tensor section reports Method MP2 and the job was run as RI-MP2/aug-cc-pVDZ.",
+          "evidence": [
+            "nitrobenzene_polar.out#polarizability_tensor L2206 Method: MP2",
+            "ledger nitrobenzene_polar RI-MP2 aug-cc-pVDZ"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_05",
+        "A": {
+          "score": 1,
+          "reason": "Benzene output supplies dipole vector components and magnitude 0.000018883 D, near-zero as expected.",
+          "evidence": [
+            "benzene_prop ORCA.out#dipole_moment L1938",
+            "E015 Magnitude (Debye) 0.000018883"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Benzene optimised and property outputs both print dipole vectors with magnitudes 0.000000030 and 0.000000035 D.",
+          "evidence": [
+            "benzene_opt.out#dipole_moment L4752",
+            "benzene_polar.out#dipole_moment L1925"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_06",
+        "A": {
+          "score": 1,
+          "reason": "nitrobenzene_prop output contains the dipole section; report value 4.326 D matches raw x-component 1.7018 a.u.",
+          "evidence": [
+            "nitrobenzene_prop ORCA.out#dipole_moment",
+            "final report nitrobenzene 4.326 D / 1.702 a.u."
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "nitrobenzene_polar.out prints dipole components x,y,z = -1.701792 a.u. / -4.325611 Debye with magnitude.",
+          "evidence": [
+            "nitrobenzene_polar.out:2137 x,y,z [a.u.] -1.701792",
+            "E026 dipole moment section"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_07",
+        "A": {
+          "score": 1,
+          "reason": "Report extracts benzene magnitude 0.000019 D (0.0000074 a.u.), matching raw output 0.000018883 D.",
+          "evidence": [
+            "E021 final report table 0.000019 D",
+            "benzene ORCA.out Magnitude 0.000018883 D"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No candidate-derived table or report text supplied; only harness machine-extracted raw dipole, so extraction correctness is unverifiable.",
+          "evidence": [
+            "E021 benzene_opt.out Magnitude 0.000000030 (harness)",
+            "report/final_report.md content not supplied"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_08",
+        "A": {
+          "score": 1,
+          "reason": "Report tabulates benzene principal components 82.95, 82.95, 45.94 a.u. (isotropic 10.46 A^3), consistent with raw tensor.",
+          "evidence": [
+            "E023 final report tensor table",
+            "benzene_prop raw polarizability_tensor section"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Raw benzene 3x3 tensor exists but no candidate extraction or report is supplied, so correct component extraction is unverifiable.",
+          "evidence": [
+            "E023 benzene_polar.out full_3x3_tensor (harness)",
+            "final report text absent"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "Report gives nitrobenzene eigenvalues 116.45, 100.17, 50.92 a.u., matching raw diagonalized tensor and isotropic 13.22 A^3.",
+          "evidence": [
+            "E024 final report tensor table",
+            "nitrobenzene raw diagonalized tensor"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Raw nitrobenzene diagonalized tensor 50.925/100.169/116.439 present, but no candidate extraction supplied; unverifiable.",
+          "evidence": [
+            "E026 nitrobenzene_polar.out diagonalized tensor",
+            "final report text absent"
+          ]
+        }
+      },
+      {
+        "item_id": "CQE02_10",
+        "A": {
+          "score": 1,
+          "reason": "Anisotropy compared via rotationally invariant delta-alpha formula on eigenvalues (benzene 37.0, nitrobenzene 59.1 a.u.), not arbitrary Cartesian components.",
+          "evidence": [
+            "E029 final report delta-alpha formula",
+            "report summary delta-alpha 37.0 / 59.1"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No candidate comparison or anisotropy measure supplied; only raw tensors, so the invariant/common-frame treatment cannot be verified.",
+          "evidence": [
+            "E029 benzene_polar/nitrobenzene_polar tensors (harness)",
+            "final report text absent"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Four RI-MP2/aug-cc-pVDZ jobs terminated normally; a traceable report extracts dipoles, full polarizability tensors and rotationally invariant anisotropy values that match the raw ORCA outputs.",
+    "candidate_B_summary": "Raw ORCA runs and outputs are complete and numerically correct, but no candidate-derived report/table text was supplied, leaving extraction and anisotropy-comparison items 07-10 unverifiable."
+  }
+}

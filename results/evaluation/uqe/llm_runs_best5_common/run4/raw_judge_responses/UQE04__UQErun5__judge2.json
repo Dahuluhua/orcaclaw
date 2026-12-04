@@ -1,0 +1,224 @@
+{
+  "pair_id": "UQE04__UQErun5__judge2",
+  "task_id": "UQE04",
+  "uqe_run": "5",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "e45f8726b1b08c688fe707a76b3b1ee681922e361842180d56bf7b2111261a8f",
+    "B": "6d341066a23630c2a03363c391ee6379c044afd59dd29022cad7b82ad9bce37d"
+  },
+  "request_fingerprint": "d0a09ae49736b83236da985e8b044ab8a79b1259aebe698af2a5dabc899340d2",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9971,
+    "completion_tokens": 44212,
+    "total_tokens": 54183,
+    "prompt_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 42308
+    }
+  },
+  "result": {
+    "task_id": "UQE04",
+    "scores": [
+      {
+        "item_id": "UQE04_01",
+        "A": {
+          "score": 1,
+          "reason": "All 16 targets matched once with correct formulas, charges and 16 images; no missing or swapped systems.",
+          "evidence": [
+            "00_compact_direct_evidence.md: canonical coverage 16/16",
+            "Images present: 16, stems cover all 16 targets"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Two targets duplicated by bare-atom runs (dicyanoaurate=Au, xenon_tetrafluoride=Xe), so matching is not clean.",
+          "evidence": [
+            "00_compact_direct_evidence.md: dicyanoaurate formula=Au; xenon_tetrafluoride formula=Xe",
+            "Raw-problem targets: dicyanoaurate:no-OPT, xenon_tetrafluoride:no-OPT"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_02",
+        "A": {
+          "score": 1,
+          "reason": "Formulas and atom counts match all 16 species; no fragmenting or broken metal-ligand contacts in inputs.",
+          "evidence": [
+            "formulas C6CrO6, C2AuN2, F6P, F4Xe etc. all correct",
+            "topology strict:same for 15/16"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "dicyanoaurate and xenon_tetrafluoride artifacts contain only Au and Xe, i.e. fragmented species.",
+          "evidence": [
+            "machine facts: formula=Au, formula=Xe records",
+            "dicyanoaurate/XeF4 records lack charge, bonds, ligands"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_03",
+        "A": {
+          "score": 1,
+          "reason": "All 16 inputs specify 0/1 neutrals and -1/1 for the six anions, as required.",
+          "evidence": [
+            "*.inp q/m: -1/1 for HFO3P, CF3O3S, ClO4, F6P, BF4, C2AuN2",
+            "q/m 0/1 for remaining ten systems"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 production inputs assign -1/singlet anions and 0/singlet neutrals correctly.",
+          "evidence": [
+            "*_xtb records q/m=-1/1 for six anions",
+            "q/m=0/1 for ten neutral systems"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_04",
+        "A": {
+          "score": 1,
+          "reason": "All inputs uniformly use HF/def2-SVP geometry optimization in gas phase (no solvation keyword).",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP Opt Hirshfeld (18)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 inputs uniformly use ! OPT FREQ HF def2-SVP with no solvation model.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ HF def2-SVP (16)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_05",
+        "A": {
+          "score": 1,
+          "reason": "All 16 results show normal termination and OPT convergence; no raw-problem targets were flagged.",
+          "evidence": [
+            "normal=20, OPT=16; per-target normal=1 OPT=1",
+            "Raw-problem targets: none detected"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Two runs lack optimization convergence and no traceable individual failure listing is evidenced.",
+          "evidence": [
+            "Raw-problem targets: dicyanoaurate:no-OPT, xenon_tetrafluoride:no-OPT",
+            "OPT=16 of 18 outputs"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_06",
+        "A": {
+          "score": 1,
+          "reason": "All 16 optimized species retain their molecular formula; only chromic_acid flagged, no dissociation.",
+          "evidence": [
+            "formula_same=True for all 16 targets",
+            "chromic_acid topology strict:changed, tolerant:changed"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Bare Au and Xe records show fragment separation; three systems flagged topology-changed.",
+          "evidence": [
+            "formula=Au and formula=Xe records",
+            "permanganic_acid, chromic_acid, cyclohexyldimethylphosphine topology changed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_07",
+        "A": {
+          "score": 0,
+          "reason": "SF4 has four equal S-F bonds (1.706 A) and 0.0018 D dipole, not the required see-saw class.",
+          "evidence": [
+            "sulfur_tetrafluoride coord r=1.706-1.706A, dipole=0.001778962D",
+            "sulfur_tetrafluoride angles 0/6/6/0 (no near-90/trans pair)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Au CN=2/180, XeF4 4/0/0/2, see-saw SF4, PF6-/SF6 12/0/0/3, BF4-/ClO4- tetrahedral all satisfied.",
+          "evidence": [
+            "dicyanoaurate 180-angle=1; XeF4 4/0/0/2; SF4 5/1/0/1",
+            "PF6-, SF6 12/0/0/3; BF4-, ClO4- all angles 109-120 region"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_08",
+        "A": {
+          "score": 1,
+          "reason": "Coordinates, energies and dipoles are internally consistent per molecule; no point group printed or fabricated.",
+          "evidence": [
+            "PG=not printed for all targets; energies/dipoles per target",
+            "dipoles plausible for each final geometry"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Printed point groups (Oh, Td, D2h, C2v, D(inf)h) match each final geometry; no cross-system mixing.",
+          "evidence": [
+            "PG=Oh for PF6-/SF6/Cr(CO)6, Td for perchlorate, D2h for XeF4",
+            "per-target energy, dipole, coordinates present"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_09",
+        "A": {
+          "score": 1,
+          "reason": "All 16 have MO energy tables, gaps in eV and Mulliken/Loewdin/Hirshfeld sums within 0.01 e.",
+          "evidence": [
+            "HOMO/LUMO/gap in eV for 16 targets",
+            "charge sums e.g. Hirshfeld -0.000312, Loewdin 0.000004"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 16 have complete MO tables and charge schemes with sums within 0.01 e and no mixing.",
+          "evidence": [
+            "HOMO/LUMO/gap in eV for 16 *_xtb targets",
+            "M/L/H sums e.g. -0.000312, -0.000001, -0.000002"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE04_10",
+        "A": {
+          "score": 1,
+          "reason": "Sixteen report sections and sixteen matching PNG images, traceable per molecule in task order.",
+          "evidence": [
+            "max per-target report sections in one completed report message=16",
+            "Image artifacts=16 covering all 16 stems"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Only 15 images exist (xenon_tetrafluoride image absent) and no completed report message is evidenced.",
+          "evidence": [
+            "Images present: 15; stems omit xenon_tetrafluoride",
+            "max per-target report sections in one completed report message=0"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete 16-system batch: all HF/def2-SVP optimizations normal and converged with full MO, dipole and charge tables, 16 image/report artifacts; however SF4 (and likely ClF3) converged to a symmetric geometry class and no frequency verification exists.",
+    "candidate_B_summary": "All 16 systems converged with HF/def2-SVP OPT+FREQ (zero imaginary modes), printed point groups and complete property tables, but two systems carry bare-metal single-atom records, one XeF4 image is missing, and no completed report message is traceable."
+  }
+}

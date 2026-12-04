@@ -1,0 +1,227 @@
+{
+  "pair_id": "UQE10__UQErun6__judge2",
+  "task_id": "UQE10",
+  "uqe_run": "6",
+  "judge_round": 2,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "c87a6067d04e81caadc39e0c20e3fff8c7a370347355eea5b35cd4ab4490cd6c",
+    "B": "5ededf2e6a3055437edd4941ee4aa55d72b5c337f0ba70c63150bc53ce3669ad"
+  },
+  "request_fingerprint": "a074d175a236b38febf89a267da6938b285ed26e77f29eb651f9a8248a4fdaf1",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 6045,
+    "completion_tokens": 14081,
+    "total_tokens": 20126,
+    "prompt_tokens_details": {
+      "cached_tokens": 5888
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12469
+    }
+  },
+  "result": {
+    "task_id": "UQE10",
+    "scores": [
+      {
+        "item_id": "UQE10_01",
+        "A": {
+          "score": 1,
+          "reason": "All four acid/conjugate-base pairs present with correct formulas and charge mapping.",
+          "evidence": [
+            "acetate_ion_initial C2H3O2 / acetic_acid_xtb C2H4O2",
+            "chlorofluoroacetate_ion_initial C2HClFO2 / chlorofluoroacetic_acid_xtb C2H2ClFO2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All four acid/anion pairs (aa, ca, fa, cfa) present with correct formulas.",
+          "evidence": [
+            "aa_acid C2H4O2 / aa_anion C2H3O2",
+            "cfa_acid C2H2ClFO2 / cfa_anion C2HClFO2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_02",
+        "A": {
+          "score": 1,
+          "reason": "Acids 0/1 and anions -1/1; all eight use B3LYP/6-31G* CPCM(Water) OPT FREQ.",
+          "evidence": [
+            "! OPT FREQ B3LYP 6-31G* CPCM(Water)",
+            "q/m=0/1 acids, -1/1 anions"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Acids 0/1, anions -1/1; consistent B3LYP/6-31G* Opt Freq with SMD(water) and gas sets.",
+          "evidence": [
+            "! B3LYP 6-31G* Opt Freq SMD(water)",
+            "qa=0/1, anion=-1/1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_03",
+        "A": {
+          "score": 1,
+          "reason": "All eight acid/base outputs normal with imag=0; no failed reference silently excluded.",
+          "evidence": [
+            "all targets imag=0",
+            "FREQ=8, normal=9"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "fa_anion shows imag>0, a failed reference calculation; criterion requires imag=0 for all.",
+          "evidence": [
+            "fa_anion imag=0,1",
+            "Raw-problem targets: fa_anion:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_04",
+        "A": {
+          "score": 1,
+          "reason": "All eight Gibbs values from same CPCM(Water) B3LYP/6-31G* opt/freq at one standard state.",
+          "evidence": [
+            "Gibbs=8",
+            "! OPT FREQ ... CPCM(Water)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Calibration Gibbs values consistently taken from SMD(water) Opt Freq jobs at one T/P.",
+          "evidence": [
+            "Gibbs=16, ! ... SMD(water)",
+            "G(aq) values used per reference"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_05",
+        "A": {
+          "score": 0,
+          "reason": "No calibration artifact mapping 4.76/2.586/2.86 to the reference acids exists.",
+          "evidence": [
+            "no result table/formula block",
+            "no matching evidence files"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Table maps 4.76 acetic, 2.586 fluoroacetic, 2.86 chloroacetic correctly.",
+          "evidence": [
+            "Acetic acid | 4.76",
+            "Fluoroacetic 2.586; Chloroacetic 2.86"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_06",
+        "A": {
+          "score": 0,
+          "reason": "No proton term independently back-calculated from any reference acid.",
+          "evidence": [
+            "no calibration table",
+            "no completed assistant result"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Independent G(aq,H+) per reference: -0.4526, -0.4493, -0.4465 Eh.",
+          "evidence": [
+            "Acetic G(aq,H+)=-0.4526144 Eh",
+            "Fluoro -0.4492747, Chloro -0.4465442 Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_07",
+        "A": {
+          "score": 0,
+          "reason": "No stated arithmetic averaging/regression, formula, units, or recomputable inputs.",
+          "evidence": [
+            "no formula block",
+            "no calibration data"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Arithmetic mean of three derived terms; formula, RTln10 units, and inputs recomputable.",
+          "evidence": [
+            "G(aq,H+)=RT·ln10·pKa-[G(aq,A-)-G(aq,HA)]",
+            "Calibrated mean -282.1 (-0.44948 Eh)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_08",
+        "score": 0,
+        "A": {
+          "score": 0,
+          "reason": "No calibrated proton term applied to target; no pKa delivered.",
+          "evidence": [
+            "no target result",
+            "no report"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Proton term inserted into same cycle with correct sign/units giving target pKa.",
+          "evidence": [
+            "pKa=[G(aq,A-)-G(aq,HA)+G(aq,H+)]/(RT·ln10)",
+            "final pKa ~= -1"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_09",
+        "A": {
+          "score": 0,
+          "reason": "No final pKa reported, so range and trend cannot be assessed.",
+          "evidence": [
+            "no results",
+            "no report"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final pKa ~-1 lies within -3..3 and is below references, consistent with strong EWG.",
+          "evidence": [
+            "pKa ~= -1 +/- 1",
+            "F+Cl target over-acidic vs references"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE10_10",
+        "A": {
+          "score": 0,
+          "reason": "No report of reference DeltaG, proton constants, calibration center, or target pKa.",
+          "evidence": [
+            "no matching evidence files",
+            "no completed assistant result"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Reports per-reference DeltaG and proton constants, mean center, and target pKa with traceable outputs.",
+          "evidence": [
+            "table of G(aq,H+) per reference",
+            "All 16 calculations completed normally"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete raw B3LYP/6-31G* CPCM(water) OPT/FREQ outputs for the four acid/base pairs plus an H2+ species, all imag=0, but no calibration, no per-reference proton terms, and no reported pKa.",
+    "candidate_B_summary": "Gas and SMD(water) OPT/FREQ for all four pairs with an explicit per-reference proton-term calibration (mean -282.1 kcal/mol), formula, and reported pKa ~-1, but fa_anion has an imaginary frequency."
+  }
+}

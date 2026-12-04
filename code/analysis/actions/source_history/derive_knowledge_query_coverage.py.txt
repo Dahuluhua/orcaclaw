@@ -1,0 +1,87 @@
+"""Query-level knowledge coverage; visible evidence remains a lower-bound entity measure."""
+import csv,json,hashlib
+from collections import defaultdict,Counter
+from pathlib import Path
+BASE=Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用\codex_tmp\knowledge_jobs_replans")
+OUT=BASE/"results"; PAPER=Path(r"D:\DKY_SWWLAB\博一上\两大进程\计算化学\EIQ数据集\ORCACLAW_agent_session_evaluation_v1\动作统计_论文用")
+CALLS=PAPER/"统计明细"/"details"/"tool_calls.csv"; RUNS=PAPER/"时长与单题统计"/"v2_task_run_phase_time.csv"
+TOOLS={"orca__query_orca_manual_kg":"kg","orca__query_literature_guidance":"paperqa","orca__query_wikipedia_background":"wikipedia"}; FINAL_FAIL={"failed","cancelled","application_failed","missing_output","error"}
+def txt(c):
+ if isinstance(c,str):return c
+ if isinstance(c,list):return "\n".join(str(x.get("text",'')) for x in c if isinstance(x,dict))
+ return ""
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('rb') as f:
+  for b in iter(lambda:f.read(1048576),b''):h.update(b)
+ return h.hexdigest()
+def write(n,rows):
+ fs=sorted({k for r in rows for k in r})
+ with (OUT/n).open('w',newline='',encoding='utf-8-sig') as f:w=csv.DictWriter(f,fieldnames=fs);w.writeheader();w.writerows(rows)
+callmeta={};rawpaths=set()
+with CALLS.open(encoding='utf-8-sig') as f:
+ for r in csv.DictReader(f):
+  callmeta[(r['dataset'],r['session_id'],r['tool_call_id'])]=r;rawpaths.add(Path(r['source_file']))
+inputs=[CALLS,RUNS,*sorted(rawpaths)]; before={str(x):sha(x) for x in inputs}
+led=[]
+for raw in sorted(rawpaths):
+ related=[r for r in callmeta.values() if Path(r['source_file'])==raw]
+ if not related:continue
+ dataset,sid,run,task=(related[0][x] for x in ('dataset','session_id','run','task'))
+ calls={}; qs={}
+ with raw.open(encoding='utf-8') as f:
+  for line,linev in enumerate(f,1):
+   try:r=json.loads(linev);m=r.get('message') if r.get('type')=='message' else None
+   except:continue
+   if not isinstance(m,dict):continue
+   if m.get('role')=='assistant':
+    for z in m.get('content',[]) if isinstance(m.get('content'),list) else []:
+     if isinstance(z,dict) and z.get('type')=='toolCall' and z.get('name') in TOOLS:calls[str(z.get('id') or '')]=TOOLS[z['name']]
+   elif m.get('role')=='toolResult':
+    cid=str(m.get('toolCallId') or '');typ=calls.get(cid)
+    if not typ:continue
+    qid=cid; obj=None; parsed=True
+    try:obj=json.loads(txt(m.get('content')))
+    except:parsed=False
+    data=obj.get('data') if isinstance(obj,dict) and isinstance(obj.get('data'),dict) else {}
+    if typ=='kg':qid=str(data.get('kg_query_id') or cid)
+    elif typ=='paperqa':qid=str(data.get('literature_query_id') or cid)
+    q=qs.setdefault((typ,qid),{'dataset':dataset,'run':run,'task':task,'session_id':sid,'knowledge_source':typ,'query_id':qid,'tool_result_lines':set(),'tool_call_ids':set(),'statuses':set(),'parsed_results':0,'unparsed_results':0,'visible_arrays':0,'visible_items':0,'paperqa_retrieved_paper_count_reported':[],'paperqa_retrieved_context_count_reported':[],'paperqa_source_count_reported':[]})
+    q['tool_result_lines'].add(line);q['tool_call_ids'].add(cid)
+    if not parsed:q['unparsed_results']+=1;continue
+    q['parsed_results']+=1;status=str(obj.get('status') or '').lower();q['statuses'].add(status)
+    if typ=='kg':
+     arrays=[data.get(k) for k in ('citations','direct_evidence','related_evidence','version_evidence') if k in data]
+    elif typ=='paperqa':
+     arrays=[data.get('evidence')] if 'evidence' in data else []
+     for a in ('retrieved_paper_count','retrieved_context_count','source_count'):
+      if isinstance(data.get(a),(int,float)):q['paperqa_'+a+'_reported'].append(data[a])
+    else:
+     arrays=[]
+     if 'results' in data:
+      arrays=[[p for x in data.get('results',[]) if isinstance(x,dict) for p in (x.get('pages',[]) if isinstance(x.get('pages'),list) else [])]]
+    if arrays:
+     q['visible_arrays']+=1;q['visible_items']+=sum(len(a) if isinstance(a,list) else 0 for a in arrays)
+ for q in qs.values():
+  st=q['statuses']
+  if q['visible_items']>0:q['coverage_class']='completed_visible_evidence'
+  elif q['visible_arrays']>0 and ('completed' in st):q['coverage_class']='completed_empty_evidence'
+  elif st & FINAL_FAIL:q['coverage_class']='failed_no_visible_evidence'
+  elif q['parsed_results']==0:q['coverage_class']='unparsed_only'
+  else:q['coverage_class']='unresolved_no_terminal_or_evidence'
+  for x in ('tool_result_lines','tool_call_ids','statuses'):q[x]=';'.join(map(str,sorted(q[x])))
+  for x in ('paperqa_retrieved_paper_count_reported','paperqa_retrieved_context_count_reported','paperqa_source_count_reported'):q[x]=max(q[x]) if q[x] else ''
+  led.append(q)
+after={str(x):sha(x) for x in inputs}
+write('knowledge_query_coverage.csv',led);write('knowledge_query_coverage_source_hashes_before_after.csv',[{'source_file':x,'sha256_before':before[x],'sha256_after':after[x],'unchanged':str(before[x]==after[x])} for x in before])
+# task-run coverage aggregate and a compact summary
+agg=defaultdict(lambda:Counter())
+for q in led:
+ k=(q['dataset'],q['run'],q['task'],q['session_id']);typ=q['knowledge_source']; c=q['coverage_class'];agg[k][f'{typ}_distinct_query_count']+=1;agg[k][f'{typ}_{c}_count']+=1;agg[k]['knowledge_distinct_query_count']+=1;agg[k][f'knowledge_{c}_query_count']+=1
+ if typ=='paperqa':
+  for fld in ('paperqa_retrieved_paper_count_reported','paperqa_retrieved_context_count_reported','paperqa_source_count_reported'):
+   if q.get(fld)!='':agg[k][fld]+=float(q[fld])
+rows=[]
+for k,c in agg.items():rows.append({'dataset':k[0],'run':k[1],'task':k[2],'session_id':k[3],**c})
+write('task_run_knowledge_query_coverage.csv',rows)
+print('queries',len(led),'classes',dict(Counter(q['coverage_class'] for q in led)),'sources',dict(Counter(q['knowledge_source'] for q in led)),'hashok',all(before[x]==after[x] for x in before))

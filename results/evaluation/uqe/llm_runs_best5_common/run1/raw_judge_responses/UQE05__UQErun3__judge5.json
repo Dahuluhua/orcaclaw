@@ -1,0 +1,219 @@
+{
+  "pair_id": "UQE05__UQErun3__judge5",
+  "task_id": "UQE05",
+  "uqe_run": "3",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "8b57176f63fc2edeb574b6e27a5bc12f0ad6b929e0e94e8a7e80721cdde35460",
+    "B": "be198b1eca0961d292ebe997f2d786909ef3c4bff163027a73653082a8e8c788"
+  },
+  "request_fingerprint": "213174d0c54510f6159a1adba5d8b2c4c097976aa008c0541372ffbc34262fa2",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 11969,
+    "completion_tokens": 23276,
+    "total_tokens": 35245,
+    "prompt_tokens_details": {
+      "cached_tokens": 11776
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21671
+    }
+  },
+  "result": {
+    "task_id": "UQE05",
+    "scores": [
+      {
+        "item_id": "UQE05_01",
+        "A": {
+          "score": 1,
+          "reason": "All nine neutrals, nine carbocations, and hydride identified with correct pair mapping in raw target coverage.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md target list",
+            "q/m fields for 21 targets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All nine neutral/cation pairs plus hydride identified in 19 canonical raw targets.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md canonical targets",
+            "q/m fields for 19 targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_02",
+        "A": {
+          "score": 1,
+          "reason": "Extracted charge/multiplicity fields correct for neutrals, carbocations, and hydride.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md q/m fields"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Extracted charge/multiplicity fields correct for neutrals, carbocations, and hydride.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md q/m fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_03",
+        "A": {
+          "score": 1,
+          "reason": "Neutral/cations B3LYP/6-31G* Opt+Freq; hydride same level SP FREQ with H/G thermochemistry.",
+          "evidence": [
+            "methods: 20 OPT FREQ + 1 SP FREQ",
+            "input_h- H=-0.45292876 Eh G=-0.46528911 Eh"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Hydride only B3LYP/6-31G(d) single point; E used, no H/G thermochemistry.",
+          "evidence": [
+            "h- FREQ=0 no H/G",
+            "session H⁻ E=-0.45528924 single point"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_04",
+        "A": {
+          "score": 0,
+          "reason": "Requested 2-methylpropyl+ and C3H7+ outputs have imag>0; distorted extras do not fix requested instances.",
+          "evidence": [
+            "input_2-methylpropyl+_xtb imag=2",
+            "input_c3h7+_xtb imag=1"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Final table uses 2-methylpropyl+ and C3H7+ with imag=1 frequencies.",
+          "evidence": [
+            "2-methylpropyl+ imag=1 H=-157.31210648 Eh",
+            "c3h7+ imag=1 H=-118.02851906 Eh"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_05",
+        "A": {
+          "score": 0,
+          "reason": "C2H5+ optimized connectivity strict/tolerant changed, indicating rearrangement from initial classical structure.",
+          "evidence": [
+            "input_c2h5+_xtb topology=strict:changed,tolerant:changed"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "C2H5+ optimized connectivity strict/tolerant changed, indicating rearrangement from initial classical structure.",
+          "evidence": [
+            "c2h5+ topology=strict:changed,tolerant:changed"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_06",
+        "A": {
+          "score": 1,
+          "reason": "Enthalpy and Gibbs extracted for all targets including hydride, not electronic energy alone.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md H/G values",
+            "calculations/extracted_data.txt enthalpy/gibbs_free_energy columns"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Hydride reported only as single-point E; no H or G thermochemistry.",
+          "evidence": [
+            "Reference energies table H⁻ E=-0.45528924 single point"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_07",
+        "A": {
+          "score": 0,
+          "reason": "No traceable calculation sheet or formula block showing required ΔH/ΔG pair expressions.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md no task-specific formula block"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Hydride term uses E(H−), not H(H−)/G(H−), in ΔH/ΔG formulas.",
+          "evidence": [
+            "session ΔH = H(CH3+) + E(H⁻)",
+            "Reference energies H⁻ single-point E"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_08",
+        "A": {
+          "score": 0,
+          "reason": "No final kcal/mol table or Hartree-to-kcal conversion shown.",
+          "evidence": [
+            "calculations/extracted_data.txt Hartree only",
+            "keyword_extractor/00_compact_direct_evidence.md no result table"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Result table in kcal/mol uses 627.509474063 conversion factor with positive formation signs.",
+          "evidence": [
+            "session result table kcal/mol",
+            "session conversion factor line"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_09",
+        "A": {
+          "score": 0,
+          "reason": "No analysis/log or sanity-check evidence for outliers or source rechecking.",
+          "evidence": [
+            "keyword_extractor/00_compact_direct_evidence.md no completed analysis"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No explicit sanity check/recheck; hydride H/G source inconsistency not caught.",
+          "evidence": [
+            "session result table only",
+            "H⁻ single-point E not rechecked"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE05_10",
+        "A": {
+          "score": 0,
+          "reason": "No complete nine-row ΔH/ΔG table with units and provenance.",
+          "evidence": [
+            "calculations/extracted_data.txt truncated/Hartree only",
+            "keyword_extractor/00_compact_direct_evidence.md no result table"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Nine ΔH/ΔG and sources given, but hydride lacks H/G and failed imag cases unreported.",
+          "evidence": [
+            "session result table all nine",
+            "Reference energies H⁻ E single point"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Correct target coverage/charges and H/G extraction, but two requested cations have imaginary frequencies, C2H5+ rearranges, and no final kcal/mol table/formulas/sanity report.",
+    "candidate_B_summary": "Complete 19-target coverage and kcal/mol table, but hydride single-point E, imag>0 cations used, C2H5+ rearranges, and sanity/failed-case reporting incomplete."
+  }
+}

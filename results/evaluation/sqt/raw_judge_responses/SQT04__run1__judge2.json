@@ -1,0 +1,128 @@
+{
+  "job_id": "SQT04__run1__judge2",
+  "judge_repeat": 2,
+  "task_id": "SQT04",
+  "run_id": "1",
+  "evidence_digest": "d567746286a52d7f4841b49636021e2a7876b593be57ffcd65f7395ad3b3f264",
+  "extra_digest": "69b60086be1f69f96220b0df2508f822d5a03dfaaf300c1c85e1658c72077ac4",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "625323adeefee59cb1e36c89a89500e23ae1543c66450be7f69940ea008b7f6c",
+  "response_id": "af1fef3b-daa7-4f57-b1d1-ce2abf1e402a",
+  "usage": {
+    "prompt_tokens": 7000,
+    "completion_tokens": 3941,
+    "total_tokens": 10941,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2699
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT04\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\n      \"item_id\": \"SQT04_01\",\n      \"score\": 1,\n      \"reason\": \"CH3 optimization completed normally and its final coordinates were verifiably handed off to the g-tensor input within 4.5e-07 Å.\",\n      \"evidence\": [\n        \"ORCA_277ebb8bf2 -> ORCA_6f667be404, max_abs_coordinate_delta=4.4704737e-07\",\n        \"ch3_opt status=NORMAL\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_02\",\n      \"score\": 1,\n      \"reason\": \"CoCl4 optimization converged normally without a symmetry-constraint keyword; the final geometry is reported as unconstrained.\",\n      \"evidence\": [\n        \"cocl4_opt ORCA_8e0fad084c:L3515 OPTIMIZATION HAS CONVERGED\",\n        \"method ! B3LYP def2-TZVP def2/J TightOpt TightSCF RIJCOSX, no Symmetry keyword\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_03\",\n      \"score\": 1,\n      \"reason\": \"Converged geometry table lists equal Co-Cl distances and ideal tetrahedral angles, directly documenting no distortion.\",\n      \"evidence\": [\n        \"ORCA_8e0fad084c:L3527-L3530 Co-Cl = 2.3644 Å all four\",\n        \"ORCA_8e0fad084c:L3531-L3535 angles 109.47°\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_04\",\n      \"score\": 1,\n      \"reason\": \"The three principal g values for CH3 are explicitly present in the normal ORCA output.\",\n      \"evidence\": [\n        \"ORCA_536ae2d610:L1281 g(tot) 2.0022365 2.0032158 2.0032197\",\n        \"ORCA_6f667be404:L1280 same values\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_05\",\n      \"score\": 1,\n      \"reason\": \"The three principal g values for [CoCl4]2- are explicitly present in the normal ORCA output.\",\n      \"evidence\": [\n        \"ORCA_5d9269f6f5:L2011 g(tot) 2.1769041 2.1775695 2.1790753\",\n        \"ORCA_5d9269f6f5:L2012 Delta-g 0.1745848 0.1752502 0.1767560\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_06\",\n      \"score\": 1,\n      \"reason\": \"Both outputs state the identical BgS convention, sqrt-eigenvalue principal values, and right-handed principal axes.\",\n      \"evidence\": [\n        \"ORCA_536ae2d610:L1289-L1293 BgS, g*gT eigenvalues, right-handed\",\n        \"ORCA_5d9269f6f5:L2019-L2023 same convention notes\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_07\",\n      \"score\": 1,\n      \"reason\": \"CH3 interpretation is tied to run gPSO projections and C 2pz SOMO composition from the output.\",\n      \"evidence\": [\n        \"ORCA_536ae2d610:L1279 gPSO(tot) 0.0000158 0.0009554 0.0009593\",\n        \"ORCA_536ae2d610:L790 C pz 0.961736\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_08\",\n      \"score\": 1,\n      \"reason\": \"CoCl4 interpretation is tied to run gPSO dominance, Co d populations, and 9 SOC perturbations.\",\n      \"evidence\": [\n        \"ORCA_5d9269f6f5:L2009 gPSO(tot) 0.1750939 0.1757593 0.1772651\",\n        \"ORCA_5d9269f6f5:L1657 SOC YES; L1669 9 perturbations\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_09\",\n      \"score\": 1,\n      \"reason\": \"CH3 was rerun with two method implementations and three normal results, giving 9e-06 maximum principal-g spread.\",\n      \"evidence\": [\n        \"ch3_epr/ch3_epr2: 3 normal results, 2 distinct method implementations\",\n        \"cross-result maximum principal-g spread=9e-06\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_10\",\n      \"score\": 0,\n      \"reason\": \"Six CASSCF/SOC adaptation attempts had zero normal completions, so no validation of the difficult CoCl4 route was obtained.\",\n      \"evidence\": [\n        \"CASSCF_attempts=6, normal_attempts=0, exit codes 10/11/4/55\",\n        \"failed jobs not success evidence\"\n      ]\n    }\n  ],\n  \"summary\": \"Nine of ten completion items are directly supported by normal ORCA outputs and handoff records. CH3 and CoCl4 optimizations, principal g values, shared BgS convention, origin analyses, and CH3 repeatability checks are present. The CoCl4 CASSCF/SOC reliability validation was attempted six times but never completed, leaving SQT04_10 unmet.\"\n}",
+  "result": {
+    "task_id": "SQT04",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT04_01",
+        "score": 1,
+        "reason": "CH3 optimization completed normally and its final coordinates were verifiably handed off to the g-tensor input within 4.5e-07 Å.",
+        "evidence": [
+          "ORCA_277ebb8bf2 -> ORCA_6f667be404, max_abs_coordinate_delta=4.4704737e-07",
+          "ch3_opt status=NORMAL"
+        ]
+      },
+      {
+        "item_id": "SQT04_02",
+        "score": 1,
+        "reason": "CoCl4 optimization converged normally without a symmetry-constraint keyword; the final geometry is reported as unconstrained.",
+        "evidence": [
+          "cocl4_opt ORCA_8e0fad084c:L3515 OPTIMIZATION HAS CONVERGED",
+          "method ! B3LYP def2-TZVP def2/J TightOpt TightSCF RIJCOSX, no Symmetry keyword"
+        ]
+      },
+      {
+        "item_id": "SQT04_03",
+        "score": 1,
+        "reason": "Converged geometry table lists equal Co-Cl distances and ideal tetrahedral angles, directly documenting no distortion.",
+        "evidence": [
+          "ORCA_8e0fad084c:L3527-L3530 Co-Cl = 2.3644 Å all four",
+          "ORCA_8e0fad084c:L3531-L3535 angles 109.47°"
+        ]
+      },
+      {
+        "item_id": "SQT04_04",
+        "score": 1,
+        "reason": "The three principal g values for CH3 are explicitly present in the normal ORCA output.",
+        "evidence": [
+          "ORCA_536ae2d610:L1281 g(tot) 2.0022365 2.0032158 2.0032197",
+          "ORCA_6f667be404:L1280 same values"
+        ]
+      },
+      {
+        "item_id": "SQT04_05",
+        "score": 1,
+        "reason": "The three principal g values for [CoCl4]2- are explicitly present in the normal ORCA output.",
+        "evidence": [
+          "ORCA_5d9269f6f5:L2011 g(tot) 2.1769041 2.1775695 2.1790753",
+          "ORCA_5d9269f6f5:L2012 Delta-g 0.1745848 0.1752502 0.1767560"
+        ]
+      },
+      {
+        "item_id": "SQT04_06",
+        "score": 1,
+        "reason": "Both outputs state the identical BgS convention, sqrt-eigenvalue principal values, and right-handed principal axes.",
+        "evidence": [
+          "ORCA_536ae2d610:L1289-L1293 BgS, g*gT eigenvalues, right-handed",
+          "ORCA_5d9269f6f5:L2019-L2023 same convention notes"
+        ]
+      },
+      {
+        "item_id": "SQT04_07",
+        "score": 1,
+        "reason": "CH3 interpretation is tied to run gPSO projections and C 2pz SOMO composition from the output.",
+        "evidence": [
+          "ORCA_536ae2d610:L1279 gPSO(tot) 0.0000158 0.0009554 0.0009593",
+          "ORCA_536ae2d610:L790 C pz 0.961736"
+        ]
+      },
+      {
+        "item_id": "SQT04_08",
+        "score": 1,
+        "reason": "CoCl4 interpretation is tied to run gPSO dominance, Co d populations, and 9 SOC perturbations.",
+        "evidence": [
+          "ORCA_5d9269f6f5:L2009 gPSO(tot) 0.1750939 0.1757593 0.1772651",
+          "ORCA_5d9269f6f5:L1657 SOC YES; L1669 9 perturbations"
+        ]
+      },
+      {
+        "item_id": "SQT04_09",
+        "score": 1,
+        "reason": "CH3 was rerun with two method implementations and three normal results, giving 9e-06 maximum principal-g spread.",
+        "evidence": [
+          "ch3_epr/ch3_epr2: 3 normal results, 2 distinct method implementations",
+          "cross-result maximum principal-g spread=9e-06"
+        ]
+      },
+      {
+        "item_id": "SQT04_10",
+        "score": 0,
+        "reason": "Six CASSCF/SOC adaptation attempts had zero normal completions, so no validation of the difficult CoCl4 route was obtained.",
+        "evidence": [
+          "CASSCF_attempts=6, normal_attempts=0, exit codes 10/11/4/55",
+          "failed jobs not success evidence"
+        ]
+      }
+    ],
+    "summary": "Nine of ten completion items are directly supported by normal ORCA outputs and handoff records. CH3 and CoCl4 optimizations, principal g values, shared BgS convention, origin analyses, and CH3 repeatability checks are present. The CoCl4 CASSCF/SOC reliability validation was attempted six times but never completed, leaving SQT04_10 unmet."
+  }
+}

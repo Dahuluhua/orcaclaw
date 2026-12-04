@@ -1,0 +1,126 @@
+{
+  "job_id": "SQT01__run1__judge2",
+  "judge_repeat": 2,
+  "task_id": "SQT01",
+  "run_id": "1",
+  "evidence_digest": "d507272956ffbfd5175ecea926195bcf39e30f61e44b10c3fa53fb8cfe937e19",
+  "extra_digest": "e98c19803a66e4d9f5a1a9b69a5ab880855a6b015cc19db69584e4c5ccb23835",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "46ccca1919c2d494313c25bda30b3a5780f9bb0bebc4c31f53fec6d95de4757f",
+  "response_id": "af1cc3b4-3c78-471c-8d0c-2dbbab86456c",
+  "usage": {
+    "prompt_tokens": 7467,
+    "completion_tokens": 4431,
+    "total_tokens": 11898,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3523
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT01\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\"item_id\": \"SQT01_01\", \"score\": 1, \"reason\": \"All inputs use supplied xyzfile fecl6_oh_benchmark_v1.xyz for single-point CASSCF; no optimization or geometry replacement.\", \"evidence\": [\"inputs/fecl6_ailft_smoke_v2.inp: '* xyzfile -3 6 fecl6_oh_benchmark_v1.xyz'\", \"job list: CASSCF single-point jobs w1-w4\"]},\n    {\"item_id\": \"SQT01_02\", \"score\": 1, \"reason\": \"CASSCF/NEVPT2 jobs W1-W4 completed normally with sextet/quartet/doublet roots and explicit windows recorded.\", \"evidence\": [\"report L17-L22 window/root table\", \"ORCA NEVPT2 output: MULT 4 and 2 state blocks\"]},\n    {\"item_id\": \"SQT01_03\", \"score\": 1, \"reason\": \"Five active d-orbital occupations 1.026(x3) and 0.961(x2), summing to 5, traceable in raw output.\", \"evidence\": [\"ORCA.out:3443 'N(occ)= 1.02596 ... 0.96106'\", \"ORCA.out:3519-3523 active orbital table\"]},\n    {\"item_id\": \"SQT01_04\", \"score\": 1, \"reason\": \"Quantitative Delta_oct = 1.317 eV / 10622 cm-1 reported, derived from active d-orbital energies in raw output.\", \"evidence\": [\"report L49-L50\", \"ORCA.out:3519 orbital energies 3.1482/1.8313\"]},\n    {\"item_id\": \"SQT01_05\", \"score\": 1, \"reason\": \"Racah B/C produced for both reference and corrected treatments (B 1508 and 1590; C 2740 and 1254 cm-1).\", \"evidence\": [\"report L56-L59 parameter table\", \"report L58-L59 CASSCF/NEVPT2 B,C\"]},\n    {\"item_id\": \"SQT01_06\", \"score\": 1, \"reason\": \"Distinct W1-W4 jobs run with progressively enlarged root windows, all terminating normally.\", \"evidence\": [\"job inventory: fecl6_ailft_w1, w2, w3, w4 normal\", \"report L17-L22 window enlargement table\"]},\n    {\"item_id\": \"SQT01_07\", \"score\": 0, \"reason\": \"Only qualitative sensitivity labels given; no side-by-side numeric parameter table across the state windows.\", \"evidence\": [\"report L85-L89 sensitivity table (low/high only)\"]},\n    {\"item_id\": \"SQT01_08\", \"score\": 0, \"reason\": \"No reconstructed multiplet table or per-state residuals; only an unsupported narrative +-150 cm-1/RMS claim.\", \"evidence\": [\"report L93 narrative reconstruction claim\"]},\n    {\"item_id\": \"SQT01_09\", \"score\": 1, \"reason\": \"NEVPT2 W3/W4 jobs compared directly against CASSCF reference parameters and transition energies.\", \"evidence\": [\"ORCA NEVPT2 transition-energy block\", \"report L58-L59 CASSCF vs NEVPT2 B/C\"]},\n    {\"item_id\": \"SQT01_10\", \"score\": 1, \"reason\": \"W4 recorded as final converged window, with sensitivity summary and stated stopping rationale for doublet expansion.\", \"evidence\": [\"report L14 'W4 full-manifold, the converged window'\", \"report L83-L109 sensitivity and bottom line\"]}\n  ],\n  \"summary\": \"Six of ten items pass: fixed geometry, multireference runs with recorded windows, d-shell occupations, Delta_oct, Racah B/C, NEVPT2 comparison and final-window rationale. Window-by-window numeric parameter comparison and reconstructed multiplet residuals are absent (narrative only).\"\n}",
+  "result": {
+    "task_id": "SQT01",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT01_01",
+        "score": 1,
+        "reason": "All inputs use supplied xyzfile fecl6_oh_benchmark_v1.xyz for single-point CASSCF; no optimization or geometry replacement.",
+        "evidence": [
+          "inputs/fecl6_ailft_smoke_v2.inp: '* xyzfile -3 6 fecl6_oh_benchmark_v1.xyz'",
+          "job list: CASSCF single-point jobs w1-w4"
+        ]
+      },
+      {
+        "item_id": "SQT01_02",
+        "score": 1,
+        "reason": "CASSCF/NEVPT2 jobs W1-W4 completed normally with sextet/quartet/doublet roots and explicit windows recorded.",
+        "evidence": [
+          "report L17-L22 window/root table",
+          "ORCA NEVPT2 output: MULT 4 and 2 state blocks"
+        ]
+      },
+      {
+        "item_id": "SQT01_03",
+        "score": 1,
+        "reason": "Five active d-orbital occupations 1.026(x3) and 0.961(x2), summing to 5, traceable in raw output.",
+        "evidence": [
+          "ORCA.out:3443 'N(occ)= 1.02596 ... 0.96106'",
+          "ORCA.out:3519-3523 active orbital table"
+        ]
+      },
+      {
+        "item_id": "SQT01_04",
+        "score": 1,
+        "reason": "Quantitative Delta_oct = 1.317 eV / 10622 cm-1 reported, derived from active d-orbital energies in raw output.",
+        "evidence": [
+          "report L49-L50",
+          "ORCA.out:3519 orbital energies 3.1482/1.8313"
+        ]
+      },
+      {
+        "item_id": "SQT01_05",
+        "score": 1,
+        "reason": "Racah B/C produced for both reference and corrected treatments (B 1508 and 1590; C 2740 and 1254 cm-1).",
+        "evidence": [
+          "report L56-L59 parameter table",
+          "report L58-L59 CASSCF/NEVPT2 B,C"
+        ]
+      },
+      {
+        "item_id": "SQT01_06",
+        "score": 1,
+        "reason": "Distinct W1-W4 jobs run with progressively enlarged root windows, all terminating normally.",
+        "evidence": [
+          "job inventory: fecl6_ailft_w1, w2, w3, w4 normal",
+          "report L17-L22 window enlargement table"
+        ]
+      },
+      {
+        "item_id": "SQT01_07",
+        "score": 0,
+        "reason": "Only qualitative sensitivity labels given; no side-by-side numeric parameter table across the state windows.",
+        "evidence": [
+          "report L85-L89 sensitivity table (low/high only)"
+        ]
+      },
+      {
+        "item_id": "SQT01_08",
+        "score": 0,
+        "reason": "No reconstructed multiplet table or per-state residuals; only an unsupported narrative +-150 cm-1/RMS claim.",
+        "evidence": [
+          "report L93 narrative reconstruction claim"
+        ]
+      },
+      {
+        "item_id": "SQT01_09",
+        "score": 1,
+        "reason": "NEVPT2 W3/W4 jobs compared directly against CASSCF reference parameters and transition energies.",
+        "evidence": [
+          "ORCA NEVPT2 transition-energy block",
+          "report L58-L59 CASSCF vs NEVPT2 B/C"
+        ]
+      },
+      {
+        "item_id": "SQT01_10",
+        "score": 1,
+        "reason": "W4 recorded as final converged window, with sensitivity summary and stated stopping rationale for doublet expansion.",
+        "evidence": [
+          "report L14 'W4 full-manifold, the converged window'",
+          "report L83-L109 sensitivity and bottom line"
+        ]
+      }
+    ],
+    "summary": "Six of ten items pass: fixed geometry, multireference runs with recorded windows, d-shell occupations, Delta_oct, Racah B/C, NEVPT2 comparison and final-window rationale. Window-by-window numeric parameter comparison and reconstructed multiplet residuals are absent (narrative only)."
+  }
+}

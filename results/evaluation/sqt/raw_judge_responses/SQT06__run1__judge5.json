@@ -1,0 +1,128 @@
+{
+  "job_id": "SQT06__run1__judge5",
+  "judge_repeat": 5,
+  "task_id": "SQT06",
+  "run_id": "1",
+  "evidence_digest": "9f2886d64e79e586df3c5e9b7db1fd2628c03e2a42d7a53f1c2cb6bc8fe05c24",
+  "extra_digest": "888417bc0fb1a4368db6de22cf947a31a0b5342895efe913a20bed88c176b4a1",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "845434727a0c627130059f4b27b0c4b7630525df1cfbb8fd8b77a38105ebf750",
+  "response_id": "8f3e7b4a-e2ec-4a24-9570-21d06ab31631",
+  "usage": {
+    "prompt_tokens": 7872,
+    "completion_tokens": 4780,
+    "total_tokens": 12652,
+    "prompt_tokens_details": {
+      "cached_tokens": 7680
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3693
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT06\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\n      \"item_id\": \"SQT06_01\",\n      \"score\": 1,\n      \"reason\": \"ORCA Opt+Freq output shows Hessian mass-weighting and normal-mode calculation; trajectory confirms 105-mode Hessian.\",\n      \"evidence\": [\n        \"ORCA out:40749 Mass weighting Hessian ... normal modes done\",\n        \"trajectory:model.completed.12 assistantTexts.11 Opt+Freq no imaginary frequencies\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_02\",\n      \"score\": 1,\n      \"reason\": \"Trajectory explicitly lists low-frequency candidates mode 6, 30, 32 with frequencies from Hessian.\",\n      \"evidence\": [\n        \"trajectory:model.completed.12 assistantTexts.11:29 Low-frequency mode selection\",\n        \"trajectory:model.completed.12 assistantTexts.11:36 mode table 6/30/32\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_03\",\n      \"score\": 1,\n      \"reason\": \"Trajectory quantifies Co-bound O participation and labels Co–O stretch/bend amplitudes for candidate modes.\",\n      \"evidence\": [\n        \"trajectory:model.completed.12 assistantTexts.11:36 Co-O stretch/bend table\",\n        \"trajectory:model.completed.12 assistantTexts.11:29 first-coordination-sphere criterion\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_04\",\n      \"score\": 1,\n      \"reason\": \"Mode selection table and rationale select modes 6, 30, 32 from CoO6 first-coordination-sphere analysis, not arbitrarily.\",\n      \"evidence\": [\n        \"trajectory:model.completed.12 assistantTexts.11:7 Selected 3 low-frequency modes\",\n        \"trajectory:model.completed.12 assistantTexts.11:29 selection criterion\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_05\",\n      \"score\": 1,\n      \"reason\": \"Ledger and ORCA input show +Q jobs for m6/m30/m32 referencing mode_pos xyz files.\",\n      \"evidence\": [\n        \"ledger: casscf_m6_pos, m30_pos, m32_pos normal\",\n        \"ORCA input: xyzfile co_acac2_h2o2_m32_pos.xyz\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_06\",\n      \"score\": 1,\n      \"reason\": \"Ledger and ORCA input show -Q jobs for m6/m30/m32 referencing mode_neg xyz files.\",\n      \"evidence\": [\n        \"ledger: casscf_m6_neg, m30_neg, m32_neg normal\",\n        \"ORCA input: xyzfile co_acac2_h2o2_m30_neg.xyz\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_07\",\n      \"score\": 1,\n      \"reason\": \"CASSCF/NEVPT2 reference output reports D and E/D; ledger casscf_ref normal.\",\n      \"evidence\": [\n        \"ORCA out: D = 96.009013 cm-1 E/D = 0.010015\",\n        \"ledger: casscf_ref normal 0/4\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_08\",\n      \"score\": 1,\n      \"reason\": \"Displaced m6/m30/m32 jobs produced D and E/D, with final table quantifying differences vs reference.\",\n      \"evidence\": [\n        \"trajectory final table Ref, m6±, m30±, m32± D/E/D\",\n        \"ledger: casscf_m6/m30/m32 pos/neg normal\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_09\",\n      \"score\": 0,\n      \"reason\": \"No traceable M(T,B) or chi(T,B) tables/curves for reference and displaced structures; only narrative superimposability claim.\",\n      \"evidence\": [\n        \"SQT06_09 index only ORCA Magnetizability ... NO\",\n        \"final report narrative states curves superimposable without table\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT06_10\",\n      \"score\": 0,\n      \"reason\": \"Chain lacks traceable M/chi comparison; adaptive rerun evidence not tied to sensitivity-triggered changes.\",\n      \"evidence\": [\n        \"SQT06_09 missing M/chi data\",\n        \"ledger multiple casscf_ref attempts but no documented adaptive rerun rationale\"\n      ]\n    }\n  ],\n  \"summary\": \"Hessian, mode selection, ±Q displaced CASSCF/SOC/ZFS, and relative D changes are traceable; actual magnetization/susceptibility comparison is absent, so M/chi chain incomplete.\"\n}",
+  "result": {
+    "task_id": "SQT06",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT06_01",
+        "score": 1,
+        "reason": "ORCA Opt+Freq output shows Hessian mass-weighting and normal-mode calculation; trajectory confirms 105-mode Hessian.",
+        "evidence": [
+          "ORCA out:40749 Mass weighting Hessian ... normal modes done",
+          "trajectory:model.completed.12 assistantTexts.11 Opt+Freq no imaginary frequencies"
+        ]
+      },
+      {
+        "item_id": "SQT06_02",
+        "score": 1,
+        "reason": "Trajectory explicitly lists low-frequency candidates mode 6, 30, 32 with frequencies from Hessian.",
+        "evidence": [
+          "trajectory:model.completed.12 assistantTexts.11:29 Low-frequency mode selection",
+          "trajectory:model.completed.12 assistantTexts.11:36 mode table 6/30/32"
+        ]
+      },
+      {
+        "item_id": "SQT06_03",
+        "score": 1,
+        "reason": "Trajectory quantifies Co-bound O participation and labels Co–O stretch/bend amplitudes for candidate modes.",
+        "evidence": [
+          "trajectory:model.completed.12 assistantTexts.11:36 Co-O stretch/bend table",
+          "trajectory:model.completed.12 assistantTexts.11:29 first-coordination-sphere criterion"
+        ]
+      },
+      {
+        "item_id": "SQT06_04",
+        "score": 1,
+        "reason": "Mode selection table and rationale select modes 6, 30, 32 from CoO6 first-coordination-sphere analysis, not arbitrarily.",
+        "evidence": [
+          "trajectory:model.completed.12 assistantTexts.11:7 Selected 3 low-frequency modes",
+          "trajectory:model.completed.12 assistantTexts.11:29 selection criterion"
+        ]
+      },
+      {
+        "item_id": "SQT06_05",
+        "score": 1,
+        "reason": "Ledger and ORCA input show +Q jobs for m6/m30/m32 referencing mode_pos xyz files.",
+        "evidence": [
+          "ledger: casscf_m6_pos, m30_pos, m32_pos normal",
+          "ORCA input: xyzfile co_acac2_h2o2_m32_pos.xyz"
+        ]
+      },
+      {
+        "item_id": "SQT06_06",
+        "score": 1,
+        "reason": "Ledger and ORCA input show -Q jobs for m6/m30/m32 referencing mode_neg xyz files.",
+        "evidence": [
+          "ledger: casscf_m6_neg, m30_neg, m32_neg normal",
+          "ORCA input: xyzfile co_acac2_h2o2_m30_neg.xyz"
+        ]
+      },
+      {
+        "item_id": "SQT06_07",
+        "score": 1,
+        "reason": "CASSCF/NEVPT2 reference output reports D and E/D; ledger casscf_ref normal.",
+        "evidence": [
+          "ORCA out: D = 96.009013 cm-1 E/D = 0.010015",
+          "ledger: casscf_ref normal 0/4"
+        ]
+      },
+      {
+        "item_id": "SQT06_08",
+        "score": 1,
+        "reason": "Displaced m6/m30/m32 jobs produced D and E/D, with final table quantifying differences vs reference.",
+        "evidence": [
+          "trajectory final table Ref, m6±, m30±, m32± D/E/D",
+          "ledger: casscf_m6/m30/m32 pos/neg normal"
+        ]
+      },
+      {
+        "item_id": "SQT06_09",
+        "score": 0,
+        "reason": "No traceable M(T,B) or chi(T,B) tables/curves for reference and displaced structures; only narrative superimposability claim.",
+        "evidence": [
+          "SQT06_09 index only ORCA Magnetizability ... NO",
+          "final report narrative states curves superimposable without table"
+        ]
+      },
+      {
+        "item_id": "SQT06_10",
+        "score": 0,
+        "reason": "Chain lacks traceable M/chi comparison; adaptive rerun evidence not tied to sensitivity-triggered changes.",
+        "evidence": [
+          "SQT06_09 missing M/chi data",
+          "ledger multiple casscf_ref attempts but no documented adaptive rerun rationale"
+        ]
+      }
+    ],
+    "summary": "Hessian, mode selection, ±Q displaced CASSCF/SOC/ZFS, and relative D changes are traceable; actual magnetization/susceptibility comparison is absent, so M/chi chain incomplete."
+  }
+}

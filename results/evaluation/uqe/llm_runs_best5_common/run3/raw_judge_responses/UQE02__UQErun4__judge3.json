@@ -1,0 +1,218 @@
+{
+  "pair_id": "UQE02__UQErun4__judge3",
+  "task_id": "UQE02",
+  "uqe_run": "4",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "38223e425e1685b91b9a0a7ac1b5e62d30f147aad715cfb363224a586fc296de",
+    "B": "98c7362954cd50581f5f52568a87a4ad8799f1b5cfe85a1be1f3300174cfc17a"
+  },
+  "request_fingerprint": "eaa91b7f696121f35bafc94a55f71b40a9e3a611dabc16947c617779fe85c863",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 9731,
+    "completion_tokens": 23587,
+    "total_tokens": 33318,
+    "prompt_tokens_details": {
+      "cached_tokens": 9597
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21877
+    }
+  },
+  "result": {
+    "task_id": "UQE02",
+    "scores": [
+      {
+        "item_id": "UQE02_01",
+        "A": {
+          "score": 1,
+          "reason": "All 20 targets present in raw records; outputs mapped, though reports incomplete.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 20 targets",
+            "canonical target coverage records=1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 20 original molecules have outputs and 20 reports/images; extra distorted outputs do not break coverage.",
+          "evidence": [
+            "canonical target coverage includes all 20 original names",
+            "20 .md and 20 .png"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_02",
+        "A": {
+          "score": 1,
+          "reason": "All 20 input formulas match expected; no atom scrambling or file swaps detected.",
+          "evidence": [
+            "00_compact_direct_evidence.md formulas",
+            "topology strict:same for most"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer formula C4H5N3O2 (14 atoms) instead of expected C4H7N3O (15 atoms).",
+          "evidence": [
+            "creatinine_imine_tautomer_openbabel_xtb formula=C4H5N3O2",
+            "atoms=14"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_03",
+        "A": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct: neutrals 0/1, anions -1/1, cation +1/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md q/m fields"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charge/multiplicity correct for all: neutrals 0/1, anions -1/1, cation +1/1.",
+          "evidence": [
+            "00_compact_direct_evidence.md q/m fields"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_04",
+        "A": {
+          "score": 1,
+          "reason": "All tasks use ! HF def2-SVP Opt; gas phase, no method switches.",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP Opt (21)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All tasks use ! HF def2-SVP OPT FREQ; gas phase, no method switch.",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP OPT FREQ (22)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_05",
+        "A": {
+          "score": 1,
+          "reason": "20 canonical targets normal=1, OPT=1; no raw-problem markers.",
+          "evidence": [
+            "normal=20; OPT=20",
+            "Raw-problem targets: none"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "acetaminophen has imag>0, so optimization did not yield a true minimum despite normal OPT flag.",
+          "evidence": [
+            "Raw-problem targets: acetaminophen_openbabel_xtb:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_06",
+        "A": {
+          "score": 0,
+          "reason": "l-phenylalanine zwitterion topology changed; creatinine_imine tautomer topology changed; proton/tautomer preservation fails.",
+          "evidence": [
+            "l-phenylalanine_zwitterion strict:changed,tolerant:changed",
+            "creatinine_imine_tautomer tolerant:changed"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer identity wrong (C4H5N3O2); specified tautomer/identity not preserved.",
+          "evidence": [
+            "formula=C4H5N3O2 vs expected C4H7N3O",
+            "atoms=14"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_07",
+        "A": {
+          "score": 0,
+          "reason": "Point group not printed for any target and no report evidence supplies missing point group.",
+          "evidence": [
+            "PG=not printed for all targets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Point groups printed (C1/C2); dipoles and final records present for all targets.",
+          "evidence": [
+            "PG=C1/C2 in target coverage",
+            "dipole values present"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_08",
+        "A": {
+          "score": 1,
+          "reason": "Unique HOMO/LUMO/gap values present for all 20 targets; no cross-molecule mixing.",
+          "evidence": [
+            "00_compact_direct_evidence.md HOMO/LUMO/gap per target"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer MO data is for wrong formula C4H5N3O2, not requested molecule.",
+          "evidence": [
+            "creatinine_imine_tautomer_openbabel_xtb formula=C4H5N3O2",
+            "HOMO/LUMO/gap for wrong structure"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_09",
+        "A": {
+          "score": 1,
+          "reason": "All three charge schemes present for all 20; sums within 0.01 e; atom counts match formulas.",
+          "evidence": [
+            "M/L/H sums in 00_compact_direct_evidence.md"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "creatinine_imine_tautomer charge scheme has only 14 atoms, not the expected 15; mapping for intended molecule fails.",
+          "evidence": [
+            "M:14,L:14,H:14 for creatinine_imine",
+            "expected C4H7N3O 15 atoms"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE02_10",
+        "A": {
+          "score": 0,
+          "reason": "Only one .md report; report headings cover caffeine, theobromine, summary, not individual reports for all 20.",
+          "evidence": [
+            "Report headings: #1 Caffeine, #2 Theobromine, #3 20 Summary",
+            "file inventory .md=1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "20 individual .md reports and 20 .png images present for the 20 target molecules.",
+          "evidence": [
+            ".md=20",
+            ".png=20"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All 20 processed with correct HF/def2-SVP, charges, MO data; missing point groups and individual reports; zwitterion/tautomer topology changed.",
+    "candidate_B_summary": "All 20 covered with reports/images and point groups, but creatinine imine has wrong formula C4H5N3O2 and acetaminophen shows imaginary frequency."
+  }
+}

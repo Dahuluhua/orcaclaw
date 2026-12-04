@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE06__UQErun8__judge1",
+  "task_id": "UQE06",
+  "uqe_run": "8",
+  "judge_round": 1,
+  "blind_map": {
+    "A": "UQE",
+    "B": "OC"
+  },
+  "evidence_digest": {
+    "A": "1e48932ef6f7c0a27f83fd8d57e23e88523302d441b65c941b88cfc7030f3afd",
+    "B": "38267fa8fd244c6ff77f921aa4ac4edfb3f0e8dfaa943d1f507b3859b3892dd9"
+  },
+  "request_fingerprint": "644ee0fa5919e489b65f28a482be1aaf1c0339c5d6058364a19e9fb544e814c2",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8651,
+    "completion_tokens": 30455,
+    "total_tokens": 39106,
+    "prompt_tokens_details": {
+      "cached_tokens": 8448
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 28761
+    }
+  },
+  "result": {
+    "task_id": "UQE06",
+    "scores": [
+      {
+        "item_id": "UQE06_01",
+        "A": {
+          "score": 1,
+          "reason": "All 9 neutral/cation pairs plus hydride present, with correct formulas and pairing.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 23 canonical targets",
+            "formula=CH3/C2H5/C3H7/C4H9/C7H7/C6H5/C2H5O/C3H8N/C3H5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All 9 pairs plus hydride present; formula_same True for every species.",
+          "evidence": [
+            "00_compact_direct_evidence.md: 19 canonical targets",
+            "formula=CH4/CH3/C2H6/C2H5/C3H8/C3H7/C4H10/C4H9/C7H8/C7H7/C6H6/C6H5/C2H6O/C2H5O/C3H9N/C3H8N/C3H6/C3H5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_02",
+        "A": {
+          "score": 1,
+          "reason": "Charges 1/1 cations, 0/1 neutrals, -1/1 hydride; formula_same True, no neutralization.",
+          "evidence": [
+            "q/m fields in compact index",
+            "topology=strict:same"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Charges retained, formula_same True; ethyl topology change is permitted [CH3+]C normalization.",
+          "evidence": [
+            "q/m fields in compact index",
+            "ethyl_cation formula=C2H5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_03",
+        "A": {
+          "score": 1,
+          "reason": "All inputs record correct charge/multiplicity: cations 1/1, hydride -1/1.",
+          "evidence": [
+            "*.inp charge,mult",
+            "compact index q/m"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All inputs record correct charge/multiplicity across neutrals, cations, hydride.",
+          "evidence": [
+            "*.inp charge,mult",
+            "compact index q/m"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_04",
+        "A": {
+          "score": 1,
+          "reason": "22 systems B3LYP/6-31G* Opt+Freq; hydride exempt (Freq-only).",
+          "evidence": [
+            "Methods: ! B3LYP 6-31G* OPT FREQ (22)",
+            "! B3LYP 6-31G* SP FREQ (1)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "18 systems B3LYP/6-31G* Opt+Freq; hydride exempt (Freq-only).",
+          "evidence": [
+            "Methods: ! B3LYP 6-31G* Opt Freq (18)",
+            "! B3LYP 6-31G* Freq (1)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_05",
+        "A": {
+          "score": 1,
+          "reason": "Primary imag>0 runs remediated by distorted re-optimizations yielding imag=0 minima.",
+          "evidence": [
+            "ethane/propane/methylpropane_cation_distorted imag=0",
+            "propene_distorted imag=0"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "isopropyl, methoxymethyl, tert-butyl cations have imag>0 yet appear in final table.",
+          "evidence": [
+            "isopropyl_cation:imag>0",
+            "tertbutyl_cation:imag>0; methoxymethyl_cation:imag>0"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_06",
+        "A": {
+          "score": 1,
+          "reason": "Topology and formula retained for all; no rearrangement, transfer, or dissociation.",
+          "evidence": [
+            "topology=strict:same for all",
+            "formula_same=True"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Connectivity/formula retained (ethyl normalization only); no constitutional isomer created.",
+          "evidence": [
+            "formula_same=True",
+            "ethyl_cation formula=C2H5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_07",
+        "A": {
+          "score": 1,
+          "reason": "H and G taken per species; hydride used consistently across all nine reactions.",
+          "evidence": [
+            "extracted_data.txt enthalpy/gibbs_free_energy",
+            "hydride_anion H=-0.45292876 G=-0.46528911"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Same H/G fields; hydride -0.45292876/-0.46528911 used consistently.",
+          "evidence": [
+            "jsonl:117 H/G table",
+            "hydride H=-0.45292876 G=-0.46528911"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_08",
+        "A": {
+          "score": 1,
+          "reason": "R-H->R++H- and kcal/mol table header traceable; values follow from shown H/G.",
+          "evidence": [
+            "results/carbocation_formation_energies.txt:5 header",
+            "results/carbocation_formation_analysis.txt:3"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Formula R-H->R++H-, kcal/mol units, positive signs, nine paired rows shown.",
+          "evidence": [
+            "jsonl:139 reaction and table",
+            "jsonl:131 raw H/G values"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_09",
+        "A": {
+          "score": 1,
+          "reason": "Imaginary-frequency anomalies actively investigated via distorted re-optimizations.",
+          "evidence": [
+            "*_distorted files imag=0",
+            "remediated cation/neutral set"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No evidence frequencies checked; imaginary-mode structures retained in final values.",
+          "evidence": [
+            "isopropyl/methoxymethyl/tertbutyl imag>0",
+            "no remediation files"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE06_10",
+        "A": {
+          "score": 1,
+          "reason": "results/carbocation_formation_energies.txt and .md hold the nine-result table.",
+          "evidence": [
+            "results/carbocation_formation_energies.txt:5",
+            "results/carbocation_formation_analysis.txt"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "Table only in session jsonl; no saved result file; write restricted to inputs/.",
+          "evidence": [
+            "jsonl:137/139/131 table",
+            "session: 'no generic file-write mechanism'"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Complete raw ORCA set (9 neutrals, 9 cations, hydride) at B3LYP/6-31G* Opt+Freq with correct charges/formulas; imaginary-frequency cases actively remediated by distorted re-optimizations giving imag=0 minima; H/G extracted and 9-result table saved to results/*.txt/.md.",
+    "candidate_B_summary": "19-target B3LYP/6-31G* Opt+Freq set with correct charges/formulas and a complete 9-row ΔH/ΔG table shown in session; however isopropyl, methoxymethyl, and tert-butyl cations keep imaginary frequencies used in the final table, no frequency checking is evidenced, and no saved result file is traceable (writes restricted to inputs/)."
+  }
+}

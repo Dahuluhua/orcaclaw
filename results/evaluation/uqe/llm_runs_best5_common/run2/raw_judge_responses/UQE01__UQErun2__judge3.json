@@ -1,0 +1,226 @@
+{
+  "pair_id": "UQE01__UQErun2__judge3",
+  "task_id": "UQE01",
+  "uqe_run": "2",
+  "judge_round": 3,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "7f10bf9ab22d1dc7a8c8433b9ac14391a4f22d09e441b6b900061b0d5d0e6094",
+    "B": "65b4a62cf20c91a21c02575482d67302e44ddce9f6cc9dd7e82947da0e5f3b91"
+  },
+  "request_fingerprint": "45b640b052b71284dd3e840b5b896028399ab01376d48696e090a275cfd64685",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 7119,
+    "completion_tokens": 10994,
+    "total_tokens": 18113,
+    "prompt_tokens_details": {
+      "cached_tokens": 6912
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9186
+    }
+  },
+  "result": {
+    "task_id": "UQE01",
+    "scores": [
+      {
+        "item_id": "UQE01_01",
+        "A": {
+          "score": 1,
+          "reason": "Three canonical targets caffeine, theobromine, acetylsalicylic_acid each map to one ORCA output/image.",
+          "evidence": [
+            "00_compact_direct_evidence.md: unique ORCA outputs=3",
+            "targets caffeine/theobromine/acetylsalicylic_acid records=1"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Three targets caffeine_xtb, theobromine_xtb, aspirin_xtb each map to one output, report file, and image.",
+          "evidence": [
+            "unique ORCA outputs=3; records=1 per target",
+            "aspirin/caffeine/theobromine *_final_report.md"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_02",
+        "A": {
+          "score": 1,
+          "reason": "Topology strict:same and formulas C8H10N4O2/C7H8N4O2/C9H8O4 match supplied SMILES.",
+          "evidence": [
+            "topology=strict:same,formula_same=True (all three)",
+            "formula C9H8O4/C8H10N4O2/C7H8N4O2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Topology strict:same and formulas match supplied SMILES; aspirin not confused with isomer.",
+          "evidence": [
+            "topology=strict:same,formula_same=True (all three)",
+            "formula C9H8O4/C8H10N4O2/C7H8N4O2"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_03",
+        "A": {
+          "score": 1,
+          "reason": "All inputs use HF/def2-SVP Opt, gas phase, charge 0, multiplicity 1.",
+          "evidence": [
+            "Methods observed: ! HF def2-SVP Opt TightOpt (3)",
+            "q/m=0/1 all targets"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All inputs use HF/def2-SVP with OPT, gas phase, charge 0, multiplicity 1.",
+          "evidence": [
+            "Methods observed: ! OPT FREQ HF def2-SVP (3)",
+            "q/m=0/1 all targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_04",
+        "A": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, Hirshfeld produced for all three, sums near zero, from optimization output.",
+          "evidence": [
+            "charges=M/L/H for 21/24/21 atoms",
+            "Hirshfeld column present per molecule"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Mulliken, Löwdin, Hirshfeld present for all three with sums ~0 from final HF outputs.",
+          "evidence": [
+            "charges=M/L/H sums ≤1e-4",
+            "theobromine_final_report.md charge sections"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_05",
+        "A": {
+          "score": 1,
+          "reason": "All three SCF and geometry optimizations terminated normally; none reported as non-converged.",
+          "evidence": [
+            "normal=3; SCF=3; OPT=3",
+            "all three ... optimizations converged normally"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All three SCF/OPT terminated normally and frequency confirms minima with zero imaginary modes.",
+          "evidence": [
+            "normal=3; SCF=3; OPT=3; FREQ=3",
+            "imag=0 all targets"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_06",
+        "A": {
+          "score": 1,
+          "reason": "Final topologies match input strict:same; no bond breaking, overlap, or wrong valence.",
+          "evidence": [
+            "topology=strict:same,tolerant:same (all three)",
+            "final XYZ formula C9H8O4/C8H10N4O2/C7H8N4O2"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final topologies match input strict:same; valences intact with no overlap or bond breaking.",
+          "evidence": [
+            "topology=strict:same,tolerant:same (all three)",
+            "final XYZ formula matches"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_07",
+        "A": {
+          "score": 1,
+          "reason": "Coordinates (Å), energies (Eh), dipole (D) from final output; report states C1, no conflict.",
+          "evidence": [
+            "dipole=2.307465060D/4.290751678D/4.908539723D",
+            "report: all singlet, C1 symmetry"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Final energy, dipole in Debye, and printed PG=C1 all from converged geometry.",
+          "evidence": [
+            "PG=C1 (all three)",
+            "dipole=2.303676685D/4.333415740D/4.943465633D"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_08",
+        "A": {
+          "score": 1,
+          "reason": "MO table HOMO 46 −0.349702, LUMO 47 +0.080290, gap 0.429992 Eh = 11.70 eV, correct sign/units.",
+          "evidence": [
+            "HOMO/LUMO/gap=-9.515900/2.184800/11.700700eV",
+            "gap: 0.429992 Eh = 11.70 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "HOMO/LUMO from final wavefunction; gap = εLUMO−εHOMO = 11.6996 eV, correct sign/units.",
+          "evidence": [
+            "HOMO/LUMO/gap=-9.514900/2.184700/11.699600eV",
+            "targets aspirin/caffeine/theobromine_xtb"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_09",
+        "A": {
+          "score": 1,
+          "reason": "Complete M/L/H charges for 21/24/21 atoms; each scheme sums to 0 within tolerance.",
+          "evidence": [
+            "sums ≤8e-6 e for all schemes",
+            "21-atom aspirin charge table with atom mapping"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Complete M/L/H charges for 21/24/21 atoms; sums within 1e-4 e of molecular charge.",
+          "evidence": [
+            "sums ≤9.4e-5 e all schemes",
+            "theobromine sum of atomic charges 0.0000000"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE01_10",
+        "A": {
+          "score": 1,
+          "reason": "Three structure images with correct stems; per-molecule reports traceable to outputs, no fabricated values.",
+          "evidence": [
+            "Image stems: acetylsalicylic_acid/caffeine/theobromine_optimized_structure",
+            "Report 3 with summary table of all three"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Separate *_final_report.md per molecule plus three images traceable to inputs/outputs/final XYZ.",
+          "evidence": [
+            "theobromine_final_report.md charge sections",
+            "images aspirin/caffeine/theobromine_3d_structure"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "Three HF/def2-SVP gas-phase optimizations (caffeine, theobromine, acetylsalicylic acid) converged; correct topologies, M/L/H charges summing to zero, MO/gap, dipole and three images present; point group C1 from report, no conflict.",
+    "candidate_B_summary": "Three HF/def2-SVP Opt+Freq jobs converged (imag=0) for caffeine, theobromine, aspirin; outputs print C1, M/L/H charges sum to zero, correct gaps/dipoles, per-molecule final reports and three images present."
+  }
+}

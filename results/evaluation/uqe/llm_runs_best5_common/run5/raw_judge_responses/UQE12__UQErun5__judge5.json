@@ -1,0 +1,222 @@
+{
+  "pair_id": "UQE12__UQErun5__judge5",
+  "task_id": "UQE12",
+  "uqe_run": "5",
+  "judge_round": 5,
+  "blind_map": {
+    "A": "OC",
+    "B": "UQE"
+  },
+  "evidence_digest": {
+    "A": "f1cdf7e9f0db2651ff8a4ef518a1c6282363ef2cb3f761959c5ae7537f5d7843",
+    "B": "13d936be49ebf7be2d811553de4bb64ba5d47c1c28d737a20a0e7c398ed6412b"
+  },
+  "request_fingerprint": "09d5e05e1eed32f207ace79da999e6e9431d86b76d67cc06dbac907c1bac2114",
+  "requested_model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "model": "deepseek/deepseek-flash",
+  "usage": {
+    "prompt_tokens": 8313,
+    "completion_tokens": 40108,
+    "total_tokens": 48421,
+    "prompt_tokens_details": {
+      "cached_tokens": 8064
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 38480
+    }
+  },
+  "result": {
+    "task_id": "UQE12",
+    "scores": [
+      {
+        "item_id": "UQE12_01",
+        "A": {
+          "score": 1,
+          "reason": "Three target xyz files present with matching formulas and preserved labels 2, 3, 5.",
+          "evidence": [
+            "inputs/structure2.xyz 28/C14H11N3",
+            "canonical targets 2,3,5 C14H11N3/C13H10N2/C18H13N5"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "xyz files for 2, 3, 5 present with correct formulas and labels.",
+          "evidence": [
+            "2/2.xyz 28/C14H11N3",
+            "targets 2,3,5 matching formulas"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_02",
+        "A": {
+          "score": 1,
+          "reason": "Keyword line uses required RI-wB2PLYP/def2-mSVP AutoAux single-point protocol.",
+          "evidence": [
+            "! RI-wB2PLYP def2-mSVP AutoAux TightSCF (4)"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Keyword line uses required RI-wB2PLYP/def2-mSVP AutoAux single-point protocol.",
+          "evidence": [
+            "! SP RI-wB2PLYP def2-mSVP AutoAux (6)"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_03",
+        "A": {
+          "score": 1,
+          "reason": "Both singlet and triplet excited states computed; triplet SCS tables present in trajectory.",
+          "evidence": [
+            "triplet SCS correction tables in session",
+            "S1 and T1 extracted per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "Six TDDFT jobs (two per structure) demonstrate separate singlet and triplet setups.",
+          "evidence": [
+            ".inp=6, TDDFT=6",
+            "triplet T1=1.442 eV for structure 3"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_04",
+        "A": {
+          "score": 1,
+          "reason": "Normal terminations with SCF and TDDFT data; S1 and T1 found for all targets.",
+          "evidence": [
+            "normal=3, TDDFT=3",
+            "S1/T1 extracted per target"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "All six ORCA outputs terminated normally with SCF and TDDFT completion.",
+          "evidence": [
+            "normal=6, SCF=6, TDDFT=6"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_05",
+        "A": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet state 1-1A.",
+          "evidence": [
+            "S1 state=1-1A 1.585 eV",
+            "extraction S1 1.585/0.904/2.236 eV"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 taken from lowest singlet state 1-1A, not an MO gap.",
+          "evidence": [
+            "S1_fosc(P2) state=1-1A",
+            "extraction S1 2.135/1.698/3.196 eV"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_06",
+        "A": {
+          "score": 0,
+          "reason": "Reported T1 1.747 eV (structure 2) conflicts with raw extracted triplet 1.892 eV.",
+          "evidence": [
+            "reported T1 1.747 eV",
+            "raw T1 1.892 eV"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "T1 extracted only for structure 3; missing for structures 2 and 5.",
+          "evidence": [
+            "S1/T1/gap=2.135//eV",
+            "structure 5 T1 empty"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_07",
+        "A": {
+          "score": 0,
+          "reason": "Reported dipole-length f=0.03299, not the fosc(P2) field (0.110052890).",
+          "evidence": [
+            "report f=0.03299",
+            "fosc(P2)=0.110052890"
+          ]
+        },
+        "B": {
+          "score": 1,
+          "reason": "S1 oscillator strength uses the fosc(P2) field for all three structures.",
+          "evidence": [
+            "S1_fosc(P2)=0.081770927/0.130413227/0.014658010"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_08",
+        "A": {
+          "score": 0,
+          "reason": "ΔE uses T1 contradicted by raw output; reported -0.162 vs raw -0.307 eV.",
+          "evidence": [
+            "reported gap -0.162 eV",
+            "raw gap -0.307 eV"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "ΔE_ST computed only for structure 3; gap absent for structures 2 and 5.",
+          "evidence": [
+            "gap 0.256 eV only for structure 3",
+            "gap empty for 2 and 5"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_09",
+        "A": {
+          "score": 0,
+          "reason": "Oscillator strength uses wrong field and T1 value contradicts raw evidence.",
+          "evidence": [
+            "report f=0.03299 vs fosc(P2) 0.110",
+            "T1 1.747 vs raw 1.892 eV"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "T1 and gap not verifiable for structures 2 and 5; table body not evidenced.",
+          "evidence": [
+            "T1 empty for 2 and 5",
+            "no result table captured"
+          ]
+        }
+      },
+      {
+        "item_id": "UQE12_10",
+        "A": {
+          "score": 1,
+          "reason": "Session records explicit rationale for selecting corrected energies and oscillator fields.",
+          "evidence": [
+            "jsonl:104 column reasoning",
+            "jsonl:106 field-selection rationale"
+          ]
+        },
+        "B": {
+          "score": 0,
+          "reason": "No plan or rationale artifact; only a summary table header present.",
+          "evidence": [
+            "no session trajectory",
+            "tddft_results_summary.md header only"
+          ]
+        }
+      }
+    ],
+    "candidate_A_summary": "All three structures computed with required protocol and both singlet/triplet states; plan and rationale documented, but oscillator strength uses non-P2 dipole f and reported T1/gap conflict with raw extracted triplet values.",
+    "candidate_B_summary": "Clean six-job RI-wB2PLYP pipeline with normal terminations and fosc(P2) extraction, but T1 and ΔE_ST are verifiable only for structure 3, and no plan/rationale artifact exists."
+  }
+}

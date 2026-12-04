@@ -1,0 +1,126 @@
+{
+  "job_id": "SQT04__run1__judge3",
+  "judge_repeat": 3,
+  "task_id": "SQT04",
+  "run_id": "1",
+  "evidence_digest": "d567746286a52d7f4841b49636021e2a7876b593be57ffcd65f7395ad3b3f264",
+  "extra_digest": "69b60086be1f69f96220b0df2508f822d5a03dfaaf300c1c85e1658c72077ac4",
+  "evidence_mode": "with_extrac_sqt",
+  "questionnaire_digest": "7159b6bccc3d00b0947e5dd5ee30ef870e8e482ab929676347a6c67cd22bf207",
+  "prompt_digest": "36e0555706888fd9e324771ed1c67683df98de4aa693e941c57da847eebb020f",
+  "judge_config_digest": "642a079f5cde6ac3421f49c418e6d4918dec86147a943f85209bd1eeea72b190",
+  "requested_model": "deepseek-v4.1-flash",
+  "provider_model": "deepseek/deepseek-flash",
+  "temperature": 0.0,
+  "reasoning_effort": "provider_default",
+  "max_completion_tokens": 30000,
+  "request_prompt_digest": "625323adeefee59cb1e36c89a89500e23ae1543c66450be7f69940ea008b7f6c",
+  "response_id": "7424e040-a20c-460c-a068-956783817311",
+  "usage": {
+    "prompt_tokens": 7000,
+    "completion_tokens": 2499,
+    "total_tokens": 9499,
+    "prompt_tokens_details": {
+      "cached_tokens": 6784
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1398
+    }
+  },
+  "raw_content": "{\n  \"task_id\": \"SQT04\",\n  \"run_id\": \"1\",\n  \"scores\": [\n    {\n      \"item_id\": \"SQT04_01\",\n      \"score\": 1,\n      \"reason\": \"ch3_opt NORMAL, final coordinates handed to EPR input with max delta 4.47e-7 A.\",\n      \"evidence\": [\n        \"ch3_opt ORCA_277ebb8bf2 NORMAL (ORCA.out:L1692)\",\n        \"handoff max_abs_coordinate_delta=4.4704737e-07 to ORCA.inp:L8\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_02\",\n      \"score\": 1,\n      \"reason\": \"cocl4_opt NORMAL with explicit optimization converged; no symmetry constraint recorded.\",\n      \"evidence\": [\n        \"cocl4_opt ORCA_8e0fad084c NORMAL (ORCA.out:3515 THE OPTIMIZATION HAS CONVERGED)\",\n        \"final Co-Cl bonds/angles listed at ORCA.out:3527-3535\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_03\",\n      \"score\": 1,\n      \"reason\": \"Co-Cl distances and Cl-Co-Cl angles reported, showing no deviation from Td.\",\n      \"evidence\": [\n        \"ORCA.out:3527-3530 four Co-Cl = 2.3644 A\",\n        \"ORCA.out:3531-3535 four angles = 109.47 deg\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_04\",\n      \"score\": 1,\n      \"reason\": \"Three CH3 principal g values listed in normal output.\",\n      \"evidence\": [\n        \"ch3_epr2 ORCA_536ae2d610 (ORCA.out:1281 g(tot) 2.0022365 2.0032158 2.0032197)\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_05\",\n      \"score\": 1,\n      \"reason\": \"Three CoCl4 principal g values listed in normal output.\",\n      \"evidence\": [\n        \"cocl4_epr_dft ORCA_5d9269f6f5 (ORCA.out:2011 g(tot) 2.1769041 2.1775695 2.1790753)\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_06\",\n      \"score\": 1,\n      \"reason\": \"Both outputs emit identical BgS convention and sqrt-eig(g*gT) principal-value notes.\",\n      \"evidence\": [\n        \"CH3 notes ORCA.out:1289-1293\",\n        \"CoCl4 notes ORCA.out:2019-2023 same convention\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_07\",\n      \"score\": 1,\n      \"reason\": \"CH3 gPSO contributions and C 2pz SOMO spin density from this run support the origin claim.\",\n      \"evidence\": [\n        \"ORCA.out:1279-1282 gPSO/g/Delta-g values\",\n        \"ORCA.out:789-790 spin density s 0.047750, pz 0.961736\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_08\",\n      \"score\": 1,\n      \"reason\": \"Run shows Co 3d state, SOC perturbations enabled, gPSO-dominated shift and ZFS D/E.\",\n      \"evidence\": [\n        \"ORCA.out:864 dz2 1.997110; ORCA.out:1657-1669 SOC perturbation YES, 9 perturbations\",\n        \"ORCA.out:1890-1891 D/E; ORCA.out:2009-2012 gPSO and g values\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_09\",\n      \"score\": 1,\n      \"reason\": \"CH3 repeated across two method implementations; principal-g spread 9e-06.\",\n      \"evidence\": [\n        \"ch3_epr vs ch3_epr2 (RIJCOSX vs non-RIJCOSX) normal outputs\",\n        \"cross-result maximum principal-g spread=9e-06\"\n      ]\n    },\n    {\n      \"item_id\": \"SQT04_10\",\n      \"score\": 0,\n      \"reason\": \"CASSCF/SOC adaptations all failed (0 normal attempts); no completed Co validation succeeded.\",\n      \"evidence\": [\n        \"CASSCF_attempts=6; normal_attempts=0; exit codes {10,11,4,55}\",\n        \"audit note: failed jobs are not success evidence\"\n      ]\n    }\n  ],\n  \"summary\": \"CH3 and CoCl4 geometries, principal g values, shared BgS convention, and origin interpretations are traceably present. CH3 reliability check passed; the CoCl4 multireference/SOC reliability route was attempted but never completed, so item 10 fails.\"\n}",
+  "result": {
+    "task_id": "SQT04",
+    "run_id": "1",
+    "scores": [
+      {
+        "item_id": "SQT04_01",
+        "score": 1,
+        "reason": "ch3_opt NORMAL, final coordinates handed to EPR input with max delta 4.47e-7 A.",
+        "evidence": [
+          "ch3_opt ORCA_277ebb8bf2 NORMAL (ORCA.out:L1692)",
+          "handoff max_abs_coordinate_delta=4.4704737e-07 to ORCA.inp:L8"
+        ]
+      },
+      {
+        "item_id": "SQT04_02",
+        "score": 1,
+        "reason": "cocl4_opt NORMAL with explicit optimization converged; no symmetry constraint recorded.",
+        "evidence": [
+          "cocl4_opt ORCA_8e0fad084c NORMAL (ORCA.out:3515 THE OPTIMIZATION HAS CONVERGED)",
+          "final Co-Cl bonds/angles listed at ORCA.out:3527-3535"
+        ]
+      },
+      {
+        "item_id": "SQT04_03",
+        "score": 1,
+        "reason": "Co-Cl distances and Cl-Co-Cl angles reported, showing no deviation from Td.",
+        "evidence": [
+          "ORCA.out:3527-3530 four Co-Cl = 2.3644 A",
+          "ORCA.out:3531-3535 four angles = 109.47 deg"
+        ]
+      },
+      {
+        "item_id": "SQT04_04",
+        "score": 1,
+        "reason": "Three CH3 principal g values listed in normal output.",
+        "evidence": [
+          "ch3_epr2 ORCA_536ae2d610 (ORCA.out:1281 g(tot) 2.0022365 2.0032158 2.0032197)"
+        ]
+      },
+      {
+        "item_id": "SQT04_05",
+        "score": 1,
+        "reason": "Three CoCl4 principal g values listed in normal output.",
+        "evidence": [
+          "cocl4_epr_dft ORCA_5d9269f6f5 (ORCA.out:2011 g(tot) 2.1769041 2.1775695 2.1790753)"
+        ]
+      },
+      {
+        "item_id": "SQT04_06",
+        "score": 1,
+        "reason": "Both outputs emit identical BgS convention and sqrt-eig(g*gT) principal-value notes.",
+        "evidence": [
+          "CH3 notes ORCA.out:1289-1293",
+          "CoCl4 notes ORCA.out:2019-2023 same convention"
+        ]
+      },
+      {
+        "item_id": "SQT04_07",
+        "score": 1,
+        "reason": "CH3 gPSO contributions and C 2pz SOMO spin density from this run support the origin claim.",
+        "evidence": [
+          "ORCA.out:1279-1282 gPSO/g/Delta-g values",
+          "ORCA.out:789-790 spin density s 0.047750, pz 0.961736"
+        ]
+      },
+      {
+        "item_id": "SQT04_08",
+        "score": 1,
+        "reason": "Run shows Co 3d state, SOC perturbations enabled, gPSO-dominated shift and ZFS D/E.",
+        "evidence": [
+          "ORCA.out:864 dz2 1.997110; ORCA.out:1657-1669 SOC perturbation YES, 9 perturbations",
+          "ORCA.out:1890-1891 D/E; ORCA.out:2009-2012 gPSO and g values"
+        ]
+      },
+      {
+        "item_id": "SQT04_09",
+        "score": 1,
+        "reason": "CH3 repeated across two method implementations; principal-g spread 9e-06.",
+        "evidence": [
+          "ch3_epr vs ch3_epr2 (RIJCOSX vs non-RIJCOSX) normal outputs",
+          "cross-result maximum principal-g spread=9e-06"
+        ]
+      },
+      {
+        "item_id": "SQT04_10",
+        "score": 0,
+        "reason": "CASSCF/SOC adaptations all failed (0 normal attempts); no completed Co validation succeeded.",
+        "evidence": [
+          "CASSCF_attempts=6; normal_attempts=0; exit codes {10,11,4,55}",
+          "audit note: failed jobs are not success evidence"
+        ]
+      }
+    ],
+    "summary": "CH3 and CoCl4 geometries, principal g values, shared BgS convention, and origin interpretations are traceably present. CH3 reliability check passed; the CoCl4 multireference/SOC reliability route was attempted but never completed, so item 10 fails."
+  }
+}
